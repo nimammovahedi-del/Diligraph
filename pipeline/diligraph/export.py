@@ -100,6 +100,8 @@ SAFE_SLUG = re.compile(r"^[a-z0-9][a-z0-9_-]{0,119}$")
 
 # Record types that summarise many records (one row per employer, not one action): shown with
 # this label and the record's summary text, never as a single enforcement action.
+TRACKED_SOURCE = "aftermath_ftc_orders"
+TRACKED_LABEL = "FTC order. Its obligations are tracked by Aftermath."
 SUMMARY_TYPES = {"violation_summary": "Summary across agencies, not a single enforcement action"}
 
 
@@ -156,7 +158,7 @@ def _load(con, own, stats) -> tuple[dict, dict]:
         SELECT fm.family_id, m.record_id, m.party_seq, coalesce(c.canon_id, m.entity_id) AS eid, m.grade,
                m.method, m.confidence, m.evidence, p.name_as_written AS party, r.source_id, r.agency, r.title,
                r.event_date, r.status, r.amount_usd, r.amount_kind, r.official_url, r.withdrawn_at,
-               r.record_type, r.summary
+               r.record_type, r.summary, r.extra_json
         FROM record_match m
         JOIN record r ON r.record_id = m.record_id
         JOIN record_party p ON p.record_id = m.record_id AND p.party_seq = m.party_seq
@@ -196,6 +198,15 @@ def _load(con, own, stats) -> tuple[dict, dict]:
         if r["record_type"] in SUMMARY_TYPES:
             item["summary_label"] = SUMMARY_TYPES[r["record_type"]]
             item["summary"] = r["summary"]
+        if r["source_id"] == TRACKED_SOURCE:
+            item["note_label"] = TRACKED_LABEL
+            item["summary"] = r["summary"]
+            try:
+                more = (json.loads(r["extra_json"] or "{}") or {}).get("aftermath_page_url")
+            except ValueError:
+                more = None
+            if _ok_url(more):
+                item["more_url"] = more.strip()
         out[fid]["records" if r["grade"] in config.PAGE_GRADES else "possible"].append(item)
     return dict(out), since_cache
 
