@@ -1,8 +1,8 @@
 {
- "started_at": "2026-11-28T05:22:10Z",
+ "started_at": "2026-11-28T05:42:21Z",
  "collectors": {
   "echo": {
-   "fetch_seconds": 1.8,
+   "fetch_seconds": 4.6,
    "files": {
     "cases": 81294734
    },
@@ -56,11 +56,11 @@
     "matches_cleared": 0,
     "capture_id": 1
    },
-   "load_seconds": 48.5,
-   "peak_rss_mb": 478
+   "load_seconds": 76.0,
+   "peak_rss_mb": 477
   },
   "gleif": {
-   "fetch_seconds": 19.9,
+   "fetch_seconds": 24.8,
    "files": {
     "lei2": 512327610,
     "rr": 24570885
@@ -104,11 +104,11 @@
      "rr_lapsed_stale_open": 28980
     }
    },
-   "load_seconds": 86.6,
-   "peak_rss_mb": 478
+   "load_seconds": 117.0,
+   "peak_rss_mb": 477
   },
   "edgar": {
-   "fetch_seconds": 25.1,
+   "fetch_seconds": 35.4,
    "files": {
     "submissions": 1578485771
    },
@@ -421,8 +421,8 @@
     },
     "entities_not_in_this_file": 0
    },
-   "load_seconds": 224.7,
-   "peak_rss_mb": 478
+   "load_seconds": 287.8,
+   "peak_rss_mb": 477
   }
  },
  "steps": {
@@ -432,27 +432,27 @@
      "lei": 367,
      "name": 25798,
      "same_filer_duplicate": 1928,
-     "unique_name": 9022
+     "unique_name": 8907
     },
     "not_merged": {
      "gleif_has_lei_duplicate": 12,
      "gleif_paired_twice": 213,
      "hq_state_conflict": 5320,
      "jurisdiction_differs": 3879,
-     "key_on_several_sec": 1811,
+     "key_on_several_sec": 1783,
      "lei_claimed_by_several_sec": 5,
      "lei_not_in_gleif": 434,
-     "namesakes_contradicted": 1442,
+     "namesakes_contradicted": 1592,
      "only_non_us_namesakes": 776,
      "sec_states_lei": 19,
      "sec_states_several_leis": 0,
-     "several_gleif_candidates": 2201,
-     "several_gleif_candidates_one_family": 51,
+     "several_gleif_candidates": 2196,
+     "several_gleif_candidates_one_family": 49,
      "several_sec_candidates": 780
     },
     "changes": {
      "unmerged": 0,
-     "merged_new_or_moved": 37115
+     "merged_new_or_moved": 37000
     },
     "sec_entities": 652539,
     "gleif_entities": 429481,
@@ -495,7 +495,7 @@
      },
      "several_gleif_candidates": {
       "pattern": {
-       "several_families": 2201
+       "several_families": 2196
       },
       "examples": [
        "SEC NovaQuest Pharma Opportunities Fund V (Delaware), L.P. [de_000d8tkeyh] US-DE | GLEIF: NOVAQUEST PHARMA OPPORTUNITIES FUND V (DELAWARE), L.P. US-DE; NOVAQUEST PHARMA OPPORTUNITIES FUND V, L.P. KY",
@@ -507,11 +507,11 @@
       ]
      }
     },
-    "merged_total": 37115,
-    "survivors": 35865
+    "merged_total": 37000,
+    "survivors": 35750
    },
-   "seconds": 16.7,
-   "peak_rss_mb": 478
+   "seconds": 23.9,
+   "peak_rss_mb": 477
   },
   "match": {
    "stats": {
@@ -546,55 +546,55 @@
      "person:title_or_suffix": 2065
     },
     "party_outcomes": {
-     "A:strict_one_family": 3715,
-     "B:several_families_one_substantial": 504,
-     "B:strict_one_family": 11999,
+     "A:strict_one_family": 3703,
+     "B:several_families_one_substantial": 503,
+     "B:strict_one_family": 11929,
      "C:many_families_corroborated_subset": 8,
-     "C:several_families": 8923,
-     "C:strict_one_family": 12208,
+     "C:several_families": 8932,
+     "C:strict_one_family": 12282,
      "C:weak_pass": 737,
      "D:generic_single_word": 34,
      "D:too_many_candidates": 294,
      "no_candidate": 131255
     },
     "matches_by_grade": {
-     "A": 3715,
-     "B": 12503,
-     "C": 37672
+     "A": 3703,
+     "B": 12432,
+     "C": 37766
     },
     "ab_event_predates_recorded_ownership": {
-     "A": 260,
-     "B": 1367
+     "A": 252,
+     "B": 1360
     },
     "matches_by_grade_method": {
-     "A:name_address": 3715,
+     "A:name_address": 3703,
      "B:name_address": 306,
-     "B:name_only": 12197,
-     "C:name_address": 2407,
-     "C:name_only": 35265
+     "B:name_only": 12126,
+     "C:name_address": 2419,
+     "C:name_only": 35347
     },
     "former_name_only": {
      "former_only_not_qualifying": 2187,
      "former_only_qualifying": 1360
     },
     "contradictions": {
-     "B:established_name": 2148,
-     "B:established_single_word": 1169,
-     "capped_C:gleif_other_name_non_us": 130,
-     "capped_C:non_us_affiliate": 415,
+     "B:established_name": 2146,
+     "B:established_single_word": 1166,
+     "capped_C:gleif_other_name_non_us": 153,
+     "capped_C:non_us_affiliate": 542,
      "capped_C:parenthetical": 163,
-     "uncontradicted_member_preferred": 2647
+     "uncontradicted_member_preferred": 2591
     },
     "strict_keys_with_candidates": 11110,
     "weak_names_with_candidates": 541,
-    "rows_written": 53890,
+    "rows_written": 53901,
     "changes": {
      "deleted": 0,
-     "inserted": 53890
+     "inserted": 53901
     }
    },
-   "seconds": 13.7,
-   "peak_rss_mb": 478
+   "seconds": 17.3,
+   "peak_rss_mb": 477
   },
   "families": {
    "stats": {
@@ -602,16 +602,16 @@
     "detached_by_stale": 16077,
     "ultimate_direct_disagree": 593,
     "graph_entities": 47767,
-    "slug_collisions": 447,
+    "slug_collisions": 451,
     "families_deleted": 0,
     "stale_kept_referenced": 0,
-    "families_written": 16768,
-    "members_written": 59052,
+    "families_written": 16774,
+    "members_written": 59058,
     "families_multi_member": 5053,
-    "families_single_with_match": 11715,
-    "families_with_ab_records": 5188,
+    "families_single_with_match": 11721,
+    "families_with_ab_records": 5155,
     "families_by_size": {
-     "1": 11715,
+     "1": 11721,
      "2-9": 4208,
      "100+": 59,
      "10-99": 786
@@ -669,8 +669,8 @@
      }
     ]
    },
-   "seconds": 0.9,
-   "peak_rss_mb": 478
+   "seconds": 1.1,
+   "peak_rss_mb": 477
   },
   "export": {
    "stats": {
@@ -678,24 +678,24 @@
     "skipped_missing_official_url": 0,
     "skipped_withdrawn": 0,
     "slugs_made_safe": 0,
-    "search_names": 18308,
+    "search_names": 18313,
     "search_names_unindexable": 59,
     "files_planned": 1797,
     "page_families": 500,
-    "tail_families": 12154,
-    "page_records": 8688,
-    "tail_records": 7387,
-    "possible_matches": 37268,
+    "tail_families": 12160,
+    "page_records": 8669,
+    "tail_records": 7324,
+    "possible_matches": 37361,
     "search_shards": 536,
     "files_written": 1797,
-    "bytes_written": 48965709,
+    "bytes_written": 48973637,
     "largest_file": {
      "path": "api/v1/tail/72.json",
      "bytes": 263961
     }
    },
-   "seconds": 2.8,
-   "peak_rss_mb": 478
+   "seconds": 3.3,
+   "peak_rss_mb": 477
   },
   "audit": {
    "stats": {
@@ -709,10 +709,10 @@
      "B:one_substantial": 40
     },
     "families": 177,
-    "bytes": 756494
+    "bytes": 756282
    },
-   "seconds": 23.5,
-   "peak_rss_mb": 478
+   "seconds": 32.4,
+   "peak_rss_mb": 477
   }
  },
  "summary": {
@@ -730,12 +730,12 @@
    {
     "entity_kind": "unknown",
     "status": "active",
-    "n": 573246
+    "n": 573355
    },
    {
     "entity_kind": "company",
     "status": "active",
-    "n": 395512
+    "n": 395518
    },
    {
     "entity_kind": "fund",
@@ -745,7 +745,7 @@
    {
     "entity_kind": "unknown",
     "status": "merged",
-    "n": 29677
+    "n": 29568
    },
    {
     "entity_kind": "company",
@@ -760,7 +760,7 @@
    {
     "entity_kind": "company",
     "status": "merged",
-    "n": 5803
+    "n": 5797
    },
    {
     "entity_kind": "fund",
@@ -1196,8 +1196,8 @@
    {
     "grade": "A",
     "method": "name_address",
-    "n": 3715,
-    "records": 3531
+    "n": 3703,
+    "records": 3519
    },
    {
     "grade": "B",
@@ -1208,20 +1208,20 @@
    {
     "grade": "B",
     "method": "name_only",
-    "n": 12197,
-    "records": 7912
+    "n": 12126,
+    "records": 7859
    },
    {
     "grade": "C",
     "method": "name_address",
-    "n": 2407,
-    "records": 1855
+    "n": 2419,
+    "records": 1867
    },
    {
     "grade": "C",
     "method": "name_only",
-    "n": 35265,
-    "records": 13173
+    "n": 35347,
+    "records": 13229
    }
   ],
   "top_families": [
@@ -1547,9 +1547,9 @@
    }
   ],
   "audit_flagged_counts": {
-   "A": 292,
-   "B": 1668,
-   "C": 14825
+   "A": 280,
+   "B": 1595,
+   "C": 14916
   },
   "audit_sample": {
    "A": [
@@ -2765,38 +2765,6 @@
      ]
     },
     {
-     "party": "S.C. Johnson and Son, Inc, (NORA)",
-     "party_role": "defendant",
-     "case_title": "S.C. Johnson and Son, Inc, (NORA)",
-     "case_date": "2025-02-19",
-     "penalty_usd": null,
-     "entity": "S.C. JOHNSON & SON, INC.",
-     "entity_id": "de_t4bvkqyar7",
-     "entity_status": "active",
-     "hq_city": "MAKATI CITY",
-     "hq_state": "PH-00",
-     "jurisdiction": "PH",
-     "method": "name_address",
-     "confidence": 0.9,
-     "evidence": "one candidate family, corroborated: legal name 'S.C. JOHNSON & SON, INC.' of [de_t4bvkqyar7]; facility 'S.C. JOHNSON & SON, INC.' at RACINE, WI 53403-5011 = HQ of S. C. JOHNSON & SON, INC. [de_32ypwkhw6q] RACINE, WI 53403-2237",
-     "owner_at_event": "de_32ypwkhw6q",
-     "owner_name": "S. C. JOHNSON & SON, INC.",
-     "flags": [
-      "non_us_entity"
-     ],
-     "record_id": "epa_echo_cases:3604272633",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:549300Q5TI70V55VNY77"
-     ],
-     "case_facilities": [
-      "RACINE, WI 53403-5011"
-     ]
-    },
-    {
      "party": "Third Coast Packaging, Inc. (Pearland)",
      "party_role": "defendant",
      "case_title": "Third Coast Packaging, Inc. (Pearland)",
@@ -3378,6 +3346,39 @@
       "GRAND RAPIDS, MI 49548-1157",
       "BATTLE CREEK, MI 49014"
      ]
+    },
+    {
+     "party": "Hunt Oil Company",
+     "party_role": "defendant",
+     "case_title": "Hunt Oil Company (GMG290057)",
+     "case_date": "2005-10-26",
+     "penalty_usd": 9012.6,
+     "entity": "HUNT OIL COMPANY",
+     "entity_id": "de_pfxmgt9my6",
+     "entity_status": "active",
+     "hq_city": "Dallas",
+     "hq_state": "TX",
+     "jurisdiction": "US-DE",
+     "method": "name_address",
+     "confidence": 0.9,
+     "evidence": "one candidate family, corroborated: legal name 'HUNT OIL CO' of [de_pfxmgt9my6] (merged duplicate [de_qrn5cz32h1]); facility 'HUNT OIL COMPANY' at DALLAS, TX 75201-2300 = HQ of HUNT OIL COMPANY [de_pfxmgt9my6] Dallas, TX 75201",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:155869",
+     "party_seq": 0,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:549300EOFJ4H8TLMRF05",
+      "cik:0000948622",
+      "ein:750351010"
+     ],
+     "case_facilities": [
+      "GULF OF MEXICO, GM 99999",
+      "DALLAS, TX 75201-2300"
+     ]
     }
    ],
    "B": [
@@ -3513,39 +3514,6 @@
      ]
     },
     {
-     "party": "S.C. Johnson & Son Inc.",
-     "party_role": "defendant",
-     "case_title": "S.C. Johnson & Son Inc. (Import)",
-     "case_date": "2013-05-08",
-     "penalty_usd": null,
-     "entity": "S.C. JOHNSON & SON, INC.",
-     "entity_id": "de_t4bvkqyar7",
-     "entity_status": "active",
-     "hq_city": "MAKATI CITY",
-     "hq_state": "PH-00",
-     "jurisdiction": "PH",
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "[event predates recorded ownership: chain to top since 2017-12-13] one candidate family, distinctive name (SC JOHNSON SON): legal name 'S.C. JOHNSON & SON, INC.' of [de_t4bvkqyar7]; no address or identifier corroboration",
-     "owner_at_event": "de_32ypwkhw6q",
-     "owner_name": "S. C. JOHNSON & SON, INC.",
-     "flags": [
-      "non_us_entity",
-      "event_predates_recorded_ownership"
-     ],
-     "record_id": "epa_echo_cases:3400111334",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:549300Q5TI70V55VNY77"
-     ],
-     "case_facilities": [
-      "STURTEVANT, WI 531771974"
-     ]
-    },
-    {
      "party": "GOLD FIELDS MINING CORPORATION",
      "party_role": "defendant",
      "case_title": "CHEROKEE COUNTY, KANSAS - GALENA SUBSITE",
@@ -3575,38 +3543,6 @@
      ],
      "case_facilities": [
       "GALENA, KS 66739"
-     ]
-    },
-    {
-     "party": "AZTEC MINERALS CORP.",
-     "party_role": "defendant",
-     "case_title": "SUMMITVILLE/FRIEDLAND",
-     "case_date": "1996-05-17",
-     "penalty_usd": null,
-     "entity": "Aztec Minerals Corp.",
-     "entity_id": "de_h75mfd72dv",
-     "entity_status": "active",
-     "hq_city": "VANCOUVER",
-     "hq_state": null,
-     "jurisdiction": null,
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (AZTEC MINERALS): legal name 'Aztec Minerals Corp.' of [de_h75mfd72dv]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "non_us_entity"
-     ],
-     "record_id": "epa_echo_cases:50591",
-     "party_seq": 1,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0001706404",
-      "ticker:AZZTF"
-     ],
-     "case_facilities": [
-      "SUMMITVILLE, CO 81132"
      ]
     },
     {
@@ -4039,6 +3975,77 @@
      ],
      "case_facilities": [
       "CONCORD, NC 28025"
+     ]
+    },
+    {
+     "party": "ALLIED-SIGNAL CORPORATION",
+     "party_role": "defendant",
+     "case_title": "HONEYWELL INFORMATION SYSTEMS",
+     "case_date": "1994-08-24",
+     "penalty_usd": null,
+     "entity": "HONEYWELL INTERNATIONAL INC.",
+     "entity_id": "de_8ddeb7myt5",
+     "entity_status": "active",
+     "hq_city": "WILMINGTON",
+     "hq_state": "DE",
+     "jurisdiction": "US-DE",
+     "method": "name_only",
+     "confidence": 0.7,
+     "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'ALLIED SIGNAL INC' (used 1994-06-23 to 1994-08-15; case dated 1994-08-24) of [de_8ddeb7myt5] (merged duplicate [de_h25ak14sgy]); no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [
+      "legal_form_differs"
+     ],
+     "record_id": "epa_echo_cases:52411",
+     "party_seq": 5,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:ISRPG12PN4EIEOEMW547",
+      "cik:0000773840",
+      "ein:222640650",
+      "ticker:HON"
+     ],
+     "case_facilities": [
+      "HASSAYAMPA, AZ 85343"
+     ]
+    },
+    {
+     "party": "CNA HOLDINGS INC",
+     "party_role": "defendant",
+     "case_title": "CENTREDALE MANOR RESTORATION PROJECT",
+     "case_date": "2003-09-11",
+     "penalty_usd": null,
+     "entity": "CNA HOLDINGS LLC",
+     "entity_id": "de_z3gphvnk5x",
+     "entity_status": "active",
+     "hq_city": "WILMINGTON",
+     "hq_state": "DE",
+     "jurisdiction": "US-DE",
+     "method": "name_only",
+     "confidence": 0.75,
+     "evidence": "[event predates recorded ownership: chain to top since 2018-12-26] one candidate family, established name: no other family carries the key 'CNA HOLDINGS', and family of 36 entities: legal name 'CNA HOLDINGS LLC' of [de_z3gphvnk5x] (merged duplicate [de_7g73p2zrj4]); no address or identifier corroboration",
+     "owner_at_event": "de_9k2x5neccw",
+     "owner_name": "CELANESE CORPORATION",
+     "flags": [
+      "legal_form_differs",
+      "event_predates_recorded_ownership"
+     ],
+     "record_id": "epa_echo_cases:104547",
+     "party_seq": 5,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:549300GJ2KZV23KXMB98",
+      "cik:0000812427",
+      "ein:135568434"
+     ],
+     "case_facilities": [
+      "N PROVIDENCE, RI 02911"
      ]
     },
     {
@@ -6920,6 +6927,38 @@
      ]
     },
     {
+     "party": "AZTEC MINERALS CORP.",
+     "party_role": "defendant",
+     "case_title": "SUMMITVILLE/FRIEDLAND",
+     "case_date": "1996-05-17",
+     "penalty_usd": null,
+     "entity": "Aztec Minerals Corp.",
+     "entity_id": "de_h75mfd72dv",
+     "entity_status": "active",
+     "hq_city": "VANCOUVER",
+     "hq_state": null,
+     "jurisdiction": null,
+     "method": "name_only",
+     "confidence": 0.4,
+     "evidence": "one candidate family, but name matches a non-US affiliate (entity form corp, party form corp): legal name 'Aztec Minerals Corp.' of [de_h75mfd72dv]; no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [
+      "non_us_entity"
+     ],
+     "record_id": "epa_echo_cases:50591",
+     "party_seq": 1,
+     "entity_sources": [
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "cik:0001706404",
+      "ticker:AZZTF"
+     ],
+     "case_facilities": [
+      "SUMMITVILLE, CO 81132"
+     ]
+    },
+    {
      "party": "PHARMACIA CORPORATION",
      "party_role": "defendant",
      "case_title": "AIR PRODUCTS & CHEMICAL, INC ET AL",
@@ -7136,35 +7175,6 @@
      ],
      "case_facilities": [
       "LISBON, NY 13658"
-     ]
-    },
-    {
-     "party": "American Packaging Corporation",
-     "party_role": "defendant",
-     "case_title": "Air Products and Chemicals Inc",
-     "case_date": "2007-09-19",
-     "penalty_usd": null,
-     "entity": "AMERICAN PACKAGING CORPORATION",
-     "entity_id": "de_q9xb1f1h8h",
-     "entity_status": "active",
-     "hq_city": "Harrisburg",
-     "hq_state": "PA",
-     "jurisdiction": "US-PA",
-     "method": "name_only",
-     "confidence": 0.4,
-     "evidence": "one candidate family, name not distinctive (significant: none): legal name 'AMERICAN PACKAGING CORPORATION' of [de_q9xb1f1h8h]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:600069150",
-     "party_seq": 1,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:549300I9ORI8AHM9Z809"
-     ],
-     "case_facilities": [
-      "WINSLOW TOWNSHIP, NJ 08009"
      ]
     }
    ]
@@ -8239,6 +8249,6 @@
    "mentions_id": false
   }
  ],
- "db_bytes": 1233346560,
- "finished_at": "2026-11-28T05:30:20Z"
+ "db_bytes": 1233371136,
+ "finished_at": "2026-11-28T05:53:20Z"
 }
