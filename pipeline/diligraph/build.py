@@ -2,11 +2,16 @@
 
     PYTHONPATH=pipeline python -m diligraph.build --db build/diligraph.sqlite --report build/build-report.json
 
+After the collectors the build runs entity resolution, record matching and families, in
+that order (``STEPS``). Each step is caught on its own like a collector, so a failure in one
+still lets the report be written (and fails the job).
+
 This is the data half of the scheduled job. Rendering pages comes later.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import resource
 import sys
@@ -14,10 +19,12 @@ import time
 import traceback
 from pathlib import Path
 
-from . import db, http
+from . import db, families, http, match, resolve
 from .sources import echo, edgar, gleif
 
 COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar}
+STEPS = ("resolve", "match", "families")
+AUDIT_PER_GRADE = 80
 
 
 def _rows(con, sql: str, args: tuple = ()) -> list[dict]:
@@ -71,6 +78,124 @@ def summarise(con) -> dict:
     return out
 
 
+def _clip(value, n: int):
+    if value is None:
+        return None
+    value = str(value)
+    return value if len(value) <= n else value[: n - 1] + "…"
+
+
+def match_report(con) -> dict:
+    """Match counts, the top families and a fixed pseudo-random audit sample per grade."""
+    out: dict = {}
+    out["matches_by_grade"] = _rows(con, "select grade, method, count(*) n, count(distinct record_id) records "
+                                         "from record_match group by 1, 2 order by 1, 2")
+    out["top_families"] = _rows(con, """
+        select family_id, display_name, slug, record_count, round(penalty_total_usd) penalty_total_usd,
+               (select count(*) from family_member m where m.family_id = f.family_id) members
+        from family f where record_count > 0 order by record_count desc, penalty_total_usd desc, family_id limit 40""")
+    resolve.canon_table(con)   # temp.canon: merged entity -> survivor, for the identifier lists below
+    group = "(select ? union select entity_id from temp.canon where canon_id = ?)"
+    sample: dict = {}
+    for grade in ("A", "B", "C"):
+        keys = [tuple(r) for r in con.execute(
+            "select record_id, party_seq, entity_id from record_match where grade = ?", (grade,))]
+        keys.sort(key=lambda k: hashlib.sha256("|".join(map(str, k)).encode()).hexdigest())
+        rows = []
+        for record_id, seq, entity_id in keys[:AUDIT_PER_GRADE]:
+            r = con.execute("""
+                select p.name_as_written party, p.role party_role, r.title case_title, r.event_date case_date,
+                       r.amount_usd penalty_usd, e.legal_name entity, e.entity_id, e.status entity_status,
+                       e.hq_city, e.hq_state, e.jurisdiction, m.method, m.confidence, m.evidence, m.owner_at_event,
+                       (select legal_name from entity o where o.entity_id = m.owner_at_event) owner_name
+                from record_match m join record_party p using (record_id, party_seq)
+                join record r using (record_id) join entity e on e.entity_id = m.entity_id
+                where m.record_id = ? and m.party_seq = ? and m.entity_id = ?""",
+                (record_id, seq, entity_id)).fetchone()
+            item = dict(r)
+            idents = [f"{i['scheme']}:{i['value']}" for i in con.execute(
+                f"select distinct scheme, value from entity_identifier where entity_id in {group} "
+                "order by scheme <> 'lei', scheme, value limit 8", (entity_id, entity_id))]
+            sources = [s[0] for s in con.execute(
+                f"select distinct source_id from entity_identifier where entity_id in {group} order by 1",
+                (entity_id, entity_id))]
+            fac = [f"{f[0] or '?'}, {f[1] or '?'} {f[2] or ''}".rstrip() for f in con.execute(
+                "select addr_city, addr_state, addr_postal from record_party where record_id = ? and role = 'facility' "
+                "order by party_seq limit 4", (record_id,))]
+            item.update(record_id=record_id, party_seq=seq, entity_sources=sources, entity_identifiers=idents,
+                        case_facilities=fac,
+                        case_title=_clip(item["case_title"], 120), party=_clip(item["party"], 120),
+                        evidence=_clip(item["evidence"], 400))
+            if item["owner_at_event"] == entity_id:
+                item.pop("owner_name")
+                item["owner_at_event"] = "(itself)"
+            rows.append(item)
+        sample[grade] = rows
+    out["audit_sample"] = sample
+    return out
+
+
+REPORT_LIMIT = 390_000   # bytes; the report is committed to a public branch
+
+
+def fit_report(report: dict, limit: int = REPORT_LIMIT) -> str:
+    """Serialise the report; if it is over ``limit`` bytes, shorten the audit sample's
+    evidence and titles, then drop sample rows (the same rows every time), until it fits.
+    What was cut is recorded in report["report_trimmed"]."""
+    text = json.dumps(report, indent=1, default=str)
+    sample = report.get("matching", {}).get("audit_sample")
+    if len(text) <= limit or not sample:
+        return text
+    report["report_trimmed"] = []
+    for clip in (200, 120):
+        for rows in sample.values():
+            for row in rows:
+                row["evidence"] = _clip(row.get("evidence"), clip)
+                row["case_title"] = _clip(row.get("case_title"), 80)
+        report["report_trimmed"].append(f"audit evidence clipped to {clip} chars")
+        text = json.dumps(report, indent=1, default=str)
+        if len(text) <= limit:
+            return text
+    while len(text) > limit and any(sample.values()):
+        keep = max(len(rows) for rows in sample.values()) - 10
+        for grade in sample:
+            sample[grade] = sample[grade][:max(keep, 0)]
+        report["report_trimmed"].append(f"audit sample cut to {max(keep, 0)} per grade")
+        text = json.dumps(report, indent=1, default=str)
+    return text
+
+
+def run_steps(con, report: dict) -> bool:
+    """Run resolve, match, families. Returns True if one failed. Each step gets an entry
+    in report["steps"]; a step after a failed one still runs on what is there."""
+    failed = False
+    report["steps"] = {}
+    own = None
+    for name in STEPS:
+        entry: dict = {}
+        start = time.monotonic()
+        try:
+            if name == "resolve":
+                entry["stats"] = resolve.run(con)
+            elif name == "match":
+                own = families.prepare(con)
+                entry["stats"] = match.run(con, own)
+            else:
+                entry["stats"] = families.run(con, own or families.prepare(con))
+            con.commit()
+        except Exception as err:  # noqa: BLE001 - report every step, then fail the job
+            con.rollback()
+            failed = True
+            own = None
+            entry["error"] = str(err)
+            entry["trace"] = traceback.format_exc()[-3000:]
+        entry["seconds"] = round(time.monotonic() - start, 1)
+        entry["peak_rss_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
+        report["steps"][name] = entry
+        print(name, json.dumps({k: v for k, v in entry.items() if k != "stats"})[:600], file=sys.stderr)
+    return failed
+
+
 def check_urls(con) -> list[dict]:
     """Open a few official links so a broken URL pattern is caught before it ships."""
     checks = []
@@ -91,6 +216,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--report", default="build/build-report.json")
     parser.add_argument("--tmp", default="build/tmp")
     parser.add_argument("--only", nargs="*", default=list(COLLECTORS))
+    parser.add_argument("--no-steps", action="store_true", help="skip resolve, match and families")
     args = parser.parse_args(argv)
 
     db_path = Path(args.db)
@@ -117,17 +243,29 @@ def main(argv: list[str] | None = None) -> int:
         entry["peak_rss_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
         report["collectors"][name] = entry
         print(name, json.dumps({k: v for k, v in entry.items() if k != "stats"})[:600], file=sys.stderr)
+    con.rollback()   # drop anything a failed collector left uncommitted before the steps commit
+    if not args.no_steps:
+        failed = run_steps(con, report) or failed
     try:
         report["summary"] = summarise(con)
-        report["url_checks"] = check_urls(con)
     except Exception as err:  # noqa: BLE001
         failed = True
         report["summary_error"] = traceback.format_exc()[-3000:]
+    try:
+        report["matching"] = match_report(con)
+    except Exception as err:  # noqa: BLE001
+        failed = True
+        report["matching_error"] = traceback.format_exc()[-3000:]
+    try:
+        report["url_checks"] = check_urls(con)
+    except Exception as err:  # noqa: BLE001
+        failed = True
+        report["url_checks_error"] = traceback.format_exc()[-3000:]
     con.close()
     report["db_bytes"] = db_path.stat().st_size
     report["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.report).write_text(json.dumps(report, indent=1, default=str))
+    Path(args.report).write_text(fit_report(report))
     return 1 if failed else 0
 
 

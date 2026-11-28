@@ -70,6 +70,15 @@ CREATE TABLE entity_name (
 );
 CREATE INDEX entity_name_lookup ON entity_name(name_norm);
 
+-- Every entity resolved to its survivor (pipeline/diligraph/resolve.py). A merge sets
+-- status 'merged' and merged_into on the loser only; survivors are never merged, so one
+-- hop is enough. merged_into on a row whose status is not 'merged' (GLEIF successor or
+-- duplicate registrations) is NOT followed here.
+CREATE VIEW entity_canon AS
+SELECT entity_id,
+       CASE WHEN status = 'merged' AND merged_into IS NOT NULL THEN merged_into ELSE entity_id END AS canon_id
+FROM entity;
+
 -- Dated ownership. "Owner at the time" = follow links valid on the event date.
 CREATE TABLE ownership_link (
   link_id        INTEGER PRIMARY KEY,
@@ -167,6 +176,7 @@ CREATE TABLE record_match (
   owner_at_event TEXT REFERENCES entity(entity_id), -- top parent on event_date
   decided_by     TEXT NOT NULL,              -- 'rule:v3', 'audit:2026-12', 'manual'
   decided_at     TEXT NOT NULL,
+  evidence       TEXT,                       -- why the rule decided so, one readable line (audit, page footnote)
   PRIMARY KEY (record_id, party_seq, entity_id, role),
   FOREIGN KEY (record_id, party_seq) REFERENCES record_party(record_id, party_seq)
 );
