@@ -19,12 +19,22 @@ import time
 import traceback
 from pathlib import Path
 
-from . import db, families, http, match, resolve
+from . import db, families, http, match, normalize, resolve
 from .sources import echo, edgar, gleif
 
 COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar}
 STEPS = ("resolve", "match", "families")
-AUDIT_PER_GRADE = 80
+AUDIT_PER_GRADE = 60
+AUDIT_B_FLAGGED = 20     # B rows whose entity is non-US or whose legal form differs, shown first
+PROBE_NAMES = (           # natural spellings; the keys come from normalize.name_key
+    "General Electric Company", "General Motors Company", "Ford Motor Company", "Walmart Inc.",
+    "Honeywell International Inc.", "Union Carbide Corporation", "Occidental Chemical Corporation",
+    "United Parcel Service, Inc.", "BASF Corporation", "Chevron U.S.A. Inc.", "E.I. DuPont de Nemours & Co.",
+    "E. I. du Pont de Nemours and Company",
+    "Exxon Mobil Corporation", "Shell Oil Company", "The Dow Chemical Company", "Monsanto Company", "3M Company",
+    "Tyson Foods, Inc.", "The Boeing Company", "Wells Fargo & Company",
+)
+PROBE_ENTITIES = 10
 
 
 def _rows(con, sql: str, args: tuple = ()) -> list[dict]:
@@ -98,9 +108,22 @@ def match_report(con) -> dict:
     group = "(select ? union select entity_id from temp.canon where canon_id = ?)"
     sample: dict = {}
     for grade in ("A", "B", "C"):
-        keys = [tuple(r) for r in con.execute(
-            "select record_id, party_seq, entity_id from record_match where grade = ?", (grade,))]
+        keys, flags = [], {}
+        for record_id, seq, entity_id, party, legal, hq_state, jur in con.execute("""
+                select m.record_id, m.party_seq, m.entity_id, p.name_as_written, e.legal_name, e.hq_state, e.jurisdiction
+                from record_match m join record_party p using (record_id, party_seq)
+                join entity e on e.entity_id = m.entity_id where m.grade = ?""", (grade,)):
+            k = (record_id, seq, entity_id)
+            keys.append(k)
+            f = [n for n, hit in (("non_us_entity", not match.is_us(hq_state, jur)),
+                                  ("legal_form_differs", match.form_differs(party, legal))) if hit]
+            if f:
+                flags[k] = f
         keys.sort(key=lambda k: hashlib.sha256("|".join(map(str, k)).encode()).hexdigest())
+        if grade == "B":   # stratified: the rows most likely to be a wrong entity first
+            first = [k for k in keys if k in flags][:AUDIT_B_FLAGGED]
+            keys = first + [k for k in keys if k not in set(first)]
+        out.setdefault("audit_flagged_counts", {})[grade] = len(flags)
         rows = []
         for record_id, seq, entity_id in keys[:AUDIT_PER_GRADE]:
             r = con.execute("""
@@ -122,6 +145,7 @@ def match_report(con) -> dict:
             fac = [f"{f[0] or '?'}, {f[1] or '?'} {f[2] or ''}".rstrip() for f in con.execute(
                 "select addr_city, addr_state, addr_postal from record_party where record_id = ? and role = 'facility' "
                 "order by party_seq limit 4", (record_id,))]
+            item["flags"] = flags.get((record_id, seq, entity_id), [])
             item.update(record_id=record_id, party_seq=seq, entity_sources=sources, entity_identifiers=idents,
                         case_facilities=fac,
                         case_title=_clip(item["case_title"], 120), party=_clip(item["party"], 120),
@@ -132,6 +156,58 @@ def match_report(con) -> dict:
             rows.append(item)
         sample[grade] = rows
     out["audit_sample"] = sample
+    out["probes"] = probes(con)
+    return out
+
+
+def probes(con) -> dict:
+    """For each probe name key: every entity carrying it (one line each, at most
+    PROBE_ENTITIES), and the defendant/respondent rows carrying it by best grade.
+    Needs temp.canon (match_report builds it); uses temp.resolve_outcome when resolve ran on
+    this connection."""
+    has_outcome = con.execute("select 1 from sqlite_temp_master where name = 'resolve_outcome'").fetchone()
+    losers: dict[str, list[str]] = {}
+    for loser, survivor in con.execute("select entity_id, canon_id from temp.canon order by entity_id"):
+        losers.setdefault(survivor, []).append(loser)
+    out: dict = {}
+    for key in dict.fromkeys(normalize.name_key(n) for n in PROBE_NAMES):
+        ents = con.execute("select entity_id, group_concat(distinct name_kind) from entity_name where name_norm = ? "
+                           "group by entity_id order by entity_id", (key,)).fetchall()
+        lines = []
+        for eid, kinds in ents[:PROBE_ENTITIES]:
+            e = con.execute("select legal_name, status, merged_into, jurisdiction, hq_city, hq_state from entity "
+                            "where entity_id = ?", (eid,)).fetchone()
+            src = ",".join(r[0] for r in con.execute(
+                "select distinct source_id from entity_identifier where entity_id = ? order by 1", (eid,)))
+            ids = ",".join(f"{r[0]}:{r[1]}" for r in con.execute(
+                "select scheme, value from entity_identifier where entity_id = ? and scheme in ('lei','cik','ticker') "
+                "order by scheme, value limit 4", (eid,)))
+            canon = e["merged_into"] if e["status"] == "merged" and e["merged_into"] else eid
+            fam = con.execute("select f.family_id, f.top_entity_id, (select count(*) from family_member x "
+                              "where x.family_id = f.family_id) from family_member m join family f using (family_id) "
+                              "where m.entity_id = ?", (canon,)).fetchone()
+            res = None
+            if has_outcome:
+                r = con.execute("select outcome from temp.resolve_outcome where entity_id = ?", (eid,)).fetchone()
+                res = r[0] if r else None
+            if losers.get(eid):
+                res = f"survivor of {','.join(losers[eid][:3])}"
+            merged = f"merged->{e['merged_into']}" if e["status"] == "merged" else \
+                e["status"] + (f" (gleif successor {e['merged_into']})" if e["merged_into"] else "")
+            lines.append(" | ".join([
+                eid, _clip(e["legal_name"], 60), src or "?", merged, e["jurisdiction"] or "-",
+                f"{e['hq_city'] or '-'}, {e['hq_state'] or '-'}", ids or "-", f"names:{kinds}",
+                f"family {fam[0]} top {fam[1]} size {fam[2]}" if fam else "no family row (standalone)",
+                f"resolve:{res or '-'}"]))
+        grades: dict = {}
+        for (g,) in con.execute("""
+                select coalesce(min(m.grade), 'none') from record_party p
+                left join record_match m on m.record_id = p.record_id and m.party_seq = p.party_seq
+                where p.name_norm = ? and p.role in ('defendant', 'respondent')
+                group by p.record_id, p.party_seq""", (key,)):
+            grades[g] = grades.get(g, 0) + 1
+        out[key] = {"entities_total": len(ents), "entities": lines, "parties": sum(grades.values()),
+                    "parties_by_best_grade": dict(sorted(grades.items()))}
     return out
 
 
