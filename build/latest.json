@@ -1,8 +1,8 @@
 {
- "started_at": "2026-11-28T02:02:50Z",
+ "started_at": "2026-11-28T02:32:52Z",
  "collectors": {
   "echo": {
-   "fetch_seconds": 1.6,
+   "fetch_seconds": 2.8,
    "files": {
     "cases": 81294734
    },
@@ -60,7 +60,7 @@
    "peak_rss_mb": 476
   },
   "gleif": {
-   "fetch_seconds": 17.5,
+   "fetch_seconds": 25.9,
    "files": {
     "lei2": 512327610,
     "rr": 24570885
@@ -102,31 +102,353 @@
      "inactive_link_end_from_last_update": 55
     }
    },
-   "load_seconds": 147.7,
+   "load_seconds": 148.4,
+   "peak_rss_mb": 476
+  },
+  "edgar": {
+   "fetch_seconds": 5.4,
+   "files": {
+    "submissions": 1578311763
+   },
+   "stats": {
+    "capture_id": 2,
+    "members": {
+     "filer": 994611,
+     "overflow_skipped": 5439,
+     "unexpected_skipped": 1
+    },
+    "filers_read": 994611,
+    "entities": 652451,
+    "identifiers": 1032538,
+    "names": 716922,
+    "entity_types_all": {
+     "investment": 3915,
+     "operating": 45700,
+     "other": 944996
+    },
+    "entity_types_kept": {
+     "investment": 3915,
+     "operating": 45700,
+     "other": 602836
+    },
+    "kept_by_rule": {
+     "ein": 43905,
+     "entity_type_investment": 3915,
+     "entity_type_operating": 45700,
+     "issuer_form": 464247,
+     "issuer_insider_flag": 215,
+     "lei": 284,
+     "org_name": 78155,
+     "sic": 8280,
+     "state_of_incorporation": 7375,
+     "ticker": 375
+    },
+    "kept_evidence": {
+     "category": 15193,
+     "ein": 368844,
+     "entity_type_investment": 3915,
+     "entity_type_operating": 45700,
+     "issuer_form": 513642,
+     "issuer_insider_flag": 23048,
+     "lei": 806,
+     "org_name": 571704,
+     "sic": 74218,
+     "state_of_incorporation": 570717,
+     "ticker": 8034
+    },
+    "kept_type_only": 7,
+    "identifiers_by_scheme": {
+     "cik": 652451,
+     "ein": 368844,
+     "lei": 806,
+     "ticker": 10437
+    },
+    "names_by_kind": {
+     "former": 64479,
+     "legal": 652443
+    },
+    "counts": {
+     "annual_report_in_recent": 43012,
+     "mailing_differs_from_business": 67026,
+     "no_recent_filings": 1006,
+     "with_ein": 368844,
+     "with_fiscal_year_end": 524844,
+     "with_former_names": 51406,
+     "with_lei": 806,
+     "with_sic": 74218,
+     "with_ticker": 8034,
+     "with_us_jurisdiction": 511396
+    },
+    "categories_kept": {
+     "Accelerated filer": 1759,
+     "Emerging growth company": 4020,
+     "Large Accelerated": 619,
+     "Large accelerated filer": 3426,
+     "Non-accelerated filer": 5891,
+     "Smaller Reporting Accelerated": 1,
+     "Smaller reporting accelerated filer": 5,
+     "Smaller reporting company": 6232,
+     "Well Known Seasoned Issuer": 108
+    },
+    "latest_filing_year": {
+     "1993": 1,
+     "1994": 1046,
+     "1995": 1218,
+     "1996": 2288,
+     "1997": 3401,
+     "1998": 4768,
+     "1999": 5138,
+     "2000": 4421,
+     "2001": 5619,
+     "2002": 13612,
+     "2003": 13324,
+     "2004": 14517,
+     "2005": 15853,
+     "2006": 15848,
+     "2007": 18389,
+     "2008": 17249,
+     "2009": 14637,
+     "2010": 14771,
+     "2011": 17024,
+     "2012": 16783,
+     "2013": 17745,
+     "2014": 18755,
+     "2015": 20993,
+     "2016": 20390,
+     "2017": 22828,
+     "2018": 23153,
+     "2019": 25284,
+     "2020": 24389,
+     "2021": 37023,
+     "2022": 38767,
+     "2023": 31900,
+     "2024": 33974,
+     "2025": 45234,
+     "2026": 91103
+    },
+    "annual_report_forms": {
+     "10-K": 39774,
+     "20-F": 3247,
+     "40-F": 506
+    },
+    "foreign_incorporation_codes": {
+     "1A": 4,
+     "1C": 1,
+     "1E": 1,
+     "1F": 1,
+     "1H": 22,
+     "1K": 1,
+     "1M": 3,
+     "1P": 6,
+     "1Q": 2,
+     "1T": 683,
+     "1U": 2,
+     "1V": 1,
+     "1Z": 29,
+     "2A": 5,
+     "2B": 6,
+     "2H": 7,
+     "2J": 5,
+     "2M": 390,
+     "2N": 12,
+     "2Q": 5,
+     "A0": 915,
+     "A1": 2653,
+     "A2": 55,
+     "A3": 32,
+     "A4": 6,
+     "A5": 121,
+     "A6": 2365,
+     "A7": 5,
+     "A8": 290,
+     "A9": 32,
+     "B0": 28,
+     "B5": 1,
+     "B9": 3,
+     "C0": 50,
+     "C1": 44,
+     "C3": 770,
+     "C4": 35,
+     "C5": 128,
+     "C6": 1,
+     "C8": 47,
+     "C9": 71,
+     "D0": 1005,
+     "D1": 9,
+     "D5": 245,
+     "D6": 4,
+     "D8": 2366,
+     "D9": 1,
+     "E0": 3,
+     "E1": 2,
+     "E6": 6,
+     "E7": 1,
+     "E9": 27123,
+     "F0": 1,
+     "F3": 43,
+     "F4": 220,
+     "F5": 39,
+     "F7": 1,
+     "F8": 14,
+     "G1": 1,
+     "G2": 10,
+     "G4": 96,
+     "G7": 101,
+     "G8": 4,
+     "G9": 1,
+     "H1": 2,
+     "H2": 4,
+     "H3": 2,
+     "H5": 5,
+     "H6": 1,
+     "H7": 1,
+     "H8": 1,
+     "H9": 58,
+     "I0": 393,
+     "I5": 1,
+     "I8": 5,
+     "I9": 2,
+     "J0": 4,
+     "J1": 51,
+     "J3": 11,
+     "J5": 4,
+     "J8": 2,
+     "K0": 4,
+     "K1": 3,
+     "K2": 2,
+     "K3": 456,
+     "K5": 19,
+     "K6": 13,
+     "K7": 239,
+     "K8": 16,
+     "L2": 1306,
+     "L3": 432,
+     "L6": 88,
+     "L8": 138,
+     "M0": 833,
+     "M3": 1,
+     "M4": 2,
+     "M5": 64,
+     "M6": 1,
+     "N0": 148,
+     "N2": 14,
+     "N4": 4577,
+     "N5": 15,
+     "N6": 1,
+     "N8": 32,
+     "O1": 73,
+     "O4": 442,
+     "O5": 243,
+     "O9": 8,
+     "P0": 10,
+     "P2": 5,
+     "P4": 1,
+     "P7": 467,
+     "P8": 50,
+     "Q1": 1,
+     "Q2": 67,
+     "Q3": 1,
+     "Q5": 1,
+     "Q8": 83,
+     "R0": 1,
+     "R1": 92,
+     "R2": 1,
+     "R4": 8,
+     "R5": 18,
+     "R6": 20,
+     "R9": 30,
+     "S1": 38,
+     "S3": 1,
+     "S5": 1,
+     "T0": 6,
+     "T2": 11,
+     "T3": 56,
+     "T6": 1,
+     "U0": 472,
+     "U3": 114,
+     "U7": 11,
+     "U9": 12,
+     "V1": 2,
+     "V6": 1,
+     "V7": 304,
+     "V8": 324,
+     "W0": 5,
+     "W1": 22,
+     "W5": 3,
+     "W7": 7,
+     "W8": 17,
+     "W9": 2,
+     "X0": 3091,
+     "X1": 261,
+     "X3": 10,
+     "X5": 3,
+     "X9": 2,
+     "XX": 1214,
+     "Y0": 3,
+     "Y3": 5,
+     "Y4": 1,
+     "Y5": 1,
+     "Y7": 926,
+     "Y8": 33,
+     "Y9": 882,
+     "Z2": 1,
+     "Z4": 771
+    },
+    "changes": {
+     "entities_written": 652451,
+     "identifiers_removed": 0,
+     "identifiers_written": 1032538,
+     "names_removed": 0,
+     "names_written": 716922
+    },
+    "skipped": {
+     "ein_all_zeros": 229950,
+     "ein_malformed": 456,
+     "lei_malformed": 96,
+     "name_empty_key": 1,
+     "no_name": 1,
+     "no_org_evidence": 20306,
+     "person_insider_owner": 287362,
+     "weak_org_evidence_owner_forms_only": 34491
+    },
+    "fallbacks": {
+     "former_names_merged": 2880,
+     "hq_state_non_us_code": 49521,
+     "legal_name_empty_key": 8,
+     "no_business_address": 7315
+    },
+    "entities_not_in_this_file": 0
+   },
+   "load_seconds": 322.1,
    "peak_rss_mb": 476
   }
  },
  "summary": {
   "tables": {
-   "source": 3,
-   "entity": 429481,
-   "entity_identifier": 429481,
-   "entity_name": 492914,
+   "source": 4,
+   "entity": 1081932,
+   "entity_identifier": 1462019,
+   "entity_name": 1209836,
    "ownership_link": 110070,
    "record": 137209,
    "record_party": 367508,
-   "capture": 1
+   "capture": 2
   },
   "entity_kinds": [
    {
+    "entity_kind": "unknown",
+    "status": "active",
+    "n": 602836
+   },
+   {
     "entity_kind": "company",
     "status": "active",
-    "n": 355615
+    "n": 401315
    },
    {
     "entity_kind": "fund",
     "status": "active",
-    "n": 50013
+    "n": 53928
    },
    {
     "entity_kind": "company",
@@ -290,8 +612,21 @@
   "name_overlap": [
    {
     "party_names": 136562,
-    "names_in_registry": 7280,
-    "names_unique_in_registry": 6529
+    "names_in_registry": 11386,
+    "names_unique_in_registry": 8547
+   }
+  ],
+  "sec_lei_in_gleif": [
+   {
+    "sec_lei_values": 799,
+    "also_in_gleif": 369
+   }
+  ],
+  "echo_sec_name_overlap": [
+   {
+    "party_names": 136562,
+    "names_in_sec": 6206,
+    "names_unique_in_sec": 5342
    }
   ],
   "top_defendants": [
@@ -578,6 +913,6 @@
    "mentions_id": false
   }
  ],
- "db_bytes": 753041408,
- "finished_at": "2026-11-28T02:07:00Z"
+ "db_bytes": 1194283008,
+ "finished_at": "2026-11-28T02:43:04Z"
 }
