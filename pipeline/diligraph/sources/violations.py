@@ -74,7 +74,7 @@ URL = DATASET_URL + "/resolve/main/multi_agency_violators.csv"
 AGENCY = "Multiple agencies (FastDOL compilation)"
 ATTRIBUTION = ("CC BY 4.0. Attribution: FastDOL (2026), Cross-Agency Federal Violations Database, fastdol.com, "
                "https://doi.org/10.5281/zenodo.20031852; copy from " + DATASET_URL + ". Figures are shown as "
-               "published; Diligraph removed leading numeric ids from some employer names and restored leading "
+               "published; this site removed leading numeric ids from some employer names and restored leading "
                "zeros of ZIP codes.")
 
 SOURCE = {

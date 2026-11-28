@@ -3,61 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Company record - Diligraph</title>
+<title>Company record - Diligentic</title>
+<meta name="description" content="A company record on Diligentic, built from public sources.">
+<meta name="theme-color" content="#5b10c9">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
-<header><p><a href="/">Diligraph</a></p></header>
-<main>
-<div id="company"><p>Loading.</p></div>
-<h2>How this page was made</h2>
-<p>Records on this page come from public enforcement data published by government agencies. They are matched to this company family by the name and location written in each record; nothing is added to what the source says, and each status is shown in the source&#x27;s own words. Grade A means the name matches and an address or identifier in the record corroborates it. Grade B means the name matches this company family and no other, without address confirmation. Possible matches (grade C) share a name with the company but could not be confirmed and may concern a different business. Every row links to the official record, which is the authority. A row marked &quot;before recorded ownership&quot; is dated before the date from which our sources record the named company as owned by its current parent; the parent may not have owned it then.</p>
-<ul><li>A: the name matches and the record is corroborated by an address or identifier of the company.</li><li>B: the name matches one company family only, without address confirmation.</li><li>C: possible match, not confirmed; it may be a different business with the same name.</li></ul>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<nav class="nav" aria-label="Site">
+<a class="brand" href="/"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="mk-f" d="M4 4h6v6H4zM14 14h6v6h-6z"/><path class="mk-s" d="M10 7h7v7"/></svg><span>Diligentic</span></a>
+<p class="nav-tag">The public record, by company</p>
+<div class="nav-links"><a href="/companies/" aria-current="page">Companies</a><a href="/method/">Method</a><a href="/docs/">API and alerts</a></div>
+<a class="box blue nav-cta" href="/#search">Search</a>
+</nav>
+</header>
+<main id="main">
+<div id="company" data-tail>
+<section class="wrap page-head"><p class="lead">Loading the record.</p></section>
+</div>
+<noscript><section class="wrap"><p class="lead">This page needs JavaScript. The same data is at <a href="/docs/">the API</a>.</p></section></noscript>
+<section class="wrap rule sec tight"><div class="grid stack"><div class="span3"></div><div class="span9 prose"><h2 class="mid" id="h-made">How this page was made</h2>
+<p>Records on this page come from public data published by government agencies and from public compilations of agency data, each named under Sources. They are matched to this company family by the name and location written in each record; nothing is added to what the source says, and each status is shown in the source&#x27;s own words. Grade A means the name matches and an address or identifier in the record corroborates it. Grade B means the name matches this company family and no other, without address confirmation. Possible matches (grade C) share a name with the company but could not be confirmed and may concern a different business. Every row links to the official record, which is the authority. A row marked &quot;before recorded ownership&quot; is dated before the date from which our sources record the named company as owned by its current parent; the parent may not have owned it then.</p>
+<ul class="plain"><li>A: the name matches and the record is corroborated by an address or identifier of the company.</li><li>B: the name matches one company family only, without address confirmation.</li><li>C: possible match, not confirmed; it may be a different business with the same name.</li></ul>
+<p><a class="text-link" href="/method/">Read the full method</a></p>
+</div></div></section>
 </main>
-<script>
-(function () {
-  var s = new URLSearchParams(location.search).get('s') || '', main = document.getElementById('company');
-  function el(t, x, p) { var e = document.createElement(t); if (x != null) e.textContent = x; if (p) p.appendChild(e); return e; }
-  function money(v) { return v == null ? '' : '$' + Number(v).toLocaleString('en-US', {maximumFractionDigits: 2}); }
-  function table(rows, top) {
-    if (!rows.length) { el('p', 'None.', main); return; }
-    var t = el('table', null, main), h = el('tr', null, el('thead', null, t)), b = el('tbody', null, t);
-    ['Date', 'Agency', 'Title', 'Status', 'Penalty', 'Named party', 'Grade'].forEach(function (c) { el('th', c, h).scope = 'col'; });
-    rows.forEach(function (r) {
-      var tr = el('tr', null, b), td;
-      el('td', r.event_date || (r.summary_label ? 'summary, undated' : 'undated'), tr); el('td', r.agency || '', tr);
-      td = el('td', null, tr);
-      if (/^https?:\/\//.test(r.official_url)) el('a', r.title || r.record_id, td).href = r.official_url;
-      if (r.summary_label) { el('br', null, td); el('strong', r.summary_label, td); if (r.summary) { el('br', null, td); td.appendChild(document.createTextNode(r.summary)); } }
-      el('td', r.status || '', tr); el('td', money(r.penalty_usd), tr);
-      td = el('td', r.party_name, tr);
-      if (r.matched_entity && r.matched_entity !== r.party_name) { el('br', null, td); td.appendChild(document.createTextNode('matched to ' + r.matched_entity)); }
-      if (r.predates_recorded_ownership) { el('br', null, td); el('strong', 'before recorded ownership by ' + top, td); }
-      el('td', r.grade, tr);
-    });
-  }
-  function show(c) {
-    document.title = c.display_name + ' - Diligraph';
-    main.textContent = '';
-    el('h1', c.display_name, main);
-    var dl = el('dl', null, main);
-    [['Parent company', c.top_entity.name], ['Records', c.totals.record_count], ['Total penalties', money(c.totals.penalty_total_usd)],
-     ['Possible matches (not confirmed)', c.totals.possible_match_count]].forEach(function (f) { el('dt', f[0], dl); el('dd', String(f[1]), dl); });
-    el('h2', 'Records', main); table(c.records, c.display_name);
-    if (c.records_not_shown) el('p', c.records_not_shown + ' more records are not listed.', main);
-    el('h2', 'Possible matches (not confirmed)', main);
-    el('p', 'These records name a party with the same name as a company in this family but could not be confirmed. They may concern a different business and are not counted above.', main);
-    table(c.possible_matches, c.display_name);
-    if (c.possible_matches_not_shown) el('p', c.possible_matches_not_shown + ' more possible matches are not listed.', main);
-    if (c.sources && c.sources.length) { el('h2', 'Sources', main); var ul = el('ul', null, main);
-      c.sources.forEach(function (x) { el('li', x.name + ' (' + x.publisher + '). Licence: ' + x.licence, ul); }); }
-  }
-  if (!/^[a-z0-9][a-z0-9_-]*$/.test(s)) { main.textContent = 'No company given.'; return; }
-  crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (d) {
-    return fetch('/api/v1/tail/' + ('0' + new Uint8Array(d)[0].toString(16)).slice(-2) + '.json');
-  }).then(function (r) { return r.json(); }).then(function (j) {
-    if (Object.prototype.hasOwnProperty.call(j, s)) show(j[s]); else main.textContent = 'Company not found.';
-  }).catch(function () { main.textContent = 'This company could not be loaded.'; });
-})();
-</script>
+<footer class="wrap foot">
+<div class="grid stack">
+<div class="span3"><p class="mid">The public record, by company</p></div>
+<div class="span3"><p class="small label">Records</p><ol class="list links"><li><span class="n">1</span><a href="/companies/">Companies</a></li><li><span class="n">2</span><a href="/method/#sources">Sources</a></li><li><span class="n">3</span><a href="/method/">Method and grades</a></li></ol></div><div class="span3"><p class="small label">For builders</p><ol class="list links"><li><span class="n">1</span><a href="/docs/">API</a></li><li><span class="n">2</span><a href="/docs/#alerts">Alerts</a></li><li><span class="n">3</span><a href="/docs/#mcp">MCP</a></li></ol></div><div class="span3"><a class="tile ink card-link" href="/method/#corrections"><span>Spot a wrong match?</span><span class="box blue">How corrections work</span></a></div>
+</div>
+<p class="wordmark" aria-hidden="true"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="mk-f" d="M4 4h6v6H4zM14 14h6v6h-6z"/><path class="mk-s" d="M10 7h7v7"/></svg><span>Diligentic</span></p>
+<p class="small muted">Built from public records. Each line links to its official source, which is the authority. Nothing here is legal advice.</p>
+</footer>
 </body>
 </html>

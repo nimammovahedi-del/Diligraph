@@ -43,7 +43,7 @@ export function cleanLabel(value: unknown): string {
 
 export type Caller = { kind: "anonymous" } | { kind: "key"; hash: string; webhookCount: number };
 
-const bearer = { "WWW-Authenticate": 'Bearer realm="diligraph"' };
+const bearer = { "WWW-Authenticate": 'Bearer realm="diligentic"' };
 
 /**
  * Identify the caller. A key is optional unless `required`; a key that is presented but

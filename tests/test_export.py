@@ -106,7 +106,7 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(len(list((out / "api/v1/tail").iterdir())), 256)
         quiet = self.slug("lone")          # a family row without matches: not exported anywhere
         self.assertEqual(quiet, "quiet-parent")
-        self.assertFalse(any(quiet in p.read_text() for p in out.rglob("*") if p.is_file()))
+        self.assertFalse(any(quiet in p.read_text() for p in out.rglob("*") if p.is_file() and p.suffix != ".woff2"))
         listing = json.loads((out / "api/v1/companies.json").read_text())
         self.assertEqual([c["slug"] for c in listing], [big, self.slug("hostile")])
         index = json.loads((out / "api/v1/index.json").read_text())
@@ -150,11 +150,11 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(rec[r]["summary"], "OSHA: 3 violations.")
         self.assertEqual([s["source_id"] for s in c["sources"]], ["epa_echo_cases"])
         page = (out / "c" / self.slug("big") / "index.html").read_text()
-        row = next(x for x in page.split("<tr>") if "id=20\"" in x)
-        self.assertIn("<td>summary, undated</td>", row)
-        self.assertIn("not a single enforcement action</strong><br>OSHA: 3 violations.", row)
-        self.assertNotIn("not a single enforcement action", next(x for x in page.split("<tr>") if "id=1\"" in x))
-        self.assertIn("<h2>Sources</h2>", page)
+        row = next(x for x in page.split("<tr ") if "id=20\"" in x)
+        self.assertIn(">summary, undated</td>", row)
+        self.assertIn("not a single enforcement action</strong><br><span class=\"small\">OSHA: 3 violations.", row)
+        self.assertNotIn("not a single enforcement action", next(x for x in page.split("<tr ") if "id=1\"" in x))
+        self.assertIn(">Sources</h2>", page)
 
     def test_c_records_only_under_possible_matches(self):
         out, _ = self.export()
@@ -163,9 +163,9 @@ class ExportTests(unittest.TestCase):
         self.assertEqual([r["record_id"] for r in c["possible_matches"]], ["epa_echo_cases:4"])
         self.assertEqual(c["totals"]["possible_match_count"], 1)
         page = (out / "c" / self.slug("big") / "index.html").read_text()
-        records_part, possible_part = page.split("<h2>Possible matches (not confirmed)</h2>")
+        records_part, possible_part = page.split(">Possible matches (not confirmed)</h2>")
         self.assertNotIn("enforcement-case-report?id=4", records_part)
-        self.assertIn("enforcement-case-report?id=4", possible_part.split("<h2>Companies named")[0])
+        self.assertIn("enforcement-case-report?id=4", possible_part.split("How this page was made")[0])
         tail = json.loads((out / "api/v1/tail" / f"{export.tail_shard(self.slug('conly'))}.json").read_text())
         t = tail[self.slug("conly")]
         self.assertEqual((t["records"], len(t["possible_matches"])), ([], 1))
@@ -173,16 +173,16 @@ class ExportTests(unittest.TestCase):
     def test_missing_official_url_is_skipped_and_counted(self):
         out, stats = self.export()
         self.assertEqual(stats["skipped_missing_official_url"], 2)
-        text = "".join(p.read_text() for p in out.rglob("*") if p.is_file())
+        text = "".join(p.read_text() for p in out.rglob("*") if p.is_file() and p.suffix != ".woff2")
         self.assertNotIn("epa_echo_cases:5", text)
         self.assertNotIn("javascript:", text)
 
     def test_predates_ownership_label_in_row(self):
         out, _ = self.export()
         page = (out / "c" / self.slug("big") / "index.html").read_text()
-        row = next(r for r in page.split("<tr>") if "id=3\"" in r)
+        row = next(r for r in page.split("<tr ") if "id=3\"" in r)
         self.assertIn("before recorded ownership by Big Parent Inc", row)
-        other = next(r for r in page.split("<tr>") if "id=1\"" in r)
+        other = next(r for r in page.split("<tr ") if "id=1\"" in r)
         self.assertNotIn("before recorded ownership", other)
 
     def test_hostile_names_are_escaped_and_slugs_are_safe(self):
@@ -199,16 +199,14 @@ class ExportTests(unittest.TestCase):
             self.assertNotIn("<b>", text)
             self.assertNotIn("<script>alert", text)
             self.assertNotIn("<x>", text)
-            self.assertNotRegex(text, r"\sclass=|<style|style=")
+            self.assertNotRegex(text, r"<style|\sstyle=")       # strict CSP: nothing inline
         page = (out / "c" / self.slug("hostile") / "index.html").read_text()
         self.assertIn("&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#x27;Quote&#x27; / Ünïcode Co", page)
         self.assertIn("&lt;img src=x onerror=alert(1)&gt;", page)
         self.assertIn("&lt;b&gt;HOSTILE&lt;/b&gt; &quot;PARTY&quot;", page)
-        self.assertEqual(len(re.findall("<script", page)), 0)
-        index = (out / "index.html").read_text()
-        self.assertEqual(len(re.findall("<script", index)), 1)
-        script = index.split("<script>")[1].split("</script>")[0]
-        self.assertLess(len(script.strip().splitlines()), 40)
+        for p in out.rglob("*.html"):
+            self.assertEqual(re.findall(r"<script[^>]*>", p.read_text()),
+                             ['<script src="/assets/site.js" defer>'])
         data = json.loads((out / "api/v1/company" / f"{self.slug('hostile')}.json").read_text())
         self.assertEqual(data["display_name"], HOSTILE)
 

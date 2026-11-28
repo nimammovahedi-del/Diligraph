@@ -18,7 +18,7 @@ test("lookup of a page-tier company returns the page JSON file unchanged", async
   const deps = makeDeps();
   const res = await handle(req("/api/v1/lookup?slug=big-parent-inc"), deps);
   assert.equal(res.status, 200);
-  assert.equal(res.headers.get("X-Diligraph-Tier"), "page");
+  assert.equal(res.headers.get("X-Diligentic-Tier"), "page");
   assert.equal(res.headers.get("Access-Control-Allow-Origin"), "*");
   const file = readFileSync(join(FIXTURE_SITE, "api/v1/company/big-parent-inc.json"), "utf8");
   assert.equal(await res.text(), file);
@@ -32,7 +32,7 @@ test("lookup of a tail-tier company cuts its object out of the bundle", async ()
     for (const slug of ["kelvin-kelvin-corp", "bigfoot-hauling-llc", "middling-widgets-corp", "possibly-maybe-corp"]) {
       const res = await handle(req(`/api/v1/lookup?slug=${slug}`), deps);
       assert.equal(res.status, 200, `${slug} chunk ${chunk}`);
-      assert.equal(res.headers.get("X-Diligraph-Tier"), "tail");
+      assert.equal(res.headers.get("X-Diligentic-Tier"), "tail");
       const bundle = JSON.parse(readFileSync(join(FIXTURE_SITE, `api/v1/tail/${fixtureKeys.tail_shards[slug]}.json`), "utf8"));
       assert.deepEqual(await res.json(), bundle[slug]);
     }

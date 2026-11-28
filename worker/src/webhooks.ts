@@ -15,7 +15,7 @@ export const MAX_COMPANY_SLUGS = 50;
 export const EVENT_TYPES = ["record.published", "record.updated", "record.withdrawn"] as const;
 /** Rows a subscribe or unsubscribe writes: subscription row, its two indexes, the key's counter. */
 export const WEBHOOK_MUTATION_WRITES = 4;
-const SECRET_CONTEXT = "diligraph-webhook-v1:";
+const SECRET_CONTEXT = "diligentic-webhook-v1:";
 const SUB_ID = /^wh_[A-Za-z0-9_-]{22}$/;
 
 // ---------------------------------------------------------------- URL validation

@@ -34,7 +34,7 @@ test("legacy handshake: initialize, notifications/initialized, ping, tools/list"
   assert.equal(init.status, 200);
   assert.equal(init.body.result?.protocolVersion, "2025-11-25");
   assert.deepEqual(init.body.result?.capabilities, { tools: { listChanged: false } });
-  assert.equal(init.body.result?.serverInfo.name, "diligraph");
+  assert.equal(init.body.result?.serverInfo.name, "diligentic");
   const res = await handle(mcp({ jsonrpc: "2.0", id: 0, method: "initialize", params: { protocolVersion: "2025-06-18" } }), deps);
   assert.equal(res.headers.get("Mcp-Session-Id"), null, "stateless: no session");
   assert.equal(((await res.json()) as { result: { protocolVersion: string } }).result.protocolVersion, "2025-06-18");
@@ -61,7 +61,7 @@ test("modern 2026-07-28: server/discover and tools/list with per-request metadat
   assert.equal(d.body.result?.resultType, "complete");
   assert.deepEqual(d.body.result?.supportedVersions, ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"]);
   assert.deepEqual(d.body.result?.capabilities, { tools: {} });
-  assert.equal(d.body.result?._meta["io.modelcontextprotocol/serverInfo"].name, "diligraph");
+  assert.equal(d.body.result?._meta["io.modelcontextprotocol/serverInfo"].name, "diligentic");
   const l = await rpc(deps, modern("tools/list"));
   assert.equal(l.body.result?.resultType, "complete");
   assert.equal(typeof l.body.result?.ttlMs, "number");
@@ -134,7 +134,7 @@ test("tools/call list_top_companies", async () => {
   const deps = makeDeps();
   const { body } = await rpc(deps, modern("tools/call", { name: "list_top_companies", arguments: { limit: 1 } }));
   assert.deepEqual(body.result?.structuredContent.companies, [
-    { slug: "big-parent-inc", name: "Big Parent Inc", record_count: 3, penalty_total_usd: 1057.5, url: `${ORIGIN}/c/big-parent-inc/`, api_url: `${ORIGIN}/api/v1/company/big-parent-inc.json` },
+    { slug: "big-parent-inc", name: "Big Parent Inc", record_count: 3, penalty_total_usd: 1057.5, family_size: 2, url: `${ORIGIN}/c/big-parent-inc/`, api_url: `${ORIGIN}/api/v1/company/big-parent-inc.json` },
   ]);
   const all = await rpc(deps, modern("tools/call", { name: "list_top_companies", arguments: {} }));
   assert.equal(all.body.result?.structuredContent.companies.length, 2);

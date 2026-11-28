@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API and alerts - Diligentic</title>
+<meta name="description" content="The free Diligentic API, change alerts by webhook and MCP server.">
+<meta name="theme-color" content="#5b10c9">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<nav class="nav" aria-label="Site">
+<a class="brand" href="/"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="mk-f" d="M4 4h6v6H4zM14 14h6v6h-6z"/><path class="mk-s" d="M10 7h7v7"/></svg><span>Diligentic</span></a>
+<p class="nav-tag">The public record, by company</p>
+<div class="nav-links"><a href="/companies/">Companies</a><a href="/method/">Method</a><a href="/docs/" aria-current="page">API and alerts</a></div>
+<a class="box blue nav-cta" href="/#search">Search</a>
+</nav>
+</header>
+<main id="main">
+<section class="wrap page-head" aria-labelledby="h-d">
+<div class="grid stack head-row">
+<div class="span7"><h1 class="giant title-md" id="h-d">API and alerts</h1></div>
+<div class="span5"><p class="lead lead-b">Everything on the site is also plain JSON. Reading needs no key. A free key raises your limits and lets you subscribe to changes.</p></div>
+</div>
+</section>
+<section class="wrap rule sec tight"><div class="grid stack">
+<div class="span3"><h2 class="mid" id="files">Data files</h2><p class="small muted side-note">Static files, rebuilt with each data build. Fetch them as often as you like.</p></div>
+<div class="span9"><div class="scroll"><table class="eps"><thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">What it returns</th><th scope="col">Key</th></tr></thead>
+<tbody>
+<tr><td class="nw"><code>GET</code></td><td><code>/api/v1/index.json</code></td><td>Build time, counts and the list of endpoints.</td><td>no</td></tr>
+<tr><td class="nw"><code>GET</code></td><td><code>/api/v1/companies.json</code></td><td>Every company family that has its own page.</td><td>no</td></tr>
+<tr><td class="nw"><code>GET</code></td><td><code>/api/v1/company/{slug}.json</code></td><td>One company family: totals, records, members, sources.</td><td>no</td></tr>
+<tr><td class="nw"><code>GET</code></td><td><code>/api/v1/tail/{hh}.json</code></td><td>Smaller families, keyed by slug. <code>hh</code> is the first two hex characters of the SHA-256 of the slug.</td><td>no</td></tr>
+</tbody></table></div><pre class="code" tabindex="0"><code>curl https://THIS-SITE/api/v1/companies.json</code></pre></div>
+</div></section>
+<section class="wrap rule sec tight"><div class="grid stack">
+<div class="span3"><h2 class="mid" id="live">Search, keys and alerts</h2><p class="small muted side-note">These calls share a daily budget. Without a key you get 60 calls a minute. Send a key as <code>Authorization: Bearer &lt;key&gt;</code>.</p></div>
+<div class="span9"><div class="scroll"><table class="eps"><thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">What it returns</th><th scope="col">Key</th></tr></thead>
+<tbody>
+<tr><td class="nw"><code>GET</code></td><td><code>/api/v1/search?q=</code></td><td>Name search. Up to 20 results with page and data links.</td><td>optional</td></tr>
+<tr><td class="nw"><code>GET</code></td><td><code>/api/v1/lookup?slug=</code></td><td>The company JSON for any slug, large or small.</td><td>optional</td></tr>
+<tr><td class="nw"><code>POST</code></td><td><code>/api/v1/keys</code></td><td>Create a free key. It is shown once.</td><td>no</td></tr>
+<tr><td class="nw"><code>POST</code></td><td><code>/api/v1/webhooks</code></td><td>Subscribe a URL to changes. Up to 5 per key.</td><td>required</td></tr>
+<tr><td class="nw"><code>GET</code></td><td><code>/api/v1/webhooks</code></td><td>List your subscriptions.</td><td>required</td></tr>
+<tr><td class="nw"><code>DELETE</code></td><td><code>/api/v1/webhooks/{id}</code></td><td>Remove a subscription.</td><td>required</td></tr>
+<tr><td class="nw"><code>POST</code></td><td><code>/mcp</code></td><td>MCP server (Streamable HTTP, stateless).</td><td>optional</td></tr>
+</tbody></table></div><pre class="code" tabindex="0"><code>curl "https://THIS-SITE/api/v1/search?q=general+electric"
+curl -X POST https://THIS-SITE/api/v1/keys</code></pre></div>
+</div></section>
+<section class="wrap rule sec tight"><div class="grid stack">
+<div class="span3"><h2 class="mid" id="alerts">Alerts</h2></div>
+<div class="span9 prose"><p>A webhook subscription stores a URL against your key. Deliveries are signed so you can check they came from this site. Subscriptions can be created today; delivery of change events starts once the weekly data build is scheduled.</p></div>
+</div></section>
+<section class="wrap rule sec tight"><div class="grid stack">
+<div class="span3"><h2 class="mid" id="mcp">MCP</h2></div>
+<div class="span9 prose"><p>AI assistants that speak the Model Context Protocol can connect to <code>/mcp</code> on this site to search companies and read a company record. The server is read-only and uses no AI itself.</p></div>
+</div></section>
+<section class="wrap rule sec tight"><div class="grid stack">
+<div class="span3"><h2 class="mid" id="terms">Fair use</h2></div>
+<div class="span9 prose"><p>The service is free and runs on a small budget. When the daily budget is spent, live calls return 429 until midnight UTC, while pages and data files keep working. Cite the official record linked on each line, and keep the match grade with any record you reuse.</p></div>
+</div></section>
+</main>
+<footer class="wrap foot">
+<div class="grid stack">
+<div class="span3"><p class="mid">The public record, by company</p></div>
+<div class="span3"><p class="small label">Records</p><ol class="list links"><li><span class="n">1</span><a href="/companies/">Companies</a></li><li><span class="n">2</span><a href="/method/#sources">Sources</a></li><li><span class="n">3</span><a href="/method/">Method and grades</a></li></ol></div><div class="span3"><p class="small label">For builders</p><ol class="list links"><li><span class="n">1</span><a href="/docs/">API</a></li><li><span class="n">2</span><a href="/docs/#alerts">Alerts</a></li><li><span class="n">3</span><a href="/docs/#mcp">MCP</a></li></ol></div><div class="span3"><a class="tile ink card-link" href="/method/#corrections"><span>Spot a wrong match?</span><span class="box blue">How corrections work</span></a></div>
+</div>
+<p class="wordmark" aria-hidden="true"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="mk-f" d="M4 4h6v6H4zM14 14h6v6h-6z"/><path class="mk-s" d="M10 7h7v7"/></svg><span>Diligentic</span></p>
+<p class="small muted">Built from public records. Each line links to its official source, which is the authority. Nothing here is legal advice.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* Site script: name search, record filters and paging, the A to Z filter, and small-company pages.
+   No dependencies. Every feature is an enhancement over HTML that already works. */
+(function () {
+  'use strict';
+  var STEP = 25;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, text, parent, cls) {
+    var e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (cls) e.className = cls;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function key(s) { return String(s).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function num(n) { return Number(n).toLocaleString('en-US'); }
+  function money(v) { return v == null ? '' : '$' + Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+  function getJSON(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }); }
+
+  /* ---- search ---- */
+  var manifest;
+  function shardFor(q) {
+    return (manifest ? Promise.resolve(manifest) : getJSON('/search/manifest.json').then(function (j) { return manifest = j; }))
+      .then(function (man) {
+        for (var n = Math.min(q.length, man.max_prefix); n > 0; n--)
+          if (man.shards.indexOf(q.slice(0, n)) >= 0) return getJSON('/search/' + q.slice(0, n) + '.json');
+        return [];
+      });
+  }
+  function companyUrl(e) { return e[2] === 'page' ? '/c/' + e[1] + '/' : '/t/?s=' + encodeURIComponent(e[1]); }
+  $$('[data-search]').forEach(function (form) {
+    var box = $('input', form), list = document.getElementById(box.id + '-r'), status = document.getElementById(box.id + '-s');
+    var timer, first = null;
+    function clear() { list.textContent = ''; list.hidden = true; first = null; }
+    function find() {
+      var q = key(box.value);
+      if (q.length < 2) { clear(); status.textContent = ''; return; }
+      shardFor(q).then(function (rows) {
+        if (key(box.value) !== q) return;
+        var seen = {}, hits = rows.filter(function (e) { return key(e[0]).indexOf(q) === 0; }).filter(function (e) {
+          var k = e[0] + '|' + e[1]; if (seen[k]) return false; seen[k] = 1; return true;
+        });
+        hits.sort(function (a, b) { return b[3] - a[3] || (a[0] < b[0] ? -1 : 1); });
+        list.textContent = '';
+        hits.slice(0, 30).forEach(function (e) {
+          var a = el('a', null, el('li', null, list));
+          a.href = companyUrl(e);
+          el('span', e[0], a);
+          el('span', num(e[3]) + (e[3] === 1 ? ' record' : ' records'), a, 'v');
+        });
+        if (!hits.length) el('li', 'No company name starts with that. Try the first word of the legal name.', list, 'none');
+        first = hits.length ? hits[0] : null;
+        list.hidden = false;
+        status.textContent = hits.length ? hits.length + (hits.length === 1 ? ' company found.' : ' companies found.') : 'No companies found.';
+      }).catch(function () {
+        list.textContent = '';
+        el('li', 'Search could not be loaded. Check your connection and try again.', list, 'none');
+        list.hidden = false;
+      });
+    }
+    box.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(find, 120); });
+    box.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') { box.value = ''; clear(); }
+      if (ev.key === 'ArrowDown') { var a = $('a', list); if (a) { ev.preventDefault(); a.focus(); } }
+    });
+    list.addEventListener('keydown', function (ev) {
+      var links = $$('a', list), i = links.indexOf(document.activeElement);
+      if (ev.key === 'ArrowDown' && i < links.length - 1) { ev.preventDefault(); links[i + 1].focus(); }
+      if (ev.key === 'ArrowUp') { ev.preventDefault(); (i > 0 ? links[i - 1] : box).focus(); }
+      if (ev.key === 'Escape') { box.focus(); clear(); }
+    });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (first) location.href = companyUrl(first); else find();
+    });
+    var given = new URLSearchParams(location.search).get('q');
+    if (given && !box.value) { box.value = given; find(); }
+  });
+  if (location.hash === '#search') { var sb = $('[data-search] input'); if (sb) sb.focus({ preventScroll: false }); }
+
+  /* ---- record table: filters and paging ---- */
+  function setupRecords(table) {
+    var id = table.id, rows = $$('tbody tr', table), filters = $('[data-filters="' + id + '"]'),
+      more = $('[data-more="' + id + '"]'), count = $('[data-count="' + id + '"]'), limit = STEP, test = function () { return true; };
+    if (rows.length <= STEP && !filters) return;
+    function draw() {
+      var shown = 0, match = 0;
+      rows.forEach(function (tr) {
+        var ok = test(tr);
+        if (ok) match++;
+        tr.hidden = !(ok && shown < limit);
+        if (!tr.hidden) shown++;
+      });
+      if (more) {
+        more.hidden = shown >= match;
+        var b = $('[data-step]', more);
+        if (b) b.textContent = 'Show ' + Math.min(STEP, match - shown) + ' more';
+      }
+      if (count) { count.hidden = false; count.textContent = 'Showing ' + num(shown) + ' of ' + num(match) + (match === 1 ? ' record.' : ' records.'); }
+    }
+    if (filters) {
+      filters.hidden = false;
+      $$('button', filters).forEach(function (b) {
+        b.addEventListener('click', function () {
+          $$('button', filters).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          var f = b.getAttribute('data-f'), v = b.getAttribute('data-v');
+          test = f === 'p' ? function (tr) { return tr.getAttribute('data-p') === '1'; }
+            : f === 'a' ? function (tr) { return tr.getAttribute('data-a') === v; }
+            : function () { return true; };
+          limit = STEP; draw();
+        });
+      });
+    }
+    if (more) {
+      $('[data-step]', more).addEventListener('click', function () { limit += STEP; draw(); });
+      $('[data-all]', more).addEventListener('click', function () { limit = Infinity; draw(); });
+    }
+    draw();
+  }
+  $$('table.recs').forEach(function (t) { if (t.id === 'recs') setupRecords(t); });
+
+  /* ---- directory: A to Z filter ---- */
+  var az = $('[data-az]'), dir = $('table.dir'), note = $('[data-filter-note]');
+  if (az && dir && note) {
+    var applyLetter = function () {
+      var l = location.hash.replace('#', '');
+      if (!/^([a-z]|0|all)$/.test(l)) l = 'all';
+      var n = 0;
+      $$('tbody tr', dir).forEach(function (tr) { tr.hidden = l !== 'all' && tr.getAttribute('data-l') !== l; if (!tr.hidden) n++; });
+      $$('a', az).forEach(function (a) { if (a.getAttribute('data-l') === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      note.hidden = l === 'all';
+      note.textContent = n + (n === 1 ? ' listed company starts' : ' listed companies start') + ' with ' + (l === '0' ? 'a number' : l.toUpperCase()) + '. Ranks are from the full list.';
+    };
+    window.addEventListener('hashchange', applyLetter);
+    applyLetter();
+  }
+
+  /* ---- small-company page (/t/?s=slug) ---- */
+  var host = $('[data-tail]');
+  if (host) {
+    var slug = new URLSearchParams(location.search).get('s') || '';
+    var say = function (text) {
+      host.textContent = '';
+      var s = el('section', null, host, 'wrap page-head');
+      el('p', text, s, 'lead');
+      var p = el('p', null, s, 'small'); el('a', 'Browse the company list', p).href = '/companies/';
+    };
+    var table = function (rows, top, id, parent) {
+      var wrap = el('div', null, parent, 'scroll'), t = el('table', null, wrap, 'recs'), h = el('tr', null, el('thead', null, t)), b = el('tbody', null, t);
+      t.id = id;
+      ['Date', 'Agency', 'Record', 'Status', 'Penalty', 'Named party', 'Match'].forEach(function (c) { el('th', c, h, c === 'Penalty' ? 'r' : '').scope = 'col'; });
+      rows.forEach(function (r) {
+        var tr = el('tr', null, b), td;
+        function cell(label, text, cls) { var c = el('td', text, tr, cls || ''); c.setAttribute('data-h', label); return c; }
+        cell('Date', r.event_date || (r.summary_label ? 'summary, undated' : 'undated'), 'nw');
+        cell('Agency', r.agency || '');
+        td = cell('Record', null);
+        if (/^https?:\/\//.test(r.official_url)) { var a = el('a', r.title || r.record_id, td); a.href = r.official_url; a.rel = 'noopener'; }
+        else td.textContent = r.title || r.record_id;
+        if (r.summary_label) { el('br', null, td); el('strong', r.summary_label, td, 'flag'); if (r.summary) { el('br', null, td); el('span', r.summary, td, 'small'); } }
+        cell('Status', r.status || '');
+        cell('Penalty', money(r.penalty_usd), 'r');
+        td = cell('Named party', r.party_name);
+        if (r.matched_entity && key(r.matched_entity) !== key(r.party_name)) { el('br', null, td); el('span', 'matched to ' + r.matched_entity, td, 'small muted'); }
+        if (r.predates_recorded_ownership) { el('br', null, td); el('strong', 'before recorded ownership by ' + top, td, 'flag'); }
+        td = cell('Match', null);
+        el('span', r.grade, td, 'pill g-' + String(r.grade).toLowerCase());
+      });
+    };
+    var block = function (title, noteText) {
+      var s = el('section', null, host, 'wrap rule sec tight'), g = el('div', null, s, 'grid stack'), left = el('div', null, g, 'span3');
+      el('h2', title, left, 'mid');
+      if (noteText) el('p', noteText, left, 'small muted side-note');
+      return el('div', null, g, 'span9');
+    };
+    var show = function (c) {
+      document.title = c.display_name + ' - ' + document.title.split(' - ').pop();
+      host.textContent = '';
+      var head = el('section', null, host, 'wrap page-head'), crumbs = el('nav', null, head, 'crumbs small');
+      crumbs.setAttribute('aria-label', 'Breadcrumb');
+      el('a', 'Companies', crumbs).href = '/companies/';
+      crumbs.appendChild(document.createTextNode(' / ' + c.display_name));
+      el('p', 'Company record', head, 'small muted eyebrow');
+      el('h1', c.display_name, head, 'giant ' + (c.display_name.length <= 34 ? 'title-lg' : c.display_name.length <= 60 ? 'title-md' : 'title-sm'));
+      var chips = el('ul', null, head, 'chips static tail-chips'), ids = c.top_entity.identifiers || {};
+      
+      [['ticker', 'Ticker'], ['cik', 'SEC CIK'], ['lei', 'LEI']].forEach(function (p) { if (ids[p[0]] && ids[p[0]].length) el('li', p[1] + ' ' + ids[p[0]].slice(0, 2).join(', '), chips); });
+      var where = [c.top_entity.hq_city, c.top_entity.hq_state].filter(Boolean).join(', ');
+      if (where) el('li', where, chips);
+      var nums = el('section', null, host, 'wrap rule nums'), g = el('div', null, nums, 'grid stack');
+      [[num(c.totals.record_count), 'Confirmed records', 'match grades A and B'],
+       [money(c.totals.penalty_total_usd) || '$0', 'Penalties on record', 'as stated in the source records'],
+       [num(c.totals.possible_match_count), 'Possible matches', 'not confirmed, never counted']].forEach(function (n) {
+        var d = el('div', null, g, 'span4'); el('p', n[0], d, 'numeral');
+        var cap = el('p', n[1], d, 'small cap'); el('br', null, cap); cap.appendChild(document.createTextNode(n[2]));
+      });
+      var body = block('Records', "Newest first. Each title links to the official record. Status is the source's own word.");
+      if (c.records.length) table(c.records, c.display_name, 'recs', body); else el('p', 'No confirmed records.', body, 'lead');
+      if (c.records_not_shown) el('p', num(c.records_not_shown) + ' more records are not listed.', body, 'small muted');
+      body = block('Possible matches (not confirmed)');
+      el('p', 'These records name a party with the same name as a company in this family but could not be confirmed. They may concern a different business and are not counted above.', body, 'lead poss-lead');
+      if (c.possible_matches.length) table(c.possible_matches, c.display_name, 'poss', body); else el('p', 'None.', body, 'small muted');
+      if (c.possible_matches_not_shown) el('p', num(c.possible_matches_not_shown) + ' more possible matches are not listed.', body, 'small muted');
+      if (c.sources && c.sources.length) {
+        body = block('Sources');
+        var ul = el('ul', null, body, 'plain small');
+        c.sources.forEach(function (x) { el('li', x.name + ' (' + x.publisher + '). Licence: ' + x.licence, ul); });
+      }
+    };
+    if (!/^[a-z0-9][a-z0-9_-]*$/.test(slug)) say('No company was given.');
+    else crypto.subtle.digest('SHA-256', new TextEncoder().encode(slug)).then(function (d) {
+      return getJSON('/api/v1/tail/' + ('0' + new Uint8Array(d)[0].toString(16)).slice(-2) + '.json');
+    }).then(function (j) {
+      if (Object.prototype.hasOwnProperty.call(j, slug)) show(j[slug]); else say('That company was not found.');
+    }).catch(function () { say('This company record could not be loaded.'); });
+  }
+})();
