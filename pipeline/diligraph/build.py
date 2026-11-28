@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import resource
 import sys
 import time
@@ -41,6 +42,11 @@ AGENCY_COLLECTORS = {"msha_assessed": msha_assessed, "fda_warning_letters": fda_
 COLLECTORS.update(AGENCY_COLLECTORS)
 OPTIONAL_COLLECTORS = frozenset(("aftermath", *AGENCY_COLLECTORS))   # a failure is reported, the job does not fail
 URL_CHECK_SOURCES = (leie.SOURCE_ID, violations.SOURCE_ID)   # one record each, after the ECHO three
+# Keyed APIs with small daily allowances (SAM allows about ten requests a day). Their raw files
+# are kept between builds: a copy younger than CACHE_FRESH_HOURS is used without asking the
+# source, and an older copy is used when the source refuses.
+CACHED_COLLECTORS = frozenset(("sam_exclusions", "dol_osha", "dol_whd"))
+CACHE_FRESH_HOURS = 20
 STEPS = ("resolve", "match", "families")
 OUTPUT_STEPS = ("export", "audit")   # run by run_steps only when given a site dir / audit path
 PAGE_FAMILIES = 500
@@ -405,6 +411,28 @@ def check_urls(con) -> list[dict]:
     return checks
 
 
+def _cached(cache: Path | None, max_age_hours: float | None = None) -> dict | None:
+    """Paths of a stored copy ({key: path}), or None when there is none (or it is too old)."""
+    try:
+        index = json.loads((cache / "index.json").read_text())
+        if max_age_hours is not None and time.time() - float(index["saved_at"]) > max_age_hours * 3600:
+            return None
+        paths = {k: cache / v for k, v in index["files"].items()}
+        return paths if paths and all(p.is_file() for p in paths.values()) else None
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
+def _store_cache(cache: Path, paths: dict) -> None:
+    shutil.rmtree(cache, ignore_errors=True)
+    cache.mkdir(parents=True, exist_ok=True)
+    files = {}
+    for n, (key, src) in enumerate(sorted(paths.items())):
+        files[key] = f"{n:04d}{Path(src).suffix}"
+        shutil.copyfile(src, cache / files[key])
+    (cache / "index.json").write_text(json.dumps({"saved_at": time.time(), "files": files}))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", default="build/diligraph.sqlite")
@@ -413,6 +441,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--only", nargs="*", default=list(COLLECTORS))
     parser.add_argument("--site", default="build/site", help="static export directory")
     parser.add_argument("--audit", default="build/audit/sample.json", help="audit sample file")
+    parser.add_argument("--cache", default=None, help="directory kept between builds for rate limited sources")
     parser.add_argument("--no-steps", action="store_true", help="skip resolve, match, families, export and audit")
     args = parser.parse_args(argv)
 
@@ -426,7 +455,21 @@ def main(argv: list[str] | None = None) -> int:
         entry: dict = {}
         try:
             start = time.monotonic()
-            paths = module.fetch(Path(args.tmp) / name)
+            cache = Path(args.cache) / name if args.cache and name in CACHED_COLLECTORS else None
+            paths = _cached(cache, max_age_hours=CACHE_FRESH_HOURS) if cache else None
+            if paths is not None:
+                entry["from_cache"] = "fresh"
+            else:
+                try:
+                    paths = module.fetch(Path(args.tmp) / name)
+                    if cache:
+                        _store_cache(cache, paths)
+                except Exception as err:  # noqa: BLE001 - a rate limited source falls back to its last good copy
+                    paths = _cached(cache) if cache else None
+                    if paths is None:
+                        raise
+                    entry["from_cache"] = "after_failure"
+                    entry["fetch_error"] = str(err)[:300]
             entry["fetch_seconds"] = round(time.monotonic() - start, 1)
             entry["files"] = {k: Path(v).stat().st_size for k, v in paths.items()}
             start = time.monotonic()

@@ -76,8 +76,8 @@ SOURCE_ID = "doj_press"
 API_URL = "https://www.justice.gov/api/v1/press_releases.json"
 FIELDS = "title,date,url,uuid,component,topic,number"
 PAGE_SIZE = 50
-MAX_PAGES = 260
-TIME_BUDGET_SECONDS = 720
+MAX_PAGES = 330
+TIME_BUDGET_SECONDS = 930
 COMMIT_EVERY = 500
 
 SOURCE = {
@@ -355,9 +355,9 @@ def _role(toks, j, i) -> tuple[str, str]:
 # names. The API can filter on words in the headline (``parameters[title]``), which reaches
 # company releases across the whole archive. Each query is paged newest first.
 LATEST_PAGES = 10
-TITLE_QUERIES = ("Inc.", "Inc", "LLC", "Corporation", "Corp.", "Corp", "Company", "Co.", "Ltd.", "LLP", "L.P.",
-                 "Holdings", "Bank", "agrees to pay", "agree to pay", "to pay", "settle", "settles")
-PAGES_PER_QUERY = 40
+TITLE_QUERIES = ("Inc.", "to pay", "Inc", "Corp", "Corporation", "LLC", "Company", "Bank", "settle", "settles",
+                 "Corp.", "Co.", "Ltd.", "LLP", "L.P.", "Holdings")
+PAGES_PER_QUERY = 60
 
 
 def page_url(page: int, title: str | None = None) -> str:
