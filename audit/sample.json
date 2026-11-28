@@ -4640,6 +4640,102 @@
   "case": {
    "agency": "EPA",
    "amount_kind": null,
+   "case_number": "06-2006-3309",
+   "enforcement_types": [
+    "CAA 113A Admin Compliance Order (Non-Penalty)"
+   ],
+   "event_date": "2006-03-23",
+   "law_sections": [
+    "CAA 111: New Source Performance Standards"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=06-2006-3309",
+   "penalty_usd": null,
+   "programs": [
+    "New Source Performance Standards"
+   ],
+   "resolved_date": "2006-03-23",
+   "source": "epa_echo_cases",
+   "status": "Final Order Issued",
+   "statutes": [
+    "CAA"
+   ],
+   "title": "Tyson Foods"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_gk0725wjvc",
+   "entity_kind": "company",
+   "hq_city": "Springdale",
+   "hq_state": "AR",
+   "identifiers": {
+    "cik": [
+     "0000100493"
+    ],
+    "lei": [
+     "WD6L6041MNRW1JE49D58"
+    ],
+    "ticker": [
+     "TSN"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "TYSON FOODS, INC.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "TYSON FOODS INC",
+     "valid_from": "1994-04-15",
+     "valid_to": "2019-02-07"
+    },
+    {
+     "kind": "legal",
+     "name": "TYSON FOODS, INC.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 2,
+   "sic": "2015",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "SPRINGDALE",
+    "name": "TYSON FOODS, INC- RANDALL ROAD PLANT",
+    "state": "AR"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_gk0725wjvc",
+   "size": 6,
+   "slug": "tyson-foods-inc",
+   "top": "TYSON FOODS, INC.",
+   "top_entity_id": "de_gk0725wjvc"
+  },
+  "match": {
+   "confidence": 0.9,
+   "decided_by": "rule:v6",
+   "evidence": "one candidate family, corroborated: legal name 'TYSON FOODS, INC.' of [de_gk0725wjvc] (merged duplicate [de_cfqjgypybd]); facility 'TYSON FOODS, INC- RANDALL ROAD PLANT' at SPRINGDALE, AR 727626999 = HQ of Tyson Sales & Distribution, Inc. [de_92ztssyyhg] SPRINGDALE, AR 72762-6999",
+   "grade": "A",
+   "method": "name_address",
+   "owner_at_event": {
+    "entity_id": "de_gk0725wjvc",
+    "name": "TYSON FOODS, INC."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Tyson Foods",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:600014729",
+  "stratum": "A"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": null,
    "case_number": "05-2026-5036",
    "enforcement_types": [
     "CAA 113A Admin Compliance Order (Non-Penalty)"
@@ -8788,92 +8884,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "fastdol_cross_agency:987faf888fd73ef16f88",
-  "stratum": "A"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "04-2019-3312",
-   "enforcement_types": [
-    "FIFRA 17C Importation"
-   ],
-   "event_date": "2019-06-18",
-   "law_sections": [
-    "FIFRA 12A2N: Failure to File Reports",
-    "FIFRA 12A1F: Device Misbranded"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=04-2019-3312",
-   "penalty_usd": null,
-   "programs": [
-    "Label, Composition & Other Registration Issues (Not Antimicrobial)",
-    "Recordkeeping"
-   ],
-   "resolved_date": "2019-06-18",
-   "source": "epa_echo_cases",
-   "status": "Final Order Issued",
-   "statutes": [
-    "FIFRA"
-   ],
-   "title": "CRYSTAL IS, INC."
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_yhwp96qjp8",
-   "entity_kind": "unknown",
-   "hq_city": "GREEN ISLAND",
-   "hq_state": "NY",
-   "identifiers": {
-    "cik": [
-     "0001305265"
-    ]
-   },
-   "jurisdiction": "US-NY",
-   "legal_name": "Crystal IS Inc",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "Crystal IS Inc",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 1,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "GREEN ISLAND",
-    "name": "CRYSTAL IS, INCORPORATED",
-    "state": "NY"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_yhwp96qjp8",
-   "size": 1,
-   "slug": "crystal-is-inc",
-   "top": "Crystal IS Inc",
-   "top_entity_id": "de_yhwp96qjp8"
-  },
-  "match": {
-   "confidence": 0.9,
-   "decided_by": "rule:v6",
-   "evidence": "one candidate family, corroborated: legal name 'Crystal IS Inc' of [de_yhwp96qjp8]; facility 'CRYSTAL IS, INCORPORATED' at GREEN ISLAND, NY 12183 = HQ of Crystal IS Inc [de_yhwp96qjp8] GREEN ISLAND, NY 12183",
-   "grade": "A",
-   "method": "name_address",
-   "owner_at_event": {
-    "entity_id": "de_yhwp96qjp8",
-    "name": "Crystal IS Inc"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "CRYSTAL IS, INC.",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:3601966793",
   "stratum": "A"
  },
  {
@@ -15435,6 +15445,99 @@
  {
   "case": {
    "agency": "EPA",
+   "amount_kind": null,
+   "case_number": "04-2010-3753",
+   "enforcement_types": [
+    "CERCLA 122h Agrmt For Cost Recovery"
+   ],
+   "event_date": "2010-01-19",
+   "law_sections": [
+    "CERCLA 122H: Administrative Cost Recovery Settlement"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=04-2010-3753",
+   "penalty_usd": null,
+   "programs": [
+    "CERCLA-Other"
+   ],
+   "resolved_date": "2010-01-19",
+   "source": "epa_echo_cases",
+   "status": "Final Order Issued",
+   "statutes": [
+    "CERCLA"
+   ],
+   "title": "CAROLAWN SUPERFUND SITE"
+  },
+  "co_defendants": [
+   "AKZO NOBEL SURFACE CHEMISTRY LLC",
+   "BLACK & DECKER (U.S.) INC.",
+   "CAPE FEAR VALLEY HEALTH SYSTEM",
+   "CHARLOTTE OBSERVER PUBLISHING CO.",
+   "CNA HOLDINGS, LLC fka CNA HOLDINGS, INC.",
+   "COOPER INDUSTRIES, LLC",
+   "CUMBERLAND COUNTY HOSPITAL SYSTEM, INC.",
+   "EATON CORPORATION AND ITS AFFILIATED COMPANIES"
+  ],
+  "co_defendants_total": 25,
+  "entity": {
+   "entity_id": "de_swwmxbcw2r",
+   "entity_kind": "company",
+   "hq_city": "ALBANY",
+   "hq_state": "NY",
+   "identifiers": {
+    "lei": [
+     "549300NCY2P2FLJT9D42"
+    ]
+   },
+   "jurisdiction": "US-NY",
+   "legal_name": "EXXONMOBIL OIL CORPORATION",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "EXXONMOBIL OIL CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 1,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "FORT LAWN",
+    "name": "CAROLAWN, INC.",
+    "state": "SC"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_bkva3rzwx9",
+   "size": 13,
+   "slug": "exxon-mobil-corporation",
+   "top": "EXXON MOBIL CORPORATION",
+   "top_entity_id": "de_bkva3rzwx9"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v6",
+   "evidence": "one candidate family, established name: no other family carries the key 'EXXONMOBIL OIL', and family of 13 entities: legal name 'EXXONMOBIL OIL CORPORATION' of [de_swwmxbcw2r]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_bkva3rzwx9",
+    "name": "EXXON MOBIL CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "EXXONMOBIL OIL CORPORATION",
+  "party_role": "defendant",
+  "party_seq": 9,
+  "record_id": "epa_echo_cases:2200018690",
+  "stratum": "B:established_name"
+ },
+ {
+  "case": {
+   "agency": "EPA",
    "amount_kind": "penalty",
    "case_number": "06-1985-0017",
    "enforcement_types": [
@@ -16977,102 +17080,6 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:3601145111",
-  "stratum": "B:established_name"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "06-2010-9202",
-   "enforcement_types": [
-    "CWA 309A AO For Compliance"
-   ],
-   "event_date": "2010-06-16",
-   "law_sections": [
-    "CWA 301: NPDES Discharge without a Permit"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=06-2010-9202",
-   "penalty_usd": null,
-   "programs": [
-    "NPDES - Other Unpermitted Discharges"
-   ],
-   "resolved_date": "2010-06-16",
-   "source": "epa_echo_cases",
-   "status": "Closed",
-   "statutes": [
-    "CWA"
-   ],
-   "title": "Tyson Foods - The Pork Group"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_gk0725wjvc",
-   "entity_kind": "company",
-   "hq_city": "Springdale",
-   "hq_state": "AR",
-   "identifiers": {
-    "cik": [
-     "0000100493"
-    ],
-    "lei": [
-     "WD6L6041MNRW1JE49D58"
-    ],
-    "ticker": [
-     "TSN"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "TYSON FOODS, INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "TYSON FOODS INC",
-     "valid_from": "1994-04-15",
-     "valid_to": "2019-02-07"
-    },
-    {
-     "kind": "legal",
-     "name": "TYSON FOODS, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 2,
-   "sic": "2015",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "HOLDENVILLE",
-    "name": "TYSON FOODS - THE PORK GROUP - KEESEE FARM",
-    "state": "OK"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_gk0725wjvc",
-   "size": 6,
-   "slug": "tyson-foods-inc",
-   "top": "TYSON FOODS, INC.",
-   "top_entity_id": "de_gk0725wjvc"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v6",
-   "evidence": "one candidate family, established name: no other family carries the key 'TYSON FOODS', and ticker TSN: legal name 'TYSON FOODS, INC.' of [de_gk0725wjvc] (merged duplicate [de_cfqjgypybd]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_gk0725wjvc",
-    "name": "TYSON FOODS, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Tyson Foods",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:1800109034",
   "stratum": "B:established_name"
  },
  {
@@ -23110,6 +23117,80 @@
  },
  {
   "case": {
+   "agency": "FTC",
+   "amount_kind": null,
+   "event_date": "2019-02-26",
+   "official_url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/c4660-linde-ag-praxair-inc-matter",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "aftermath_ftc_orders",
+   "status": "40 obligations: 12 due_date_unknown, 20 in_force, 8 no_public_evidence",
+   "title": "Linde AG and Praxair, Inc., In the Matter of"
+  },
+  "co_defendants": [
+   "Linde AG",
+   "Linde PLC"
+  ],
+  "co_defendants_total": 2,
+  "entity": {
+   "entity_id": "de_znttatgzgj",
+   "entity_kind": "company",
+   "hq_city": "DANBURY",
+   "hq_state": "CT",
+   "identifiers": {
+    "cik": [
+     "0000884905"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "LINDE INC",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "PRAXAIR INC",
+     "valid_from": "1995-02-14",
+     "valid_to": "2022-02-03"
+    },
+    {
+     "kind": "legal",
+     "name": "LINDE INC",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 2,
+   "sic": "2810",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_znttatgzgj",
+   "size": 1,
+   "slug": "linde-inc",
+   "top": "LINDE INC",
+   "top_entity_id": "de_znttatgzgj"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v6",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'PRAXAIR INC' (used 1995-02-14 to 2022-02-03; case dated 2019-02-26) of [de_znttatgzgj]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_znttatgzgj",
+    "name": "LINDE INC"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Praxair, Inc.",
+  "party_role": "respondent",
+  "party_seq": 1,
+  "record_id": "aftermath_ftc_orders:ftc-c4660-linde-ag-praxair-inc-matter",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
    "agency": "EPA",
    "amount_kind": "penalty",
    "case_number": "04-1996-0573",
@@ -24055,114 +24136,6 @@
   "party_role": "defendant",
   "party_seq": 1,
   "record_id": "epa_echo_cases:87087",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "01-1994-0020",
-   "enforcement_types": [
-    "Civil Judicial Action"
-   ],
-   "event_date": "1994-09-07",
-   "law_sections": [
-    "CERCLA 107A: Cost Recovery"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=01-1994-0020",
-   "penalty_usd": null,
-   "programs": [
-    "Cost Recovery/Financial"
-   ],
-   "resolved_date": "1995-02-10",
-   "source": "epa_echo_cases",
-   "status": "Concluded",
-   "statutes": [
-    "CERCLA"
-   ],
-   "title": "A.F. MURPHY DIE & MACINE CO., ET AL."
-  },
-  "co_defendants": [
-   "ABB INDUSTRIAL SYSTEMS INC",
-   "ABEK INC",
-   "ACCESSORY CONTROLS & EQUIPMENT CORP",
-   "ACCO USA, INC",
-   "ACCURATE ELECTRONICS INC",
-   "ACME UNITED CORPORATION",
-   "ADAMS PLASTIC",
-   "ADAM'S TECHNICAL FINISHING"
-  ],
-  "co_defendants_total": 851,
-  "entity": {
-   "entity_id": "de_bkva3rzwx9",
-   "entity_kind": "company",
-   "hq_city": "SPRING",
-   "hq_state": "TX",
-   "identifiers": {
-    "cik": [
-     "0000034088"
-    ],
-    "lei": [
-     "J3WHBG0MTS7O8ZVMDC91"
-    ]
-   },
-   "jurisdiction": "US-NJ",
-   "legal_name": "EXXON MOBIL CORPORATION",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "EXXON CORP",
-     "valid_from": "1994-05-11",
-     "valid_to": "1999-11-30"
-    },
-    {
-     "kind": "legal",
-     "name": "EXXON MOBIL CORP",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "EXXON MOBIL CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": "2911",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "SOUTHINGTON",
-    "name": "SOLVENTS RECOVERY SERVICE OF NEW ENGLAND",
-    "state": "CT"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_bkva3rzwx9",
-   "size": 13,
-   "slug": "exxon-mobil-corporation",
-   "top": "EXXON MOBIL CORPORATION",
-   "top_entity_id": "de_bkva3rzwx9"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v6",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'EXXON CORP' (used 1994-05-11 to 1999-11-30; case dated 1994-09-07) of [de_bkva3rzwx9] (merged duplicate [de_r0f8jkkgw4]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_bkva3rzwx9",
-    "name": "EXXON MOBIL CORPORATION"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "EXXON CORPORATION",
-  "party_role": "defendant",
-  "party_seq": 287,
-  "record_id": "epa_echo_cases:298",
   "stratum": "B:former_name"
  },
  {

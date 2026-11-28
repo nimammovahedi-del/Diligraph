@@ -1,8 +1,8 @@
 {
- "started_at": "2026-11-28T09:45:14Z",
+ "started_at": "2026-11-28T10:00:15Z",
  "collectors": {
   "echo": {
-   "fetch_seconds": 1.2,
+   "fetch_seconds": 0.5,
    "files": {
     "cases": 81294734
    },
@@ -56,11 +56,11 @@
     "matches_cleared": 0,
     "capture_id": 1
    },
-   "load_seconds": 71.7,
+   "load_seconds": 43.4,
    "peak_rss_mb": 478
   },
   "gleif": {
-   "fetch_seconds": 16.3,
+   "fetch_seconds": 16.6,
    "files": {
     "lei2": 512426407,
     "rr": 24570463
@@ -104,11 +104,11 @@
      "rr_lapsed_stale_open": 28980
     }
    },
-   "load_seconds": 116.8,
+   "load_seconds": 88.9,
    "peak_rss_mb": 478
   },
   "edgar": {
-   "fetch_seconds": 4.3,
+   "fetch_seconds": 4.7,
    "files": {
     "submissions": 1578485771
    },
@@ -421,7 +421,7 @@
     },
     "entities_not_in_this_file": 0
    },
-   "load_seconds": 324.6,
+   "load_seconds": 140.7,
    "peak_rss_mb": 478
   },
   "leie": {
@@ -509,7 +509,7 @@
     "short_rows": 0,
     "capture_id": 3
    },
-   "load_seconds": 1.5,
+   "load_seconds": 0.5,
    "peak_rss_mb": 478
   },
   "violations": {
@@ -606,7 +606,75 @@
     "amount_basis": "none (no total column)",
     "capture_id": 4
    },
-   "load_seconds": 14.2,
+   "load_seconds": 7.5,
+   "peak_rss_mb": 478
+  },
+  "aftermath": {
+   "fetch_seconds": 0.9,
+   "files": {
+    "manifest": 244,
+    "obligations": 1106848
+   },
+   "stats": {
+    "records_inserted": 613,
+    "records_updated": 0,
+    "records_unchanged": 0,
+    "records_withdrawn": 0,
+    "records_restored": 0,
+    "matches_cleared": 0,
+    "schema_version": "1",
+    "generated_at": "2026-11-28T09:41:33Z",
+    "manifest_count": 13062,
+    "sha256": "1d5afc190257305d7c54e40178bb12fd18ee25534171ddb90d80799d73787c57",
+    "sha256_ok": true,
+    "lines_read": 13062,
+    "obligations_read": 13062,
+    "manifest_count_matches": true,
+    "bad_lines": 0,
+    "lines_without_order_id": 0,
+    "orders": 613,
+    "orders_loaded": 613,
+    "orders_proposed": 153,
+    "orders_skipped": {},
+    "orders_with_no_party_stored": 131,
+    "obligations_proposed": 3235,
+    "obligation_status_counts": {
+     "no_public_evidence": 3106,
+     "due_date_unknown": 2902,
+     "in_force": 3417,
+     "expired": 275,
+     "proposed": 3235,
+     "ended_early": 56,
+     "not_yet_due": 71
+    },
+    "status_unknown": {},
+    "proposed_with_status": 0,
+    "null_status_not_proposed": 0,
+    "category_missing": 0,
+    "record_types": {
+     "order": 613
+    },
+    "agencies": {
+     "FTC": 613
+    },
+    "bad_dates": 158,
+    "official_url_fallbacks": 0,
+    "parties_stored": 1189,
+    "persons_skipped": {
+     "role_individual": 473,
+     "no_organisation_word": 112,
+     "estate_or_trustee": 2,
+     "personal_capacity": 1
+    },
+    "respondents_without_name": 0,
+    "state_other_shape": {},
+    "record_type_conflicts": 0,
+    "order_title_conflicts": 0,
+    "order_date_conflicts": 0,
+    "order_url_conflicts": 0,
+    "capture_id": 5
+   },
+   "load_seconds": 0.5,
    "peak_rss_mb": 478
   }
  },
@@ -695,14 +763,14 @@
     "merged_total": 37000,
     "survivors": 35750
    },
-   "seconds": 22.5,
+   "seconds": 15.7,
    "peak_rss_mb": 478
   },
   "match": {
    "stats": {
-    "parties_considered": 282944,
-    "parties_matchable": 247164,
-    "parties_with_no_candidate": 185144,
+    "parties_considered": 284080,
+    "parties_matchable": 248300,
+    "parties_with_no_candidate": 186028,
     "skipped": {
      "empty_key": 51,
      "government": 19297,
@@ -733,20 +801,20 @@
     "party_outcomes": {
      "A:strict_one_family": 6496,
      "B:several_families_one_substantial": 895,
-     "B:strict_one_family": 21005,
+     "B:strict_one_family": 21123,
      "C:many_families_corroborated_subset": 11,
-     "C:several_families": 12893,
-     "C:strict_one_family": 18895,
-     "C:weak_pass": 1291,
-     "D:generic_single_word": 46,
-     "D:too_many_candidates": 383,
+     "C:several_families": 12943,
+     "C:strict_one_family": 18969,
+     "C:weak_pass": 1296,
+     "D:generic_single_word": 48,
+     "D:too_many_candidates": 386,
      "capped_C:compiled_list_name_only": 9453,
-     "no_candidate": 185144
+     "no_candidate": 186028
     },
     "matches_by_grade": {
      "A": 6496,
-     "B": 12447,
-     "C": 64579
+     "B": 12565,
+     "C": 64812
     },
     "ab_event_predates_recorded_ownership": {
      "A": 252,
@@ -755,31 +823,31 @@
     "matches_by_grade_method": {
      "A:name_address": 6496,
      "B:name_address": 306,
-     "B:name_only": 12141,
+     "B:name_only": 12259,
      "C:name_address": 3603,
-     "C:name_only": 60976
+     "C:name_only": 61209
     },
     "former_name_only": {
-     "former_only_not_qualifying": 3182,
-     "former_only_qualifying": 1362
+     "former_only_not_qualifying": 3184,
+     "former_only_qualifying": 1366
     },
     "contradictions": {
-     "B:established_name": 3758,
-     "B:established_single_word": 2593,
+     "B:established_name": 3779,
+     "B:established_single_word": 2613,
      "capped_C:gleif_other_name_non_us": 168,
-     "capped_C:non_us_affiliate": 730,
-     "capped_C:parenthetical": 219,
-     "uncontradicted_member_preferred": 3352
+     "capped_C:non_us_affiliate": 732,
+     "capped_C:parenthetical": 220,
+     "uncontradicted_member_preferred": 3363
     },
-    "strict_keys_with_candidates": 15590,
-    "weak_names_with_candidates": 790,
-    "rows_written": 83522,
+    "strict_keys_with_candidates": 15753,
+    "weak_names_with_candidates": 795,
+    "rows_written": 83873,
     "changes": {
      "deleted": 0,
-     "inserted": 83522
+     "inserted": 83873
     }
    },
-   "seconds": 21.3,
+   "seconds": 18.3,
    "peak_rss_mb": 478
   },
   "families": {
@@ -788,16 +856,16 @@
     "detached_by_stale": 16077,
     "ultimate_direct_disagree": 593,
     "graph_entities": 47767,
-    "slug_collisions": 598,
+    "slug_collisions": 606,
     "families_deleted": 0,
     "stale_kept_referenced": 0,
-    "families_written": 21480,
-    "members_written": 63764,
+    "families_written": 21626,
+    "members_written": 63910,
     "families_multi_member": 5053,
-    "families_single_with_match": 16427,
-    "families_with_ab_records": 6856,
+    "families_single_with_match": 16573,
+    "families_with_ab_records": 6930,
     "families_by_size": {
-     "1": 16427,
+     "1": 16573,
      "2-9": 4208,
      "100+": 59,
      "10-99": 786
@@ -855,7 +923,7 @@
      }
     ]
    },
-   "seconds": 1.3,
+   "seconds": 1.1,
    "peak_rss_mb": 478
   },
   "export": {
@@ -864,24 +932,24 @@
     "skipped_missing_official_url": 0,
     "skipped_withdrawn": 0,
     "slugs_made_safe": 0,
-    "search_names": 24863,
+    "search_names": 25130,
     "search_names_unindexable": 74,
-    "files_planned": 1853,
+    "files_planned": 2408,
     "page_families": 500,
-    "tail_families": 17078,
-    "page_records": 8931,
-    "tail_records": 9870,
-    "possible_matches": 64174,
-    "search_shards": 582,
-    "files_written": 1853,
-    "bytes_written": 111869103,
+    "tail_families": 17250,
+    "page_records": 8945,
+    "tail_records": 9963,
+    "possible_matches": 64375,
+    "search_shards": 583,
+    "files_written": 2408,
+    "bytes_written": 120951605,
     "largest_file": {
      "path": "api/v1/tail/78.json",
-     "bytes": 478160
+     "bytes": 494054
     }
    },
-   "seconds": 5.6,
-   "peak_rss_mb": 478
+   "seconds": 5.2,
+   "peak_rss_mb": 480
   },
   "audit": {
    "stats": {
@@ -895,22 +963,22 @@
      "B:one_substantial": 40
     },
     "families": 183,
-    "bytes": 745895
+    "bytes": 745579
    },
-   "seconds": 32.8,
-   "peak_rss_mb": 478
+   "seconds": 25.3,
+   "peak_rss_mb": 480
   }
  },
  "summary": {
   "tables": {
-   "source": 6,
+   "source": 7,
    "entity": 1082020,
    "entity_identifier": 1462179,
    "entity_name": 1209926,
    "ownership_link": 110070,
-   "record": 217050,
-   "record_party": 447349,
-   "capture": 4
+   "record": 217663,
+   "record_party": 448538,
+   "capture": 5
   },
   "entity_kinds": [
    {
@@ -1024,6 +1092,10 @@
     "n": 216
    },
    {
+    "status": "Proposed order",
+    "n": 153
+   },
+   {
     "status": "Complaint Filed",
     "n": 150
    },
@@ -1042,13 +1114,15 @@
    {
     "status": "Environmental Appeals Board Decision",
     "n": 9
-   },
-   {
-    "status": "Enforcement Action Data Entered",
-    "n": 4
    }
   ],
   "records_by_source": [
+   {
+    "source_id": "aftermath_ftc_orders",
+    "record_type": "order",
+    "n": 613,
+    "withdrawn": 0
+   },
    {
     "source_id": "epa_echo_cases",
     "record_type": "enforcement",
@@ -1071,7 +1145,7 @@
   "record_years": [
    {
     "decade": null,
-    "n": 76295,
+    "n": 76453,
     "penalties": 0.0
    },
    {
@@ -1096,25 +1170,25 @@
    },
    {
     "decade": "2000s",
-    "n": 47012,
+    "n": 47017,
     "penalties": 1261771975.0
    },
    {
     "decade": "2010s",
-    "n": 28974,
+    "n": 29095,
     "penalties": 10957301705.0
    },
    {
     "decade": "2020s",
-    "n": 21497,
+    "n": 21826,
     "penalties": 2557893139.0
    }
   ],
   "party_roles": [
    {
     "role": "defendant",
-    "n": 202489,
-    "names": 136097
+    "n": 203377,
+    "names": 136923
    },
    {
     "role": "facility",
@@ -1122,16 +1196,21 @@
     "names": 106571
    },
    {
+    "role": "relief_defendant",
+    "n": 53,
+    "names": 46
+   },
+   {
     "role": "respondent",
-    "n": 80455,
-    "names": 42119
+    "n": 80703,
+    "names": 42311
    }
   ],
   "name_overlap": [
    {
-    "party_names": 171930,
-    "names_in_registry": 15895,
-    "names_unique_in_registry": 12191
+    "party_names": 172924,
+    "names_in_registry": 16058,
+    "names_unique_in_registry": 12286
    }
   ],
   "sec_lei_in_gleif": [
@@ -1419,8 +1498,8 @@
    {
     "grade": "B",
     "method": "name_only",
-    "n": 12141,
-    "records": 7874
+    "n": 12259,
+    "records": 7966
    },
    {
     "grade": "C",
@@ -1431,8 +1510,8 @@
    {
     "grade": "C",
     "method": "name_only",
-    "n": 60976,
-    "records": 33147
+    "n": 61209,
+    "records": 33247
    }
   ],
   "top_families": [
@@ -1440,7 +1519,7 @@
     "family_id": "df_x25bt3j7pd",
     "display_name": "GENERAL ELECTRIC COMPANY",
     "slug": "general-electric-company",
-    "record_count": 323,
+    "record_count": 324,
     "penalty_total_usd": 15305431.0,
     "members": 58
    },
@@ -1496,7 +1575,7 @@
     "family_id": "df_bkva3rzwx9",
     "display_name": "EXXON MOBIL CORPORATION",
     "slug": "exxon-mobil-corporation",
-    "record_count": 147,
+    "record_count": 148,
     "penalty_total_usd": 7218067.0,
     "members": 13
    },
@@ -1544,7 +1623,7 @@
     "family_id": "df_nb8yr7qpsw",
     "display_name": "PFIZER INC.",
     "slug": "pfizer-inc",
-    "record_count": 88,
+    "record_count": 89,
     "penalty_total_usd": 4428720.0,
     "members": 91
    },
@@ -1600,7 +1679,7 @@
     "family_id": "df_dn8j5yf25m",
     "display_name": "WALMART INC.",
     "slug": "walmart-inc",
-    "record_count": 63,
+    "record_count": 65,
     "penalty_total_usd": 11006788.0,
     "members": 10
    },
@@ -1648,7 +1727,7 @@
     "family_id": "df_tbcc7htswz",
     "display_name": "THE BOEING COMPANY",
     "slug": "the-boeing-company",
-    "record_count": 54,
+    "record_count": 55,
     "penalty_total_usd": 3200225.0,
     "members": 4
    },
@@ -1759,8 +1838,8 @@
   ],
   "audit_flagged_counts": {
    "A": 437,
-   "B": 1598,
-   "C": 20076
+   "B": 1607,
+   "C": 20182
   },
   "audit_sample": {
    "A": [
@@ -7261,12 +7340,12 @@
     "family_id": "df_x25bt3j7pd",
     "display_name": "GENERAL ELECTRIC COMPANY",
     "top": "GENERAL ELECTRIC COMPANY [de_x25bt3j7pd]",
-    "record_count": 323,
+    "record_count": 324,
     "penalty_total_usd": 15305431.0,
     "top_members": [
      {
       "entity": "GENERAL ELECTRIC COMPANY [de_x25bt3j7pd]",
-      "ab_records": 322,
+      "ab_records": 323,
       "penalty_usd": 15305431.0,
       "chain": []
      },
@@ -7438,12 +7517,12 @@
     "family_id": "df_bkva3rzwx9",
     "display_name": "EXXON MOBIL CORPORATION",
     "top": "EXXON MOBIL CORPORATION [de_bkva3rzwx9]",
-    "record_count": 147,
+    "record_count": 148,
     "penalty_total_usd": 7218067.0,
     "top_members": [
      {
       "entity": "EXXON MOBIL CORPORATION [de_bkva3rzwx9]",
-      "ab_records": 118,
+      "ab_records": 119,
       "penalty_usd": 5931174.0,
       "chain": []
      },
@@ -7548,12 +7627,12 @@
     "family_id": "df_nb8yr7qpsw",
     "display_name": "PFIZER INC.",
     "top": "PFIZER INC. [de_nb8yr7qpsw]",
-    "record_count": 88,
+    "record_count": 89,
     "penalty_total_usd": 4428720.0,
     "top_members": [
      {
       "entity": "PFIZER INC. [de_nb8yr7qpsw]",
-      "ab_records": 59,
+      "ab_records": 60,
       "penalty_usd": 4260200.0,
       "chain": []
      },
@@ -7737,12 +7816,12 @@
     "family_id": "df_dn8j5yf25m",
     "display_name": "WALMART INC.",
     "top": "WALMART INC. [de_dn8j5yf25m]",
-    "record_count": 63,
+    "record_count": 65,
     "penalty_total_usd": 11006788.0,
     "top_members": [
      {
       "entity": "WALMART INC. [de_dn8j5yf25m]",
-      "ab_records": 63,
+      "ab_records": 65,
       "penalty_usd": 11006788.0,
       "chain": []
      }
@@ -7861,12 +7940,12 @@
     "family_id": "df_tbcc7htswz",
     "display_name": "THE BOEING COMPANY",
     "top": "THE BOEING COMPANY [de_tbcc7htswz]",
-    "record_count": 54,
+    "record_count": 55,
     "penalty_total_usd": 3200225.0,
     "top_members": [
      {
       "entity": "THE BOEING COMPANY [de_tbcc7htswz]",
-      "ab_records": 54,
+      "ab_records": 55,
       "penalty_usd": 3200225.0,
       "chain": []
      }
@@ -7950,10 +8029,10 @@
      "de_nn61z0ntv0 | GE VERNOVA (SWITZERLAND) GMBH | gleif_lei | active | CH | BADEN, CH-AG | lei:529900E357X69G2YBY34 | names:former | family df_x25bt3j7pd top de_x25bt3j7pd size 58 | resolve:- | chain: ultimate_parent: GE VERNOVA (SWITZERLAND) GMBH [de_nn61z0ntv0] -> GENERAL ELECTRIC COMPANY [de_x25bt3j7pd] 2017-12-26..open conf 0.95 gleif_rr",
      "de_x25bt3j7pd | GENERAL ELECTRIC COMPANY | gleif_lei | active | US-NY | EVENDALE, OH | lei:3C7474T6CDKPR9K6YT90 | names:legal | family df_x25bt3j7pd top de_x25bt3j7pd size 58 | resolve:survivor of de_etr2sys89b"
     ],
-    "parties": 336,
+    "parties": 337,
     "parties_by_best_grade": {
      "A": 4,
-     "B": 320,
+     "B": 321,
      "C": 12
     }
    },
@@ -7965,9 +8044,9 @@
      "de_dh007wetbh | GENERAL MOTORS LLC | gleif_lei | active | US-DE | Detroit, MI | lei:5493001871EE1F4JHK38 | names:legal | family df_dh007wetbh top de_dh007wetbh size 1 | resolve:-",
      "de_etz0t4fmk0 | General Motors Co | sec_edgar | active | - | DETROIT, MI | cik:0001467858,ticker:GM | names:legal | family df_etz0t4fmk0 top de_etz0t4fmk0 size 1 | resolve:refused:several_gleif_candidates"
     ],
-    "parties": 268,
+    "parties": 269,
     "parties_by_best_grade": {
-     "C": 268
+     "C": 269
     }
    },
    "FORD MOTOR": {
@@ -7992,9 +8071,9 @@
      "de_dn8j5yf25m | WALMART INC. | gleif_lei | active | US-DE | WILMINGTON, DE | lei:Y87794H0US1R65VBXU25 | names:legal | family df_dn8j5yf25m top de_dn8j5yf25m size 10 | resolve:survivor of de_xdhc5zxjyg",
      "de_xdhc5zxjyg | Walmart Inc. | sec_edgar | merged->de_dn8j5yf25m | US-DE | BENTONVILLE, AR | cik:0000104169,ticker:WMT | names:legal,former | family df_dn8j5yf25m top de_dn8j5yf25m size 10 | resolve:merged:name"
     ],
-    "parties": 223,
+    "parties": 225,
     "parties_by_best_grade": {
-     "B": 23,
+     "B": 25,
      "C": 200
     }
    },
@@ -8061,9 +8140,9 @@
      "de_mt62s9jyqr | \u0411\u0410\u0421\u0424 | gleif_lei | active | BG | Sofia, BG-22 | lei:529900K55B2CX0TF4D27 | names:legal | family df_mt62s9jyqr top de_mt62s9jyqr size 1 | resolve:- | chain: - ; ignored stale: direct_parent: \u0411\u0410\u0421\u0424 [de_mt62s9jyqr] -> BASF SE [de_tahhs2nxtc] 2022-12-09..open conf 0.3 gleif_rr ; ultimate_parent: \u0411\u0410\u0421\u0424 [de_mt62s9jyqr] -> BASF SE [de_tahhs2nxtc] 2022-12-09..open conf 0.3 gleif_rr",
      "de_tahhs2nxtc | BASF SE | gleif_lei | active | DE | Ludwigshafen am Rhein, DE-RP | lei:529900PM64WH8AF1E917 | names:legal | family df_tahhs2nxtc top de_tahhs2nxtc size 94 | resolve:-"
     ],
-    "parties": 222,
+    "parties": 224,
     "parties_by_best_grade": {
-     "C": 222
+     "C": 224
     }
    },
    "CHEVRON US": {
@@ -8104,10 +8183,10 @@
      "de_bkva3rzwx9 | EXXON MOBIL CORPORATION | gleif_lei | active | US-NJ | SPRING, TX | lei:J3WHBG0MTS7O8ZVMDC91 | names:legal | family df_bkva3rzwx9 top de_bkva3rzwx9 size 13 | resolve:survivor of de_r0f8jkkgw4",
      "de_r0f8jkkgw4 | EXXON MOBIL CORP | sec_edgar | merged->de_bkva3rzwx9 | US-NJ | SPRING, TX | cik:0000034088 | names:legal | family df_bkva3rzwx9 top de_bkva3rzwx9 size 13 | resolve:merged:name"
     ],
-    "parties": 99,
+    "parties": 100,
     "parties_by_best_grade": {
      "A": 4,
-     "B": 86,
+     "B": 87,
      "C": 8,
      "none": 1
     }
@@ -8182,9 +8261,9 @@
      "de_j0w146x6nx | BOEING CO | sec_edgar | merged->de_tbcc7htswz | US-DE | ARLINGTON, VA | cik:0000012927,ticker:BA,ticker:BA-PA | names:legal | family df_tbcc7htswz top de_tbcc7htswz size 4 | resolve:merged:name",
      "de_tbcc7htswz | THE BOEING COMPANY | gleif_lei | active | US-DE | Wilmington, DE | lei:RVHJWBXLJ1RFUBSY1F30 | names:legal | family df_tbcc7htswz top de_tbcc7htswz size 4 | resolve:survivor of de_j0w146x6nx"
     ],
-    "parties": 87,
+    "parties": 88,
     "parties_by_best_grade": {
-     "B": 54,
+     "B": 55,
      "C": 33
     }
    },
@@ -8358,6 +8437,6 @@
    "mentions_id": false
   }
  ],
- "db_bytes": 1388228608,
- "finished_at": "2026-11-28T09:56:26Z"
+ "db_bytes": 1389748224,
+ "finished_at": "2026-11-28T10:06:55Z"
 }
