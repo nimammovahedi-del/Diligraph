@@ -7,6 +7,10 @@ that order (``STEPS``), then the static export into ``--site`` (``export``) and 
 sample into ``--audit`` (``audit_export``). Each step is caught on its own like a collector,
 so a failure in one still lets the report be written (and fails the job).
 
+Collectors in ``OPTIONAL_COLLECTORS`` (the Aftermath export, a sister project's site that
+may be down or not yet built) do not fail the job: their error is recorded in the report
+with ``"optional": true`` and the build goes on with what the other sources loaded.
+
 The site is written but not deployed here.
 """
 from __future__ import annotations
@@ -21,9 +25,11 @@ import traceback
 from pathlib import Path
 
 from . import audit_export, db, export, families, http, match, normalize, resolve
-from .sources import echo, edgar, gleif, leie, violations
+from .sources import aftermath, echo, edgar, gleif, leie, violations
 
-COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar, "leie": leie, "violations": violations}
+COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar, "leie": leie, "violations": violations,
+              "aftermath": aftermath}
+OPTIONAL_COLLECTORS = frozenset(("aftermath",))   # a failure is reported, the job does not fail
 URL_CHECK_SOURCES = (leie.SOURCE_ID, violations.SOURCE_ID)   # one record each, after the ECHO three
 STEPS = ("resolve", "match", "families")
 OUTPUT_STEPS = ("export", "audit")   # run by run_steps only when given a site dir / audit path
@@ -418,7 +424,10 @@ def main(argv: list[str] | None = None) -> int:
             con.commit()
             entry["load_seconds"] = round(time.monotonic() - start, 1)
         except Exception as err:  # noqa: BLE001 - report every collector, then fail the job
-            failed = True
+            if name in OPTIONAL_COLLECTORS:
+                entry["optional"] = True
+            else:
+                failed = True
             entry["error"] = str(err)
             entry["trace"] = traceback.format_exc()[-3000:]
         entry["peak_rss_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
