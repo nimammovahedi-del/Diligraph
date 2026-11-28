@@ -1,1005 +1,117 @@
 {
- "small": {
-  "usaspending_recipient_search.json": {
-   "url": "https://api.usaspending.gov/api/v2/recipient/",
+ "sec": {
+  "company_tickers.json": {
+   "url": "https://www.sec.gov/files/company_tickers.json",
    "status": 200,
-   "bytes": 1761
+   "bytes": 796151
   },
-  "usaspending_recipient_search_p.json": {
-   "url": "https://api.usaspending.gov/api/v2/recipient/",
+  "company_tickers_exchange.json": {
+   "url": "https://www.sec.gov/files/company_tickers_exchange.json",
    "status": 200,
-   "bytes": 990
+   "bytes": 521932
   },
-  "usaspending_bulk_download_list.json": {
-   "url": "https://api.usaspending.gov/api/v2/bulk_download/list_monthly_files/",
+  "submissions_wells_fargo.json": {
+   "url": "https://data.sec.gov/submissions/CIK0000072971.json",
    "status": 200,
-   "bytes": 541
+   "bytes": 294046
   },
-  "hf_fastdol_dataset.json": {
-   "url": "https://huggingface.co/api/datasets/FastDOLz/cross-agency-federal-violations",
+  "submissions_boeing.json": {
+   "url": "https://data.sec.gov/submissions/CIK0000012927.json",
    "status": 200,
-   "bytes": 1651
+   "bytes": 146226
   },
-  "hf_fastdol_tree.json": {
-   "url": "https://huggingface.co/api/datasets/FastDOLz/cross-agency-federal-violations/tree/main?recursive=true",
+  "submissions_tyson.json": {
+   "url": "https://data.sec.gov/submissions/CIK0000100493.json",
    "status": 200,
-   "bytes": 314
+   "bytes": 166216
   },
-  "hf_fastdol_readme.md": {
-   "url": "https://huggingface.co/datasets/FastDOLz/cross-agency-federal-violations/raw/main/README.md",
-   "status": 200,
-   "bytes": 5107
-  },
-  "zenodo_fastdol_search.json": {
-   "url": "https://zenodo.org/api/records?q=fastdol&size=5",
-   "status": 200,
-   "bytes": 31364
-  },
-  "lda_registrants.json": {
-   "url": "https://lda.gov/api/v1/registrants/?page_size=3",
-   "status": 200,
-   "bytes": 1657
-  },
-  "lda_filings.json": {
-   "url": "https://lda.gov/api/v1/filings/?filing_year=2026&page_size=2",
-   "status": 200,
-   "bytes": 6576
-  },
-  "doj_press.json": {
-   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=3",
-   "status": 200,
-   "bytes": 8806
-  },
-  "doj_corporate_crime.html": {
-   "url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database",
-   "status": 200,
-   "bytes": 141732
-  },
-  "cpr_browse.html": {
-   "url": "https://corporate-prosecution-registry.com/browse/",
-   "status": 200,
-   "bytes": 30589
-  },
-  "hhs_leie_head.csv": {
-   "url": "https://oig.hhs.gov/exclusions/downloadables/UPDATED.csv",
-   "status": 200,
-   "bytes": 400000
-  },
-  "echo_downloads_page.html": {
-   "url": "https://echo.epa.gov/tools/data-downloads",
-   "status": 200,
-   "bytes": 99966
-  },
-  "usaspending_recipient_detail_0.json": {
-   "status": 200,
-   "id": "419ccd27-d6f4-d363-aeaf-b9e2c3ae6f5d-P"
-  },
-  "usaspending_recipient_detail_1.json": {
-   "status": 200,
-   "id": "22d282c6-4508-7d30-97f1-7401ea73b12a-C"
-  },
-  "usaspending_recipient_detail_2.json": {
-   "status": 200,
-   "id": "9ab85632-42cc-5fa4-2a9c-d734034ddd33-C"
-  }
- },
- "echo": {
-  "case_downloads": {
-   "url": "https://echo.epa.gov/files/echodownloads/case_downloads.zip",
-   "bytes": 81294734,
-   "last_modified": "Sat, 21 Nov 2026 18:37:40 GMT",
-   "files": [
-    {
-     "member": "CASE_ENFORCEMENTS.csv",
-     "bytes": 94902887,
-     "file": "CASE_ENFORCEMENTS.csv",
-     "columns": 25,
-     "rows_total": 137209,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "ACTIVITY_NAME",
-      "STATE_CODE",
-      "REGION_CODE",
-      "FISCAL_YEAR",
-      "CASE_NUMBER",
-      "CASE_NAME",
-      "ACTIVITY_TYPE_CODE",
-      "ACTIVITY_TYPE_DESC",
-      "ACTIVITY_STATUS_CODE",
-      "ACTIVITY_STATUS_DESC",
-      "ACTIVITY_STATUS_DATE",
-      "LEAD",
-      "CASE_STATUS_DATE",
-      "DOJ_DOCKET_NMBR",
-      "ENF_OUTCOME_CODE",
-      "ENF_OUTCOME_DESC",
-      "TOTAL_PENALTY_ASSESSED_AMT",
-      "TOTAL_COST_RECOVERY_AMT",
-      "TOTAL_COMP_ACTION_AMT",
-      "HQ_DIVISION",
-      "BRANCH",
-      "VOLUNTARY_SELF_DISCLOSURE_FLAG",
-      "MULTIMEDIA_FLAG",
-      "ENF_SUMMARY_TEXT"
-     ]
+  "bulk": {
+   "bytes": 1578311763,
+   "members": 1000051,
+   "filer_files": 994612,
+   "unzipped_bytes": 5788198563,
+   "first_names": [
+    "CIK0000004926.json",
+    "CIK0000005270.json",
+    "CIK0000005981-submissions-001.json",
+    "CIK0000000003.json",
+    "CIK0000005405.json",
+    "CIK0000006383.json",
+    "CIK0000000017.json",
+    "CIK0000000049.json"
+   ],
+   "first_20000": {
+    "entity_types": {
+     "other": 12070,
+     "operating": 6819,
+     "investment": 1111
     },
-    {
-     "member": "CASE_VIOLATIONS.csv",
-     "bytes": 7748313,
-     "file": "CASE_VIOLATIONS.csv",
-     "columns": 5,
-     "rows_total": 111317,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "VIOLATION_TYPE_CODE",
-      "RANK_ORDER",
-      "VIOLATION_TYPE_DESC"
+    "with_ein": 14643,
+    "with_former_names": 5224,
+    "with_ticker": 919,
+    "top_states": [
+     [
+      "NY",
+      4247
+     ],
+     [
+      "IL",
+      1923
+     ],
+     [
+      "CA",
+      1742
+     ],
+     [
+      "TX",
+      1142
+     ],
+     [
+      "",
+      1131
+     ],
+     [
+      "MA",
+      991
+     ],
+     [
+      "NJ",
+      702
+     ],
+     [
+      "PA",
+      637
+     ],
+     [
+      "FL",
+      635
+     ],
+     [
+      "OH",
+      484
+     ],
+     [
+      "CO",
+      467
+     ],
+     [
+      "CT",
+      416
+     ],
+     [
+      "MN",
+      367
+     ],
+     [
+      "GA",
+      302
+     ],
+     [
+      "MD",
+      283
      ]
-    },
-    {
-     "member": "CASE_ENFORCEMENT_TYPE.csv",
-     "bytes": 10233488,
-     "file": "CASE_ENFORCEMENT_TYPE.csv",
-     "columns": 4,
-     "rows_total": 145607,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "ENF_TYPE_CODE",
-      "ENF_TYPE_DESC"
-     ]
-    },
-    {
-     "member": "CASE_RELIEF_SOUGHT.csv",
-     "bytes": 2591863,
-     "file": "CASE_RELIEF_SOUGHT.csv",
-     "columns": 4,
-     "rows_total": 56032,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "RELIEF_CODE",
-      "RELIEF_DESC"
-     ]
-    },
-    {
-     "member": "CASE_PENALTIES.csv",
-     "bytes": 6494815,
-     "file": "CASE_PENALTIES.csv",
-     "columns": 9,
-     "rows_total": 125637,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "FED_PENALTY",
-      "ST_LCL_PENALTY",
-      "TOTAL_SEP",
-      "COMPLIANCE_ACTION_COST",
-      "FEDERAL_COST_RECOVERY_AMT",
-      "STATE_LOCAL_COST_RECOVERY_AMT",
-      "PENALTY_COLLECTED_AMT"
-     ]
-    },
-    {
-     "member": "CASE_LAW_SECTIONS.csv",
-     "bytes": 23481408,
-     "file": "CASE_LAW_SECTIONS.csv",
-     "columns": 7,
-     "rows_total": 180144,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "RANK_ORDER",
-      "STATUTE_CODE",
-      "LAW_SECTION_CODE",
-      "LAW_SECTION_DESC",
-      "ECHO_DESC"
-     ]
-    },
-    {
-     "member": "CASE_FACILITIES.csv",
-     "bytes": 25737635,
-     "file": "CASE_FACILITIES.csv",
-     "columns": 10,
-     "rows_total": 205719,
-     "rows_sampled": 80,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "REGISTRY_ID",
-      "FACILITY_NAME",
-      "LOCATION_ADDRESS",
-      "CITY",
-      "STATE_CODE",
-      "ZIP",
-      "PRIMARY_SIC_CODE",
-      "PRIMARY_NAICS_CODE"
-     ]
-    },
-    {
-     "member": "CASE_DEFENDANTS.csv",
-     "bytes": 11961462,
-     "file": "CASE_DEFENDANTS.csv",
-     "columns": 5,
-     "rows_total": 202718,
-     "rows_sampled": 80,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "DEFENDANT_NAME",
-      "NAMED_IN_COMPLAINT_FLAG",
-      "NAMED_IN_SETTLEMENT_FLAG"
-     ]
-    },
-    {
-     "member": "CASE_MILESTONES.csv",
-     "bytes": 37880727,
-     "file": "CASE_MILESTONES.csv",
-     "columns": 5,
-     "rows_total": 515502,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "SUB_ACTIVITY_TYPE_CODE",
-      "SUB_ACTIVITY_TYPE_DESC",
-      "ACTUAL_DATE"
-     ]
-    },
-    {
-     "member": "CASE_POLLUTANTS.csv",
-     "bytes": 4382456,
-     "file": "CASE_POLLUTANTS.csv",
-     "columns": 5,
-     "rows_total": 92772,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "POLLUTANT_CODE",
-      "POLLUTANT_DESC",
-      "CHEMICAL_ABSTRACT_SERVICE_NMBR"
-     ]
-    },
-    {
-     "member": "CASE_PROGRAMS.csv",
-     "bytes": 32320061,
-     "file": "CASE_PROGRAMS.csv",
-     "columns": 4,
-     "rows_total": 385416,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "PROGRAM_CODE",
-      "PROGRAM_DESC"
-     ]
-    },
-    {
-     "member": "CASE_PRIORITIES.csv",
-     "bytes": 2016060,
-     "file": "CASE_PRIORITIES.csv",
-     "columns": 5,
-     "rows_total": 25700,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "PRIORITY_CODE",
-      "PRIORITY_DESC",
-      "FISCAL_YEAR"
-     ]
-    },
-    {
-     "member": "CASE_ENFORCEMENT_CONCLUSIONS.csv",
-     "bytes": 17097189,
-     "file": "CASE_ENFORCEMENT_CONCLUSIONS.csv",
-     "columns": 17,
-     "rows_total": 128400,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "ENF_CONCLUSION_ID",
-      "ENF_CONCLUSION_NMBR",
-      "ENF_CONCLUSION_ACTION_CODE",
-      "ENF_CONCLUSION_NAME",
-      "SETTLEMENT_LODGED_DATE",
-      "SETTLEMENT_ENTERED_DATE",
-      "SETTLEMENT_FY",
-      "PRIMARY_LAW",
-      "REGION_CODE",
-      "ACTIVITY_TYPE_CODE",
-      "FED_PENALTY_ASSESSED_AMT",
-      "STATE_LOCAL_PENALTY_AMT",
-      "SEP_AMT",
-      "COMPLIANCE_ACTION_COST",
-      "COST_RECOVERY_AWARDED_AMT"
-     ]
-    },
-    {
-     "member": "CASE_ENFORCEMENT_CONCLUSION_POLLUTANTS.csv",
-     "bytes": 7631241,
-     "file": "CASE_ENFORCEMENT_CONCLUSION_POLLUTANTS.csv",
-     "columns": 13,
-     "rows_total": 66423,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "ENF_CONCLUSION_ID",
-      "COMP_ACTION_ID",
-      "ENVIRONMENTAL_IMPACT_ID",
-      "SEP_ID",
-      "POLLUTANT_CODE",
-      "POLLUTANT_NAME",
-      "AVERAGE_ANNUAL_VALUE",
-      "POLLUTANT_UNIT_CODE",
-      "MEDIA_CODE",
-      "MEDIA_DESC",
-      "SEP_OR_COMP_FLAG"
-     ]
-    },
-    {
-     "member": "CASE_ENFORCEMENT_CONCLUSION_COMPLYING_ACTIONS.csv",
-     "bytes": 24598038,
-     "file": "CASE_ENFORCEMENT_CONCLUSION_COMPLYING_ACTIONS.csv",
-     "columns": 8,
-     "rows_total": 203057,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "ENF_CONCLUSION_ID",
-      "COMP_ACTION_ID",
-      "COMP_ACTION_DESCRIPTION",
-      "COMP_ACTION_TYPE_CODE",
-      "COMP_ACTION_TYPE_DESC",
-      "COMP_ACTION_CATEGORY_TYPE_DESC"
-     ]
-    },
-    {
-     "member": "CASE_ENFORCEMENT_CONCLUSION_FACILITIES.csv",
-     "bytes": 17669331,
-     "file": "CASE_ENFORCEMENT_CONCLUSION_FACILITIES.csv",
-     "columns": 9,
-     "rows_total": 152734,
-     "rows_sampled": 80,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "ENF_CONCLUSION_ID",
-      "ICIS_FACILITY_INTEREST_ID",
-      "FACILITY_UIN",
-      "FACILITY_NAME",
-      "FACILITY_CITY",
-      "FACILITY_STATE",
-      "FACILITY_ZIP"
-     ]
-    },
-    {
-     "member": "CASE_ENFORCEMENT_CONCLUSION_SEP.csv",
-     "bytes": 1992086,
-     "file": "CASE_ENFORCEMENT_CONCLUSION_SEP.csv",
-     "columns": 8,
-     "rows_total": 6404,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "ENF_CONCLUSION_ID",
-      "SEP_CATEGORY_CODE",
-      "SEP_CATEGORY_DESC",
-      "SEP_ID",
-      "SEP_TEXT",
-      "SEP_AMT"
-     ]
-    },
-    {
-     "member": "CASE_ENFORCEMENT_CONCLUSION_DOLLARS.csv",
-     "bytes": 7216833,
-     "file": "CASE_ENFORCEMENT_CONCLUSION_DOLLARS.csv",
-     "columns": 9,
-     "rows_total": 128400,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "ENF_CONCLUSION_ID",
-      "STATE_LOCAL_PENALTY_AMT",
-      "COST_RECOVERY_AMT",
-      "FED_PENALTY",
-      "COMPLIANCE_ACTION_COST",
-      "SEP_COST",
-      "PENALTY_COLLECTED_AMT"
-     ]
-    },
-    {
-     "member": "CASE_REGIONAL_DOCKETS.csv",
-     "bytes": 4210911,
-     "file": "CASE_REGIONAL_DOCKETS.csv",
-     "columns": 3,
-     "rows_total": 98425,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "REGIONAL_DOCKET_NMBR"
-     ]
-    },
-    {
-     "member": "CASE_RELATED_ACTIVITIES.csv",
-     "bytes": 5407313,
-     "file": "CASE_RELATED_ACTIVITIES.csv",
-     "columns": 5,
-     "rows_total": 92388,
-     "rows_sampled": 40,
-     "header": [
-      "ACTIVITY_ID",
-      "CASE_NUMBER",
-      "ACTIVITY_STATUS_DATE",
-      "ACTIVITY_TYPE_CODE",
-      "ACTIVITY_TYPE_DESC"
-     ]
-    },
-    {
-     "member": "EPA_INFORMAL_ENFORCEMENT_ACTIONS.csv",
-     "bytes": 2583430,
-     "file": "EPA_INFORMAL_ENFORCEMENT_ACTIONS.csv",
-     "columns": 10,
-     "rows_total": 22504,
-     "rows_sampled": 40,
-     "header": [
-      "PGM_SYS_ACRNM",
-      "PGM_SYS_ID",
-      "REGISTRY_ID",
-      "AGENCY",
-      "ACTIVITY_TYPE_CODE",
-      "ENF_TYPE_CODE",
-      "ENF_TYPE_DESC",
-      "ACHIEVED_DATE",
-      "ENF_IDENTIFIER",
-      "STATUTE"
-     ]
-    },
-    {
-     "member": "ICIS_FEC_EPA_INSPECTIONS.csv",
-     "bytes": 53029692,
-     "file": "ICIS_FEC_EPA_INSPECTIONS.csv",
-     "columns": 16,
-     "rows_total": 265364,
-     "rows_sampled": 40,
-     "header": [
-      "REGISTRY_ID",
-      "PGM_SYS_ACRNM",
-      "PGM_SYS_ID",
-      "FACILITY_NAME",
-      "EPA_REGION_CODE",
-      "ACTIVITY_ID",
-      "ACTIVITY_TYPE_CODE",
-      "ACTIVITY_TYPE_DESC",
-      "COMP_MONITOR_UID",
-      "COMP_MONITOR_TYPES",
-      "STATUTE_CODE",
-      "LAW_SECTION_CODE",
-      "ACTUAL_BEGIN_DATE",
-      "ACTUAL_END_DATE",
-      "AGENCY",
-      "COMP_MONITOR_AGENCY_TYPES"
-     ]
-    }
-   ]
-  },
-  "frs_downloads": {
-   "url": "https://echo.epa.gov/files/echodownloads/frs_downloads.zip",
-   "bytes": 375638728,
-   "last_modified": "Sun, 22 Nov 2026 18:36:07 GMT",
-   "files": [
-    {
-     "member": "FRS_FACILITIES.csv",
-     "bytes": 402656158,
-     "file": "FRS_FACILITIES.csv",
-     "columns": 10,
-     "rows_total": 3385004,
-     "rows_sampled": 80,
-     "header": [
-      "FAC_NAME",
-      "FAC_STREET",
-      "FAC_CITY",
-      "FAC_STATE",
-      "FAC_ZIP",
-      "REGISTRY_ID",
-      "FAC_COUNTY",
-      "FAC_EPA_REGION",
-      "LATITUDE_MEASURE",
-      "LONGITUDE_MEASURE"
-     ]
-    },
-    {
-     "member": "FRS_PROGRAM_LINKS.csv",
-     "bytes": 640591213,
-     "file": "FRS_PROGRAM_LINKS.csv",
-     "columns": 13,
-     "rows_total": 4539188,
-     "rows_sampled": 40,
-     "header": [
-      "PGM_SYS_ACRNM",
-      "PGM_SYS_ID",
-      "REGISTRY_ID",
-      "PRIMARY_NAME",
-      "LOCATION_ADDRESS",
-      "SUPPLEMENTAL_LOCATION",
-      "CITY_NAME",
-      "COUNTY_NAME",
-      "FIPS_CODE",
-      "STATE_CODE",
-      "STATE_NAME",
-      "COUNTRY_NAME",
-      "POSTAL_CODE"
-     ]
-    },
-    {
-     "member": "FRS_SIC_CODES.csv",
-     "bytes": 47998801,
-     "file": "FRS_SIC_CODES.csv",
-     "columns": 4,
-     "rows_total": 1099027,
-     "rows_sampled": 40,
-     "header": [
-      "PGM_SYS_ID",
-      "PGM_SYS_ACNRM",
-      "SIC_CODE",
-      "REGISTRY_ID"
-     ]
-    },
-    {
-     "member": "FRS_NAICS_CODES.csv",
-     "bytes": 106170892,
-     "file": "FRS_NAICS_CODES.csv",
-     "columns": 4,
-     "rows_total": 2224203,
-     "rows_sampled": 40,
-     "header": [
-      "PGM_SYS_ID",
-      "PGM_SYS_ACNRM",
-      "NAICS_CODE",
-      "REGISTRY_ID"
-     ]
-    }
-   ]
-  }
- },
- "gleif": {
-  "rr": {
-   "url": "https://goldencopy.gleif.org/storage/golden-copy-files/2026/11/28/1306505/20261128-0000-gleif-goldencopy-rr-golden-copy.csv.zip",
-   "bytes": 24570885,
-   "files": [
-    {
-     "member": "20261128-0000-gleif-goldencopy-rr-golden-copy.csv",
-     "bytes": 245892526,
-     "file": "20261128-0000-gleif-goldencopy-rr-golden-copy.csv",
-     "columns": 54,
-     "rows_total": 494296,
-     "rows_sampled": 60,
-     "header": [
-      "Relationship.StartNode.NodeID",
-      "Relationship.StartNode.NodeIDType",
-      "Relationship.EndNode.NodeID",
-      "Relationship.EndNode.NodeIDType",
-      "Relationship.RelationshipType",
-      "Relationship.RelationshipStatus",
-      "Relationship.Period.1.startDate",
-      "Relationship.Period.1.endDate",
-      "Relationship.Period.1.periodType",
-      "Relationship.Period.2.startDate",
-      "Relationship.Period.2.endDate",
-      "Relationship.Period.2.periodType",
-      "Relationship.Period.3.startDate",
-      "Relationship.Period.3.endDate",
-      "Relationship.Period.3.periodType",
-      "Relationship.Period.4.startDate",
-      "Relationship.Period.4.endDate",
-      "Relationship.Period.4.periodType",
-      "Relationship.Period.5.startDate",
-      "Relationship.Period.5.endDate",
-      "Relationship.Period.5.periodType",
-      "Relationship.Qualifiers.1.QualifierDimension",
-      "Relationship.Qualifiers.1.QualifierCategory",
-      "Relationship.Qualifiers.2.QualifierDimension",
-      "Relationship.Qualifiers.2.QualifierCategory",
-      "Relationship.Qualifiers.3.QualifierDimension",
-      "Relationship.Qualifiers.3.QualifierCategory",
-      "Relationship.Qualifiers.4.QualifierDimension",
-      "Relationship.Qualifiers.4.QualifierCategory",
-      "Relationship.Qualifiers.5.QualifierDimension",
-      "Relationship.Qualifiers.5.QualifierCategory",
-      "Relationship.Quantifiers.1.MeasurementMethod",
-      "Relationship.Quantifiers.1.QuantifierAmount",
-      "Relationship.Quantifiers.1.QuantifierUnits",
-      "Relationship.Quantifiers.2.MeasurementMethod",
-      "Relationship.Quantifiers.2.QuantifierAmount",
-      "Relationship.Quantifiers.2.QuantifierUnits",
-      "Relationship.Quantifiers.3.MeasurementMethod",
-      "Relationship.Quantifiers.3.QuantifierAmount",
-      "Relationship.Quantifiers.3.QuantifierUnits",
-      "Relationship.Quantifiers.4.MeasurementMethod",
-      "Relationship.Quantifiers.4.QuantifierAmount",
-      "Relationship.Quantifiers.4.QuantifierUnits",
-      "Relationship.Quantifiers.5.MeasurementMethod",
-      "Relationship.Quantifiers.5.QuantifierAmount",
-      "Relationship.Quantifiers.5.QuantifierUnits",
-      "Registration.InitialRegistrationDate",
-      "Registration.LastUpdateDate",
-      "Registration.RegistrationStatus",
-      "Registration.NextRenewalDate",
-      "Registration.ManagingLOU",
-      "Registration.ValidationSources",
-      "Registration.ValidationDocuments",
-      "Registration.ValidationReference"
-     ]
-    }
-   ]
-  },
-  "lei2": {
-   "url": "https://goldencopy.gleif.org/storage/golden-copy-files/2026/11/28/1306457/20261128-0000-gleif-goldencopy-lei2-golden-copy.csv.zip",
-   "bytes": 512327610,
-   "files": [
-    {
-     "member": "20261128-0000-gleif-goldencopy-lei2-golden-copy.csv",
-     "bytes": 5106377422,
-     "file": "20261128-0000-gleif-goldencopy-lei2-golden-copy.csv",
-     "columns": 338,
-     "rows_total": 3510314,
-     "rows_sampled": 100,
-     "header": [
-      "LEI",
-      "Entity.LegalName",
-      "Entity.LegalName.xmllang",
-      "Entity.OtherEntityNames.OtherEntityName.1",
-      "Entity.OtherEntityNames.OtherEntityName.1.xmllang",
-      "Entity.OtherEntityNames.OtherEntityName.1.type",
-      "Entity.OtherEntityNames.OtherEntityName.2",
-      "Entity.OtherEntityNames.OtherEntityName.2.xmllang",
-      "Entity.OtherEntityNames.OtherEntityName.2.type",
-      "Entity.OtherEntityNames.OtherEntityName.3",
-      "Entity.OtherEntityNames.OtherEntityName.3.xmllang",
-      "Entity.OtherEntityNames.OtherEntityName.3.type",
-      "Entity.OtherEntityNames.OtherEntityName.4",
-      "Entity.OtherEntityNames.OtherEntityName.4.xmllang",
-      "Entity.OtherEntityNames.OtherEntityName.4.type",
-      "Entity.OtherEntityNames.OtherEntityName.5",
-      "Entity.OtherEntityNames.OtherEntityName.5.xmllang",
-      "Entity.OtherEntityNames.OtherEntityName.5.type",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.1",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.1.xmllang",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.1.type",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.2",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.2.xmllang",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.2.type",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.3",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.3.xmllang",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.3.type",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.4",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.4.xmllang",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.4.type",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.5",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.5.xmllang",
-      "Entity.TransliteratedOtherEntityNames.TransliteratedOtherEntityName.5.type",
-      "Entity.LegalAddress.xmllang",
-      "Entity.LegalAddress.FirstAddressLine",
-      "Entity.LegalAddress.AddressNumber",
-      "Entity.LegalAddress.AddressNumberWithinBuilding",
-      "Entity.LegalAddress.MailRouting",
-      "Entity.LegalAddress.AdditionalAddressLine.1",
-      "Entity.LegalAddress.AdditionalAddressLine.2",
-      "Entity.LegalAddress.AdditionalAddressLine.3",
-      "Entity.LegalAddress.City",
-      "Entity.LegalAddress.Region",
-      "Entity.LegalAddress.Country",
-      "Entity.LegalAddress.PostalCode",
-      "Entity.HeadquartersAddress.xmllang",
-      "Entity.HeadquartersAddress.FirstAddressLine",
-      "Entity.HeadquartersAddress.AddressNumber",
-      "Entity.HeadquartersAddress.AddressNumberWithinBuilding",
-      "Entity.HeadquartersAddress.MailRouting",
-      "Entity.HeadquartersAddress.AdditionalAddressLine.1",
-      "Entity.HeadquartersAddress.AdditionalAddressLine.2",
-      "Entity.HeadquartersAddress.AdditionalAddressLine.3",
-      "Entity.HeadquartersAddress.City",
-      "Entity.HeadquartersAddress.Region",
-      "Entity.HeadquartersAddress.Country",
-      "Entity.HeadquartersAddress.PostalCode",
-      "Entity.OtherAddresses.OtherAddress.1.xmllang",
-      "Entity.OtherAddresses.OtherAddress.1.type",
-      "Entity.OtherAddresses.OtherAddress.1.FirstAddressLine",
-      "Entity.OtherAddresses.OtherAddress.1.AddressNumber",
-      "Entity.OtherAddresses.OtherAddress.1.AddressNumberWithinBuilding",
-      "Entity.OtherAddresses.OtherAddress.1.MailRouting",
-      "Entity.OtherAddresses.OtherAddress.1.AdditionalAddressLine.1",
-      "Entity.OtherAddresses.OtherAddress.1.AdditionalAddressLine.2",
-      "Entity.OtherAddresses.OtherAddress.1.AdditionalAddressLine.3",
-      "Entity.OtherAddresses.OtherAddress.1.City",
-      "Entity.OtherAddresses.OtherAddress.1.Region",
-      "Entity.OtherAddresses.OtherAddress.1.Country",
-      "Entity.OtherAddresses.OtherAddress.1.PostalCode",
-      "Entity.OtherAddresses.OtherAddress.2.xmllang",
-      "Entity.OtherAddresses.OtherAddress.2.type",
-      "Entity.OtherAddresses.OtherAddress.2.FirstAddressLine",
-      "Entity.OtherAddresses.OtherAddress.2.AddressNumber",
-      "Entity.OtherAddresses.OtherAddress.2.AddressNumberWithinBuilding",
-      "Entity.OtherAddresses.OtherAddress.2.MailRouting",
-      "Entity.OtherAddresses.OtherAddress.2.AdditionalAddressLine.1",
-      "Entity.OtherAddresses.OtherAddress.2.AdditionalAddressLine.2",
-      "Entity.OtherAddresses.OtherAddress.2.AdditionalAddressLine.3",
-      "Entity.OtherAddresses.OtherAddress.2.City",
-      "Entity.OtherAddresses.OtherAddress.2.Region",
-      "Entity.OtherAddresses.OtherAddress.2.Country",
-      "Entity.OtherAddresses.OtherAddress.2.PostalCode",
-      "Entity.OtherAddresses.OtherAddress.3.xmllang",
-      "Entity.OtherAddresses.OtherAddress.3.type",
-      "Entity.OtherAddresses.OtherAddress.3.FirstAddressLine",
-      "Entity.OtherAddresses.OtherAddress.3.AddressNumber",
-      "Entity.OtherAddresses.OtherAddress.3.AddressNumberWithinBuilding",
-      "Entity.OtherAddresses.OtherAddress.3.MailRouting",
-      "Entity.OtherAddresses.OtherAddress.3.AdditionalAddressLine.1",
-      "Entity.OtherAddresses.OtherAddress.3.AdditionalAddressLine.2",
-      "Entity.OtherAddresses.OtherAddress.3.AdditionalAddressLine.3",
-      "Entity.OtherAddresses.OtherAddress.3.City",
-      "Entity.OtherAddresses.OtherAddress.3.Region",
-      "Entity.OtherAddresses.OtherAddress.3.Country",
-      "Entity.OtherAddresses.OtherAddress.3.PostalCode",
-      "Entity.OtherAddresses.OtherAddress.4.xmllang",
-      "Entity.OtherAddresses.OtherAddress.4.type",
-      "Entity.OtherAddresses.OtherAddress.4.FirstAddressLine",
-      "Entity.OtherAddresses.OtherAddress.4.AddressNumber",
-      "Entity.OtherAddresses.OtherAddress.4.AddressNumberWithinBuilding",
-      "Entity.OtherAddresses.OtherAddress.4.MailRouting",
-      "Entity.OtherAddresses.OtherAddress.4.AdditionalAddressLine.1",
-      "Entity.OtherAddresses.OtherAddress.4.AdditionalAddressLine.2",
-      "Entity.OtherAddresses.OtherAddress.4.AdditionalAddressLine.3",
-      "Entity.OtherAddresses.OtherAddress.4.City",
-      "Entity.OtherAddresses.OtherAddress.4.Region",
-      "Entity.OtherAddresses.OtherAddress.4.Country",
-      "Entity.OtherAddresses.OtherAddress.4.PostalCode",
-      "Entity.OtherAddresses.OtherAddress.5.xmllang",
-      "Entity.OtherAddresses.OtherAddress.5.type",
-      "Entity.OtherAddresses.OtherAddress.5.FirstAddressLine",
-      "Entity.OtherAddresses.OtherAddress.5.AddressNumber",
-      "Entity.OtherAddresses.OtherAddress.5.AddressNumberWithinBuilding",
-      "Entity.OtherAddresses.OtherAddress.5.MailRouting",
-      "Entity.OtherAddresses.OtherAddress.5.AdditionalAddressLine.1",
-      "Entity.OtherAddresses.OtherAddress.5.AdditionalAddressLine.2",
-      "Entity.OtherAddresses.OtherAddress.5.AdditionalAddressLine.3",
-      "Entity.OtherAddresses.OtherAddress.5.City",
-      "Entity.OtherAddresses.OtherAddress.5.Region",
-      "Entity.OtherAddresses.OtherAddress.5.Country",
-      "Entity.OtherAddresses.OtherAddress.5.PostalCode",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.1.xmllang",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.1.type",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.1.FirstAddressLine",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.1.AddressNumber",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.1.AddressNumberWithinBuilding",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.1.MailRouting",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.1.AdditionalAddressLine.1",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.1.AdditionalAddressLine.2",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.1.AdditionalAddressLine.3",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.1.City",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.1.Region",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.1.Country",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.1.PostalCode",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.2.xmllang",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.2.type",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.2.FirstAddressLine",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.2.AddressNumber",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.2.AddressNumberWithinBuilding",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.2.MailRouting",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.2.AdditionalAddressLine.1",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.2.AdditionalAddressLine.2",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.2.AdditionalAddressLine.3",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.2.City",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.2.Region",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.2.Country",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.2.PostalCode",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.3.xmllang",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.3.type",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.3.FirstAddressLine",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.3.AddressNumber",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.3.AddressNumberWithinBuilding",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.3.MailRouting",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.3.AdditionalAddressLine.1",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.3.AdditionalAddressLine.2",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.3.AdditionalAddressLine.3",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.3.City",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.3.Region",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.3.Country",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.3.PostalCode",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.4.xmllang",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.4.type",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.4.FirstAddressLine",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.4.AddressNumber",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.4.AddressNumberWithinBuilding",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.4.MailRouting",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.4.AdditionalAddressLine.1",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.4.AdditionalAddressLine.2",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.4.AdditionalAddressLine.3",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.4.City",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.4.Region",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.4.Country",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.4.PostalCode",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.5.xmllang",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.5.type",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.5.FirstAddressLine",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.5.AddressNumber",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.5.AddressNumberWithinBuilding",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.5.MailRouting",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.5.AdditionalAddressLine.1",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.5.AdditionalAddressLine.2",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.5.AdditionalAddressLine.3",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.5.City",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.5.Region",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.5.Country",
-      "Entity.TransliteratedOtherAddresses.TransliteratedOtherAddress.5.PostalCode",
-      "Entity.RegistrationAuthority.RegistrationAuthorityID",
-      "Entity.RegistrationAuthority.OtherRegistrationAuthorityID",
-      "Entity.RegistrationAuthority.RegistrationAuthorityEntityID",
-      "Entity.LegalJurisdiction",
-      "Entity.EntityCategory",
-      "Entity.EntitySubCategory",
-      "Entity.LegalForm.EntityLegalFormCode",
-      "Entity.LegalForm.OtherLegalForm",
-      "Entity.AssociatedEntity.type",
-      "Entity.AssociatedEntity.AssociatedLEI",
-      "Entity.AssociatedEntity.AssociatedEntityName",
-      "Entity.AssociatedEntity.AssociatedEntityName.xmllang",
-      "Entity.EntityStatus",
-      "Entity.EntityCreationDate",
-      "Entity.EntityExpirationDate",
-      "Entity.EntityExpirationReason",
-      "Entity.SuccessorEntity.1.SuccessorLEI",
-      "Entity.SuccessorEntity.1.SuccessorEntityName",
-      "Entity.SuccessorEntity.1.SuccessorEntity.xmllang",
-      "Entity.SuccessorEntity.2.SuccessorLEI",
-      "Entity.SuccessorEntity.2.SuccessorEntityName",
-      "Entity.SuccessorEntity.2.SuccessorEntity.xmllang",
-      "Entity.SuccessorEntity.3.SuccessorLEI",
-      "Entity.SuccessorEntity.3.SuccessorEntityName",
-      "Entity.SuccessorEntity.3.SuccessorEntity.xmllang",
-      "Entity.SuccessorEntity.4.SuccessorLEI",
-      "Entity.SuccessorEntity.4.SuccessorEntityName",
-      "Entity.SuccessorEntity.4.SuccessorEntity.xmllang",
-      "Entity.SuccessorEntity.5.SuccessorLEI",
-      "Entity.SuccessorEntity.5.SuccessorEntityName",
-      "Entity.SuccessorEntity.5.SuccessorEntity.xmllang",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.group_type",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.event_status",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.group_id",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.group_sequence_no",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.LegalEntityEventType",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.LegalEntityEventEffectiveDate",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.LegalEntityEventRecordedDate",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.ValidationDocuments",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.ValidationReference",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.AffectedFields.1.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.AffectedFields.1.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.AffectedFields.2.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.AffectedFields.2.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.AffectedFields.3.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.AffectedFields.3.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.AffectedFields.4.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.AffectedFields.4.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.AffectedFields.5.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.1.AffectedFields.5.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.group_type",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.event_status",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.group_id",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.group_sequence_no",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.LegalEntityEventType",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.LegalEntityEventEffectiveDate",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.LegalEntityEventRecordedDate",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.ValidationDocuments",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.ValidationReference",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.AffectedFields.1.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.AffectedFields.1.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.AffectedFields.2.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.AffectedFields.2.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.AffectedFields.3.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.AffectedFields.3.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.AffectedFields.4.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.AffectedFields.4.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.AffectedFields.5.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.2.AffectedFields.5.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.group_type",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.event_status",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.group_id",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.group_sequence_no",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.LegalEntityEventType",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.LegalEntityEventEffectiveDate",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.LegalEntityEventRecordedDate",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.ValidationDocuments",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.ValidationReference",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.AffectedFields.1.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.AffectedFields.1.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.AffectedFields.2.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.AffectedFields.2.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.AffectedFields.3.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.AffectedFields.3.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.AffectedFields.4.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.AffectedFields.4.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.AffectedFields.5.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.3.AffectedFields.5.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.group_type",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.event_status",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.group_id",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.group_sequence_no",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.LegalEntityEventType",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.LegalEntityEventEffectiveDate",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.LegalEntityEventRecordedDate",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.ValidationDocuments",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.ValidationReference",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.AffectedFields.1.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.AffectedFields.1.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.AffectedFields.2.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.AffectedFields.2.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.AffectedFields.3.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.AffectedFields.3.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.AffectedFields.4.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.AffectedFields.4.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.AffectedFields.5.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.4.AffectedFields.5.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.group_type",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.event_status",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.group_id",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.group_sequence_no",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.LegalEntityEventType",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.LegalEntityEventEffectiveDate",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.LegalEntityEventRecordedDate",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.ValidationDocuments",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.ValidationReference",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.AffectedFields.1.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.AffectedFields.1.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.AffectedFields.2.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.AffectedFields.2.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.AffectedFields.3.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.AffectedFields.3.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.AffectedFields.4.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.AffectedFields.4.field_xpath",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.AffectedFields.5.AffectedField",
-      "Entity.LegalEntityEvents.LegalEntityEvent.5.AffectedFields.5.field_xpath",
-      "Registration.InitialRegistrationDate",
-      "Registration.LastUpdateDate",
-      "Registration.RegistrationStatus",
-      "Registration.NextRenewalDate",
-      "Registration.ManagingLOU",
-      "Registration.ValidationSources",
-      "Registration.ValidationAuthority.ValidationAuthorityID",
-      "Registration.ValidationAuthority.OtherValidationAuthorityID",
-      "Registration.ValidationAuthority.ValidationAuthorityEntityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.1.ValidationAuthorityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.1.OtherValidationAuthorityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.1.ValidationAuthorityEntityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.2.ValidationAuthorityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.2.OtherValidationAuthorityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.2.ValidationAuthorityEntityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.3.ValidationAuthorityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.3.OtherValidationAuthorityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.3.ValidationAuthorityEntityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.4.ValidationAuthorityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.4.OtherValidationAuthorityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.4.ValidationAuthorityEntityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.5.ValidationAuthorityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.5.OtherValidationAuthorityID",
-      "Registration.OtherValidationAuthorities.OtherValidationAuthority.5.ValidationAuthorityEntityID",
-      "ConformityFlag"
-     ]
-    }
-   ]
+    ]
+   }
   }
  }
 }
