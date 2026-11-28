@@ -225,6 +225,17 @@
       svgEl('text', { 'class': 'c-lab', x: x + bw / 2, y: H - 4, 'text-anchor': 'middle' }, svg).textContent = "'" + d.slice(2, 4);
     });
   }
+  var pick = $('[data-pick]');
+  if (pick && cmpHost) {
+    var pickSel = $('select', pick), pickBtn = $('button', pick), have = picked();
+    $$('option', pickSel).forEach(function (o) { if (have.indexOf(o.value) !== -1) o.disabled = true; });
+    pick.hidden = false;
+    if (have.length >= 3) { pickSel.disabled = true; pickBtn.disabled = true; pickBtn.textContent = 'Three picked. Remove one to add another'; }
+    pickBtn.addEventListener('click', function () {
+      if (pickSel.value) location.href = compareUrl(have.concat([pickSel.value]));
+      else pickSel.focus();
+    });
+  }
   if (cmpHost) {
     var slugs = picked();
     if (slugs.length) Promise.all(slugs.map(loadCompany)).then(function (cs) {

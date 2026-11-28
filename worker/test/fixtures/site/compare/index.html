@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#5b10c9">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=c8c7e23a04">
-<script src="/assets/site.js?v=c8c7e23a04" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=07a27da9f0">
+<script src="/assets/site.js?v=07a27da9f0" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +25,7 @@
 <section class="wrap page-head" aria-labelledby="h-cmp">
 <div class="grid stack head-row">
 <div class="span7"><h1 class="giant title-md" id="h-cmp">Compare companies</h1></div>
-<div class="span5"><p class="lead lead-b">Put up to three company families side by side. Search for a company and pick it to add a column.</p>
+<div class="span5"><p class="lead lead-b">Put up to three company families side by side. Search for a company to add a column, or pick one from the list below.</p>
 <form class="search" role="search" action="/companies/" data-search>
 <label class="vh" for="q">Search companies by name</label>
 <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Add a company" aria-describedby="q-s" aria-controls="q-r">
@@ -41,6 +41,10 @@
 <div class="cmp" data-compare><p class="lead muted">No companies picked yet.</p></div>
 <noscript><p class="lead">Comparing needs JavaScript.</p></noscript>
 <p class="small muted after-note">Totals count confirmed records only (grades A and B). A larger company with more sites will usually have more records, so compare with care.</p>
+<div class="pick" data-pick hidden>
+<label class="small label" for="pick">Pick from the 2 companies with the most records</label>
+<div class="pick-row"><select id="pick"><option value="">Choose a company</option><option value="at-and-t-style-corp">AT&amp;T-Style   Corp (1)</option><option value="big-parent-inc">Big Parent Inc (3)</option></select><button type="button" class="box blue">Add to comparison</button></div>
+</div>
 </section>
 </main>
 <footer class="wrap foot">
