@@ -304,7 +304,7 @@ def _builders() -> str:
 
 def _decade_bars(by_decade: dict, key: str = "records", money_axis: bool = False) -> list[tuple[str, float, str]]:
     out = []
-    for dec in sorted(d for d in by_decade if d != "undated"):
+    for dec in sorted(d for d in by_decade if d != "undated" and "1960s" <= d <= "2090s"):   # drops mistyped years
         v = by_decade[dec][key]
         out.append((dec, v, compact(v, "$" if money_axis else "")))
     return out[-7:]
