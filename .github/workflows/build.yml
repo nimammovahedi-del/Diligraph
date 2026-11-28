@@ -10,6 +10,8 @@ on:
       - pipeline/diligraph/resolve.py
       - pipeline/diligraph/match.py
       - pipeline/diligraph/families.py
+      - pipeline/diligraph/export.py
+      - pipeline/diligraph/audit_export.py
       - pipeline/diligraph/sources/echo.py
       - pipeline/diligraph/sources/edgar.py
       - pipeline/diligraph/sources/gleif.py
@@ -36,7 +38,14 @@ jobs:
         env:
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
           PYTHONPATH: pipeline
-        run: python -m diligraph.build --db "$RUNNER_TEMP/diligraph.sqlite" --report build/build-report.json --tmp "$RUNNER_TEMP/dl"
+        run: python -m diligraph.build --db "$RUNNER_TEMP/diligraph.sqlite" --report build/build-report.json --tmp "$RUNNER_TEMP/dl" --site build/site --audit build/audit/sample.json
+      - name: Upload the static site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: build/site
+          retention-days: 7
+          if-no-files-found: warn
       - name: Store report on the reports branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -53,6 +62,13 @@ jobs:
           fi
           mkdir -p build
           cp "$GITHUB_WORKSPACE/build/build-report.json" build/latest.json
+          # the audit sample goes with the report it belongs to; without one, drop the old one
+          if [ -f "$GITHUB_WORKSPACE/build/audit/sample.json" ]; then
+            mkdir -p audit
+            cp "$GITHUB_WORKSPACE/build/audit/sample.json" audit/sample.json
+          else
+            rm -f audit/sample.json
+          fi
           git add -A
           git -c user.name="diligraph-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Data build $(date -u +%Y-%m-%dT%H:%MZ)"

@@ -3,10 +3,11 @@
     PYTHONPATH=pipeline python -m diligraph.build --db build/diligraph.sqlite --report build/build-report.json
 
 After the collectors the build runs entity resolution, record matching and families, in
-that order (``STEPS``). Each step is caught on its own like a collector, so a failure in one
-still lets the report be written (and fails the job).
+that order (``STEPS``), then the static export into ``--site`` (``export``) and the audit
+sample into ``--audit`` (``audit_export``). Each step is caught on its own like a collector,
+so a failure in one still lets the report be written (and fails the job).
 
-This is the data half of the scheduled job. Rendering pages comes later.
+The site is written but not deployed here.
 """
 from __future__ import annotations
 
@@ -19,11 +20,13 @@ import time
 import traceback
 from pathlib import Path
 
-from . import db, families, http, match, normalize, resolve
+from . import audit_export, db, export, families, http, match, normalize, resolve
 from .sources import echo, edgar, gleif
 
 COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar}
 STEPS = ("resolve", "match", "families")
+OUTPUT_STEPS = ("export", "audit")   # run by run_steps only when given a site dir / audit path
+PAGE_FAMILIES = 500
 AUDIT_PER_GRADE = 60
 AUDIT_B_FLAGGED = 20     # B rows whose entity is non-US or whose legal form differs, shown first
 PROBE_NAMES = (           # natural spellings; the keys come from normalize.name_key
@@ -323,13 +326,15 @@ def fit_report(report: dict, limit: int = REPORT_LIMIT) -> str:
     return text
 
 
-def run_steps(con, report: dict) -> bool:
-    """Run resolve, match, families. Returns True if one failed. Each step gets an entry
-    in report["steps"]; a step after a failed one still runs on what is there."""
+def run_steps(con, report: dict, site_dir=None, audit_path=None, built_at: str | None = None) -> bool:
+    """Run resolve, match, families, then export (when ``site_dir`` is given) and audit (when
+    ``audit_path`` is given). Returns True if one failed. Each step gets an entry in
+    report["steps"]; a step after a failed one still runs on what is there."""
     failed = False
     report["steps"] = {}
     own = None
-    for name in STEPS:
+    names = STEPS + (("export",) if site_dir else ()) + (("audit",) if audit_path else ())
+    for name in names:
         entry: dict = {}
         start = time.monotonic()
         try:
@@ -338,8 +343,14 @@ def run_steps(con, report: dict) -> bool:
             elif name == "match":
                 own = families.prepare(con)
                 entry["stats"] = match.run(con, own)
+            elif name == "families":
+                own = own or families.prepare(con)
+                entry["stats"] = families.run(con, own)
+            elif name == "export":
+                entry["stats"] = export.run(con, site_dir, page_families=PAGE_FAMILIES,
+                                            built_at=built_at or report.get("started_at"), own=own)
             else:
-                entry["stats"] = families.run(con, own or families.prepare(con))
+                entry["stats"] = audit_export.write(audit_export.run(con), audit_path)
             con.commit()
         except Exception as err:  # noqa: BLE001 - report every step, then fail the job
             con.rollback()
@@ -374,7 +385,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--report", default="build/build-report.json")
     parser.add_argument("--tmp", default="build/tmp")
     parser.add_argument("--only", nargs="*", default=list(COLLECTORS))
-    parser.add_argument("--no-steps", action="store_true", help="skip resolve, match and families")
+    parser.add_argument("--site", default="build/site", help="static export directory")
+    parser.add_argument("--audit", default="build/audit/sample.json", help="audit sample file")
+    parser.add_argument("--no-steps", action="store_true", help="skip resolve, match, families, export and audit")
     args = parser.parse_args(argv)
 
     db_path = Path(args.db)
@@ -403,7 +416,7 @@ def main(argv: list[str] | None = None) -> int:
         print(name, json.dumps({k: v for k, v in entry.items() if k != "stats"})[:600], file=sys.stderr)
     con.rollback()   # drop anything a failed collector left uncommitted before the steps commit
     if not args.no_steps:
-        failed = run_steps(con, report) or failed
+        failed = run_steps(con, report, site_dir=args.site, audit_path=args.audit) or failed
     try:
         report["summary"] = summarise(con)
     except Exception as err:  # noqa: BLE001
