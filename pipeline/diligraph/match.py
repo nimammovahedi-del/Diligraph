@@ -141,7 +141,7 @@ Row values
 ----------
 entity_id = the canonical entity; role 'respondent' (the subject of the record; the schema
 has no 'defendant' role); method 'identifier' / 'name_address' when corroborated that way
-(identifier wins), else 'name_only'; decided_by 'rule:v4'; evidence = one readable line;
+(identifier wins), else 'name_only'; decided_by 'rule:v5'; evidence = one readable line;
 owner_at_event = ``Ownership.top_at(entity, record.event_date)``.
 Event predates recorded ownership (rule:v4): an A/B row whose event_date is before
 ``Ownership.owned_since(entity)`` (the latest valid_from on the chain to the top) gets the
@@ -169,7 +169,7 @@ from datetime import datetime, timezone
 
 from . import families, normalize, resolve
 
-DECIDED_BY = "rule:v4"
+DECIDED_BY = "rule:v5"
 # evidence prefix on A/B rows whose event_date is before the date the chain to the top is
 # recorded from (families.Ownership.owned_since): the record counts on the current family
 # but the current owner may not have owned the entity at the time.
@@ -369,7 +369,10 @@ def contradiction(party_parens: set[str], party_form, row_name: str, row_kind: s
     if row_source == "gleif_lei" and not (row_kind == "legal" and row_primary):
         return ("gleif_other_name_non_us", "matched through a GLEIF other/transliterated name of a non-US entity")
     entity_form = legal_form(row_name)
-    if party_form and entity_form and party_form[1] == entity_form[1]:
+    # A US-style form (INC, CORP, LLC ...) shared with a non-US entity is not enough: the US
+    # company of the same name is the likelier party (S.C. Johnson & Son, Inc. vs its Makati
+    # affiliate of the same name). Only a shared foreign form is accepted.
+    if party_form and entity_form and party_form[1] == entity_form[1] and party_form[0] == "foreign":
         return None
     return ("non_us_affiliate", "name matches a non-US affiliate (entity form "
             f"{entity_form[1] if entity_form else 'none'}, party form {party_form[1] if party_form else 'none'})")
