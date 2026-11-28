@@ -1,8 +1,8 @@
 {
- "started_at": "2026-11-28T02:32:52Z",
+ "started_at": "2026-11-28T03:14:55Z",
  "collectors": {
   "echo": {
-   "fetch_seconds": 2.8,
+   "fetch_seconds": 1.0,
    "files": {
     "cases": 81294734
    },
@@ -56,11 +56,11 @@
     "matches_cleared": 0,
     "capture_id": 1
    },
-   "load_seconds": 77.1,
-   "peak_rss_mb": 476
+   "load_seconds": 79.4,
+   "peak_rss_mb": 477
   },
   "gleif": {
-   "fetch_seconds": 25.9,
+   "fetch_seconds": 18.0,
    "files": {
     "lei2": 512327610,
     "rr": 24570885
@@ -102,11 +102,11 @@
      "inactive_link_end_from_last_update": 55
     }
    },
-   "load_seconds": 148.4,
-   "peak_rss_mb": 476
+   "load_seconds": 149.9,
+   "peak_rss_mb": 477
   },
   "edgar": {
-   "fetch_seconds": 5.4,
+   "fetch_seconds": 10.5,
    "files": {
     "submissions": 1578311763
    },
@@ -420,7 +420,118 @@
     "entities_not_in_this_file": 0
    },
    "load_seconds": 322.1,
-   "peak_rss_mb": 476
+   "peak_rss_mb": 477
+  }
+ },
+ "steps": {
+  "resolve": {
+   "stats": {
+    "merges_by_rule": {
+     "lei": 367,
+     "name": 21234
+    },
+    "not_merged": {
+     "gleif_has_lei_duplicate": 2,
+     "hq_state_conflict": 6303,
+     "jurisdiction_differs": 8426,
+     "lei_claimed_by_several_sec": 5,
+     "lei_not_in_gleif": 434,
+     "no_us_state_jurisdiction": 11900,
+     "sec_states_lei": 354,
+     "sec_states_several_leis": 0,
+     "several_gleif_candidates": 951,
+     "several_sec_candidates": 1815
+    },
+    "changes": {
+     "unmerged": 0,
+     "merged_new_or_moved": 21601
+    },
+    "sec_entities": 652451,
+    "gleif_entities": 429481,
+    "merged_total": 21601,
+    "survivors": 21601
+   },
+   "seconds": 15.2,
+   "peak_rss_mb": 477
+  },
+  "match": {
+   "error": "'<' not supported between instances of 'str' and 'NoneType'",
+   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/build.py\", line 182, in run_steps\n    entry[\"stats\"] = match.run(con, own)\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/match.py\", line 579, in run\n    chosen.append((top, grade, conf, f\"{why}: {name_text(f)}; {corr_text(f)}\"))\n                                               ^^^^^^^^^^^^\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/match.py\", line 527, in name_text\n    _r, kind, nm, vf, vt, via, raw = min(c[\"names\"])\n                                     ^^^^^^^^^^^^^^^\nTypeError: '<' not supported between instances of 'str' and 'NoneType'\n",
+   "seconds": 15.4,
+   "peak_rss_mb": 477
+  },
+  "families": {
+   "stats": {
+    "cycles": 1,
+    "graph_entities": 66533,
+    "slug_collisions": 4,
+    "families_deleted": 0,
+    "stale_kept_referenced": 0,
+    "families_written": 7652,
+    "members_written": 66012,
+    "families_multi_member": 7652,
+    "families_single_with_match": 0,
+    "families_with_ab_records": 0,
+    "families_by_size": {
+     "2-9": 6565,
+     "100+": 82,
+     "10-99": 1005
+    },
+    "largest_families": [
+     {
+      "family_id": "df_eken2p0hk7",
+      "name": "MORGAN STANLEY",
+      "members": 1034
+     },
+     {
+      "family_id": "df_2rn0qvs9am",
+      "name": "BANK OF AMERICA CORPORATION",
+      "members": 764
+     },
+     {
+      "family_id": "df_01wn4e45ex",
+      "name": "CITIGROUP INC.",
+      "members": 753
+     },
+     {
+      "family_id": "df_crnwe9f70c",
+      "name": "Siemens Aktiengesellschaft",
+      "members": 577
+     },
+     {
+      "family_id": "df_cg8ex7rff6",
+      "name": "THE GOLDMAN SACHS GROUP, INC.",
+      "members": 569
+     },
+     {
+      "family_id": "df_w8sphcf7jy",
+      "name": "BNP PARIBAS",
+      "members": 551
+     },
+     {
+      "family_id": "df_w5gak7hyrk",
+      "name": "Allianz SE",
+      "members": 464
+     },
+     {
+      "family_id": "df_hq9s8g41kt",
+      "name": "HSBC HOLDINGS PLC",
+      "members": 462
+     },
+     {
+      "family_id": "df_m7z2fdehmc",
+      "name": "BROOKFIELD CORPORATION",
+      "members": 431
+     },
+     {
+      "family_id": "df_7pq7gpr9z1",
+      "name": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
+      "members": 421
+     }
+    ]
+   },
+   "seconds": 1.8,
+   "peak_rss_mb": 477
   }
  },
  "summary": {
@@ -438,17 +549,22 @@
    {
     "entity_kind": "unknown",
     "status": "active",
-    "n": 602836
+    "n": 585643
    },
    {
     "entity_kind": "company",
     "status": "active",
-    "n": 401315
+    "n": 397392
    },
    {
     "entity_kind": "fund",
     "status": "active",
-    "n": 53928
+    "n": 53443
+   },
+   {
+    "entity_kind": "unknown",
+    "status": "merged",
+    "n": 17193
    },
    {
     "entity_kind": "company",
@@ -461,9 +577,19 @@
     "n": 5931
    },
    {
+    "entity_kind": "company",
+    "status": "merged",
+    "n": 3923
+   },
+   {
     "entity_kind": "government",
     "status": "active",
     "n": 841
+   },
+   {
+    "entity_kind": "fund",
+    "status": "merged",
+    "n": 485
    },
    {
     "entity_kind": "government",
@@ -884,6 +1010,15 @@
    }
   ]
  },
+ "matching": {
+  "matches_by_grade": [],
+  "top_families": [],
+  "audit_sample": {
+   "A": [],
+   "B": [],
+   "C": []
+  }
+ },
  "url_checks": [
   {
    "record_id": "epa_echo_cases:3605292241",
@@ -913,6 +1048,6 @@
    "mentions_id": false
   }
  ],
- "db_bytes": 1194283008,
- "finished_at": "2026-11-28T02:43:04Z"
+ "db_bytes": 1207660544,
+ "finished_at": "2026-11-28T03:25:38Z"
 }
