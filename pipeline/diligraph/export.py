@@ -357,7 +357,7 @@ def _spotlight(companies: dict, ranked_pages: list[str]) -> dict | None:
                       key=lambda k: (-k[1], k[0]))
         if len(kids) >= 2:
             own = sum(m["record_count"] for m in c["members"] if m["is_top"])
-            return {"name": c["display_name"], "slug": c["slug"], "kids": kids[:4], "own_count": own,
+            return {"name": c["display_name"], "slug": c["slug"], "kids": kids[:3], "own_count": own,
                     "family_size": c["family_size"] or len(c["members"]),
                     "record_count": c["totals"]["record_count"]}
     return None
