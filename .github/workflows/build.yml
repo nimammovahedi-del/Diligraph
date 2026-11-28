@@ -7,6 +7,9 @@ on:
     branches: [main]
     paths:
       - pipeline/diligraph/build.py
+      - pipeline/diligraph/resolve.py
+      - pipeline/diligraph/match.py
+      - pipeline/diligraph/families.py
       - pipeline/diligraph/sources/echo.py
       - pipeline/diligraph/sources/edgar.py
       - pipeline/diligraph/sources/gleif.py
