@@ -24,9 +24,10 @@
     ['Date', 'Agency', 'Title', 'Status', 'Penalty', 'Named party', 'Grade'].forEach(function (c) { el('th', c, h).scope = 'col'; });
     rows.forEach(function (r) {
       var tr = el('tr', null, b), td;
-      el('td', r.event_date || 'undated', tr); el('td', r.agency || '', tr);
+      el('td', r.event_date || (r.summary_label ? 'summary, undated' : 'undated'), tr); el('td', r.agency || '', tr);
       td = el('td', null, tr);
       if (/^https?:\/\//.test(r.official_url)) el('a', r.title || r.record_id, td).href = r.official_url;
+      if (r.summary_label) { el('br', null, td); el('strong', r.summary_label, td); if (r.summary) { el('br', null, td); td.appendChild(document.createTextNode(r.summary)); } }
       el('td', r.status || '', tr); el('td', money(r.penalty_usd), tr);
       td = el('td', r.party_name, tr);
       if (r.matched_entity && r.matched_entity !== r.party_name) { el('br', null, td); td.appendChild(document.createTextNode('matched to ' + r.matched_entity)); }
@@ -47,6 +48,8 @@
     el('p', 'These records name a party with the same name as a company in this family but could not be confirmed. They may concern a different business and are not counted above.', main);
     table(c.possible_matches, c.display_name);
     if (c.possible_matches_not_shown) el('p', c.possible_matches_not_shown + ' more possible matches are not listed.', main);
+    if (c.sources && c.sources.length) { el('h2', 'Sources', main); var ul = el('ul', null, main);
+      c.sources.forEach(function (x) { el('li', x.name + ' (' + x.publisher + '). Licence: ' + x.licence, ul); }); }
   }
   if (!/^[a-z0-9][a-z0-9_-]*$/.test(s)) { main.textContent = 'No company given.'; return; }
   crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (d) {
