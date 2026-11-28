@@ -1,8 +1,8 @@
 {
- "started_at": "2026-11-28T03:55:46Z",
+ "started_at": "2026-11-28T04:23:57Z",
  "collectors": {
   "echo": {
-   "fetch_seconds": 6.3,
+   "fetch_seconds": 1.2,
    "files": {
     "cases": 81294734
    },
@@ -56,11 +56,11 @@
     "matches_cleared": 0,
     "capture_id": 1
    },
-   "load_seconds": 42.6,
+   "load_seconds": 77.9,
    "peak_rss_mb": 477
   },
   "gleif": {
-   "fetch_seconds": 21.5,
+   "fetch_seconds": 16.8,
    "files": {
     "lei2": 512327610,
     "rr": 24570885
@@ -102,92 +102,92 @@
      "inactive_link_end_from_last_update": 55
     }
    },
-   "load_seconds": 79.0,
+   "load_seconds": 149.7,
    "peak_rss_mb": 477
   },
   "edgar": {
-   "fetch_seconds": 18.0,
+   "fetch_seconds": 148.4,
    "files": {
-    "submissions": 1578311763
+    "submissions": 1578485771
    },
    "stats": {
     "capture_id": 2,
     "members": {
-     "filer": 994611,
+     "filer": 994712,
      "overflow_skipped": 5439,
      "unexpected_skipped": 1
     },
-    "filers_read": 994611,
-    "entities": 652451,
-    "identifiers": 1032538,
-    "names": 716922,
+    "filers_read": 994712,
+    "entities": 652539,
+    "identifiers": 1032698,
+    "names": 717012,
     "entity_types_all": {
-     "investment": 3915,
+     "investment": 3916,
      "operating": 45700,
-     "other": 944996
+     "other": 945096
     },
     "entity_types_kept": {
-     "investment": 3915,
+     "investment": 3916,
      "operating": 45700,
-     "other": 602836
+     "other": 602923
     },
     "kept_by_rule": {
-     "ein": 43905,
-     "entity_type_investment": 3915,
+     "ein": 43904,
+     "entity_type_investment": 3916,
      "entity_type_operating": 45700,
-     "issuer_form": 464247,
+     "issuer_form": 464333,
      "issuer_insider_flag": 215,
      "lei": 284,
-     "org_name": 78155,
+     "org_name": 78157,
      "sic": 8280,
      "state_of_incorporation": 7375,
      "ticker": 375
     },
     "kept_evidence": {
-     "category": 15193,
-     "ein": 368844,
-     "entity_type_investment": 3915,
+     "category": 15194,
+     "ein": 368916,
+     "entity_type_investment": 3916,
      "entity_type_operating": 45700,
-     "issuer_form": 513642,
-     "issuer_insider_flag": 23048,
+     "issuer_form": 513728,
+     "issuer_insider_flag": 23050,
      "lei": 806,
-     "org_name": 571704,
+     "org_name": 571780,
      "sic": 74218,
-     "state_of_incorporation": 570717,
+     "state_of_incorporation": 570804,
      "ticker": 8034
     },
     "kept_type_only": 7,
     "identifiers_by_scheme": {
-     "cik": 652451,
-     "ein": 368844,
+     "cik": 652539,
+     "ein": 368916,
      "lei": 806,
      "ticker": 10437
     },
     "names_by_kind": {
-     "former": 64479,
-     "legal": 652443
+     "former": 64481,
+     "legal": 652531
     },
     "counts": {
-     "annual_report_in_recent": 43012,
-     "mailing_differs_from_business": 67026,
+     "annual_report_in_recent": 43013,
+     "mailing_differs_from_business": 67034,
      "no_recent_filings": 1006,
-     "with_ein": 368844,
-     "with_fiscal_year_end": 524844,
-     "with_former_names": 51406,
+     "with_ein": 368916,
+     "with_fiscal_year_end": 524932,
+     "with_former_names": 51408,
      "with_lei": 806,
      "with_sic": 74218,
      "with_ticker": 8034,
-     "with_us_jurisdiction": 511396
+     "with_us_jurisdiction": 511468
     },
     "categories_kept": {
      "Accelerated filer": 1759,
-     "Emerging growth company": 4020,
+     "Emerging growth company": 4021,
      "Large Accelerated": 619,
      "Large accelerated filer": 3426,
-     "Non-accelerated filer": 5891,
+     "Non-accelerated filer": 5893,
      "Smaller Reporting Accelerated": 1,
      "Smaller reporting accelerated filer": 5,
-     "Smaller reporting company": 6232,
+     "Smaller reporting company": 6233,
      "Well Known Seasoned Issuer": 108
     },
     "latest_filing_year": {
@@ -221,13 +221,13 @@
      "2020": 24389,
      "2021": 37023,
      "2022": 38767,
-     "2023": 31900,
-     "2024": 33974,
-     "2025": 45234,
-     "2026": 91103
+     "2023": 31897,
+     "2024": 33973,
+     "2025": 45203,
+     "2026": 91226
     },
     "annual_report_forms": {
-     "10-K": 39774,
+     "10-K": 39775,
      "20-F": 3247,
      "40-F": 506
     },
@@ -283,7 +283,7 @@
      "E1": 2,
      "E6": 6,
      "E7": 1,
-     "E9": 27123,
+     "E9": 27131,
      "F0": 1,
      "F3": 43,
      "F4": 220,
@@ -319,7 +319,7 @@
      "K3": 456,
      "K5": 19,
      "K6": 13,
-     "K7": 239,
+     "K7": 240,
      "K8": 16,
      "L2": 1306,
      "L3": 432,
@@ -332,7 +332,7 @@
      "M6": 1,
      "N0": 148,
      "N2": 14,
-     "N4": 4577,
+     "N4": 4580,
      "N5": 15,
      "N6": 1,
      "N8": 32,
@@ -343,7 +343,7 @@
      "P0": 10,
      "P2": 5,
      "P4": 1,
-     "P7": 467,
+     "P7": 468,
      "P8": 50,
      "Q1": 1,
      "Q2": 67,
@@ -388,38 +388,38 @@
      "Y3": 5,
      "Y4": 1,
      "Y5": 1,
-     "Y7": 926,
+     "Y7": 927,
      "Y8": 33,
-     "Y9": 882,
+     "Y9": 883,
      "Z2": 1,
      "Z4": 771
     },
     "changes": {
-     "entities_written": 652451,
+     "entities_written": 652539,
      "identifiers_removed": 0,
-     "identifiers_written": 1032538,
+     "identifiers_written": 1032698,
      "names_removed": 0,
-     "names_written": 716922
+     "names_written": 717012
     },
     "skipped": {
-     "ein_all_zeros": 229950,
+     "ein_all_zeros": 229964,
      "ein_malformed": 456,
      "lei_malformed": 96,
      "name_empty_key": 1,
      "no_name": 1,
      "no_org_evidence": 20306,
-     "person_insider_owner": 287362,
-     "weak_org_evidence_owner_forms_only": 34491
+     "person_insider_owner": 287376,
+     "weak_org_evidence_owner_forms_only": 34490
     },
     "fallbacks": {
      "former_names_merged": 2880,
-     "hq_state_non_us_code": 49521,
+     "hq_state_non_us_code": 49522,
      "legal_name_empty_key": 8,
      "no_business_address": 7315
     },
     "entities_not_in_this_file": 0
    },
-   "load_seconds": 216.4,
+   "load_seconds": 318.6,
    "peak_rss_mb": 477
   }
  },
@@ -428,253 +428,83 @@
    "stats": {
     "merges_by_rule": {
      "lei": 367,
-     "name": 21234,
-     "unique_name": 8833
+     "name": 25664,
+     "same_filer_duplicate": 1932,
+     "unique_name": 8976
     },
     "not_merged": {
-     "gleif_has_lei_duplicate": 2,
-     "hq_state_conflict": 6303,
-     "jurisdiction_differs": 5612,
+     "gleif_has_lei_duplicate": 12,
+     "gleif_paired_twice": 417,
+     "hq_state_conflict": 5325,
+     "jurisdiction_differs": 3884,
+     "key_on_several_sec": 1821,
      "lei_claimed_by_several_sec": 5,
      "lei_not_in_gleif": 434,
-     "no_us_state_jurisdiction": 5986,
-     "sec_states_lei": 18,
+     "namesakes_contradicted": 1442,
+     "only_non_us_namesakes": 776,
+     "sec_states_lei": 19,
      "sec_states_several_leis": 0,
-     "several_gleif_candidates": 951,
-     "several_sec_candidates": 1815
-    },
-    "rule3_refused": {
-     "gleif_already_survivor": 3,
-     "hq_state_conflict": 8055,
-     "jurisdiction_conflict": 2676,
-     "key_on_several_gleif": 1095,
-     "key_on_several_sec": 8962,
-     "sec_states_lei": 18
-    },
-    "rule3_rescued_by_rule2_reason": {
-     "jurisdiction_differs": 2814,
-     "no_rule2_candidate": 105,
-     "no_us_state_jurisdiction": 5914
+     "several_gleif_candidates": 2124,
+     "several_gleif_candidates_one_family": 66,
+     "several_sec_candidates": 794
     },
     "changes": {
      "unmerged": 0,
-     "merged_new_or_moved": 30434
+     "merged_new_or_moved": 36939
     },
-    "sec_entities": 652451,
+    "sec_entities": 652539,
     "gleif_entities": 429481,
     "refusal_breakdown": {
      "hq_state_conflict": {
       "pattern": {
-       "us_state_vs_us_state": 6178,
-       "us_state_vs_non_us_hq": 125
+       "us_vs_us_hq": 5151,
+       "us_vs_non_us_hq": 174
       },
       "examples": [
-       {
-        "sec": "CITICORP MORTGAGE SECURITIES INC [de_001sx3e5vw] O'FALLON, MO",
-        "gleif": "CITICORP MORTGAGE SECURITIES, INC. [de_wa6bpts1w7] NEW YORK, NY",
-        "jurisdiction": "US-DE",
-        "after_rule3": "refused:rule2=hq_state_conflict,rule3=hq_state_conflict"
-       },
-       {
-        "sec": "Lignetics Investment Corp. [de_00223fxr51] NEW YORK, NY",
-        "gleif": "Lignetics Investment Corp. [de_v9y7hpczg5] Louisville, CO",
-        "jurisdiction": "US-DE",
-        "after_rule3": "refused:rule2=hq_state_conflict,rule3=hq_state_conflict"
-       },
-       {
-        "sec": "LIQUIDNET, INC. [de_0040628j9q] NEW YORK, NY",
-        "gleif": "LIQUIDNET, INC. [de_g2y1zdvzxj] WILMINGTON, DE",
-        "jurisdiction": "US-DE",
-        "after_rule3": "refused:rule2=hq_state_conflict,rule3=hq_state_conflict"
-       },
-       {
-        "sec": "FORMCAP CORP. [de_00bebzf5tx] POINT ROBERTS, WA",
-        "gleif": "Formcap Corp [de_6yrh3mt0pt] Reno, NV",
-        "jurisdiction": "US-NV",
-        "after_rule3": "refused:rule2=hq_state_conflict,rule3=hq_state_conflict"
-       },
-       {
-        "sec": "LIBERTY GLOBAL CAPITAL SERVICES LLC [de_00f100nhaz] WABAN, MA",
-        "gleif": "Liberty Global Capital Services, LLC [de_jxjp9vk7v1] Wilmington, DE",
-        "jurisdiction": "US-DE",
-        "after_rule3": "refused:rule2=hq_state_conflict,rule3=hq_state_conflict"
-       },
-       {
-        "sec": "HarborWalk Risk Parity Fund V15, L.P. [de_00fjmd3ybe] HOUSTON, TX",
-        "gleif": "HARBORWALK RISK PARITY FUND V15, L.P. [de_38tyqvj4ny] WILMINGTON, DE",
-        "jurisdiction": "US-DE",
-        "after_rule3": "refused:rule2=hq_state_conflict,rule3=hq_state_conflict"
-       },
-       {
-        "sec": "LSV JAPAN SMALL CAP EQUITY FUND, LP [de_00fwkpdkaa] CHICAGO, IL",
-        "gleif": "LSV Japan Small Cap Equity Fund, LP [de_q5zh1xc689] Wilmington, DE",
-        "jurisdiction": "US-DE",
-        "after_rule3": "refused:rule2=hq_state_conflict,rule3=hq_state_conflict"
-       },
-       {
-        "sec": "BCRED WINDOM PEAK FUNDING LLC [de_00p9g1dr0r] WILMINGTON, DE",
-        "gleif": "BCRED WINDOM PEAK FUNDING LP [de_29erhe3a6b] NEW YORK, NY",
-        "jurisdiction": "US-DE",
-        "after_rule3": "refused:rule2=hq_state_conflict,rule3=hq_state_conflict"
-       },
-       {
-        "sec": "NEOGENOMICS INC [de_00sq5gwwrr] FORT MYERS, FL",
-        "gleif": "NeoGenomics, Inc. [de_0azyc1cymk] Las Vegas, NV",
-        "jurisdiction": "US-NV",
-        "after_rule3": "refused:rule2=hq_state_conflict,rule3=hq_state_conflict"
-       },
-       {
-        "sec": "Cook & Bynum Funds Trust [de_00zb9j585a] BIRMINGHAM, AL",
-        "gleif": "COOK & BYNUM FUNDS TRUST [de_d8e6952536] Wilmington, DE",
-        "jurisdiction": "US-DE",
-        "after_rule3": "refused:rule2=hq_state_conflict,rule3=hq_state_conflict"
-       }
+       "SEC CITICORP MORTGAGE SECURITIES INC [de_001sx3e5vw] US-DE O FALLON, MO | GLEIF CITICORP MORTGAGE SECURITIES, INC. [de_wa6bpts1w7] US-DE NEW YORK, NY",
+       "SEC Lignetics Investment Corp. [de_00223fxr51] US-DE NEW YORK, NY | GLEIF Lignetics Investment Corp. [de_v9y7hpczg5] US-DE Louisville, CO",
+       "SEC Stratos Liquid Fund LP [de_004vfkdnpd] US-DE NEWPORT BEACH, CA | GLEIF STRATOS LIQUID FUND LP [de_fbxv6hq3mc] US Miami, FL",
+       "SEC TA Atlantic & Pacific VII-B EU AIV, L.P. [de_006mk0g48f] - BOSTON, MA | GLEIF TA ATLANTIC AND PACIFIC VII-B EU AIV, L.P. [de_cb9pqktt35] KY Wilmington, DE",
+       "SEC Acme Private Credit Fund LP [de_007d0b2779] - NEW YORK, NY | GLEIF ACME PRIVATE CREDIT FUND LP [de_syenh897pd] US-DE WILMINGTON, DE",
+       "SEC WESTCHESTER CAPITAL MANAGEMENT INC /NY/ [de_00dxp0w5cy] - VALHALLA, NY | GLEIF WESTCHESTER CAPITAL MANAGEMENT, LLC [de_e7a2wpe90f] US-DE Hartford, CT",
+       "SEC Fidelity Rutland Square Trust II [de_00f3c8gvxf] US-DE BOSTON, MA | GLEIF FIDELITY RUTLAND SQUARE TRUST II [de_gn2e4mzm4a] US WILMINGTON, DE",
+       "SEC WADDELL & REED INVESTMENT MANAGEMENT CO [de_00fbfs1qmx] US-KS SHAWNEE MISSION, KS | GLEIF WADDELL & REED INVESTMENT MANAGEMENT COMPANY [de_wa9nw5wpgc] US Wilmington, DE"
       ]
      },
      "jurisdiction_differs": {
       "pattern": {
-       "gleif_other_us_state": 3469,
-       "gleif_bare_US": 4263,
-       "gleif_non_us_only": 694
+       "sec_us_state_vs_gleif_us_state": 3572,
+       "sec_us_state_vs_gleif_non_us": 312
       },
       "examples": [
-       {
-        "sec": "Princeton Capital LLC [de_003mxtpcng] EWING, NJ",
-        "sec_jurisdiction": "US-DE",
-        "gleif_jurisdictions": [
-         "US-FL"
-        ],
-        "gleif_example": "de_x0hjnpsh8h",
-        "after_rule3": "refused:rule2=jurisdiction_differs,rule3=key_on_several_sec"
-       },
-       {
-        "sec": "Stratos Liquid Fund LP [de_004vfkdnpd] NEWPORT BEACH, CA",
-        "sec_jurisdiction": "US-DE",
-        "gleif_jurisdictions": [
-         "US"
-        ],
-        "gleif_example": "de_fbxv6hq3mc",
-        "after_rule3": "refused:rule2=jurisdiction_differs,rule3=hq_state_conflict"
-       },
-       {
-        "sec": "First Security Bank [de_007h2z81wv] BATESVILLE, MS",
-        "sec_jurisdiction": "US-MS",
-        "gleif_jurisdictions": [
-         "US-AR",
-         "US-IL",
-         "US-KS",
-         "US-KY",
-         "US-MN"
-        ],
-        "gleif_example": "de_9xcydz2759",
-        "after_rule3": "refused:rule2=jurisdiction_differs,rule3=key_on_several_sec"
-       },
-       {
-        "sec": "BlackRock Co-Investment Fund IV, L.P. - US Tax Exempt Series [de_0094wgjzkm] SEATTLE, WA",
-        "sec_jurisdiction": "US-DE",
-        "gleif_jurisdictions": [
-         "US-WA"
-        ],
-        "gleif_example": "de_9myqwncz7n",
-        "after_rule3": "refused:rule2=jurisdiction_differs,rule3=jurisdiction_conflict"
-       },
-       {
-        "sec": "Fidelity Rutland Square Trust II [de_00f3c8gvxf] BOSTON, MA",
-        "sec_jurisdiction": "US-DE",
-        "gleif_jurisdictions": [
-         "US"
-        ],
-        "gleif_example": "de_gn2e4mzm4a",
-        "after_rule3": "refused:rule2=jurisdiction_differs,rule3=hq_state_conflict"
-       },
-       {
-        "sec": "WADDELL & REED INVESTMENT MANAGEMENT CO [de_00fbfs1qmx] SHAWNEE MISSION, KS",
-        "sec_jurisdiction": "US-KS",
-        "gleif_jurisdictions": [
-         "US"
-        ],
-        "gleif_example": "de_wa9nw5wpgc",
-        "after_rule3": "refused:rule2=jurisdiction_differs,rule3=hq_state_conflict"
-       },
-       {
-        "sec": "HighVista VI Limited Partnership [de_00fp5pbk20] BOSTON, MA",
-        "sec_jurisdiction": "US-DE",
-        "gleif_jurisdictions": [
-         "US"
-        ],
-        "gleif_example": "de_p2avn7sxdy",
-        "after_rule3": "merged:unique_name"
-       },
-       {
-        "sec": "VARIABLE ANNUITY ACCOUNT TWO [de_00g8nac26s] HOUSTON, TX",
-        "sec_jurisdiction": "US-TX",
-        "gleif_jurisdictions": [
-         "US"
-        ],
-        "gleif_example": "de_brz8vnnbzs",
-        "after_rule3": "merged:unique_name"
-       },
-       {
-        "sec": "PUTNAM NEW JERSEY TAX EXEMPT INCOME FUND [de_00hd521ww8] BOSTON, MA",
-        "sec_jurisdiction": "US-MA",
-        "gleif_jurisdictions": [
-         "US"
-        ],
-        "gleif_example": "de_dka6bmw2vq",
-        "after_rule3": "merged:unique_name"
-       },
-       {
-        "sec": "MASSMUTUAL SELECT FUNDS [de_00je6ktee3] SPRINGFIELD, MA",
-        "sec_jurisdiction": "US-MA",
-        "gleif_jurisdictions": [
-         "US"
-        ],
-        "gleif_example": "de_wtm5071pr8",
-        "after_rule3": "merged:unique_name"
-       },
-       {
-        "sec": "Stony Point Capital Partners LP [de_00kbc1s41c] NEW YORK, NY",
-        "sec_jurisdiction": "US-DE",
-        "gleif_jurisdictions": [
-         "US"
-        ],
-        "gleif_example": "de_x9na4z68jm",
-        "after_rule3": "merged:unique_name"
-       },
-       {
-        "sec": "Eagle Point Defensive Income Fund II Non-US Sub (US) LLC [de_00prc608fq] GREENWICH, CT",
-        "sec_jurisdiction": "US-DE",
-        "gleif_jurisdictions": [
-         "US"
-        ],
-        "gleif_example": "de_bgjcdd3646",
-        "after_rule3": "merged:unique_name"
-       },
-       {
-        "sec": "KHI CORP [de_00x3sw3gw2] BOSTON, MA",
-        "sec_jurisdiction": "US-DE",
-        "gleif_jurisdictions": [
-         "US-ID"
-        ],
-        "gleif_example": "de_2f0rtbf40x",
-        "after_rule3": "refused:rule2=jurisdiction_differs,rule3=jurisdiction_conflict"
-       },
-       {
-        "sec": "ESCO INC [de_00z6ppdz6j] OMAHA, NE",
-        "sec_jurisdiction": "US-NV",
-        "gleif_jurisdictions": [
-         "US-OR"
-        ],
-        "gleif_example": "de_a9r4p265g2",
-        "after_rule3": "refused:rule2=jurisdiction_differs,rule3=key_on_several_sec"
-       }
+       "SEC Princeton Capital LLC [de_003mxtpcng] US-DE EWING, NJ | GLEIF Princeton Capital Corporation [de_x0hjnpsh8h] US-FL Scottsdale, AZ",
+       "SEC BlackRock Co-Investment Fund IV, L.P. - US Tax Exempt Series [de_0094wgjzkm] US-DE SEATTLE, WA | GLEIF BlackRock Co-Investment Fund IV, L.P. - US Tax Exempt Series [de_9myqwncz7n] US-WA WILMINGTON, DE",
+       "SEC KHI CORP [de_00x3sw3gw2] US-DE BOSTON, MA | GLEIF KHI, LLC [de_2f0rtbf40x] US-ID SEATTLE, WA",
+       "SEC ESCO INC [de_00z6ppdz6j] US-NV OMAHA, NE | GLEIF ESCO Corporation [de_a9r4p265g2] US-OR Portland, OR",
+       "SEC Newtek Business Services, Inc. [de_0131rvjtw5] US-NY NEW YORK, NY | GLEIF NEWTEKONE, INC. [de_62hkrpws92] US-MD BALTIMORE, MD",
+       "SEC KIWA BIO-TECH PRODUCTS GROUP CORP [de_013kb1skrh] US-NV ONTARIO, CA | GLEIF Kiwa Bio-Tech Products Group Corporation [de_91889yrb03] US-DE Claremont, CA",
+       "SEC Citizens Bank Holding Co [de_017sa65w3m] US-ND GRAND FORKS, ND | GLEIF CITIZENS BANK HOLDING, INC. [de_bhxpr7exy3] US-WI MUKWONAGO, WI",
+       "SEC IRONWOOD CAPITAL LLC [de_01exst9252] US-UT PROVO, UT | GLEIF Ironwood Capital, LLC [de_9mffktaeja] US-KY LEXINGTON, KY"
+      ]
+     },
+     "several_gleif_candidates": {
+      "pattern": {
+       "several_families": 2124
+      },
+      "examples": [
+       "SEC NovaQuest Pharma Opportunities Fund V (Delaware), L.P. [de_000d8tkeyh] US-DE | GLEIF: NOVAQUEST PHARMA OPPORTUNITIES FUND V (DELAWARE), L.P. US-DE; NOVAQUEST PHARMA OPPORTUNITIES FUND V, L.P. KY",
+       "SEC First Security Bank [de_007h2z81wv] US-MS | GLEIF: First Security Bank US-AR; The First Security Bank US-KS; First Security Bank US-MT; First Security Bank US-IL",
+       "SEC RK Capital Management, LLC [de_00fgk3ysyd] US-CO | GLEIF: RK CAPITAL MANAGEMENT LLC US-FL; RK Capital Management, LLC US-CO",
+       "SEC Alpha Natural Resources, Inc./Old [de_01376xss6t] US-DE | GLEIF: Alpha Natural Resources, Inc. US-DE; Alpha Natural Resources, LLC US-DE",
+       "SEC Skillsoft Corp. [de_01kx0xza5f] US-DE | GLEIF: SKILLSOFT CORP. US-DE; SKILLSOFT CORPORATION US-DE",
+       "SEC J.G. Wentworth Co [de_01v8wmzx99] US-DE | GLEIF: JG Wentworth LLC US-PA; The J.G. Wentworth Company US-DE"
       ]
      }
     },
-    "merged_total": 30434,
-    "survivors": 30434
+    "merged_total": 36939,
+    "survivors": 35696
    },
-   "seconds": 18.2,
+   "seconds": 23.6,
    "peak_rss_mb": 477
   },
   "match": {
@@ -710,64 +540,66 @@
      "person:title_or_suffix": 2065
     },
     "party_outcomes": {
-     "A:strict_one_family": 3583,
-     "B:strict_one_family": 10295,
-     "C:many_families_corroborated_subset": 9,
-     "C:several_families": 11193,
-     "C:strict_one_family": 12463,
+     "A:strict_one_family": 3773,
+     "B:several_families_one_substantial": 704,
+     "B:strict_one_family": 12597,
+     "C:many_families_corroborated_subset": 7,
+     "C:several_families": 8297,
+     "C:strict_one_family": 12121,
      "C:weak_pass": 738,
      "D:generic_single_word": 34,
-     "D:too_many_candidates": 107,
+     "D:too_many_candidates": 151,
      "no_candidate": 131255
     },
     "matches_by_grade": {
-     "A": 3583,
-     "B": 10295,
-     "C": 41291
+     "A": 3773,
+     "B": 13301,
+     "C": 34732
     },
     "matches_by_grade_method": {
-     "A:name_address": 3583,
-     "B:name_address": 111,
-     "B:name_only": 10184,
-     "C:name_address": 2993,
-     "C:name_only": 38298
+     "A:name_address": 3773,
+     "B:name_address": 304,
+     "B:name_only": 12997,
+     "C:name_address": 2426,
+     "C:name_only": 32306
     },
     "former_name_only": {
-     "former_only_not_qualifying": 2158,
-     "former_only_qualifying": 1216
+     "former_only_not_qualifying": 2191,
+     "former_only_qualifying": 1363
     },
     "contradictions": {
-     "B:established_name": 1735,
+     "B:established_name": 2456,
+     "B:established_single_word": 1120,
      "capped_C:gleif_other_name_non_us": 134,
-     "capped_C:non_us_affiliate": 464,
+     "capped_C:non_us_affiliate": 470,
      "capped_C:parenthetical": 166,
      "uncontradicted_member_preferred": 2861
     },
     "strict_keys_with_candidates": 11110,
     "weak_names_with_candidates": 541,
-    "rows_written": 55169,
+    "rows_written": 51806,
     "changes": {
      "deleted": 0,
-     "inserted": 55169
+     "inserted": 51806
     }
    },
-   "seconds": 12.7,
+   "seconds": 20.9,
    "peak_rss_mb": 477
   },
   "families": {
    "stats": {
     "cycles": 1,
     "graph_entities": 66533,
-    "slug_collisions": 538,
+    "slug_collisions": 451,
     "families_deleted": 0,
     "stale_kept_referenced": 0,
-    "families_written": 19075,
-    "members_written": 77435,
+    "families_written": 18716,
+    "members_written": 77076,
     "families_multi_member": 7652,
-    "families_single_with_match": 11423,
-    "families_with_ab_records": 4974,
+    "families_single_with_match": 11064,
+    "families_with_ab_records": 5196,
     "families_by_size": {
-     "1": 11423,
+     "1": 11064,
      "2-9": 6565,
      "100+": 82,
      "10-99": 1005
@@ -825,16 +657,16 @@
      }
     ]
    },
-   "seconds": 1.1,
+   "seconds": 1.4,
    "peak_rss_mb": 477
   }
  },
  "summary": {
   "tables": {
    "source": 4,
-   "entity": 1081932,
-   "entity_identifier": 1462019,
-   "entity_name": 1209836,
+   "entity": 1082020,
+   "entity_identifier": 1462179,
+   "entity_name": 1209926,
    "ownership_link": 110070,
    "record": 137209,
    "record_party": 367508,
@@ -844,22 +676,22 @@
    {
     "entity_kind": "unknown",
     "status": "active",
-    "n": 578433
+    "n": 573360
    },
    {
     "entity_kind": "company",
     "status": "active",
-    "n": 396831
+    "n": 395567
    },
    {
     "entity_kind": "fund",
     "status": "active",
-    "n": 52381
+    "n": 52301
    },
    {
     "entity_kind": "unknown",
     "status": "merged",
-    "n": 24403
+    "n": 29563
    },
    {
     "entity_kind": "company",
@@ -874,12 +706,12 @@
    {
     "entity_kind": "company",
     "status": "merged",
-    "n": 4484
+    "n": 5748
    },
    {
     "entity_kind": "fund",
     "status": "merged",
-    "n": 1547
+    "n": 1628
    },
    {
     "entity_kind": "government",
@@ -1310,32 +1142,32 @@
    {
     "grade": "A",
     "method": "name_address",
-    "n": 3583,
-    "records": 3402
+    "n": 3773,
+    "records": 3583
    },
    {
     "grade": "B",
     "method": "name_address",
-    "n": 111,
-    "records": 107
+    "n": 304,
+    "records": 299
    },
    {
     "grade": "B",
     "method": "name_only",
-    "n": 10184,
-    "records": 7012
+    "n": 12997,
+    "records": 8436
    },
    {
     "grade": "C",
     "method": "name_address",
-    "n": 2993,
-    "records": 2208
+    "n": 2426,
+    "records": 1837
    },
    {
     "grade": "C",
     "method": "name_only",
-    "n": 38298,
-    "records": 14057
+    "n": 32306,
+    "records": 12609
    }
   ],
   "top_families": [
@@ -1356,12 +1188,68 @@
     "members": 59
    },
    {
+    "family_id": "df_8ddeb7myt5",
+    "display_name": "HONEYWELL INTERNATIONAL INC.",
+    "slug": "honeywell-international-inc",
+    "record_count": 192,
+    "penalty_total_usd": 1839229.0,
+    "members": 43
+   },
+   {
+    "family_id": "df_6c5qqf8d9p",
+    "display_name": "SHELL PLC",
+    "slug": "shell-plc",
+    "record_count": 191,
+    "penalty_total_usd": 21789081.0,
+    "members": 155
+   },
+   {
+    "family_id": "df_169sn095fr",
+    "display_name": "PRUDENTIAL FINANCIAL, INC.",
+    "slug": "prudential-financial-inc",
+    "record_count": 180,
+    "penalty_total_usd": 10140753.0,
+    "members": 125
+   },
+   {
+    "family_id": "df_5axkp5qmtb",
+    "display_name": "FORD MOTOR COMPANY",
+    "slug": "ford-motor-company",
+    "record_count": 176,
+    "penalty_total_usd": 15911030.0,
+    "members": 36
+   },
+   {
+    "family_id": "df_f6jpdsb74y",
+    "display_name": "BERKSHIRE HATHAWAY INC.",
+    "slug": "berkshire-hathaway-inc",
+    "record_count": 166,
+    "penalty_total_usd": 14637210.0,
+    "members": 130
+   },
+   {
     "family_id": "df_bkva3rzwx9",
     "display_name": "EXXON MOBIL CORPORATION",
     "slug": "exxon-mobil-corporation",
     "record_count": 158,
     "penalty_total_usd": 10404289.0,
     "members": 19
+   },
+   {
+    "family_id": "df_7j3f85x41f",
+    "display_name": "FMC CORPORATION",
+    "slug": "fmc-corporation",
+    "record_count": 153,
+    "penalty_total_usd": 18562527.0,
+    "members": 13
+   },
+   {
+    "family_id": "df_fg1ht0a3fc",
+    "display_name": "DOW INC.",
+    "slug": "dow-inc",
+    "record_count": 149,
+    "penalty_total_usd": 13696213.0,
+    "members": 116
    },
    {
     "family_id": "df_teyz1wz7g0",
@@ -1372,12 +1260,28 @@
     "members": 16
    },
    {
+    "family_id": "df_3t7es9cszf",
+    "display_name": "INTERNATIONAL PAPER COMPANY",
+    "slug": "international-paper-company",
+    "record_count": 130,
+    "penalty_total_usd": 7071737.0,
+    "members": 9
+   },
+   {
     "family_id": "df_wbdcpm3cfm",
     "display_name": "THE GOODYEAR TIRE & RUBBER COMPANY",
     "slug": "the-goodyear-tire-and-rubber-company",
-    "record_count": 109,
-    "penalty_total_usd": 5365897.0,
+    "record_count": 116,
+    "penalty_total_usd": 5500792.0,
     "members": 16
+   },
+   {
+    "family_id": "df_wq61m96d4e",
+    "display_name": "Olin Corporation",
+    "slug": "olin-corporation",
+    "record_count": 104,
+    "penalty_total_usd": 6108931.0,
+    "members": 2
    },
    {
     "family_id": "df_kdnypvmnds",
@@ -1386,6 +1290,22 @@
     "record_count": 99,
     "penalty_total_usd": 6675727.0,
     "members": 4
+   },
+   {
+    "family_id": "df_nb8yr7qpsw",
+    "display_name": "PFIZER INC.",
+    "slug": "pfizer-inc",
+    "record_count": 96,
+    "penalty_total_usd": 4850395.0,
+    "members": 151
+   },
+   {
+    "family_id": "df_6c0gnzm4dw",
+    "display_name": "RTX CORPORATION",
+    "slug": "rtx-corporation",
+    "record_count": 83,
+    "penalty_total_usd": 566559.0,
+    "members": 199
    },
    {
     "family_id": "df_cpgx3m3cyy",
@@ -1402,14 +1322,6 @@
     "record_count": 78,
     "penalty_total_usd": 1985460.0,
     "members": 1
-   },
-   {
-    "family_id": "df_6c5qqf8d9p",
-    "display_name": "SHELL PLC",
-    "slug": "shell-plc",
-    "record_count": 71,
-    "penalty_total_usd": 8399867.0,
-    "members": 155
    },
    {
     "family_id": "df_amasxfdmem",
@@ -1436,6 +1348,30 @@
     "members": 6
    },
    {
+    "family_id": "df_dn8j5yf25m",
+    "display_name": "WALMART INC.",
+    "slug": "walmart-inc",
+    "record_count": 63,
+    "penalty_total_usd": 11006788.0,
+    "members": 16
+   },
+   {
+    "family_id": "df_py4sktwf4s",
+    "display_name": "STEPAN COMPANY",
+    "slug": "stepan-company",
+    "record_count": 61,
+    "penalty_total_usd": 3027698.0,
+    "members": 2
+   },
+   {
+    "family_id": "df_hghf5nrhec",
+    "display_name": "TEXTRON INC.",
+    "slug": "textron-inc",
+    "record_count": 61,
+    "penalty_total_usd": 5000.0,
+    "members": 4
+   },
+   {
     "family_id": "df_243z2e378k",
     "display_name": "LOCKHEED MARTIN CORPORATION",
     "slug": "lockheed-martin-corporation",
@@ -1452,12 +1388,44 @@
     "members": 1
    },
    {
+    "family_id": "df_tbcc7htswz",
+    "display_name": "THE BOEING COMPANY",
+    "slug": "the-boeing-company",
+    "record_count": 54,
+    "penalty_total_usd": 3200225.0,
+    "members": 6
+   },
+   {
+    "family_id": "df_v975px8b2x",
+    "display_name": "UNISYS CORPORATION",
+    "slug": "unisys-corporation",
+    "record_count": 54,
+    "penalty_total_usd": 189500.0,
+    "members": 10
+   },
+   {
     "family_id": "df_gk0725wjvc",
     "display_name": "TYSON FOODS, INC.",
     "slug": "tyson-foods-inc",
     "record_count": 52,
     "penalty_total_usd": 5108593.0,
     "members": 10
+   },
+   {
+    "family_id": "df_72wmad6bz1",
+    "display_name": "DUKE ENERGY CORPORATION",
+    "slug": "duke-energy-corporation",
+    "record_count": 49,
+    "penalty_total_usd": 3689124.0,
+    "members": 17
+   },
+   {
+    "family_id": "df_3vjkkxeq8e",
+    "display_name": "NATIONAL GRID PLC",
+    "slug": "national-grid-plc",
+    "record_count": 49,
+    "penalty_total_usd": 182227.0,
+    "members": 27
    },
    {
     "family_id": "df_mh7zeb75rb",
@@ -1468,12 +1436,28 @@
     "members": 3
    },
    {
-    "family_id": "df_3vjkkxeq8e",
-    "display_name": "NATIONAL GRID PLC",
-    "slug": "national-grid-plc",
-    "record_count": 46,
-    "penalty_total_usd": 182227.0,
-    "members": 27
+    "family_id": "df_ygbmvsxkw7",
+    "display_name": "Weyerhaeuser Company",
+    "slug": "weyerhaeuser-company",
+    "record_count": 47,
+    "penalty_total_usd": 4025991.0,
+    "members": 2
+   },
+   {
+    "family_id": "df_9k2x5neccw",
+    "display_name": "CELANESE CORPORATION",
+    "slug": "celanese-corporation",
+    "record_count": 47,
+    "penalty_total_usd": 164001.0,
+    "members": 53
+   },
+   {
+    "family_id": "df_6vxv1p3f9h",
+    "display_name": "Koch, Inc.",
+    "slug": "koch-inc",
+    "record_count": 45,
+    "penalty_total_usd": 6201131.0,
+    "members": 51
    },
    {
     "family_id": "df_azkt76htk2",
@@ -1484,12 +1468,12 @@
     "members": 2
    },
    {
-    "family_id": "df_6vxv1p3f9h",
-    "display_name": "Koch, Inc.",
-    "slug": "koch-inc",
-    "record_count": 43,
-    "penalty_total_usd": 6111381.0,
-    "members": 51
+    "family_id": "df_y9n9z2fqdj",
+    "display_name": "AMERICAN ELECTRIC POWER COMPANY, INC.",
+    "slug": "american-electric-power-company-inc",
+    "record_count": 44,
+    "penalty_total_usd": 15606980.0,
+    "members": 12
    },
    {
     "family_id": "df_an3qtp037v",
@@ -1500,170 +1484,18 @@
     "members": 1
    },
    {
-    "family_id": "df_s0a53h8v4r",
-    "display_name": "PARKER-HANNIFIN CORPORATION",
-    "slug": "parker-hannifin-corporation",
-    "record_count": 42,
-    "penalty_total_usd": 1222278.0,
-    "members": 9
-   },
-   {
-    "family_id": "df_wmt0hk9vnf",
-    "display_name": "DAIMLER CHRYSLER CORP",
-    "slug": "daimler-chrysler-corp",
-    "record_count": 42,
-    "penalty_total_usd": 584671.0,
-    "members": 1
-   },
-   {
-    "family_id": "df_fjp6pqpj5v",
-    "display_name": "NLI HOLDINGS, INC.",
-    "slug": "nli-holdings-inc",
-    "record_count": 42,
-    "penalty_total_usd": 2000.0,
-    "members": 1
-   },
-   {
-    "family_id": "df_72wmad6bz1",
-    "display_name": "DUKE ENERGY CORPORATION",
-    "slug": "duke-energy-corporation",
-    "record_count": 41,
-    "penalty_total_usd": 2650437.0,
-    "members": 17
-   },
-   {
-    "family_id": "df_asqq6f8nsh",
-    "display_name": "CONOCOPHILLIPS CO",
-    "slug": "conocophillips-co",
-    "record_count": 41,
-    "penalty_total_usd": 2446173.0,
-    "members": 1
-   },
-   {
-    "family_id": "df_h191zdxfvg",
-    "display_name": "BNSF RAILWAY CO",
-    "slug": "bnsf-railway-co",
-    "record_count": 41,
-    "penalty_total_usd": 2368366.0,
-    "members": 1
-   },
-   {
-    "family_id": "df_h25ak14sgy",
-    "display_name": "HONEYWELL INTERNATIONAL INC",
-    "slug": "honeywell-international-inc-2",
-    "record_count": 41,
-    "penalty_total_usd": 109000.0,
-    "members": 1
-   },
-   {
-    "family_id": "df_xdhc5zxjyg",
-    "display_name": "Walmart Inc.",
-    "slug": "walmart-inc-2",
-    "record_count": 40,
-    "penalty_total_usd": 10472104.0,
-    "members": 1
-   },
-   {
-    "family_id": "df_y9n9z2fqdj",
-    "display_name": "AMERICAN ELECTRIC POWER COMPANY, INC.",
-    "slug": "american-electric-power-company-inc",
-    "record_count": 40,
-    "penalty_total_usd": 6831980.0,
-    "members": 12
-   },
-   {
-    "family_id": "df_yspw2pfj3d",
-    "display_name": "WILBUR-ELLIS HOLDINGS II, LLC",
-    "slug": "wilbur-ellis-holdings-ii-llc",
-    "record_count": 38,
-    "penalty_total_usd": 1897933.0,
-    "members": 5
-   },
-   {
-    "family_id": "df_kr0vqxzwzg",
-    "display_name": "WHEELING PITTSBURGH STEEL CORP /DE",
-    "slug": "wheeling-pittsburgh-steel-corp-de",
-    "record_count": 37,
-    "penalty_total_usd": 12170130.0,
-    "members": 1
-   },
-   {
-    "family_id": "df_dk2f1z1zzm",
-    "display_name": "ALCATEL-LUCENT USA INC.",
-    "slug": "alcatel-lucent-usa-inc",
-    "record_count": 37,
-    "penalty_total_usd": 65000.0,
-    "members": 1
-   },
-   {
-    "family_id": "df_c4zmctaf00",
-    "display_name": "The Doe Run Resources Corporation",
-    "slug": "the-doe-run-resources-corporation",
-    "record_count": 36,
-    "penalty_total_usd": 3564405.0,
-    "members": 1
-   },
-   {
-    "family_id": "df_qmf25g9fsc",
-    "display_name": "KAISER ALUMINUM & CHEMICAL CORP",
-    "slug": "kaiser-aluminum-and-chemical-corp",
-    "record_count": 36,
-    "penalty_total_usd": 1181338.0,
-    "members": 1
-   },
-   {
-    "family_id": "df_w9x7ntxhwh",
-    "display_name": "ARCHER-DANIELS-MIDLAND COMPANY",
-    "slug": "archer-daniels-midland-company",
-    "record_count": 35,
-    "penalty_total_usd": 3512955.0,
-    "members": 101
-   },
-   {
-    "family_id": "df_t3cdeng0wb",
-    "display_name": "NORFOLK SOUTHERN RAILWAY CO /VA/",
-    "slug": "norfolk-southern-railway-co-va",
-    "record_count": 33,
-    "penalty_total_usd": 8458435.0,
-    "members": 1
-   },
-   {
-    "family_id": "df_x4zv9nkq3a",
-    "display_name": "Dominion Energy, Inc.",
-    "slug": "dominion-energy-inc",
-    "record_count": 33,
-    "penalty_total_usd": 6031448.0,
-    "members": 28
-   },
-   {
-    "family_id": "df_jn4rrv1s64",
-    "display_name": "CONOCOPHILLIPS HOLDING CO",
-    "slug": "conocophillips-holding-co",
-    "record_count": 33,
-    "penalty_total_usd": 1392912.0,
-    "members": 1
-   },
-   {
-    "family_id": "df_eyjvn7qqkn",
-    "display_name": "HEXION INC.",
-    "slug": "hexion-inc",
-    "record_count": 33,
-    "penalty_total_usd": 94855.0,
-    "members": 2
-   },
-   {
-    "family_id": "df_e6db7z8gkf",
-    "display_name": "PUBLIC SERVICE ENTERPRISE GROUP INCORPORATED",
-    "slug": "public-service-enterprise-group-incorporated",
-    "record_count": 32,
-    "penalty_total_usd": 4219772.0,
-    "members": 5
+    "family_id": "df_b0wc39k4pa",
+    "display_name": "CROWN HOLDINGS, INC.",
+    "slug": "crown-holdings-inc",
+    "record_count": 43,
+    "penalty_total_usd": 1960040.0,
+    "members": 50
    }
   ],
   "audit_flagged_counts": {
-   "A": 284,
-   "B": 1385,
-   "C": 13751
+   "A": 312,
+   "B": 1784,
+   "C": 12732
   },
   "audit_sample": {
    "A": [
@@ -3088,6 +2920,39 @@
      ]
     },
     {
+     "party": "DUQUESNE LIGHT CO.",
+     "party_role": "defendant",
+     "case_title": "DUQUESNE LIGHT CO.(PHILLIPS POWER STATION)",
+     "case_date": "1985-01-29",
+     "penalty_usd": null,
+     "entity": "Duquesne Light Company",
+     "entity_id": "de_x1tbk6je08",
+     "entity_status": "active",
+     "hq_city": "Pittsburgh",
+     "hq_state": "PA",
+     "jurisdiction": "US-PA",
+     "method": "name_address",
+     "confidence": 0.9,
+     "evidence": "one candidate family, corroborated: legal name 'DUQUESNE LIGHT CO' of [de_x1tbk6je08] (merged duplicate [de_2hwt6gg2rt]); facility 'ORION POWER MIDWEST LP' at PITTSBURGH, PA 15233-1000 = HQ of DUQUESNE LIGHT CO [de_2hwt6gg2rt] PITTSBURGH, PA 15219",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:10476",
+     "party_seq": 0,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:TGC6XBYCUTZ0VPC4SF64",
+      "cik:0000030573",
+      "cik:0000734753",
+      "ein:250451600"
+     ],
+     "case_facilities": [
+      "PITTSBURGH, PA 15233-1000"
+     ]
+    },
+    {
      "party": "T.C.H. COAL CO.",
      "party_role": "defendant",
      "case_title": "ALPHA NATURAL RESOURCES, INC., ET. AL., IN RE",
@@ -3452,43 +3317,43 @@
       "GRAND RAPIDS, MI 49548-1157",
       "BATTLE CREEK, MI 49014"
      ]
-    },
+    }
+   ],
+   "B": [
     {
-     "party": "Hunt Oil Company",
+     "party": "ANHEUSER-BUSCH COMPANIES, INC.",
      "party_role": "defendant",
-     "case_title": "Hunt Oil Company (GMG290057)",
-     "case_date": "2005-10-26",
-     "penalty_usd": 9012.6,
-     "entity": "HUNT OIL COMPANY",
-     "entity_id": "de_pfxmgt9my6",
+     "case_title": "CITY INDUSTRIES, INC. ET. AL.",
+     "case_date": "1990-09-28",
+     "penalty_usd": null,
+     "entity": "ANHEUSER-BUSCH COMPANIES, LLC",
+     "entity_id": "de_hyn291f7g5",
      "entity_status": "active",
-     "hq_city": "Dallas",
-     "hq_state": "TX",
+     "hq_city": "WILMINGTON",
+     "hq_state": "DE",
      "jurisdiction": "US-DE",
-     "method": "name_address",
-     "confidence": 0.9,
-     "evidence": "one candidate family, corroborated: legal name 'HUNT OIL CO' of [de_pfxmgt9my6] (merged duplicate [de_qrn5cz32h1]); facility 'HUNT OIL COMPANY' at DALLAS, TX 75201-2300 = HQ of HN INTERNATIONAL INVESTMENTS, L.L.C. [de_21q2hghezz] Dallas, TX 75201",
-     "owner_at_event": "de_t9remxj5j3",
-     "owner_name": "HUNT CONSOLIDATED, INC.",
-     "flags": [],
-     "record_id": "epa_echo_cases:155869",
-     "party_seq": 0,
+     "method": "name_only",
+     "confidence": 0.8,
+     "evidence": "one candidate family, distinctive name (ANHEUSER BUSCH COMPANIES): legal name 'ANHEUSER-BUSCH COMPANIES, LLC' of [de_hyn291f7g5]; no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [
+      "legal_form_differs"
+     ],
+     "record_id": "epa_echo_cases:20645",
+     "party_seq": 25,
      "entity_sources": [
       "gleif_lei",
       "sec_edgar"
      ],
      "entity_identifiers": [
-      "lei:549300EOFJ4H8TLMRF05",
-      "cik:0000948622",
-      "ein:750351010"
+      "lei:5493002J2SVENP0PVK27",
+      "cik:0000310569",
+      "ein:431162835"
      ],
      "case_facilities": [
-      "GULF OF MEXICO, GM 99999",
-      "DALLAS, TX 75201-2300"
+      "WINTER PARK, FL 32792"
      ]
-    }
-   ],
-   "B": [
+    },
     {
      "party": "COLORADO INTERSTATE GAS COMPANY",
      "party_role": "defendant",
@@ -3746,6 +3611,40 @@
      ]
     },
     {
+     "party": "ASTRAZENECA PLC DBA MEDIMMUNE LLC",
+     "party_role": "defendant",
+     "case_title": "ASTRAZENECA PLC DBA MEDIMMUNE LLC",
+     "case_date": "2021-03-29",
+     "penalty_usd": null,
+     "entity": "ASTRAZENECA PLC",
+     "entity_id": "de_g9btqbs3vb",
+     "entity_status": "active",
+     "hq_city": "CAMBRIDGE",
+     "hq_state": "GB-CAM",
+     "jurisdiction": "GB",
+     "method": "name_only",
+     "confidence": 0.75,
+     "evidence": "one candidate family, established single-word name: no other family carries the key 'ASTRAZENECA', and ticker AZN: legal name 'ASTRAZENECA PLC' of [de_g9btqbs3vb] (merged duplicate [de_dwg84xsxw2]); no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [
+      "non_us_entity"
+     ],
+     "record_id": "epa_echo_cases:3602468827",
+     "party_seq": 0,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:PY6ZZQWO2IZFZC3IOL08",
+      "cik:0000901832",
+      "ticker:AZN"
+     ],
+     "case_facilities": [
+      "GAITHERSBURG, MD 20878"
+     ]
+    },
+    {
      "party": "WYETH HOLDINGS CORPORATION",
      "party_role": "defendant",
      "case_title": "AGERE SYSTEMS, ET AL",
@@ -3810,6 +3709,41 @@
      ]
     },
     {
+     "party": "EVEREADY BATTERY COMPANY INC",
+     "party_role": "defendant",
+     "case_title": "IMCERA GROUP INC",
+     "case_date": "1993-05-27",
+     "penalty_usd": null,
+     "entity": "EDGEWELL PERSONAL CARE BRANDS, LLC",
+     "entity_id": "de_5xtddxn8bd",
+     "entity_status": "active",
+     "hq_city": "WILMINGTON",
+     "hq_state": "DE",
+     "jurisdiction": "US-DE",
+     "method": "name_only",
+     "confidence": 0.8,
+     "evidence": "one candidate family, distinctive name (EVEREADY BATTERY): legal name 'Eveready Battery Company, Inc.' of [de_5xtddxn8bd] (merged duplicate [de_q3wp6djqnc]); no address or identifier corroboration",
+     "owner_at_event": "de_gssfat0r55",
+     "owner_name": "Edgewell Personal Care Company",
+     "flags": [
+      "legal_form_differs"
+     ],
+     "record_id": "epa_echo_cases:257",
+     "party_seq": 103,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:5493004T8W2C738PKX58",
+      "cik:0001535927",
+      "ein:431407915"
+     ],
+     "case_facilities": [
+      "KINGSTON, NH 03848"
+     ]
+    },
+    {
      "party": "Richland Glass Co., Inc. (SB)",
      "party_role": "defendant",
      "case_title": "Richland Glass Co., Inc.",
@@ -3838,6 +3772,41 @@
      ],
      "case_facilities": [
       "RICHLAND, NJ 08350"
+     ]
+    },
+    {
+     "party": "HIGH PLAINS CORPORATION",
+     "party_role": "defendant",
+     "case_title": "HIGH PLAINS CORPORATION",
+     "case_date": "2000-09-29",
+     "penalty_usd": null,
+     "entity": "Abengoa Bioenergy Company LLC",
+     "entity_id": "de_y0dgdf4vb3",
+     "entity_status": "active",
+     "hq_city": "Topeka",
+     "hq_state": "KS",
+     "jurisdiction": "US-KS",
+     "method": "name_only",
+     "confidence": 0.8,
+     "evidence": "one candidate family, distinctive name (HIGH PLAINS): legal name 'HIGH PLAINS CORP' of [de_y0dgdf4vb3] (merged duplicate [de_k43fy9wgd0]); no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [
+      "legal_form_differs"
+     ],
+     "record_id": "epa_echo_cases:47107",
+     "party_seq": 0,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:549300CPBREJ75IJJO10",
+      "cik:0000317551",
+      "ein:480901658"
+     ],
+     "case_facilities": [
+      "OZARK, MO 65721",
+      "YORK, NE 68467"
      ]
     },
     {
@@ -4005,135 +3974,36 @@
      ]
     },
     {
-     "party": "MILTON CAN CO",
+     "party": "United Parcel Service",
      "party_role": "defendant",
-     "case_title": "MILTON CAN CO",
-     "case_date": "1991-02-20",
-     "penalty_usd": 5000.0,
-     "entity": "MILTON CAN CO INC",
-     "entity_id": "de_3ttw9708sm",
+     "case_title": "United Parcel Service - UPS DFW Air Cargo Facility",
+     "case_date": "2002-07-11",
+     "penalty_usd": 500.0,
+     "entity": "UNITED PARCEL SERVICE, INC.",
+     "entity_id": "de_9dpsx7e1nk",
      "entity_status": "active",
-     "hq_city": "ATLANTA",
-     "hq_state": "GA",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (MILTON CAN): legal name 'MILTON CAN CO INC' of [de_3ttw9708sm]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "epa_echo_cases:4115",
-     "party_seq": 0,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0001038230",
-      "ein:582264009"
-     ],
-     "case_facilities": [
-      "ELIZABETH, NJ 07201"
-     ]
-    },
-    {
-     "party": "CROWN BEVERAGE PACKAGING, INC.",
-     "party_role": "defendant",
-     "case_title": "OPERATING INDUSTRIES - DE MINIMIS PARTIES",
-     "case_date": "2000-07-09",
-     "penalty_usd": null,
-     "entity": "CROWN BEVERAGE PACKAGING, LLC",
-     "entity_id": "de_2112y8dfq9",
-     "entity_status": "active",
-     "hq_city": "PHILADELPHIA",
-     "hq_state": "PA",
-     "jurisdiction": null,
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (CROWN BEVERAGE): legal name 'CROWN BEVERAGE PACKAGING, LLC' of [de_2112y8dfq9]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "epa_echo_cases:53554",
-     "party_seq": 34,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0001233809",
-      "ein:132853410"
-     ],
-     "case_facilities": [
-      "CASMALIA, CA 93429",
-      "MONTEREY PARK, CA 91754"
-     ]
-    },
-    {
-     "party": "SHELL CHEMICAL COMPANY",
-     "party_role": "defendant",
-     "case_title": "SHELL CHEMICAL COMPANY",
-     "case_date": "1998-08-16",
-     "penalty_usd": 4000.0,
-     "entity": "SHELL CHEMICAL LP",
-     "entity_id": "de_y0pjc9xjmv",
-     "entity_status": "active",
-     "hq_city": "HOUSTON",
-     "hq_state": "TX",
+     "hq_city": "Wilmington",
+     "hq_state": "DE",
      "jurisdiction": "US-DE",
      "method": "name_only",
      "confidence": 0.75,
-     "evidence": "one candidate family, established name: no other family carries the key 'SHELL CHEMICAL', and family of 155 entities: legal name 'SHELL CHEMICAL LP' of [de_y0pjc9xjmv]; no address or identifier corroboration",
-     "owner_at_event": "de_6c5qqf8d9p",
-     "owner_name": "SHELL PLC",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "epa_echo_cases:38436",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:549300H40C1OXL2BDO74"
-     ],
-     "case_facilities": [
-      "GEISMAR, LA 707340500"
-     ]
-    },
-    {
-     "party": "ALLEGHENY LUDLUM CORP",
-     "party_role": "defendant",
-     "case_title": "ALLEGHENY LUDLUM CORP",
-     "case_date": "2001-09-26",
-     "penalty_usd": 29400.0,
-     "entity": "Allegheny Ludlum, LLC",
-     "entity_id": "de_zvnq2wc000",
-     "entity_status": "active",
-     "hq_city": "Pittsburgh",
-     "hq_state": "PA",
-     "jurisdiction": "US-PA",
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (ALLEGHENY LUDLUM): legal name 'ALLEGHENY LUDLUM CORP' of [de_zvnq2wc000] (merged duplicate [de_xwnr9xpm6r]); no address or identifier corroboration",
-     "owner_at_event": "de_2h30aaks8z",
-     "owner_name": "ATI INC.",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "epa_echo_cases:1593",
+     "evidence": "one candidate family, established name: no other family carries the key 'UNITED PARCEL SERVICE', and ticker UPS: legal name 'UNITED PARCEL SERVICE INC' of [de_9dpsx7e1nk] (merged duplicate [de_v2t328vq1v]); no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:84335",
      "party_seq": 0,
      "entity_sources": [
       "gleif_lei",
       "sec_edgar"
      ],
      "entity_identifiers": [
-      "lei:KCBRRAMO64UL0JAYG446",
-      "cik:0000811929",
-      "ein:251364894"
+      "lei:D01LMJZU09ULLNCY6Z23",
+      "cik:0001090727",
+      "ein:582480149",
+      "ticker:UPS"
      ],
      "case_facilities": [
-      "WATERBURY, CT 06720"
+      "DALLAS, TX 75261"
      ]
     },
     {
@@ -4167,6 +4037,69 @@
      ],
      "case_facilities": [
       "MOIRA, NY 12957"
+     ]
+    },
+    {
+     "party": "United Technologies Corporation",
+     "party_role": "defendant",
+     "case_title": "ABB, Inc.",
+     "case_date": "2007-07-02",
+     "penalty_usd": null,
+     "entity": "RTX CORPORATION",
+     "entity_id": "de_6c0gnzm4dw",
+     "entity_status": "active",
+     "hq_city": "WILMINGTON",
+     "hq_state": "DE",
+     "jurisdiction": "US-DE",
+     "method": "name_only",
+     "confidence": 0.7,
+     "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'UNITED TECHNOLOGIES CORP /DE/' (used 1994-01-24 to 2020-04-06; case dated 2007-07-02) of [de_6c0gnzm4dw] (merged duplicate [de_6tdq2yev2v]); no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:600059913",
+     "party_seq": 67,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:I07WOS4YJ0N7YRFE7309",
+      "cik:0000101829",
+      "ein:060570975",
+      "ticker:RTX"
+     ],
+     "case_facilities": [
+      "WOOD RIDGE, NJ 07075"
+     ]
+    },
+    {
+     "party": "OCCIDENTAL CHEMICAL CORP.",
+     "party_role": "defendant",
+     "case_title": "STRASBURG LANDFILL",
+     "case_date": "1989-09-08",
+     "penalty_usd": null,
+     "entity": "OCCIDENTAL CHEMICAL CORPORATION",
+     "entity_id": "de_d5fskzgz0h",
+     "entity_status": "active",
+     "hq_city": "Dallas",
+     "hq_state": "TX",
+     "jurisdiction": "US-TX",
+     "method": "name_only",
+     "confidence": 0.7,
+     "evidence": "2 candidate families, one substantial (family of 130 entities); 1 same-named single filings treated as duplicates (de_jfx99myp4v): legal name 'OCCIDENTAL CHEMICAL CORPORATION' of [de_d5fskzgz0h]; no address or identifier corroboration",
+     "owner_at_event": "de_f6jpdsb74y",
+     "owner_name": "BERKSHIRE HATHAWAY INC.",
+     "flags": [],
+     "record_id": "epa_echo_cases:14400",
+     "party_seq": 3,
+     "entity_sources": [
+      "gleif_lei"
+     ],
+     "entity_identifiers": [
+      "lei:254900BJCLE4N8FQ1991"
+     ],
+     "case_facilities": [
+      "WAUCONDA, IL 60084"
      ]
     },
     {
@@ -4233,6 +4166,36 @@
      ],
      "case_facilities": [
       "TAMPA, FL 33619"
+     ]
+    },
+    {
+     "party": "UNION CARBIDE CORP",
+     "party_role": "defendant",
+     "case_title": "UNION CARBIDE CORP",
+     "case_date": "1988-04-25",
+     "penalty_usd": null,
+     "entity": "UNION CARBIDE CORPORATION",
+     "entity_id": "de_vhgd08nfgx",
+     "entity_status": "active",
+     "hq_city": "New York",
+     "hq_state": "NY",
+     "jurisdiction": "US-NY",
+     "method": "name_only",
+     "confidence": 0.7,
+     "evidence": "3 candidate families, one substantial (family of 125 entities); 2 same-named single filings treated as duplicates (de_3y9wq0jk0c, de_q3ah2nzdqw): legal name 'UNION CARBIDE CORPORATION' of [de_vhgd08nfgx]; no address or identifier corroboration",
+     "owner_at_event": "de_169sn095fr",
+     "owner_name": "PRUDENTIAL FINANCIAL, INC.",
+     "flags": [],
+     "record_id": "epa_echo_cases:2815",
+     "party_seq": 0,
+     "entity_sources": [
+      "gleif_lei"
+     ],
+     "entity_identifiers": [
+      "lei:QE84C8O80MNLK8IFRL44"
+     ],
+     "case_facilities": [
+      "WAUCONDA, IL 60084"
      ]
     },
     {
@@ -4355,6 +4318,42 @@
      ],
      "case_facilities": [
       "JACKSONVILLE, FL 322060"
+     ]
+    },
+    {
+     "party": "FORD MOTOR CO",
+     "party_role": "defendant",
+     "case_title": "FORD MOTOR CO/SPIEGELBERG LANDFILL",
+     "case_date": "1988-09-09",
+     "penalty_usd": null,
+     "entity": "FORD MOTOR COMPANY",
+     "entity_id": "de_5axkp5qmtb",
+     "entity_status": "active",
+     "hq_city": "WILMINGTON",
+     "hq_state": "DE",
+     "jurisdiction": "US-DE",
+     "method": "name_only",
+     "confidence": 0.75,
+     "evidence": "one candidate family, established name: no other family carries the key 'FORD MOTOR', and ticker F: legal name 'FORD MOTOR CO' of [de_5axkp5qmtb] (merged duplicate [de_3t81yjp783]); no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:26401",
+     "party_seq": 0,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:20S05OYHG0MQM4VUIC57",
+      "cik:0000037996",
+      "ein:380549190",
+      "ticker:F",
+      "ticker:F-PB",
+      "ticker:F-PC",
+      "ticker:F-PD"
+     ],
+     "case_facilities": [
+      "GREEN OAK TWP, MI 48116"
      ]
     },
     {
@@ -4539,6 +4538,39 @@
      ],
      "case_facilities": [
       "COMMERCE CITY, CO 80022"
+     ]
+    },
+    {
+     "party": "NUCOR CORP.",
+     "party_role": "defendant",
+     "case_title": "STOLLER CHEMICAL/PELHAM PHOSPHATE",
+     "case_date": "2001-09-27",
+     "penalty_usd": null,
+     "entity": "NUCOR CORPORATION",
+     "entity_id": "de_y3ekbz33sw",
+     "entity_status": "active",
+     "hq_city": "CHARLOTTE",
+     "hq_state": "NC",
+     "jurisdiction": "US-DE",
+     "method": "name_only",
+     "confidence": 0.75,
+     "evidence": "one candidate family, established single-word name: no other family carries the key 'NUCOR', and ticker NUE: legal name 'NUCOR CORP' of [de_y3ekbz33sw] (merged duplicate [de_pfsw5ngjm3]); no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:24684",
+     "party_seq": 26,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:549300GGJCRSI2TIEJ46",
+      "cik:0000073309",
+      "ein:131860817",
+      "ticker:NUE"
+     ],
+     "case_facilities": [
+      "PELHAM, GA 31779"
      ]
     },
     {
@@ -4765,6 +4797,40 @@
      ]
     },
     {
+     "party": "International Paper Company",
+     "party_role": "defendant",
+     "case_title": "LDW CD with Boeing, City of Seattle, King County, et al.",
+     "case_date": "2020-05-06",
+     "penalty_usd": null,
+     "entity": "INTERNATIONAL PAPER COMPANY",
+     "entity_id": "de_3t7es9cszf",
+     "entity_status": "active",
+     "hq_city": "Memphis",
+     "hq_state": "TN",
+     "jurisdiction": "US-NY",
+     "method": "name_only",
+     "confidence": 0.7,
+     "evidence": "2 candidate families, one substantial (ticker INPAP); 1 same-named single filings treated as duplicates (de_qztz32ah8a): legal name 'INTERNATIONAL PAPER CO /NEW/' of [de_3t7es9cszf] (merged duplicate [de_n2y72c7158]); no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:3605225174",
+     "party_seq": 55,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:824LMFJDH41EY779Q875",
+      "cik:0000051434",
+      "ein:130872805",
+      "ticker:INPAP",
+      "ticker:IP"
+     ],
+     "case_facilities": [
+      "SEATTLE, WA 98168"
+     ]
+    },
+    {
      "party": "CENTURYTEL",
      "party_role": "defendant",
      "case_title": "CENTURY TEL",
@@ -4827,6 +4893,39 @@
      ]
     },
     {
+     "party": "OLIN CORP.",
+     "party_role": "defendant",
+     "case_title": "OLIN CORP.",
+     "case_date": "1996-09-27",
+     "penalty_usd": 60000.0,
+     "entity": "Olin Corporation",
+     "entity_id": "de_wq61m96d4e",
+     "entity_status": "active",
+     "hq_city": "Saint Louis",
+     "hq_state": "MO",
+     "jurisdiction": "US-VA",
+     "method": "name_only",
+     "confidence": 0.75,
+     "evidence": "one candidate family, established single-word name: no other family carries the key 'OLIN', and ticker OLN: legal name 'OLIN Corp' of [de_wq61m96d4e] (merged duplicate [de_tzvqmctzjs]); no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:57095",
+     "party_seq": 0,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:549300GKK294V7W57P06",
+      "cik:0000074303",
+      "ein:131872319",
+      "ticker:OLN"
+     ],
+     "case_facilities": [
+      "CHESHIRE, CT 06410"
+     ]
+    },
+    {
      "party": "Prime Materials Recovery",
      "party_role": "defendant",
      "case_title": "Prime Materials Recovery",
@@ -4853,6 +4952,39 @@
      ],
      "case_facilities": [
       "CANASTOTA, NY 13032-3501"
+     ]
+    },
+    {
+     "party": "WALMART INC.",
+     "party_role": "defendant",
+     "case_title": "WALMART INC",
+     "case_date": "2020-07-07",
+     "penalty_usd": null,
+     "entity": "WALMART INC.",
+     "entity_id": "de_dn8j5yf25m",
+     "entity_status": "active",
+     "hq_city": "WILMINGTON",
+     "hq_state": "DE",
+     "jurisdiction": "US-DE",
+     "method": "name_address",
+     "confidence": 0.75,
+     "evidence": "one candidate family, established single-word name: no other family carries the key 'WALMART', and ticker WMT: legal name 'WALMART INC.' of [de_dn8j5yf25m]; facility 'WALMART STORES' at BENTONVILLE, AR 72716 = HQ of MAIN STREET 830 [de_hkm4ajqcf0] BENTONVILLE, AR 72716",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:3602291669",
+     "party_seq": 0,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:Y87794H0US1R65VBXU25",
+      "cik:0000104169",
+      "ein:710415188",
+      "ticker:WMT"
+     ],
+     "case_facilities": [
+      "BENTONVILLE, AR 72716"
      ]
     },
     {
@@ -4944,6 +5076,39 @@
      ],
      "case_facilities": [
       "MONTEREY PARK, CA 91754"
+     ]
+    },
+    {
+     "party": "UNISYS CORP",
+     "party_role": "defendant",
+     "case_title": "SOUTHINGTON, TOWN OF ET AL",
+     "case_date": "1998-02-08",
+     "penalty_usd": null,
+     "entity": "UNISYS CORPORATION",
+     "entity_id": "de_v975px8b2x",
+     "entity_status": "active",
+     "hq_city": "Blue Bell",
+     "hq_state": "PA",
+     "jurisdiction": "US-DE",
+     "method": "name_only",
+     "confidence": 0.75,
+     "evidence": "one candidate family, established single-word name: no other family carries the key 'UNISYS', and ticker UIS: legal name 'UNISYS CORP' of [de_v975px8b2x] (merged duplicate [de_wm0k02m64h]); no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:932",
+     "party_seq": 218,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:549300T21W22FIJJOW08",
+      "cik:0000746838",
+      "ein:380387840",
+      "ticker:UIS"
+     ],
+     "case_facilities": [
+      "SOUTHINGTON, CT 06489"
      ]
     },
     {
@@ -5068,379 +5233,9 @@
      "case_facilities": [
       "DESLOGE, MO 63601"
      ]
-    },
-    {
-     "party": "ILLINOIS CENTRAL RAILROAD COMPANY",
-     "party_role": "defendant",
-     "case_title": "ILLINOIS CENTRAL RAILROAD CO./JOHNSTON YARD SUPERFUND ALTERNATIVE SITE",
-     "case_date": "2011-08-31",
-     "penalty_usd": null,
-     "entity": "ILLINOIS CENTRAL RAILROAD CO",
-     "entity_id": "de_fw53b636sn",
-     "entity_status": "active",
-     "hq_city": "CHICAGO",
-     "hq_state": "IL",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (ILLINOIS RAILROAD): legal name 'ILLINOIS CENTRAL RAILROAD CO' of [de_fw53b636sn]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:2600050739",
-     "party_seq": 0,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0000049792",
-      "ein:362728842"
-     ],
-     "case_facilities": [
-      "MEMPHIS, TN 38109"
-     ]
-    },
-    {
-     "party": "ALCAN ALUMINUM CORP",
-     "party_role": "defendant",
-     "case_title": "FULTON TERMINALS INC",
-     "case_date": "1987-09-30",
-     "penalty_usd": null,
-     "entity": "ALCAN ALUMINUM CORP",
-     "entity_id": "de_98cexnr1fb",
-     "entity_status": "active",
-     "hq_city": "MAYFIELD HEIGHTS",
-     "hq_state": "OH",
-     "jurisdiction": null,
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (ALCAN ALUMINUM): legal name 'ALCAN ALUMINUM CORP' of [de_98cexnr1fb]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:2680",
-     "party_seq": 57,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0000890660"
-     ],
-     "case_facilities": [
-      "FULTON, NY 13069"
-     ]
-    },
-    {
-     "party": "PHIBRO RESOURCES",
-     "party_role": "defendant",
-     "case_title": "DENVER RADIUM OU 8 SUPERFUND SITE",
-     "case_date": "2000-06-23",
-     "penalty_usd": null,
-     "entity": "PHIBRO RESOURCES CORPORATION",
-     "entity_id": "de_4fc4ygt9fk",
-     "entity_status": "active",
-     "hq_city": "New York",
-     "hq_state": "NY",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.75,
-     "evidence": "one candidate family, established name: no other family carries the key 'PHIBRO RESOURCES', and family of 753 entities: legal name 'PHIBRO RESOURCES CORPORATION' of [de_4fc4ygt9fk]; no address or identifier corroboration",
-     "owner_at_event": "de_01wn4e45ex",
-     "owner_name": "CITIGROUP INC.",
-     "flags": [],
-     "record_id": "epa_echo_cases:51689",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:549300C4GNYY4SHZU336"
-     ],
-     "case_facilities": [
-      "DENVER, CO 80223"
-     ]
-    },
-    {
-     "party": "General Dynamics-OTS",
-     "party_role": "defendant",
-     "case_title": "BECKMAN COULTER, INC., ET AL",
-     "case_date": "1998-08-19",
-     "penalty_usd": null,
-     "entity": "GENERAL DYNAMICS-OTS, INC.",
-     "entity_id": "de_w2m3p25sf4",
-     "entity_status": "active",
-     "hq_city": "BURLINGTON",
-     "hq_state": "VT",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (DYNAMICS OTS): legal name 'GENERAL DYNAMICS-OTS, INC.' of [de_w2m3p25sf4]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:6660",
-     "party_seq": 126,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0001165497",
-      "ein:541828437"
-     ],
-     "case_facilities": [
-      "CHESTER, NJ 07930"
-     ]
-    },
-    {
-     "party": "GENERAL ELECTRIC COMPANY",
-     "party_role": "defendant",
-     "case_title": "ANGELILLO PROPERTY",
-     "case_date": "2001-07-16",
-     "penalty_usd": null,
-     "entity": "GENERAL ELECTRIC COMPANY",
-     "entity_id": "de_x25bt3j7pd",
-     "entity_status": "active",
-     "hq_city": "EVENDALE",
-     "hq_state": "OH",
-     "jurisdiction": "US-NY",
-     "method": "name_only",
-     "confidence": 0.75,
-     "evidence": "one candidate family, established name: no other family carries the key 'GENERAL ELECTRIC', and ticker GE: legal name 'GENERAL ELECTRIC CO' of [de_x25bt3j7pd] (merged duplicate [de_etr2sys89b]); no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:1630",
-     "party_seq": 101,
-     "entity_sources": [
-      "gleif_lei",
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "lei:3C7474T6CDKPR9K6YT90",
-      "cik:0000040545",
-      "ein:140689340",
-      "ticker:GE"
-     ],
-     "case_facilities": [
-      "SOUTHINGTON, CT 06489"
-     ]
-    },
-    {
-     "party": "TRANSCONTINENTAL GAS PIPE LINE COMPANY, LLC",
-     "party_role": "defendant",
-     "case_title": "WARD TRANSFORMER SUPERFUND SITE",
-     "case_date": "2016-07-26",
-     "penalty_usd": 40000.0,
-     "entity": "TRANSCONTINENTAL GAS PIPE LINE COMPANY, LLC",
-     "entity_id": "de_1c3yj8sq0h",
-     "entity_status": "active",
-     "hq_city": "HOUSTON",
-     "hq_state": "TX",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (TRANSCONTINENTAL PIPE LINE): legal name 'TRANSCONTINENTAL GAS PIPE LINE COMPANY, LLC' of [de_1c3yj8sq0h]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:3600819235",
-     "party_seq": 153,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0000099250",
-      "ein:741079400"
-     ],
-     "case_facilities": [
-      "RALEIGH, NC 27612"
-     ]
-    },
-    {
-     "party": "Enterprise Products Partners L.P.",
-     "party_role": "defendant",
-     "case_title": "Enterprise Products Partners L.P. (Oiltanking Beaumont Marine West Facility)",
-     "case_date": "2016-08-25",
-     "penalty_usd": 55000.0,
-     "entity": "ENTERPRISE PRODUCTS PARTNERS L.P.",
-     "entity_id": "de_3cvm8jb3fb",
-     "entity_status": "active",
-     "hq_city": "Houston",
-     "hq_state": "TX",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.75,
-     "evidence": "one candidate family, established name: no other family carries the key 'ENTERPRISES PRODUCTS PARTNERS', and ticker EPD: legal name 'ENTERPRISE PRODUCTS PARTNERS L.P.' of [de_3cvm8jb3fb]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:3600792452",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei",
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "lei:K4CDIF4M54DJZ6TB4Q48",
-      "cik:0001061219",
-      "ein:760568219",
-      "ticker:EPD",
-      "ticker:EPDU"
-     ],
-     "case_facilities": [
-      "BEAUMONT, TX 77705"
-     ]
-    },
-    {
-     "party": "BORDEN, INC.",
-     "party_role": "defendant",
-     "case_title": "PEAK OIL SITE & BAY DRUM SITE AREA WIDE GROUNDWATER & WETLAN",
-     "case_date": "1995-06-20",
-     "penalty_usd": null,
-     "entity": "HEXION INC.",
-     "entity_id": "de_eyjvn7qqkn",
-     "entity_status": "active",
-     "hq_city": "Columbus",
-     "hq_state": "OH",
-     "jurisdiction": "US-NJ",
-     "method": "name_only",
-     "confidence": 0.7,
-     "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'BORDEN INC' (used 1994-08-05 to 2001-11-14; case dated 1995-06-20) of [de_eyjvn7qqkn] (merged duplicate [de_949zkdvjr1]); no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:21455",
-     "party_seq": 11,
-     "entity_sources": [
-      "gleif_lei",
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "lei:54930030FZF8HYAEHM46",
-      "cik:0000013239",
-      "ein:130511250"
-     ],
-     "case_facilities": [
-      "TAMPA, FL 336190",
-      "TAMPA, FL 33619"
-     ]
-    },
-    {
-     "party": "OHIO EDISON COMPANY",
-     "party_role": "respondent",
-     "case_title": "OHIO EDISON COMPANY",
-     "case_date": "1987-12-15",
-     "penalty_usd": null,
-     "entity": "OHIO EDISON CO",
-     "entity_id": "de_25rmqaamfk",
-     "entity_status": "active",
-     "hq_city": "AKRON",
-     "hq_state": "OH",
-     "jurisdiction": "US-OH",
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (OHIO EDISON): legal name 'OHIO EDISON CO' of [de_25rmqaamfk]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:26420",
-     "party_seq": 0,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0000073960",
-      "ein:340437786"
-     ],
-     "case_facilities": [
-      "MASSILLON, OH 44646"
-     ]
-    },
-    {
-     "party": "LOUISIANA-PACIFIC",
-     "party_role": "defendant",
-     "case_title": "LOUISIANA-PACIFIC - MOYLE SPRINGS, ID",
-     "case_date": "1992-05-19",
-     "penalty_usd": 33986.0,
-     "entity": "LOUISIANA-PACIFIC CORPORATION",
-     "entity_id": "de_azkt76htk2",
-     "entity_status": "active",
-     "hq_city": "Nashville",
-     "hq_state": "TN",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.75,
-     "evidence": "one candidate family, established name: no other family carries the key 'LOUISIANA PACIFIC', and ticker LPX: legal name 'LOUISIANA-PACIFIC CORP' of [de_azkt76htk2] (merged duplicate [de_96tgvjvv36]); no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:54401",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei",
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "lei:549300C7E2UAO5BVRR75",
-      "cik:0000060519",
-      "ein:930609074",
-      "ticker:LPX"
-     ],
-     "case_facilities": [
-      "WAUCONDA, IL 60084"
-     ]
     }
    ],
    "C": [
-    {
-     "party": "United Parcel Service",
-     "party_role": "defendant",
-     "case_title": "United Parcel Service - UPS DFW Air Cargo Facility",
-     "case_date": "2002-07-11",
-     "penalty_usd": 500.0,
-     "entity": "UNITED PARCEL SERVICE, INC.",
-     "entity_id": "de_9dpsx7e1nk",
-     "entity_status": "active",
-     "hq_city": "Wilmington",
-     "hq_state": "DE",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.3,
-     "evidence": "2 candidate families: legal name 'UNITED PARCEL SERVICE, INC.' of [de_9dpsx7e1nk]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:84335",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:D01LMJZU09ULLNCY6Z23"
-     ],
-     "case_facilities": [
-      "DALLAS, TX 75261"
-     ]
-    },
-    {
-     "party": "United Technologies Corporation",
-     "party_role": "defendant",
-     "case_title": "ABB, Inc.",
-     "case_date": "2007-07-02",
-     "penalty_usd": null,
-     "entity": "RTX CORPORATION",
-     "entity_id": "de_6c0gnzm4dw",
-     "entity_status": "active",
-     "hq_city": "WILMINGTON",
-     "hq_state": "DE",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.3,
-     "evidence": "2 candidate families: former name 'UNITED TECHNOLOGIES CORPORATION' (used ? to ?; case dated 2007-07-02) of [de_6c0gnzm4dw]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:600059913",
-     "party_seq": 67,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:I07WOS4YJ0N7YRFE7309"
-     ],
-     "case_facilities": [
-      "WOOD RIDGE, NJ 07075"
-     ]
-    },
     {
      "party": "COOPER INDUSTRIES, INC.",
      "party_role": "defendant",
@@ -5507,40 +5302,6 @@
      ]
     },
     {
-     "party": "FORD MOTOR COMPANY",
-     "party_role": "defendant",
-     "case_title": "FORD MOTOR COMPANY",
-     "case_date": "1994-06-03",
-     "penalty_usd": 63975.0,
-     "entity": "FORD MOTOR CO",
-     "entity_id": "de_3t81yjp783",
-     "entity_status": "active",
-     "hq_city": "DEARBORN",
-     "hq_state": "MI",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.3,
-     "evidence": "2 candidate families: legal name 'FORD MOTOR CO' of [de_3t81yjp783]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:29128",
-     "party_seq": 0,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0000037996",
-      "ein:380549190",
-      "ticker:F",
-      "ticker:F-PB",
-      "ticker:F-PC",
-      "ticker:F-PD"
-     ],
-     "case_facilities": [
-      "WAUCONDA, IL 60084"
-     ]
-    },
-    {
      "party": "Warren Corporation",
      "party_role": "defendant",
      "case_title": "Warren Corporation",
@@ -5572,34 +5333,33 @@
      ]
     },
     {
-     "party": "ANHEUSER-BUSCH COMPANIES, INC.",
+     "party": "BRIGGS & STRATTON CORP",
      "party_role": "defendant",
-     "case_title": "CITY INDUSTRIES, INC. ET. AL.",
-     "case_date": "1990-09-28",
+     "case_title": "BRIGGS & STRATTON CORP",
+     "case_date": "2003-06-10",
      "penalty_usd": null,
-     "entity": "ANHEUSER-BUSCH COMPANIES, LLC",
-     "entity_id": "de_hyn291f7g5",
+     "entity": "BRIGGS & STRATTON CORP",
+     "entity_id": "de_6fpxgg0deb",
      "entity_status": "active",
-     "hq_city": "WILMINGTON",
-     "hq_state": "DE",
-     "jurisdiction": "US-DE",
+     "hq_city": "WAUWATOSA",
+     "hq_state": "WI",
+     "jurisdiction": "US-WI",
      "method": "name_only",
-     "confidence": 0.3,
-     "evidence": "2 candidate families: legal name 'ANHEUSER-BUSCH COMPANIES, LLC' of [de_hyn291f7g5]; no address or identifier corroboration",
+     "confidence": 0.2,
+     "evidence": "3 candidate families: legal name 'BRIGGS & STRATTON CORP' of [de_6fpxgg0deb]; no address or identifier corroboration",
      "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "epa_echo_cases:20645",
-     "party_seq": 25,
+     "flags": [],
+     "record_id": "epa_echo_cases:97092",
+     "party_seq": 0,
      "entity_sources": [
-      "gleif_lei"
+      "sec_edgar"
      ],
      "entity_identifiers": [
-      "lei:5493002J2SVENP0PVK27"
+      "cik:0000014195",
+      "ein:390182330"
      ],
      "case_facilities": [
-      "WINTER PARK, FL 32792"
+      "POPLAR BLUFF, MO 63901"
      ]
     },
     {
@@ -5629,36 +5389,6 @@
      ],
      "case_facilities": [
       "PLAISTOW, NH 03865"
-     ]
-    },
-    {
-     "party": "OCCIDENTAL CHEMICAL CORP.",
-     "party_role": "defendant",
-     "case_title": "STRASBURG LANDFILL",
-     "case_date": "1989-09-08",
-     "penalty_usd": null,
-     "entity": "OCCIDENTAL CHEMICAL CORPORATION",
-     "entity_id": "de_d5fskzgz0h",
-     "entity_status": "active",
-     "hq_city": "Dallas",
-     "hq_state": "TX",
-     "jurisdiction": "US-TX",
-     "method": "name_only",
-     "confidence": 0.3,
-     "evidence": "2 candidate families: legal name 'OCCIDENTAL CHEMICAL CORPORATION' of [de_d5fskzgz0h]; no address or identifier corroboration",
-     "owner_at_event": "de_f6jpdsb74y",
-     "owner_name": "BERKSHIRE HATHAWAY INC.",
-     "flags": [],
-     "record_id": "epa_echo_cases:14400",
-     "party_seq": 3,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:254900BJCLE4N8FQ1991"
-     ],
-     "case_facilities": [
-      "WAUCONDA, IL 60084"
      ]
     },
     {
@@ -5893,20 +5623,17 @@
      "hq_state": "CO",
      "jurisdiction": "US-DE",
      "method": "name_only",
-     "confidence": 0.2,
-     "evidence": "3 candidate families: legal name 'GCI, LLC' of [de_ab4enb6j2y]; no address or identifier corroboration",
+     "confidence": 0.15,
+     "evidence": "4 candidate families: legal name 'GCI, LLC' of [de_ab4enb6j2y]; no address or identifier corroboration",
      "owner_at_event": "(itself)",
      "flags": [],
      "record_id": "epa_echo_cases:26347",
      "party_seq": 0,
      "entity_sources": [
-      "gleif_lei",
-      "sec_edgar"
+      "gleif_lei"
      ],
      "entity_identifiers": [
-      "lei:549300N3IE9H88Q20221",
-      "cik:0000075679",
-      "ein:911820757"
+      "lei:549300N3IE9H88Q20221"
      ],
      "case_facilities": [
       "FORT WAYNE, IN 46818"
@@ -6005,36 +5732,6 @@
      ]
     },
     {
-     "party": "UNION CARBIDE CORP",
-     "party_role": "defendant",
-     "case_title": "UNION CARBIDE CORP",
-     "case_date": "1988-04-25",
-     "penalty_usd": null,
-     "entity": "UNION CARBIDE CORPORATION",
-     "entity_id": "de_vhgd08nfgx",
-     "entity_status": "active",
-     "hq_city": "New York",
-     "hq_state": "NY",
-     "jurisdiction": "US-NY",
-     "method": "name_only",
-     "confidence": 0.2,
-     "evidence": "3 candidate families: legal name 'UNION CARBIDE CORPORATION' of [de_vhgd08nfgx]; no address or identifier corroboration",
-     "owner_at_event": "de_169sn095fr",
-     "owner_name": "PRUDENTIAL FINANCIAL, INC.",
-     "flags": [],
-     "record_id": "epa_echo_cases:2815",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:QE84C8O80MNLK8IFRL44"
-     ],
-     "case_facilities": [
-      "WAUCONDA, IL 60084"
-     ]
-    },
-    {
      "party": "W. R. GRACE & CO.",
      "party_role": "defendant",
      "case_title": "FRENCH LTD OF HOUSTON (NPL SITE)",
@@ -6064,37 +5761,6 @@
      ],
      "case_facilities": [
       "CROSBY, TX 77532"
-     ]
-    },
-    {
-     "party": "INGERSOLL-RAND COMPANY",
-     "party_role": "defendant",
-     "case_title": "GREAT LAKES CONTAINER CORP",
-     "case_date": "2002-08-01",
-     "penalty_usd": null,
-     "entity": "INGERSOLL RAND INC.",
-     "entity_id": "de_rk4hscj788",
-     "entity_status": "active",
-     "hq_city": "WILMINGTON",
-     "hq_state": "DE",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.12,
-     "evidence": "5 candidate families: legal name 'INGERSOLL RAND INC.' of [de_rk4hscj788]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "epa_echo_cases:84688",
-     "party_seq": 39,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:5299004C02FMZCUOIR50"
-     ],
-     "case_facilities": [
-      "SAINT LOUIS, MO 63147"
      ]
     },
     {
@@ -6226,65 +5892,6 @@
      ]
     },
     {
-     "party": "UNION CARBIDE CORP.",
-     "party_role": "defendant",
-     "case_title": "UNION CARBIDE CORP.",
-     "case_date": "1999-03-10",
-     "penalty_usd": null,
-     "entity": "UNION CARBIDE CORP /NY/",
-     "entity_id": "de_q3ah2nzdqw",
-     "entity_status": "active",
-     "hq_city": "DANBURY",
-     "hq_state": "CT",
-     "jurisdiction": "US-NY",
-     "method": "name_address",
-     "confidence": 0.3,
-     "evidence": "3 candidate families: legal name 'UNION CARBIDE CORP /NY/' of [de_q3ah2nzdqw]; facility 'UNION CARBIDE CORPORATION' at DANBURY, CT 06817 = HQ of UNION CARBIDE CORP /NY/ [de_q3ah2nzdqw] DANBURY, CT 06817-0001",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:57650",
-     "party_seq": 0,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0000845559",
-      "ein:061255728"
-     ],
-     "case_facilities": [
-      "DANBURY, CT 06817"
-     ]
-    },
-    {
-     "party": "SOUTHWIRE COMPANY",
-     "party_role": "defendant",
-     "case_title": "SOUTHWIRE COMPANY",
-     "case_date": "2000-08-24",
-     "penalty_usd": 15000.0,
-     "entity": "Southwire Co",
-     "entity_id": "de_9sm66kxzwq",
-     "entity_status": "active",
-     "hq_city": "CARROLLTON",
-     "hq_state": "GA",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.3,
-     "evidence": "2 candidate families: legal name 'Southwire Co' of [de_9sm66kxzwq]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:23883",
-     "party_seq": 0,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0001594413"
-     ],
-     "case_facilities": [
-      "MACON, GA 31217"
-     ]
-    },
-    {
      "party": "Pharmacia Corporation",
      "party_role": "defendant",
      "case_title": "Ashland, Inc. et al.",
@@ -6345,35 +5952,6 @@
      ],
      "case_facilities": [
       "LIBERTYVILLE, IL 60048"
-     ]
-    },
-    {
-     "party": "FORD MOTOR CO",
-     "party_role": "defendant",
-     "case_title": "FORD MOTOR CO/SPIEGELBERG LANDFILL",
-     "case_date": "1988-09-09",
-     "penalty_usd": null,
-     "entity": "FORD MOTOR COMPANY",
-     "entity_id": "de_5axkp5qmtb",
-     "entity_status": "active",
-     "hq_city": "WILMINGTON",
-     "hq_state": "DE",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.3,
-     "evidence": "2 candidate families: legal name 'FORD MOTOR COMPANY' of [de_5axkp5qmtb]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:26401",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:20S05OYHG0MQM4VUIC57"
-     ],
-     "case_facilities": [
-      "GREEN OAK TWP, MI 48116"
      ]
     },
     {
@@ -6449,21 +6027,17 @@
      "hq_state": "DE",
      "jurisdiction": "US-DE",
      "method": "name_only",
-     "confidence": 0.15,
-     "evidence": "4 candidate families: legal name 'ASHLAND INC.' of [de_2f3w6bv2n3]; no address or identifier corroboration",
+     "confidence": 0.12,
+     "evidence": "5 candidate families: legal name 'ASHLAND INC.' of [de_2f3w6bv2n3]; no address or identifier corroboration",
      "owner_at_event": "(itself)",
      "flags": [],
      "record_id": "epa_echo_cases:1000008449",
      "party_seq": 0,
      "entity_sources": [
-      "gleif_lei",
-      "sec_edgar"
+      "gleif_lei"
      ],
      "entity_identifiers": [
-      "lei:529900E4L9R04SB8HB11",
-      "cik:0001674862",
-      "ein:812587835",
-      "ticker:ASH"
+      "lei:529900E4L9R04SB8HB11"
      ],
      "case_facilities": [
       "OSWEGO, NY 13126"
@@ -6531,6 +6105,37 @@
      ]
     },
     {
+     "party": "ASHLAND INC",
+     "party_role": "defendant",
+     "case_title": "ASHLAND INC",
+     "case_date": "1999-07-08",
+     "penalty_usd": null,
+     "entity": "ASHLAND INC.",
+     "entity_id": "de_maf68aw3hf",
+     "entity_status": "active",
+     "hq_city": "WILMINGTON",
+     "hq_state": "DE",
+     "jurisdiction": "US-DE",
+     "method": "name_only",
+     "confidence": 0.12,
+     "evidence": "5 candidate families: legal name 'ASHLAND INC.' of [de_maf68aw3hf]; no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:6939",
+     "party_seq": 0,
+     "entity_sources": [
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "cik:0001674862",
+      "ein:812587835",
+      "ticker:ASH"
+     ],
+     "case_facilities": [
+      "AMENIA, NY 12501"
+     ]
+    },
+    {
      "party": "SUN CO INC (R & M)",
      "party_role": "defendant",
      "case_title": "SUN CO INC (R & M)",
@@ -6560,37 +6165,6 @@
      ]
     },
     {
-     "party": "CARPENTER TECHNOLOGY CO",
-     "party_role": "defendant",
-     "case_title": "CARPENTER TECHNOLOGY CO",
-     "case_date": "2001-09-28",
-     "penalty_usd": null,
-     "entity": "Carpenter Technology Corporation",
-     "entity_id": "de_pcxvav4m5k",
-     "entity_status": "inactive",
-     "hq_city": "Reading",
-     "hq_state": "PA",
-     "jurisdiction": "US",
-     "method": "name_address",
-     "confidence": 0.3,
-     "evidence": "3 candidate families: legal name 'Carpenter Technology Corporation' of [de_pcxvav4m5k]; facility 'CARPENTER TECHNOLOGY CORPORATION' at READING, PA 19601 = HQ of Carpenter Technology Corporation [de_pcxvav4m5k] Reading, PA 19601",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "epa_echo_cases:19740",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:C1V4FO7TIU0AD27BF198"
-     ],
-     "case_facilities": [
-      "READING, PA 19601"
-     ]
-    },
-    {
      "party": "YORK INTERNATIONAL CORPORATION",
      "party_role": "defendant",
      "case_title": "HILLSDALE DRUM SITE",
@@ -6617,36 +6191,6 @@
      ],
      "case_facilities": [
       "AMITE, LA 70422"
-     ]
-    },
-    {
-     "party": "SHELL OIL COMPANY",
-     "party_role": "defendant",
-     "case_title": "SHELL OIL COMPANY ET AL.",
-     "case_date": "1999-09-22",
-     "penalty_usd": null,
-     "entity": "SHELL OIL CO",
-     "entity_id": "de_p64xag1fcj",
-     "entity_status": "active",
-     "hq_city": "HOUSTON",
-     "hq_state": "TX",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.3,
-     "evidence": "2 candidate families: legal name 'SHELL OIL CO' of [de_p64xag1fcj]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:53171",
-     "party_seq": 0,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0000089629",
-      "ein:131299890"
-     ],
-     "case_facilities": [
-      "CULVER CITY, CA 90230"
      ]
     },
     {
@@ -6728,17 +6272,20 @@
      "hq_state": "DE",
      "jurisdiction": "US-DE",
      "method": "name_only",
-     "confidence": 0.3,
-     "evidence": "2 candidate families: legal name 'CLARK EQUIPMENT COMPANY' of [de_qcea15xz9e]; no address or identifier corroboration",
+     "confidence": 0.4,
+     "evidence": "one candidate family, name not distinctive (significant: CLARK): legal name 'CLARK EQUIPMENT CO /DE/' of [de_qcea15xz9e] (merged duplicate [de_emgwhwzzqy]); no address or identifier corroboration",
      "owner_at_event": "(itself)",
      "flags": [],
      "record_id": "epa_echo_cases:22200",
      "party_seq": 49,
      "entity_sources": [
-      "gleif_lei"
+      "gleif_lei",
+      "sec_edgar"
      ],
      "entity_identifiers": [
-      "lei:549300X1FKNY520VPF71"
+      "lei:549300X1FKNY520VPF71",
+      "cik:0000109710",
+      "ein:380425350"
      ],
      "case_facilities": [
       "CHARLOTTE, NC 28208",
@@ -6804,35 +6351,6 @@
      ],
      "case_facilities": [
       "SYRACUSE, NY 13208"
-     ]
-    },
-    {
-     "party": "Crown Cork & Seal",
-     "party_role": "defendant",
-     "case_title": "Casmalia - De Minimis AOC",
-     "case_date": "2004-09-24",
-     "penalty_usd": null,
-     "entity": "CROWN CORK & SEAL CO PA INC",
-     "entity_id": "de_fkyt85f2gz",
-     "entity_status": "active",
-     "hq_city": "PHILADELPHIA",
-     "hq_state": "PA",
-     "jurisdiction": "US-PA",
-     "method": "name_only",
-     "confidence": 0.2,
-     "evidence": "3 candidate families: legal name 'CROWN CORK & SEAL CO PA INC' of [de_fkyt85f2gz]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:131119",
-     "party_seq": 57,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0001233814"
-     ],
-     "case_facilities": [
-      "CASMALIA, CA 93429"
      ]
     },
     {
@@ -7030,8 +6548,8 @@
      "hq_state": "NJ",
      "jurisdiction": "US-NY",
      "method": "name_only",
-     "confidence": 0.2,
-     "evidence": "3 candidate families: legal name 'AT&T CORP' of [de_4b2d032d5r]; no address or identifier corroboration",
+     "confidence": 0.15,
+     "evidence": "4 candidate families: legal name 'AT&T CORP' of [de_4b2d032d5r]; no address or identifier corroboration",
      "owner_at_event": "(itself)",
      "flags": [],
      "record_id": "epa_echo_cases:21452",
@@ -7229,6 +6747,356 @@
      "case_facilities": [
       "ELKTON, MD 21921"
      ]
+    },
+    {
+     "party": "NATIONAL STEEL (WEIRTON DIVISION)",
+     "party_role": "defendant",
+     "case_title": "NATIONAL STEEL (WEIRTON DIVISION)",
+     "case_date": "1983-07-08",
+     "penalty_usd": null,
+     "entity": "NATIONAL STEEL CORP",
+     "entity_id": "de_zgdaqxa3jk",
+     "entity_status": "active",
+     "hq_city": "MISHAWAKA",
+     "hq_state": "IN",
+     "jurisdiction": "US-DE",
+     "method": "name_only",
+     "confidence": 0.3,
+     "evidence": "2 candidate families: legal name 'NATIONAL STEEL CORP' of [de_zgdaqxa3jk]; no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:9117",
+     "party_seq": 0,
+     "entity_sources": [
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "cik:0000070578",
+      "ein:250687210"
+     ],
+     "case_facilities": [
+      "WEIRTON, WV 26062"
+     ]
+    },
+    {
+     "party": "Leviton Manufacturing Company",
+     "party_role": "defendant",
+     "case_title": "Casmalia Resources - ABC Unified School District",
+     "case_date": "2006-04-06",
+     "penalty_usd": null,
+     "entity": "LEVITON MANUFACTURING CO., INC.",
+     "entity_id": "de_tfmmbp1fae",
+     "entity_status": "active",
+     "hq_city": "Melville",
+     "hq_state": "NY",
+     "jurisdiction": "US-DE",
+     "method": "name_only",
+     "confidence": 0.4,
+     "evidence": "one candidate family, name not distinctive (significant: LEVITON): legal name 'LEVITON MANUFACTURING CO., INC.' of [de_tfmmbp1fae]; no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [
+      "legal_form_differs"
+     ],
+     "record_id": "epa_echo_cases:175706",
+     "party_seq": 147,
+     "entity_sources": [
+      "gleif_lei"
+     ],
+     "entity_identifiers": [
+      "lei:549300QNBP5T0C8M1684"
+     ],
+     "case_facilities": [
+      "CASMALIA, CA 93429"
+     ]
+    },
+    {
+     "party": "ABB Inc.",
+     "party_role": "defendant",
+     "case_title": "3M Company",
+     "case_date": "2008-05-07",
+     "penalty_usd": null,
+     "entity": "ABB Ltd",
+     "entity_id": "de_xtx61f0agb",
+     "entity_status": "active",
+     "hq_city": "Zurich",
+     "hq_state": "CH-ZH",
+     "jurisdiction": "CH",
+     "method": "name_only",
+     "confidence": 0.12,
+     "evidence": "5 candidate families: legal name 'ABB Ltd' of [de_xtx61f0agb]; no address or identifier corroboration; name matches a non-US affiliate (entity form ltd, party form inc)",
+     "owner_at_event": "(itself)",
+     "flags": [
+      "non_us_entity",
+      "legal_form_differs"
+     ],
+     "record_id": "epa_echo_cases:600087431",
+     "party_seq": 1,
+     "entity_sources": [
+      "gleif_lei"
+     ],
+     "entity_identifiers": [
+      "lei:5493000LKVGOO9PELI61"
+     ],
+     "case_facilities": [
+      "WOOD RIDGE, NJ 07075"
+     ]
+    },
+    {
+     "party": "NATIONAL STARCH & CHEMICAL COMPANY",
+     "party_role": "defendant",
+     "case_title": "KRAMER, HELEN ET AL",
+     "case_date": "1989-09-27",
+     "penalty_usd": null,
+     "entity": "INGREDION GERMANY GMBH",
+     "entity_id": "de_6j6y4zndnq",
+     "entity_status": "active",
+     "hq_city": "HAMBURG",
+     "hq_state": "DE-HH",
+     "jurisdiction": "DE",
+     "method": "name_only",
+     "confidence": 0.4,
+     "evidence": "one candidate family, but matched through a GLEIF other/transliterated name of a non-US entity: former name 'National Starch & Chemical GmbH' (used ? to ?; case dated 1989-09-27) of [de_6j6y4zndnq]; no address or identifier corroboration",
+     "owner_at_event": "de_aet507m41j",
+     "owner_name": "INGREDION INCORPORATED",
+     "flags": [
+      "non_us_entity",
+      "legal_form_differs"
+     ],
+     "record_id": "epa_echo_cases:3651",
+     "party_seq": 144,
+     "entity_sources": [
+      "gleif_lei"
+     ],
+     "entity_identifiers": [
+      "lei:549300HUPKL6G3HUT727"
+     ],
+     "case_facilities": [
+      "CLARKSBORO, NJ 08020"
+     ]
+    },
+    {
+     "party": "NCR CORPORATION",
+     "party_role": "defendant",
+     "case_title": "NORTH SANITARY LANDFILL - CONSENT DECREE (CERCLA)",
+     "case_date": "2017-12-28",
+     "penalty_usd": null,
+     "entity": "NCR (\u0395\u039b\u039b\u0386\u03a3) \u039c\u039f\u039d\u039f\u03a0\u03a1\u038c\u03a3\u03a9\u03a0\u0397 \u0391\u039d\u038f\u039d\u03a5\u039c\u0397 \u0392\u0399\u039f\u039c\u0397\u03a7\u0391\u039d\u0399\u039a\u0389 \u039a\u0391\u0399 \u0395\u039c\u03a0\u039f\u03a1\u0399\u039a\u0389 \u0395\u03a4\u0391\u0399\u03a1\u0395\u038a\u0391 \u03a0\u039b\u0397\u03a1\u039f\u03a6\u039f\u03a1\u0399\u039a\u0389\u03a3",
+     "entity_id": "de_84znacq73s",
+     "entity_status": "active",
+     "hq_city": "GERAKAS",
+     "hq_state": "GR-H",
+     "jurisdiction": "GR",
+     "method": "name_only",
+     "confidence": 0.3,
+     "evidence": "2 candidate families: legal name 'NCR (\u0395\u039b\u039b\u0386\u03a3) \u039c\u039f\u039d\u039f\u03a0\u03a1\u038c\u03a3\u03a9\u03a0\u0397 \u0391\u039d\u038f\u039d\u03a5\u039c\u0397 \u0392\u0399\u039f\u039c\u0397\u03a7\u0391\u039d\u0399\u039a\u0389 \u039a\u0391\u0399 \u0395\u039c\u03a0\u039f\u03a1\u0399\u039a\u0389 \u0395\u03a4\u2026' of [de_84znacq73s]; no address or identifier corroboration; name matches a non-US affiliate (entity form script, party form corp)",
+     "owner_at_event": "de_sparq3qvkg",
+     "owner_name": "NCR ATLEOS CORPORATION",
+     "flags": [
+      "non_us_entity",
+      "legal_form_differs"
+     ],
+     "record_id": "epa_echo_cases:3601334962",
+     "party_seq": 2,
+     "entity_sources": [
+      "gleif_lei"
+     ],
+     "entity_identifiers": [
+      "lei:2138008TFKRM4NE53458"
+     ],
+     "case_facilities": [
+      "DAYTON, OH 45404-2195"
+     ]
+    },
+    {
+     "party": "CHEVRON CORP",
+     "party_role": "defendant",
+     "case_title": "ALCAN ALUMINUM CORP (SEALAND)",
+     "case_date": "1997-09-29",
+     "penalty_usd": null,
+     "entity": "VALERO ENERGY (IRELAND) LIMITED",
+     "entity_id": "de_56fby6ymjg",
+     "entity_status": "active",
+     "hq_city": "DUBLIN",
+     "hq_state": "IE-D",
+     "jurisdiction": "IE",
+     "method": "name_only",
+     "confidence": 0.2,
+     "evidence": "3 candidate families: former name 'CHEVRON (IRELAND) LIMITED' (used ? to ?; case dated 1997-09-29) of [de_56fby6ymjg]; no address or identifier corroboration; entity name carries the qualifier '(IRELAND)' that the party name lacks",
+     "owner_at_event": "de_vdcee701r1",
+     "owner_name": "VALERO ENERGY CORPORATION",
+     "flags": [
+      "non_us_entity",
+      "legal_form_differs"
+     ],
+     "record_id": "epa_echo_cases:5528",
+     "party_seq": 10,
+     "entity_sources": [
+      "gleif_lei"
+     ],
+     "entity_identifiers": [
+      "lei:BX1QN336B1U6IXEYFJ58"
+     ],
+     "case_facilities": [
+      "LISBON, NY 13658"
+     ]
+    },
+    {
+     "party": "American Packaging Corporation",
+     "party_role": "defendant",
+     "case_title": "Air Products and Chemicals Inc",
+     "case_date": "2007-09-19",
+     "penalty_usd": null,
+     "entity": "AMERICAN PACKAGING CORPORATION",
+     "entity_id": "de_q9xb1f1h8h",
+     "entity_status": "active",
+     "hq_city": "Harrisburg",
+     "hq_state": "PA",
+     "jurisdiction": "US-PA",
+     "method": "name_only",
+     "confidence": 0.4,
+     "evidence": "one candidate family, name not distinctive (significant: none): legal name 'AMERICAN PACKAGING CORPORATION' of [de_q9xb1f1h8h]; no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:600069150",
+     "party_seq": 1,
+     "entity_sources": [
+      "gleif_lei"
+     ],
+     "entity_identifiers": [
+      "lei:549300I9ORI8AHM9Z809"
+     ],
+     "case_facilities": [
+      "WINSLOW TOWNSHIP, NJ 08009"
+     ]
+    },
+    {
+     "party": "BASF CORPORATION",
+     "party_role": "defendant",
+     "case_title": "CALDWELL SYSTEMS, INC.",
+     "case_date": "1997-06-12",
+     "penalty_usd": null,
+     "entity": "BASF CORPORATION",
+     "entity_id": "de_cvv1t0mwjd",
+     "entity_status": "active",
+     "hq_city": "Florham Park",
+     "hq_state": "NJ",
+     "jurisdiction": "US-DE",
+     "method": "name_only",
+     "confidence": 0.2,
+     "evidence": "3 candidate families: legal name 'BASF CORP' of [de_cvv1t0mwjd] (merged duplicate [de_2m52e23ybs]); no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:21141",
+     "party_seq": 1,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:549300HKQQ9XYFEUZM13",
+      "cik:0001097259"
+     ],
+     "case_facilities": [
+      "LENOIR, NC 28645"
+     ]
+    },
+    {
+     "party": "GREEN LIGHT COMPANY",
+     "party_role": "defendant",
+     "case_title": "GREEN LIGHT COMPANY",
+     "case_date": "1991-07-24",
+     "penalty_usd": 3500.0,
+     "entity": "Green Light Holdings, LLC",
+     "entity_id": "de_hejh4zqj3y",
+     "entity_status": "active",
+     "hq_city": "RENO",
+     "hq_state": "NV",
+     "jurisdiction": "US-WY",
+     "method": "name_only",
+     "confidence": 0.083,
+     "evidence": "weak pass, 3 candidate families: legal name 'Green Light Holdings, LLC' via loose key 'GREEN LIGHT' of [de_hejh4zqj3y]; no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [
+      "legal_form_differs"
+     ],
+     "record_id": "epa_echo_cases:35211",
+     "party_seq": 0,
+     "entity_sources": [
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "cik:0002001332",
+      "ein:371896062"
+     ],
+     "case_facilities": [
+      "SAN ANTONIO, TX 782170985"
+     ]
+    },
+    {
+     "party": "A.T. MASSEY COAL COMPANY",
+     "party_role": "defendant",
+     "case_title": "MASSEY ENERGY CO. & SUBSIDIARIES (NATIONAL CASE)",
+     "case_date": "2006-09-28",
+     "penalty_usd": 6700000.0,
+     "entity": "A.T. Massey Coal Company, Inc.",
+     "entity_id": "de_mvm6whfetx",
+     "entity_status": "active",
+     "hq_city": "WHITESVILLE",
+     "hq_state": "WV",
+     "jurisdiction": "US-WV",
+     "method": "name_only",
+     "confidence": 0.4,
+     "evidence": "one candidate family, name not distinctive (significant: MASSEY): legal name 'A.T. Massey Coal Company, Inc.' of [de_mvm6whfetx]; no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [
+      "legal_form_differs"
+     ],
+     "record_id": "epa_echo_cases:600011118",
+     "party_seq": 3,
+     "entity_sources": [
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "cik:0001275135",
+      "ein:550770782"
+     ],
+     "case_facilities": [
+      "KIMPER, KY 40047",
+      "HATFIELD, KY 41514",
+      "PREECE, KY 41224",
+      "LAURA, KY 41071"
+     ]
+    },
+    {
+     "party": "AMETEK, INC",
+     "party_role": "defendant",
+     "case_title": "MALVERN TCE",
+     "case_date": "1999-09-28",
+     "penalty_usd": null,
+     "entity": "AMETEK INC/",
+     "entity_id": "de_h0nksqmv34",
+     "entity_status": "active",
+     "hq_city": "BERWYN",
+     "hq_state": "PA",
+     "jurisdiction": "US-DE",
+     "method": "name_only",
+     "confidence": 0.2,
+     "evidence": "3 candidate families: legal name 'AMETEK INC/' of [de_h0nksqmv34]; no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "epa_echo_cases:18118",
+     "party_seq": 179,
+     "entity_sources": [
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "cik:0001037868",
+      "ein:141682544",
+      "ticker:AME"
+     ],
+     "case_facilities": [
+      "MALVERN, PA 19355"
+     ]
     }
    ]
   },
@@ -7252,7 +7120,7 @@
      "de_78hbe7fx6x | GENERAL MOTORS COMPANY | gleif_lei | active | US-DE | Detroit, MI | lei:54930070NSV60J38I987 | names:legal | family df_78hbe7fx6x top de_78hbe7fx6x size 144 | resolve:-",
      "de_c3y21grwna | Motors Liquidation Co | sec_edgar | active | US-DE | DETROIT, MI | cik:0000040730 | names:former | family df_c3y21grwna top de_c3y21grwna size 1 | resolve:-",
      "de_dh007wetbh | GENERAL MOTORS LLC | gleif_lei | active | US-DE | Detroit, MI | lei:5493001871EE1F4JHK38 | names:legal | family df_dh007wetbh top de_dh007wetbh size 1 | resolve:-",
-     "de_etz0t4fmk0 | General Motors Co | sec_edgar | active | - | DETROIT, MI | cik:0001467858,ticker:GM | names:legal | family df_etz0t4fmk0 top de_etz0t4fmk0 size 1 | resolve:refused:rule2=no_us_state_jurisdiction,rule3=key_on_several_gleif"
+     "de_etz0t4fmk0 | General Motors Co | sec_edgar | active | - | DETROIT, MI | cik:0001467858,ticker:GM | names:legal | family df_etz0t4fmk0 top de_etz0t4fmk0 size 1 | resolve:refused:several_gleif_candidates"
     ],
     "parties": 238,
     "parties_by_best_grade": {
@@ -7263,72 +7131,74 @@
     "entities_total": 5,
     "entities": [
      "de_2texq21yja | FORD MOTOR COMPANY (BELGIUM) | gleif_lei | active | BE | Sint-Agatha-Berchem, BE-BRU | lei:699400BFBTV95OYD6M46 | names:legal | family df_5axkp5qmtb top de_5axkp5qmtb size 36 | resolve:-",
-     "de_3t81yjp783 | FORD MOTOR CO | sec_edgar | active | US-DE | DEARBORN, MI | cik:0000037996,ticker:F,ticker:F-PB,ticker:F-PC | names:legal | family df_3t81yjp783 top de_3t81yjp783 size 1 | resolve:refused:rule2=hq_state_conflict,rule3=key_on_several_gleif",
-     "de_5axkp5qmtb | FORD MOTOR COMPANY | gleif_lei | active | US-DE | WILMINGTON, DE | lei:20S05OYHG0MQM4VUIC57 | names:legal | family df_5axkp5qmtb top de_5axkp5qmtb size 36 | resolve:-",
+     "de_3t81yjp783 | FORD MOTOR CO | sec_edgar | merged->de_5axkp5qmtb | US-DE | DEARBORN, MI | cik:0000037996,ticker:F,ticker:F-PB,ticker:F-PC | names:legal | family df_5axkp5qmtb top de_5axkp5qmtb size 36 | resolve:merged:name",
+     "de_5axkp5qmtb | FORD MOTOR COMPANY | gleif_lei | active | US-DE | WILMINGTON, DE | lei:20S05OYHG0MQM4VUIC57 | names:legal | family df_5axkp5qmtb top de_5axkp5qmtb size 36 | resolve:survivor of de_3t81yjp783",
      "de_6a4ba6d4wd | \u798f\u7279\u6c7d\u8f66\uff08\u4e2d\u56fd\uff09\u6709\u9650\u516c\u53f8 | gleif_lei | active | CN | \u4e0a\u6d77, CN-SH | lei:549300V3HSOF4EBSCC92 | names:former,legal | family df_5axkp5qmtb top de_5axkp5qmtb size 36 | resolve:-",
      "de_t812v7y9g5 | FORD MOTOR COMPANY LIMITED | gleif_lei | active | GB | Basildon, - | lei:549300ZGWE2VQHZWVW14 | names:legal | family df_5axkp5qmtb top de_5axkp5qmtb size 36 | resolve:-"
     ],
     "parties": 175,
     "parties_by_best_grade": {
-     "C": 175
+     "A": 14,
+     "B": 161
     }
    },
    "WALMART": {
     "entities_total": 2,
     "entities": [
-     "de_dn8j5yf25m | WALMART INC. | gleif_lei | active | US-DE | WILMINGTON, DE | lei:Y87794H0US1R65VBXU25 | names:legal | family df_dn8j5yf25m top de_dn8j5yf25m size 16 | resolve:-",
-     "de_xdhc5zxjyg | Walmart Inc. | sec_edgar | active | US-DE | BENTONVILLE, AR | cik:0000104169,ticker:WMT | names:legal,former | family df_xdhc5zxjyg top de_xdhc5zxjyg size 1 | resolve:refused:rule2=hq_state_conflict,rule3=hq_state_conflict"
+     "de_dn8j5yf25m | WALMART INC. | gleif_lei | active | US-DE | WILMINGTON, DE | lei:Y87794H0US1R65VBXU25 | names:legal | family df_dn8j5yf25m top de_dn8j5yf25m size 16 | resolve:survivor of de_xdhc5zxjyg",
+     "de_xdhc5zxjyg | Walmart Inc. | sec_edgar | merged->de_dn8j5yf25m | US-DE | BENTONVILLE, AR | cik:0000104169,ticker:WMT | names:legal,former | family df_dn8j5yf25m top de_dn8j5yf25m size 16 | resolve:merged:name"
     ],
     "parties": 23,
     "parties_by_best_grade": {
-     "C": 23
+     "B": 23
     }
    },
    "HONEYWELL INTERNATIONAL": {
     "entities_total": 3,
     "entities": [
-     "de_8ddeb7myt5 | HONEYWELL INTERNATIONAL INC. | gleif_lei | active | US-DE | WILMINGTON, DE | lei:ISRPG12PN4EIEOEMW547 | names:legal | family df_8ddeb7myt5 top de_8ddeb7myt5 size 43 | resolve:-",
+     "de_8ddeb7myt5 | HONEYWELL INTERNATIONAL INC. | gleif_lei | active | US-DE | WILMINGTON, DE | lei:ISRPG12PN4EIEOEMW547 | names:legal | family df_8ddeb7myt5 top de_8ddeb7myt5 size 43 | resolve:survivor of de_h25ak14sgy",
      "de_cds3sa6mbp | HONEYWELL INTERNATIONAL S\u00c0RL | gleif_lei | active | CH | ROLLE, CH-VD | lei:5493009W7CBW32FX0K77 | names:legal | family df_8ddeb7myt5 top de_8ddeb7myt5 size 43 | resolve:-",
-     "de_h25ak14sgy | HONEYWELL INTERNATIONAL INC | sec_edgar | active | US-DE | CHARLOTTE, NC | cik:0000773840,ticker:HON | names:legal | family df_h25ak14sgy top de_h25ak14sgy size 1 | resolve:refused:rule2=hq_state_conflict,rule3=key_on_several_gleif"
+     "de_h25ak14sgy | HONEYWELL INTERNATIONAL INC | sec_edgar | merged->de_8ddeb7myt5 | US-DE | CHARLOTTE, NC | cik:0000773840,ticker:HON | names:legal | family df_8ddeb7myt5 top de_8ddeb7myt5 size 43 | resolve:merged:name"
     ],
     "parties": 138,
     "parties_by_best_grade": {
-     "C": 138
+     "B": 138
     }
    },
    "UNION CARBIDE": {
     "entities_total": 3,
     "entities": [
-     "de_3y9wq0jk0c | UNION CARBIDE CORP /NEW/ | sec_edgar | active | US-NY | SEADRIFT, TX | cik:0000100790 | names:legal | family df_3y9wq0jk0c top de_3y9wq0jk0c size 1 | resolve:refused:rule2=several_sec_candidates,rule3=key_on_several_sec",
-     "de_q3ah2nzdqw | UNION CARBIDE CORP /NY/ | sec_edgar | active | US-NY | DANBURY, CT | cik:0000845559 | names:legal | family df_q3ah2nzdqw top de_q3ah2nzdqw size 1 | resolve:refused:rule2=several_sec_candidates,rule3=key_on_several_sec",
+     "de_3y9wq0jk0c | UNION CARBIDE CORP /NEW/ | sec_edgar | active | US-NY | SEADRIFT, TX | cik:0000100790 | names:legal | family df_3y9wq0jk0c top de_3y9wq0jk0c size 1 | resolve:refused:several_sec_candidates (gleif de_vhgd08nfgx)",
+     "de_q3ah2nzdqw | UNION CARBIDE CORP /NY/ | sec_edgar | active | US-NY | DANBURY, CT | cik:0000845559 | names:legal | no family row (standalone) | resolve:refused:several_sec_candidates (gleif de_vhgd08nfgx)",
      "de_vhgd08nfgx | UNION CARBIDE CORPORATION | gleif_lei | active | US-NY | New York, NY | lei:QE84C8O80MNLK8IFRL44 | names:legal | family df_169sn095fr top de_169sn095fr size 125 | resolve:-"
     ],
     "parties": 178,
     "parties_by_best_grade": {
-     "C": 178
+     "B": 178
     }
    },
    "OCCIDENTAL CHEMICAL": {
     "entities_total": 2,
     "entities": [
      "de_d5fskzgz0h | OCCIDENTAL CHEMICAL CORPORATION | gleif_lei | active | US-TX | Dallas, TX | lei:254900BJCLE4N8FQ1991 | names:legal | family df_f6jpdsb74y top de_f6jpdsb74y size 130 | resolve:-",
-     "de_jfx99myp4v | OCCIDENTAL CHEMICAL CORPORATION | gleif_lei | inactive | US-NY | DALLAS, TX | lei:5493008F1W8QJ9XTFC96 | names:legal | family df_jfx99myp4v top de_jfx99myp4v size 1 | resolve:-"
+     "de_jfx99myp4v | OCCIDENTAL CHEMICAL CORPORATION | gleif_lei | inactive | US-NY | DALLAS, TX | lei:5493008F1W8QJ9XTFC96 | names:legal | no family row (standalone) | resolve:-"
     ],
     "parties": 148,
     "parties_by_best_grade": {
-     "C": 148
+     "B": 148
     }
    },
    "UNITED PARCEL SERVICE": {
     "entities_total": 3,
     "entities": [
      "de_1scsvy2my3 | UNITED PARCEL SERVICE CO. | gleif_lei | active | US-DE | Louisville, KY | lei:5493002BDYXHS3G9PU61 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 21 | resolve:-",
-     "de_9dpsx7e1nk | UNITED PARCEL SERVICE, INC. | gleif_lei | active | US-DE | Wilmington, DE | lei:D01LMJZU09ULLNCY6Z23 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 21 | resolve:-",
-     "de_v2t328vq1v | UNITED PARCEL SERVICE INC | sec_edgar | active | US-DE | ATLANTA, GA | cik:0001090727,ticker:UPS | names:legal | family df_v2t328vq1v top de_v2t328vq1v size 1 | resolve:refused:rule2=several_gleif_candidates,rule3=key_on_several_gleif"
+     "de_9dpsx7e1nk | UNITED PARCEL SERVICE, INC. | gleif_lei | active | US-DE | Wilmington, DE | lei:D01LMJZU09ULLNCY6Z23 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 21 | resolve:survivor of de_v2t328vq1v",
+     "de_v2t328vq1v | UNITED PARCEL SERVICE INC | sec_edgar | merged->de_9dpsx7e1nk | US-DE | ATLANTA, GA | cik:0001090727,ticker:UPS | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 21 | resolve:merged:name"
     ],
     "parties": 38,
     "parties_by_best_grade": {
-     "C": 38
+     "A": 5,
+     "B": 33
     }
    },
    "BASF": {
@@ -7339,10 +7209,9 @@
      "de_6wyqjyxxjh | BASF\u30fb\u30e1\u30bf\u30eb\u30ba\u30fb\u30b8\u30e3\u30d1\u30f3\u682a\u5f0f\u4f1a\u793e | gleif_lei | active | JP | MINATO KU, JP-13 | lei:549300KX9P0SWVCLPC14 | names:legal | family df_tahhs2nxtc top de_tahhs2nxtc size 141 | resolve:-",
      "de_bge8pg0n9x | \uff22\uff21\uff33\uff26\u6238\u7530\u30d0\u30c3\u30c6\u30ea\u30fc\u30de\u30c6\u30ea\u30a2\u30eb\u30ba\u5408\u540c\u4f1a\u793e | gleif_lei | active | JP | \u6771\u4eac\u90fd, JP-13 | lei:529900KNIJONFXOPH052 | names:legal | family df_tahhs2nxtc top de_tahhs2nxtc size 141 | resolve:-",
      "de_cvv1t0mwjd | BASF CORPORATION | gleif_lei | active | US-DE | Florham Park, NJ | lei:549300HKQQ9XYFEUZM13 | names:legal | family df_cvv1t0mwjd top de_cvv1t0mwjd size 4 | resolve:survivor of de_2m52e23ybs",
-     "de_f3ehyqft38 | BASF SE/ADR | sec_edgar | active | - | NEW YORK, NY | cik:0001717557 | names:legal | family df_f3ehyqft38 top de_f3ehyqft38 size 1 | resolve:refused:rule2=no_us_state_jurisdiction,rule3=key_on_several_sec",
+     "de_f3ehyqft38 | BASF SE/ADR | sec_edgar | active | - | NEW YORK, NY | cik:0001717557 | names:legal | family df_f3ehyqft38 top de_f3ehyqft38 size 1 | resolve:refused:hq_state_conflict (gleif de_cvv1t0mwjd)",
      "de_mt62s9jyqr | \u0411\u0410\u0421\u0424 | gleif_lei | active | BG | Sofia, BG-22 | lei:529900K55B2CX0TF4D27 | names:legal | family df_tahhs2nxtc top de_tahhs2nxtc size 141 | resolve:-",
-     "de_tahhs2nxtc | BASF SE | gleif_lei | active | DE | Ludwigshafen am Rhein, DE-RP | lei:529900PM64WH8AF1E917 | names:legal | family df_tahhs2nxtc top de_tahhs2nxtc size 141 | resolve:-",
-     "de_v78tmfcg2t | BASF S.A. | gleif_lei | active | BR | VILA GERTRUDES, BR-SP | lei:529900Q0MKKECXG85B27 | names:legal | family df_tahhs2nxtc top de_tahhs2nxtc size 141 | resolve:-"
+     "de_tahhs2nxtc | BASF SE | gleif_lei | active | DE | Ludwigshafen am Rhein, DE-RP | lei:529900PM64WH8AF1E917 | names:legal | family df_tahhs2nxtc top de_tahhs2nxtc size 141 | resolve:-"
     ],
     "parties": 209,
     "parties_by_best_grade": {
@@ -7353,12 +7222,13 @@
     "entities_total": 3,
     "entities": [
      "de_0ssypxry7e | CHEVRON USA INC | sec_edgar | merged->de_qzpva7n69p | US-PA | SAN RAMON, CA | cik:0000109899 | names:legal | family df_qzpva7n69p top de_qzpva7n69p size 1 | resolve:merged:name",
-     "de_qzpva7n69p | Chevron U.S.A. Inc. | gleif_lei | active | US-PA | San Ramon, CA | lei:VA8TZDWPEZYU430RZ444 | names:legal | family df_qzpva7n69p top de_qzpva7n69p size 1 | resolve:survivor of de_0ssypxry7e",
-     "de_rxvscnp7gh | Chevron USA Inc | sec_edgar | active | - | SAN RAMON, CA | cik:0001336862 | names:legal | family df_rxvscnp7gh top de_rxvscnp7gh size 1 | resolve:refused:rule2=no_us_state_jurisdiction,rule3=key_on_several_sec"
+     "de_qzpva7n69p | Chevron U.S.A. Inc. | gleif_lei | active | US-PA | San Ramon, CA | lei:VA8TZDWPEZYU430RZ444 | names:legal | family df_qzpva7n69p top de_qzpva7n69p size 1 | resolve:survivor of de_0ssypxry7e,de_rxvscnp7gh",
+     "de_rxvscnp7gh | Chevron USA Inc | sec_edgar | merged->de_qzpva7n69p | - | SAN RAMON, CA | cik:0001336862 | names:legal | family df_qzpva7n69p top de_qzpva7n69p size 1 | resolve:merged:same_filer_duplicate"
     ],
     "parties": 147,
     "parties_by_best_grade": {
-     "C": 141,
+     "A": 8,
+     "C": 133,
      "none": 6
     }
    },
@@ -7396,32 +7266,34 @@
    "SHELL OIL": {
     "entities_total": 2,
     "entities": [
-     "de_52rd2smy8t | SHELL USA, INC. | gleif_lei | active | US-DE | Houston, TX | lei:549300UYFI41EIQ10304 | names:former | family df_6c5qqf8d9p top de_6c5qqf8d9p size 155 | resolve:-",
-     "de_p64xag1fcj | SHELL OIL CO | sec_edgar | active | US-DE | HOUSTON, TX | cik:0000089629 | names:legal | family df_p64xag1fcj top de_p64xag1fcj size 1 | resolve:-"
+     "de_52rd2smy8t | SHELL USA, INC. | gleif_lei | active | US-DE | Houston, TX | lei:549300UYFI41EIQ10304 | names:former | family df_6c5qqf8d9p top de_6c5qqf8d9p size 155 | resolve:survivor of de_p64xag1fcj",
+     "de_p64xag1fcj | SHELL OIL CO | sec_edgar | merged->de_52rd2smy8t | US-DE | HOUSTON, TX | cik:0000089629 | names:legal | family df_6c5qqf8d9p top de_6c5qqf8d9p size 155 | resolve:merged:name"
     ],
     "parties": 128,
     "parties_by_best_grade": {
-     "C": 128
+     "A": 6,
+     "B": 122
     }
    },
    "DOW CHEMICAL": {
     "entities_total": 4,
     "entities": [
      "de_4rct4kcxna | DOW CHEMICAL COMPANY LIMITED | gleif_lei | active | GB | Cheadle, - | lei:549300REWQ7P00QFXU51 | names:legal | family df_fg1ht0a3fc top de_fg1ht0a3fc size 116 | resolve:-",
-     "de_fceewnzgn3 | DOW CHEMICAL CO | sec_edgar | active | - | MIDLAND, MI | cik:0000936498 | names:legal | family df_fceewnzgn3 top de_fceewnzgn3 size 1 | resolve:refused:rule2=no_us_state_jurisdiction,rule3=key_on_several_sec",
+     "de_fceewnzgn3 | DOW CHEMICAL CO | sec_edgar | merged->de_jbajy6mvz1 | - | MIDLAND, MI | cik:0000936498 | names:legal | family df_fg1ht0a3fc top de_fg1ht0a3fc size 116 | resolve:merged:same_filer_duplicate",
      "de_hsnyhtnwgr | DOW CHEMICAL CO /DE/ | sec_edgar | merged->de_jbajy6mvz1 | US-DE | MIDLAND, MI | cik:0000029915 | names:legal | family df_fg1ht0a3fc top de_fg1ht0a3fc size 116 | resolve:merged:name",
-     "de_jbajy6mvz1 | THE DOW CHEMICAL COMPANY | gleif_lei | active | US-DE | MIDLAND, MI | lei:ZQUIP1CSZO8LXRBSOU78 | names:legal | family df_fg1ht0a3fc top de_fg1ht0a3fc size 116 | resolve:survivor of de_hsnyhtnwgr"
+     "de_jbajy6mvz1 | THE DOW CHEMICAL COMPANY | gleif_lei | active | US-DE | MIDLAND, MI | lei:ZQUIP1CSZO8LXRBSOU78 | names:legal | family df_fg1ht0a3fc top de_fg1ht0a3fc size 116 | resolve:survivor of de_fceewnzgn3,de_hsnyhtnwgr"
     ],
     "parties": 149,
     "parties_by_best_grade": {
-     "C": 149
+     "A": 37,
+     "B": 112
     }
    },
    "MONSANTO": {
     "entities_total": 3,
     "entities": [
      "de_c0sbmw1tws | MONSANTO CO /NEW/ | sec_edgar | merged->de_w80zyn9tgj | US-DE | ST LOUIS, MO | cik:0001110783 | names:legal | family df_pbbjpfhdgc top de_pbbjpfhdgc size 121 | resolve:merged:name",
-     "de_qn6prfb0fk | PHARMACIA CORP /DE/ | sec_edgar | active | US-DE | PEAPACK, NJ | cik:0000067686 | names:former | family df_qn6prfb0fk top de_qn6prfb0fk size 1 | resolve:refused:rule2=jurisdiction_differs,rule3=key_on_several_sec",
+     "de_qn6prfb0fk | PHARMACIA CORP /DE/ | sec_edgar | active | US-DE | PEAPACK, NJ | cik:0000067686 | names:former | family df_qn6prfb0fk top de_qn6prfb0fk size 1 | resolve:refused:only_non_us_namesakes",
      "de_w80zyn9tgj | MONSANTO COMPANY | gleif_lei | active | US-DE | Saint Louis, MO | lei:NONUZEX43GHIPSVDD938 | names:legal | family df_pbbjpfhdgc top de_pbbjpfhdgc size 121 | resolve:survivor of de_c0sbmw1tws"
     ],
     "parties": 169,
@@ -7432,8 +7304,8 @@
    "3M": {
     "entities_total": 2,
     "entities": [
-     "de_5dsv54yr9k | 3M COMPANY | gleif_lei | active | US-DE | St. Paul, MN | lei:LUZQVYP4VS22CLWDAR65 | names:legal | family df_5dsv54yr9k top de_5dsv54yr9k size 22 | resolve:survivor of de_ac4vejhhm1",
-     "de_ac4vejhhm1 | 3M CO | sec_edgar | merged->de_5dsv54yr9k | US-DE | ST PAUL, MN | cik:0000066740,ticker:MMM | names:legal | family df_5dsv54yr9k top de_5dsv54yr9k size 22 | resolve:merged:name"
+     "de_5dsv54yr9k | 3M COMPANY | gleif_lei | active | US-DE | St. Paul, MN | lei:LUZQVYP4VS22CLWDAR65 | names:legal | family df_5dsv54yr9k top de_5dsv54yr9k size 22 | resolve:-",
+     "de_ac4vejhhm1 | 3M CO | sec_edgar | active | US-DE | ST PAUL, MN | cik:0000066740,ticker:MMM | names:legal | family df_ac4vejhhm1 top de_ac4vejhhm1 size 1 | resolve:refused:gleif_paired_twice (gleif de_5dsv54yr9k)"
     ],
     "parties": 68,
     "parties_by_best_grade": {
@@ -7455,25 +7327,131 @@
    "BOEING": {
     "entities_total": 2,
     "entities": [
-     "de_j0w146x6nx | BOEING CO | sec_edgar | active | US-DE | ARLINGTON, VA | cik:0000012927,ticker:BA,ticker:BA-PA | names:legal | family df_j0w146x6nx top de_j0w146x6nx size 1 | resolve:refused:rule2=hq_state_conflict,rule3=hq_state_conflict",
-     "de_tbcc7htswz | THE BOEING COMPANY | gleif_lei | active | US-DE | Wilmington, DE | lei:RVHJWBXLJ1RFUBSY1F30 | names:legal | family df_tbcc7htswz top de_tbcc7htswz size 6 | resolve:-"
+     "de_j0w146x6nx | BOEING CO | sec_edgar | merged->de_tbcc7htswz | US-DE | ARLINGTON, VA | cik:0000012927,ticker:BA,ticker:BA-PA | names:legal | family df_tbcc7htswz top de_tbcc7htswz size 6 | resolve:merged:name",
+     "de_tbcc7htswz | THE BOEING COMPANY | gleif_lei | active | US-DE | Wilmington, DE | lei:RVHJWBXLJ1RFUBSY1F30 | names:legal | family df_tbcc7htswz top de_tbcc7htswz size 6 | resolve:survivor of de_j0w146x6nx"
     ],
     "parties": 54,
     "parties_by_best_grade": {
-     "C": 54
+     "B": 54
     }
    },
    "WELLS FARGO": {
     "entities_total": 4,
     "entities": [
-     "de_94vhr7mhnc | WELLS FARGO & COMPANY | gleif_lei | active | US-DE | San Francisco, CA | lei:PBLD0EJDB5FWOLXP3B76 | names:legal | family df_94vhr7mhnc top de_94vhr7mhnc size 57 | resolve:-",
-     "de_bmtmjc145v | WELLS FARGO & COMPANY/MN | sec_edgar | active | US-DE | SAN FRANCISCO, CA | cik:0000072971,ticker:WFC,ticker:WFC-PA,ticker:WFC-PC | names:legal,former | family df_bmtmjc145v top de_bmtmjc145v size 1 | resolve:refused:rule2=several_gleif_candidates,rule3=key_on_several_gleif",
+     "de_94vhr7mhnc | WELLS FARGO & COMPANY | gleif_lei | active | US-DE | San Francisco, CA | lei:PBLD0EJDB5FWOLXP3B76 | names:legal | family df_94vhr7mhnc top de_94vhr7mhnc size 57 | resolve:survivor of de_bmtmjc145v",
+     "de_bmtmjc145v | WELLS FARGO & COMPANY/MN | sec_edgar | merged->de_94vhr7mhnc | US-DE | SAN FRANCISCO, CA | cik:0000072971,ticker:WFC,ticker:WFC-PA,ticker:WFC-PC | names:legal,former | family df_94vhr7mhnc top de_94vhr7mhnc size 57 | resolve:merged:name",
      "de_pazvg2vh7q | WFC HOLDINGS CORP | sec_edgar | merged->de_097jd5dcbh | - | SAN FRANCISCO, CA | cik:0000105598 | names:former | family df_94vhr7mhnc top de_94vhr7mhnc size 57 | resolve:merged:unique_name",
-     "de_w0zh0ym2s8 | WELLS FARGO & COMPANY | gleif_lei | inactive (gleif successor de_94vhr7mhnc) | US-DE | San Francisco, CA | lei:54930004W6Z9H2LPE588 | names:legal | family df_w0zh0ym2s8 top de_w0zh0ym2s8 size 1 | resolve:-"
+     "de_w0zh0ym2s8 | WELLS FARGO & COMPANY | gleif_lei | inactive (gleif successor de_94vhr7mhnc) | US-DE | San Francisco, CA | lei:54930004W6Z9H2LPE588 | names:legal | no family row (standalone) | resolve:-"
     ],
     "parties": 1,
     "parties_by_best_grade": {
-     "C": 1
+     "B": 1
+    }
+   },
+   "PPG INDUSTRIES": {
+    "entities_total": 3,
+    "entities": [
+     "de_4ta4snn9rr | \ud53c\ud53c\uc9c0 \ucf54\ub9ac\uc544 | gleif_lei | active | KR | NAM-GU, KR-26 | lei:549300IA2T0F4NN3FH11 | names:legal | family df_teyz1wz7g0 top de_teyz1wz7g0 size 16 | resolve:-",
+     "de_teyz1wz7g0 | PPG INDUSTRIES, INC. | gleif_lei | active | US-PA | PITTSBURGH, PA | lei:549300BKPEP01R3V6C59 | names:legal | family df_teyz1wz7g0 top de_teyz1wz7g0 size 16 | resolve:survivor of de_x38de3wdwk",
+     "de_x38de3wdwk | PPG INDUSTRIES INC | sec_edgar | merged->de_teyz1wz7g0 | US-PA | PITTSBURGH, PA | cik:0000079879,ticker:PPG | names:legal | family df_teyz1wz7g0 top de_teyz1wz7g0 size 16 | resolve:merged:name"
+    ],
+    "parties": 132,
+    "parties_by_best_grade": {
+     "A": 7,
+     "B": 125
+    }
+   },
+   "KOCH INDUSTRIES": {
+    "entities_total": 3,
+    "entities": [
+     "de_3xbwnwkf2v | KOCH INDUSTRIES, LLC | gleif_lei | active | US-KS | Wichita, KS | lei:5493005158BXZWGOX572 | names:legal | family df_6vxv1p3f9h top de_6vxv1p3f9h size 51 | resolve:survivor of de_sd63k2t6j8",
+     "de_4yqv9h7n0z | KOCH RESOURCES, LLC | gleif_lei | active | US-DE | Wichita, KS | lei:UDRKF4NTOOY4GOLNZS16 | names:former | family df_6vxv1p3f9h top de_6vxv1p3f9h size 51 | resolve:-",
+     "de_sd63k2t6j8 | KOCH INDUSTRIES LLC | sec_edgar | merged->de_3xbwnwkf2v | US-KS | WICHITA, KS | cik:0000923338 | names:legal,former | family df_6vxv1p3f9h top de_6vxv1p3f9h size 51 | resolve:merged:name"
+    ],
+    "parties": 9,
+    "parties_by_best_grade": {
+     "A": 3,
+     "B": 6
+    }
+   },
+   "CONOCOPHILLIPS": {
+    "entities_total": 5,
+    "entities": [
+     "de_asqq6f8nsh | CONOCOPHILLIPS CO | sec_edgar | active | US-DE | HOUSTON, TX | cik:0000078214 | names:legal | family df_asqq6f8nsh top de_asqq6f8nsh size 1 | resolve:refused:several_sec_candidates (gleif de_t6qvqw8ggk)",
+     "de_hqa3zx1xkc | CONOCOPHILLIPS | gleif_lei | active | US-DE | Houston, TX | lei:WPTL2Z3FIYTHSP5V2253 | names:legal | family df_hqa3zx1xkc top de_hqa3zx1xkc size 16 | resolve:-",
+     "de_px9gjr5114 | PHILLIPS 66 LIMITED | gleif_lei | active | GB | LONDON, GB-LND | lei:549300B0IC54M1V82B08 | names:former | family df_hbgp52fb7t top de_hbgp52fb7t size 15 | resolve:-",
+     "de_t6qvqw8ggk | CONOCOPHILLIPS COMPANY | gleif_lei | active | US-DE | Houston, TX | lei:6VJJ5GQWIRDQ06DUXG89 | names:legal | family df_hqa3zx1xkc top de_hqa3zx1xkc size 16 | resolve:-",
+     "de_xtzg46rm3c | CONOCOPHILLIPS | sec_edgar | active | US-DE | HOUSTON, TX | cik:0001163165,ticker:COP | names:legal | family df_xtzg46rm3c top de_xtzg46rm3c size 1 | resolve:refused:several_sec_candidates (gleif de_hqa3zx1xkc)"
+    ],
+    "parties": 38,
+    "parties_by_best_grade": {
+     "C": 38
+    }
+   },
+   "INTERNATIONAL PAPER": {
+    "entities_total": 3,
+    "entities": [
+     "de_3t7es9cszf | INTERNATIONAL PAPER COMPANY | gleif_lei | active | US-NY | Memphis, TN | lei:824LMFJDH41EY779Q875 | names:legal | family df_3t7es9cszf top de_3t7es9cszf size 9 | resolve:survivor of de_n2y72c7158",
+     "de_n2y72c7158 | INTERNATIONAL PAPER CO /NEW/ | sec_edgar | merged->de_3t7es9cszf | US-NY | MEMPHIS, TN | cik:0000051434,ticker:INPAP,ticker:IP | names:legal | family df_3t7es9cszf top de_3t7es9cszf size 9 | resolve:merged:name",
+     "de_qztz32ah8a | INTERNATIONAL PAPER CO | sec_edgar | active | - | -, - | cik:0001283246 | names:legal | no family row (standalone) | resolve:refused:key_on_several_sec (gleif de_3t7es9cszf)"
+    ],
+    "parties": 132,
+    "parties_by_best_grade": {
+     "B": 132
+    }
+   },
+   "GEORGIA PACIFIC": {
+    "entities_total": 3,
+    "entities": [
+     "de_cc6677hsb3 | Georgia-Pacific LLC | sec_edgar | merged->de_tawrcppq81 | US-DE | ATLANTA, GA | cik:0001574362 | names:legal | family df_tawrcppq81 top de_tawrcppq81 size 1 | resolve:merged:name",
+     "de_jf8t16gqx3 | GEORGIA PACIFIC CORP | sec_edgar | active | US-GA | ATLANTA, GA | cik:0000041077 | names:legal | family df_jf8t16gqx3 top de_jf8t16gqx3 size 1 | resolve:refused:jurisdiction_differs (gleif de_tawrcppq81)",
+     "de_tawrcppq81 | Georgia-Pacific LLC | gleif_lei | active | US-DE | Atlanta, GA | lei:L2EVHWFHVAQK72TMH265 | names:legal,former | family df_tawrcppq81 top de_tawrcppq81 size 1 | resolve:survivor of de_cc6677hsb3"
+    ],
+    "parties": 96,
+    "parties_by_best_grade": {
+     "C": 96
+    }
+   },
+   "UNION PACIFIC RAILROAD": {
+    "entities_total": 3,
+    "entities": [
+     "de_kb0pwsmjer | UNION PACIFIC RAILROAD CO | sec_edgar | active | US-UT | OMAHA, NE | cik:0000100889 | names:legal | family df_kb0pwsmjer top de_kb0pwsmjer size 1 | resolve:refused:jurisdiction_differs (gleif de_yg718cpbnv)",
+     "de_s8abcr3ddq | UNION PACIFIC RAILROAD CO/DE | sec_edgar | merged->de_yg718cpbnv | US-DE | OMAHA, NE | cik:0000092259 | names:legal | family df_4e3k9nf898 top de_4e3k9nf898 size 2 | resolve:merged:name",
+     "de_yg718cpbnv | UNION PACIFIC RAILROAD COMPANY | gleif_lei | active | US-DE | Omaha, NE | lei:549300E5Y4M86FFRWP82 | names:legal | family df_4e3k9nf898 top de_4e3k9nf898 size 2 | resolve:survivor of de_s8abcr3ddq"
+    ],
+    "parties": 98,
+    "parties_by_best_grade": {
+     "C": 98
+    }
+   },
+   "CSX TRANSPORTATION": {
+    "entities_total": 1,
+    "entities": [
+     "de_26733mdrd0 | CSX TRANSPORTATION INC | sec_edgar | active | US-VA | JACKSONVILLE, FL | cik:0000088128 | names:legal | family df_26733mdrd0 top de_26733mdrd0 size 1 | resolve:-"
+    ],
+    "parties": 84,
+    "parties_by_best_grade": {
+     "A": 12,
+     "C": 72
+    }
+   },
+   "ATLANTIC RICHFIELD": {
+    "entities_total": 1,
+    "entities": [
+     "de_4s573y5vyk | ATLANTIC RICHFIELD CO /DE | sec_edgar | active | US-DE | LOS ANGELES, CA | cik:0000775483 | names:legal | family df_4s573y5vyk top de_4s573y5vyk size 1 | resolve:-"
+    ],
+    "parties": 166,
+    "parties_by_best_grade": {
+     "A": 3,
+     "C": 163
+    }
+   },
+   "DUPONT": {
+    "entities_total": 0,
+    "entities": [],
+    "parties": 29,
+    "parties_by_best_grade": {
+     "none": 29
     }
    }
   }
@@ -7507,6 +7485,6 @@
    "mentions_id": false
   }
  ],
- "db_bytes": 1233866752,
- "finished_at": "2026-11-28T04:03:04Z"
+ "db_bytes": 1234558976,
+ "finished_at": "2026-11-28T04:37:22Z"
 }
