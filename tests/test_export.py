@@ -205,8 +205,8 @@ class ExportTests(unittest.TestCase):
         self.assertIn("&lt;img src=x onerror=alert(1)&gt;", page)
         self.assertIn("&lt;b&gt;HOSTILE&lt;/b&gt; &quot;PARTY&quot;", page)
         for p in out.rglob("*.html"):
-            self.assertEqual(re.findall(r"<script[^>]*>", p.read_text()),
-                             ['<script src="/assets/site.js" defer>'])
+            self.assertEqual(re.sub(r"\?v=[0-9a-f]{10}", "", "".join(re.findall(r"<script[^>]*>", p.read_text()))),
+                             '<script src="/assets/site.js" defer>')
         data = json.loads((out / "api/v1/company" / f"{self.slug('hostile')}.json").read_text())
         self.assertEqual(data["display_name"], HOSTILE)
 

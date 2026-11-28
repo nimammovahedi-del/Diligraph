@@ -228,6 +228,19 @@ def _footer() -> str:
             f'<p class="wordmark" aria-hidden="true">{MARK}<span>{e(config.PRODUCT)}</span></p>\n</footer>\n')
 
 
+def _asset_version() -> str:
+    """Short hash of the stylesheet and script, so a new build is never hidden by a cached copy."""
+    import hashlib
+    from pathlib import Path
+    h = hashlib.sha256()
+    for name in ("site.css", "site.js"):
+        h.update((Path(__file__).parent / "assets" / name).read_bytes())
+    return h.hexdigest()[:10]
+
+
+ASSET_V = _asset_version()
+
+
 def page(title: str, body: str, *, description: str, current: str = "", head: str = "", script: bool = True) -> str:
     full = title if title == config.PRODUCT else f"{title} - {config.PRODUCT}"
     return ("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
@@ -237,9 +250,9 @@ def page(title: str, body: str, *, description: str, current: str = "", head: st
             "<meta name=\"theme-color\" content=\"#5b10c9\">\n"
             "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n"
             "<link rel=\"preload\" href=\"/assets/sg-latin.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n"
-            "<link rel=\"stylesheet\" href=\"/assets/site.css\">\n"
+            f"<link rel=\"stylesheet\" href=\"/assets/site.css?v={ASSET_V}\">\n"
             + head +
-            ("<script src=\"/assets/site.js\" defer></script>\n" if script else "") +
+            (f"<script src=\"/assets/site.js?v={ASSET_V}\" defer></script>\n" if script else "") +
             "</head>\n<body>\n" + _nav(current) + f"<main id=\"main\">\n{body}</main>\n" + _footer() +
             "</body>\n</html>\n")
 
