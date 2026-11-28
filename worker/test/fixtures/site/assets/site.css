@@ -46,7 +46,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .brand{display:flex;align-items:center;gap:9px;padding:0 var(--gut);font-size:22px;letter-spacing:-.01em;text-decoration:none}
 .mark{width:22px;height:22px;flex:none}
 .mk-f{fill:currentColor}.mk-s{fill:none;stroke:currentColor;stroke-width:2}
-.nav-tag{align-self:center;font-size:13px;line-height:1.25;max-width:10em;color:var(--text-2)}
+.nav-tag{align-self:center;font-size:13px;line-height:1.25;white-space:nowrap;color:var(--text-2)}
 .nav-links{display:flex;align-items:center;gap:6px;border-left:1px solid var(--line);padding:0 14px}
 .nav-links a{padding:12px 10px;white-space:nowrap;text-decoration:none;border-bottom:2px solid transparent}
 .nav-links a:hover{border-bottom-color:var(--line)}
@@ -231,7 +231,7 @@ details.poss[open] summary{margin-bottom:14px}
 
 /* footer */
 .foot{border-top:1px solid var(--line);padding-top:48px;padding-bottom:28px}
-.wordmark{font-weight:500;font-size:clamp(56px,16.5vw,270px);line-height:.9;letter-spacing:-.055em;display:flex;align-items:center;gap:.12em;white-space:nowrap;overflow:hidden;margin:36px 0 18px}
+.wordmark{font-weight:500;font-size:clamp(56px,16.5vw,270px);line-height:.9;letter-spacing:-.055em;display:flex;align-items:center;gap:.12em;white-space:nowrap;overflow:hidden;margin:14px 0 0}
 .wordmark .mark{width:.62em;height:.62em}
 
 @media (max-width:980px){
@@ -273,6 +273,30 @@ details.poss[open] summary{margin-bottom:14px}
 @media print{.top,.foot,.search,.results,.az,[data-filters],.more{display:none}.blueblock,.tile.blue{background:#fff;color:#000}details.poss{display:block}}
 .tail-chips{margin-top:28px}
 .strong{color:var(--ink)!important;font-weight:500}
+.ico{width:28px;height:28px;display:block}
+.i-s{fill:none;stroke:var(--ink);stroke-width:1.4}.i-f{fill:var(--blue)}
+.flow{list-style:none;display:grid;gap:0 34px}
+.flow.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.flow.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.flow.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.flow li{position:relative;border:1px solid var(--ink);padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.flow li+li::before{content:"";position:absolute;left:-34px;top:50%;width:34px;border-top:1px solid var(--ink)}
+.flow li+li::after{content:"";position:absolute;left:-9px;top:calc(50% - 4px);width:7px;height:7px;border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:rotate(45deg)}
+.flow-t{font-weight:500;font-size:17px;margin-top:6px}
+.flow-n{margin-top:auto;padding-top:8px;font-size:14px;font-weight:500;color:var(--blue-d)}
+.page-head .flow{margin-top:36px}
+.mcards{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mcard{border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:10px}
+.mcard-h{display:flex;gap:10px;align-items:center;font-weight:500}
+.mini{font-size:13.5px;min-width:0;width:100%}.mini th,.mini td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line)}
+.mini thead th{border-bottom-color:var(--ink)}
+.mini tbody th{font-weight:400;color:var(--text-2);font-size:12.5px}
+.mcard-v{margin-top:auto}
+.mrow{margin-top:14px;align-items:stretch}
+.dot.warn{fill:var(--warn)}.dot.ok{fill:var(--blue)}
+.flagtext{fill:var(--warn)}
+.src-tile{margin-top:18px}
+.cells.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cells.three li{min-height:0}
+.foot-note{margin-top:36px}
 .usmap{max-width:720px}
 .usmap a{text-decoration:none}
 .usmap a:hover rect,.usmap a:focus-visible rect{stroke:var(--ink);stroke-width:2}
@@ -317,3 +341,12 @@ details.poss[open] summary{margin-bottom:14px}
 .bd .v{color:var(--text-2)}
 .bd .share{grid-column:1/-1;height:3px}
 .bd a{text-decoration:none}.bd a:hover{text-decoration:underline}
+.foot-tag{margin-bottom:28px}
+@media (max-width:1180px){.flow.n5{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.flow.n5 li:nth-child(4)::before,.flow.n5 li:nth-child(4)::after{display:none}.mcards{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .flow.n3,.flow.n4,.flow.n5{grid-template-columns:1fr;gap:26px 0}
+  .flow li{min-height:0}
+  .flow li+li::before{left:24px;top:-26px;width:0;height:26px;border-top:0;border-left:1px solid var(--ink)}
+  .flow li+li::after{left:20px;top:-10px;transform:rotate(135deg)}
+  .mcards,.cells.three{grid-template-columns:1fr}
+}

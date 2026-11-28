@@ -213,18 +213,18 @@ def _footer() -> str:
     def col(title, links):
         items = "".join(f'<li><span class="n">{i}</span><a href="{href}">{text}</a></li>'
                         for i, (href, text) in enumerate(links, 1))
-        return f'<div class="span3"><p class="small label">{title}</p><ol class="list links">{items}</ol></div>'
-    return ('<footer class="wrap foot">\n<div class="grid stack">\n'
-            f'<div class="span3"><p class="mid">{e(TAGLINE)}</p></div>\n'
+        return f'<div class="span4"><p class="small label">{title}</p><ol class="list links">{items}</ol></div>'
+    return ('<footer class="wrap foot">\n'
+            f'<p class="mid foot-tag">{e(TAGLINE)}</p>\n<div class="grid stack">\n'
             + col("Records", [("/companies/", "Companies"), ("/states/", "By state"), ("/agencies/", "By agency"),
                               ("/compare/", "Compare companies"), ("/method/", "Method and grades")])
             + col("For builders", [("/docs/", "API"), ("/docs/#alerts", "Alerts"), ("/docs/#mcp", "MCP")])
-            + '<div class="span3"><a class="tile ink card-link" href="/method/#corrections">'
+            + '<div class="span4"><a class="tile ink card-link" href="/method/#corrections">'
               '<span>Spot a wrong match?</span><span class="box blue">How corrections work</span></a></div>\n'
             "</div>\n"
-            f'<p class="wordmark" aria-hidden="true">{MARK}<span>{e(config.PRODUCT)}</span></p>\n'
-            '<p class="small muted">Built from public records. Each line links to its official source, which is '
-            "the authority. Nothing here is legal advice.</p>\n</footer>\n")
+            '<p class="small muted foot-note">Built from public records. Each line links to its official source, '
+            "which is the authority. Nothing here is legal advice.</p>\n"
+            f'<p class="wordmark" aria-hidden="true">{MARK}<span>{e(config.PRODUCT)}</span></p>\n</footer>\n')
 
 
 def page(title: str, body: str, *, description: str, current: str = "", head: str = "", script: bool = True) -> str:
@@ -419,6 +419,27 @@ def _faq_html() -> str:
             "method</a></p></div>\n</div>\n</section>\n")
 
 
+ICONS = {
+    "file": '<path class="i-s" d="M7 3h9l5 5v17H7z"/><path class="i-s" d="M16 3v5h5"/><path class="i-s" d="M10 13h8M10 17h8M10 21h5"/>',
+    "match": '<rect class="i-s" x="3" y="9" width="9" height="10"/><rect class="i-f" x="16" y="9" width="9" height="10"/><path class="i-s" d="M12 14h4"/>',
+    "tree": '<rect class="i-f" x="10" y="3" width="8" height="6"/><path class="i-s" d="M14 9v5M6 18v-4h16v4"/><rect class="i-s" x="3" y="18" width="6" height="6"/><rect class="i-s" x="19" y="18" width="6" height="6"/>',
+    "cite": '<path class="i-s" d="M4 6h20v16H4z"/><path class="i-s" d="M8 11h8M8 15h5"/><path class="i-s" d="M17 18l3 3 5-7"/>',
+    "page": '<rect class="i-s" x="4" y="4" width="20" height="20"/><rect class="i-f" x="7" y="8" width="8" height="3"/><path class="i-s" d="M7 15h14M7 19h14"/>',
+}
+
+
+def _icon(name: str) -> str:
+    return f'<svg class="ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false">{ICONS[name]}</svg>'
+
+
+def flow_html(steps: list[tuple[str, str, str, str]], label: str) -> str:
+    """A left-to-right process diagram: boxes joined by arrows. steps: (icon, title, line, figure)."""
+    items = "".join(
+        f'<li>{_icon(icon)}<h3 class="flow-t">{e(title)}</h3><p class="small muted">{e(line)}</p>'
+        f'{"<p class=\"flow-n\">" + e(fig) + "</p>" if fig else ""}</li>\n' for icon, title, line, fig in steps)
+    return f'<ol class="flow n{len(steps)}" aria-label="{e(label)}">\n{items}</ol>\n'
+
+
 def home_html(ctx: dict) -> str:
     """ctx: stats (see export._site_stats), listing (ranked page families), spotlight, letters."""
     s, listing, spot = ctx["stats"], ctx["listing"], ctx.get("spotlight")
@@ -453,17 +474,18 @@ def home_html(ctx: dict) -> str:
                    "Possible matches are listed apart on each company page and are never counted.</p>"
                    f'<a class="box blue" href="/companies/">Browse all {len(listing):,} listed companies</a></div>\n'
                  "</section>\n")
-    steps = ('<section class="wrap rule sec" aria-labelledby="h-how">\n'
-             '<h2 class="big" id="h-how">How a record gets here</h2>\n<ol class="grid stack steps">\n'
-             '<li class="span3"><h3 class="mid">Collect</h3><p class="small muted">Bulk public files from federal '
-             "agencies and entity registries, refreshed with every build.</p></li>\n"
-             '<li class="span3"><h3 class="mid">Match</h3><p class="small muted">Names in agency files are tied to '
-             "legal entities, with a grade for how sure the match is.</p></li>\n"
-             '<li class="span3"><h3 class="mid">Roll up</h3><p class="small muted">Subsidiaries are grouped under '
-             "their current owner, with dates where the registry gives them.</p></li>\n"
-             '<li class="span3"><h3 class="mid">Cite</h3><p class="small muted">Every line links to the official '
-             "record. Status words are shown exactly as the source wrote them.</p></li>\n</ol>\n"
-             '<p class="after-steps"><a class="text-link" href="/method/">Read the full method</a></p>\n</section>\n')
+    steps = ('<section class="wrap rule sec tight" aria-labelledby="h-how">\n<div class="grid stack">\n'
+             '<div class="span3"><h2 class="mid" id="h-how">How a record gets here</h2>'
+             '<p class="small muted side-note"><a href="/method/">Read the full method</a></p></div>\n'
+             '<div class="span9">'
+             + flow_html([("file", "Collect", "Bulk public files from agencies and registries", compact(s["records"]) + " records"),
+                          ("match", "Match", "Named party tied to a legal entity, with a grade",
+                           f"{s['grades']['A'] + s['grades']['B']:,} confirmed"),
+                          ("tree", "Roll up", "Subsidiaries grouped under their current owner",
+                           f"{s['families']:,} families"),
+                          ("cite", "Cite", "Every line links to the official record", "")],
+                         "How a record gets here, in four steps")
+             + "</div>\n</div>\n</section>\n")
     g = s["grades"]
     charts = ('<section class="wrap rule sec" aria-labelledby="h-sure">\n<div class="grid stack">\n'
               '<div class="span6"><h2 class="big" id="h-sure">How sure is each match</h2>'
@@ -981,60 +1003,118 @@ def tail_html() -> str:
 
 # ---------------------------------------------------------------- method, docs, 404
 
+def _match_card(grade: str, title: str, checks: list[tuple[str, str, str]], verdict: str) -> str:
+    """One worked example: what the record says, what the registry says, and whether they agree."""
+    rows = "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(a)}</td><td>{e(b)}</td></tr>' for k, a, b in checks)
+    return (f'<li class="mcard"><p class="mcard-h"><span class="pill g-{grade.lower()}">{grade}</span>{e(title)}</p>'
+            '<table class="mini"><thead><tr><th scope="col"><span class="vh">Field</span></th>'
+            '<th scope="col">In the record</th><th scope="col">In the registry</th></tr></thead>'
+            f"<tbody>{rows}</tbody></table>"
+            f'<p class="small mcard-v">{e(verdict)}</p></li>\n')
+
+
+def _ownership_svg() -> str:
+    """A date line: a record before the first recorded date of ownership is flagged."""
+    return ('<svg class="chart" viewBox="0 0 600 150" role="img" aria-label="A timeline: a record dated before the '
+            'first recorded date of ownership is flagged, a later one is not">'
+            '<line class="c-axis" x1="10" x2="590" y1="84" y2="84"/>'
+            '<rect class="m1" x="300" y="68" width="290" height="32"/>'
+            '<text class="c-lab" x="304" y="62">Ownership recorded from 2016</text>'
+            '<line class="t-line" x1="300" x2="300" y1="40" y2="110"/>'
+            '<circle class="dot warn" cx="150" cy="84" r="7"/><circle class="dot ok" cx="450" cy="84" r="7"/>'
+            '<text class="c-val" x="150" y="122" text-anchor="middle">Record dated 2010</text>'
+            '<text class="c-lab flagtext" x="150" y="140" text-anchor="middle">shown, marked "before recorded ownership"</text>'
+            '<text class="c-val" x="450" y="122" text-anchor="middle">Record dated 2021</text>'
+            '<text class="c-lab" x="450" y="140" text-anchor="middle">shown without a mark</text>'
+            '<text class="c-lab" x="10" y="20">An example subsidiary and its parent</text></svg>')
+
+
 def method_html(sources: list[dict], stats: dict) -> str:
+    g = stats["grades"]
+    ranked_sources = sorted(sources, key=lambda x: -stats["by_source"].get(x["source_id"], 0))
     rows = "".join(
         f'<tr><td><a href="{e(s["home_url"])}" rel="noopener">{e(s["name"])}</a></td><td>{e(s["publisher"])}</td>'
         f'<td class="r">{stats["by_source"].get(s["source_id"], 0):,}</td><td>{e(s["licence"])}</td></tr>\n'
-        for s in sources)
+        for s in ranked_sources)
+    src_bars = bars_svg([(_clip(s["publisher"], 18), stats["by_source"].get(s["source_id"], 0),
+                          compact(stats["by_source"].get(s["source_id"], 0))) for s in ranked_sources
+                         if stats["by_source"].get(s["source_id"], 0)][:6], "Records loaded by source", height=190)
+    confirmed = g["A"] + g["B"]
     body = ('<section class="wrap page-head" aria-labelledby="h-m">\n<div class="grid stack head-row">\n'
             '<div class="span7"><h1 class="giant title-md" id="h-m">Method</h1></div>\n'
             '<div class="span5"><p class="lead lead-b">How records are collected, matched to companies and graded, '
-            "and what the pages do not tell you.</p></div>\n</div>\n</section>\n"
+            "and what the pages do not tell you.</p></div>\n</div>\n"
+            + flow_html([("file", "Collect", "Bulk public files, read whole on every build", compact(stats["records"]) + " records"),
+                         ("match", "Match", "Each named party compared with legal entities", compact(stats["entities"]) + " entities"),
+                         ("cite", "Grade", "A and B are confirmed, C is only possible", f"{confirmed:,} confirmed"),
+                         ("tree", "Roll up", "Entities grouped under their ultimate owner", f"{stats['families']:,} families"),
+                         ("page", "Publish", "Static pages and data files, each line cited", "")],
+                        "The pipeline in five steps")
+            + "</section>\n"
             '<section class="wrap rule sec tight"><div class="grid stack">\n'
-            '<div class="span3"><h2 class="mid" id="grades">Match grades</h2></div>\n<div class="span9 prose">'
-            "<p>A government record names a party in words. It rarely carries a company identifier. Each record is "
-            "matched to a legal entity by the name and the location written in it, and every match gets a grade.</p>\n"
-            '<ol class="list grades">'
-            '<li><span class="pill g-a">A</span><span>The name matches and an address or identifier in the record '
-            "corroborates it.</span><span></span></li>"
-            '<li><span class="pill g-b">B</span><span>The name matches this company family and no other, without '
-            "address confirmation.</span><span></span></li>"
-            '<li><span class="pill g-c">C</span><span>A possible match. The name is shared, but it could be a '
-            "different business. Shown apart, never counted in totals.</span><span></span></li></ol>\n"
-            "<p>Weaker candidates are not shown at all. Totals on every page count grades A and B only.</p>"
+            '<div class="span3"><h2 class="mid" id="grades">Match grades</h2><p class="small muted side-note">A '
+            "government record names a party in words and rarely carries a company identifier. Each record is "
+            "matched by the name and the location written in it. Three made-up examples show the grades.</p></div>\n"
+            '<div class="span9"><ul class="mcards">\n'
+            + _match_card("A", "Name and location agree",
+                          [("Name", "ACME CHEMICAL CO", "Acme Chemical Company"), ("Place", "Houston, TX", "Houston, TX")],
+                          "Counted in totals.")
+            + _match_card("B", "Distinctive name, one candidate",
+                          [("Name", "ACME CHEMICAL CO", "Acme Chemical Company"), ("Place", "not given", "Houston, TX")],
+                          "Counted in totals. No other company family has this name.")
+            + _match_card("C", "Shared name, not confirmed",
+                          [("Name", "ACME SERVICES", "Acme Services LLC and others"), ("Place", "Dayton, OH", "Houston, TX")],
+                          "Listed apart as a possible match. Never counted.")
+            + "</ul>\n"
+            '<div class="grid stack mrow"><figure class="tile span6"><figcaption><h3>Matches by grade</h3></figcaption>'
+            + bars_svg([("Grade A", g["A"], f"{g['A']:,}"), ("Grade B", g["B"], f"{g['B']:,}"),
+                        ("Possible (C)", g["C"], f"{g['C']:,}")], "Matches by grade", height=180)
+            + '</figure>\n<div class="span6 between"><p class="numeral">'
+            + (f"{round(100 * confirmed / (confirmed + g['C']))}%" if confirmed + g["C"] else "0%")
+            + '</p><p class="small">of all matches are strong enough to count. The rest are shown as possible '
+              "matches, and weaker candidates are not shown at all.</p></div></div>\n"
             "</div>\n</div></section>\n"
             '<section class="wrap rule sec tight"><div class="grid stack">\n'
-            '<div class="span3"><h2 class="mid" id="families">Company families</h2></div>\n<div class="span9 prose">'
-            "<p>Subsidiaries are grouped under their ultimate owner using ownership links that companies report to "
-            "the global legal entity registry, together with SEC filer data. Lapsed and stale links are not "
-            "followed. A record dated before the first recorded date of ownership is marked "
-            "\"before recorded ownership\", because the parent may not have owned the company then.</p>"
-            "<p>A company page lists every entity that is named in its records. Ownership changes over time, and "
-            "registries can lag, so a family shown here is the family as the registries currently report it.</p>"
-            "</div>\n</div></section>\n"
+            '<div class="span3"><h2 class="mid" id="families">Company families</h2><p class="small muted side-note">'
+            "Subsidiaries are grouped under their ultimate owner using the ownership links companies report to the "
+            "global legal entity registry, together with SEC filer data. Lapsed and stale links are not followed."
+            "</p></div>\n"
+            '<div class="span4"><figure class="tile"><figcaption><h3>One owner, several named companies</h3></figcaption>'
+            + tree_svg("Parent Holdings Inc.", [("Parent Chemicals LLC", "12 records"), ("Parent Pipeline LP", "4 records"),
+                                                ("Parent Offshore Inc.", "1 record")],
+                       "An example family: a parent with three subsidiaries that are named in records")
+            + '<p class="capt">A company page lists every entity named in its records.</p></figure></div>\n'
+            '<div class="span5"><figure class="tile"><figcaption><h3>Records older than the ownership</h3></figcaption>'
+            + _ownership_svg()
+            + '<p class="capt">The parent may not have owned the company then, so the row says so.</p></figure></div>\n'
+            "</div></section>\n"
             '<section class="wrap rule sec tight"><div class="grid stack">\n'
-            '<div class="span3"><h2 class="mid" id="sources">Sources</h2></div>\n<div class="span9">'
+            '<div class="span3"><h2 class="mid" id="sources">Sources</h2><p class="small muted side-note">Status '
+            "words, titles and amounts are shown as the source wrote them. A summary row from a compiled list is "
+            "labelled as a summary, not as a single enforcement action.</p>"
+            f'<figure class="tile src-tile"><figcaption><h3>Records loaded by source</h3></figcaption>{src_bars}</figure></div>\n'
+            '<div class="span9">'
             '<div class="scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th>'
             '<th scope="col" class="r">Records</th><th scope="col">Licence</th></tr></thead>\n<tbody>\n'
-            + rows + "</tbody></table></div>\n"
-            '<p class="small muted after-note">Status words, titles and amounts are shown as the source wrote '
-            "them. A summary row from a compiled list is labelled as a summary and is not a single enforcement "
-            "action.</p></div>\n</div></section>\n"
+            + rows + "</tbody></table></div></div>\n</div></section>\n"
             '<section class="wrap rule sec tight"><div class="grid stack">\n'
-            '<div class="span3"><h2 class="mid" id="limits">What this is not</h2></div>\n<div class="span9 prose">'
-            "<p>A record on file is not a finding of wrongdoing. Many cases end without a penalty, are settled "
-            "without admission, or name several parties. The official record linked on each line is the authority, "
-            "and nothing on this site is legal advice.</p>"
-            "<p>The site is built by an automated pipeline with no person reviewing each match. Sampled checks of "
-            "confirmed matches found most to be right and a small share to point at the wrong company in the right "
-            "family or at a namesake. Treat a match as a lead to verify, not as proof.</p>"
-            "</div>\n</div></section>\n"
+            '<div class="span3"><h2 class="mid" id="limits">What this is not</h2></div>\n<div class="span9">'
+            '<ul class="cells three">\n'
+            '<li><p class="src-name">Not a finding of wrongdoing</p><p class="small muted">Many cases end without a '
+            "penalty, are settled without admission, or name several parties.</p></li>\n"
+            '<li><p class="src-name">Not reviewed by hand</p><p class="small muted">An automated pipeline makes the '
+            "matches. Sampled checks found most right and a small share pointing at a sister company or a namesake."
+            "</p></li>\n"
+            '<li><p class="src-name">Not legal advice</p><p class="small muted">The official record linked on each '
+            "line is the authority. Treat a match as a lead to verify.</p></li>\n</ul></div>\n</div></section>\n"
             '<section class="wrap rule sec tight"><div class="grid stack">\n'
-            '<div class="span3"><h2 class="mid" id="corrections">Corrections</h2></div>\n<div class="span9 prose">'
-            "<p>If a record is matched to the wrong company, the match can be removed or regraded, and a company can "
-            "ask for a short reply to be shown next to a record. A contact address for corrections will be listed "
-            "here. Until then this is a preview build.</p>"
-            "</div>\n</div></section>\n")
+            '<div class="span3"><h2 class="mid" id="corrections">Corrections</h2></div>\n<div class="span9">'
+            + flow_html([("file", "Report", "Tell us which record and which company", ""),
+                         ("match", "Check", "The match is compared with the official record", ""),
+                         ("cite", "Fix", "Removed or regraded, or a company reply added", "")],
+                        "How a correction is handled")
+            + '<p class="small muted after-note">A contact address for corrections will be listed here. Until then '
+              "this is a preview build.</p></div>\n</div></section>\n")
     return page("Method", body, current="method",
                 description=f"How {config.PRODUCT} collects public records, matches them to companies and grades each match.")
 
