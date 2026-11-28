@@ -62,3 +62,42 @@ def fetch(url: str, *, headers: dict[str, str] | None = None, timeout: float = 6
             time.sleep(2 ** attempt * 2)
     assert last is not None
     return last
+
+
+def download(url: str, dest, *, headers: dict[str, str] | None = None, timeout: float = 120,
+             retries: int = 3, chunk: int = 1 << 20) -> dict:
+    """Stream a large file to disk. Returns status, bytes, sha256 and response headers.
+    Raises RuntimeError when the source does not answer 200 after retries."""
+    from pathlib import Path
+
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    host = urlparse(url).netloc
+    req_headers = {"User-Agent": config.user_agent(require_contact=host.endswith("sec.gov"))}
+    req_headers.update(headers or {})
+    error = "no attempt made"
+    for attempt in range(retries + 1):
+        _pace(host)
+        digest = hashlib.sha256()
+        size = 0
+        try:
+            req = urllib.request.Request(url, headers=req_headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp, open(dest, "wb") as out:
+                while True:
+                    block = resp.read(chunk)
+                    if not block:
+                        break
+                    out.write(block)
+                    digest.update(block)
+                    size += len(block)
+                return {"url": resp.geturl(), "status": resp.status, "bytes": size,
+                        "sha256": digest.hexdigest(), "headers": dict(resp.headers.items())}
+        except urllib.error.HTTPError as err:
+            error = f"HTTP {err.code}"
+            if err.code not in (429, 500, 502, 503, 504):
+                break
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as err:
+            error = str(err)
+        if attempt < retries:
+            time.sleep(2 ** attempt * 2)
+    raise RuntimeError(f"download failed for {url}: {error}")

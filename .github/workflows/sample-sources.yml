@@ -1,0 +1,49 @@
+name: Source samples
+# Downloads the bulk files once and stores small samples (header, first rows, row
+# counts) on the `reports` branch. Run by hand when a collector is being written.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - pipeline/diligraph/sources/sample.py
+      - .github/workflows/sample-sources.yml
+permissions:
+  contents: write
+concurrency:
+  group: sample-sources
+  cancel-in-progress: true
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull samples
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+          PYTHONPATH: pipeline
+        run: python -m diligraph.sources.sample --out build/samples --tmp "$RUNNER_TEMP/dl"
+      - name: Store samples on the reports branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          cd "$work"
+          git init -q
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin reports; then
+            git checkout -q -b reports FETCH_HEAD
+          else
+            git checkout -q --orphan reports
+          fi
+          rm -rf samples
+          cp -r "$GITHUB_WORKSPACE/build/samples" samples
+          git add -A
+          git -c user.name="diligraph-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Source samples $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin reports
