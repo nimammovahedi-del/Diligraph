@@ -30,7 +30,7 @@ jobs:
         env:
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
           PYTHONPATH: pipeline
-        run: python -m diligraph.sources.sample --out build/samples --tmp "$RUNNER_TEMP/dl" --only ${{ inputs.only || 'sec' }}
+        run: python -m diligraph.sources.sample --out build/samples --tmp "$RUNNER_TEMP/dl" --only ${{ inputs.only || 'agencies' }}
       - name: Store samples on the reports branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
