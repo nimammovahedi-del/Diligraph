@@ -253,6 +253,44 @@ def agencies(out: Path, tmp: Path) -> dict:
     return report
 
 
+KEYED_PAGES = [
+    # (file, env var holding the key, url with {key})
+    ("dol_datasets.json", "DOL_API_KEY", "https://apiprod.dol.gov/v4/datasets?X-API-KEY={key}"),
+    ("dol_osha_inspection.json", "DOL_API_KEY", "https://apiprod.dol.gov/v4/get/OSHA/inspection/json?limit=25&X-API-KEY={key}"),
+    ("dol_osha_inspection_meta.json", "DOL_API_KEY", "https://apiprod.dol.gov/v4/get/OSHA/inspection/json/metadata?X-API-KEY={key}"),
+    ("dol_osha_violation.json", "DOL_API_KEY", "https://apiprod.dol.gov/v4/get/OSHA/violation/json?limit=25&X-API-KEY={key}"),
+    ("dol_osha_violation_meta.json", "DOL_API_KEY", "https://apiprod.dol.gov/v4/get/OSHA/violation/json/metadata?X-API-KEY={key}"),
+    ("dol_whd_enforcement.json", "DOL_API_KEY", "https://apiprod.dol.gov/v4/get/WHD/enforcement/json?limit=25&X-API-KEY={key}"),
+    ("dol_whd_enforcement_meta.json", "DOL_API_KEY", "https://apiprod.dol.gov/v4/get/WHD/enforcement/json/metadata?X-API-KEY={key}"),
+    ("dol_osha_inspection_sorted.json", "DOL_API_KEY", "https://apiprod.dol.gov/v4/get/OSHA/inspection/json?limit=25&sort_by=open_date&sort=desc&X-API-KEY={key}"),
+    ("dol_osha_inspection_offset.json", "DOL_API_KEY", "https://apiprod.dol.gov/v4/get/OSHA/inspection/json?limit=5&offset=1000000&X-API-KEY={key}"),
+    ("sam_exclusions.json", "SAM_API_KEY", "https://api.sam.gov/entity-information/v4/exclusions?api_key={key}&page=0&size=25&classification=Firm"),
+    ("sam_exclusions_all.json", "SAM_API_KEY", "https://api.sam.gov/entity-information/v4/exclusions?api_key={key}&page=0&size=10"),
+    ("sam_exclusions_extract.json", "SAM_API_KEY", "https://api.sam.gov/data-services/v1/extracts?api_key={key}&fileType=EXCLUSION"),
+]
+
+
+def keyed(out: Path, tmp: Path) -> dict:
+    """Sources that need a key. The key is never written: it is cut out of every saved body and no URL is stored."""
+    import os
+    dest = out / "agencies"
+    dest.mkdir(parents=True, exist_ok=True)
+    report = {}
+    for name, env, url in KEYED_PAGES:
+        key = os.environ.get(env, "").strip()
+        if not key:
+            report[name] = {"error": f"{env} is not set"}
+            continue
+        try:
+            resp = http.fetch(url.format(key=key), timeout=90, retries=1, max_bytes=600_000)
+            body = resp.body.replace(key.encode(), b"REDACTED")
+            (dest / name).write_bytes(body)
+            report[name] = {"status": resp.status, "bytes": len(body), "content_type": resp.headers.get("Content-Type")}
+        except Exception as err:  # noqa: BLE001
+            report[name] = {"error": str(err).replace(key, "REDACTED")[:300]}
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="build/samples")
@@ -262,7 +300,7 @@ def main(argv: list[str] | None = None) -> int:
     out, tmp = Path(args.out), Path(args.tmp)
     out.mkdir(parents=True, exist_ok=True)
     report = {}
-    for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec), ("agencies", agencies)):
+    for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec), ("agencies", agencies), ("keyed", keyed)):
         if name not in args.only:
             continue
         try:
