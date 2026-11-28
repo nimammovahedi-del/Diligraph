@@ -216,6 +216,54 @@ class GleifOtherTests(unittest.TestCase):
         self.assertEqual([r[0] for r in wf], ["former", "legal"])
         con.close()
 
+    def test_lapsed_retired_and_duplicate_relationship_records(self):
+        # Union Carbide pattern: an rr record whose registration LAPSED years ago still says
+        # ACTIVE. It is stored open-ended but graded stale; RETIRED/DUPLICATE records end.
+        import csv as _csv
+        with open(CSV_PATHS["rr"], encoding="utf-8", newline="") as f:
+            rows = list(_csv.reader(f))
+        header = rows[0]
+        col = {c: i for i, c in enumerate(header)}
+
+        def row(child, parent, rtype, reg, renewal, start):
+            r = [""] * len(header)
+            r[col["Relationship.StartNode.NodeID"]], r[col["Relationship.StartNode.NodeIDType"]] = child, "LEI"
+            r[col["Relationship.EndNode.NodeID"]], r[col["Relationship.EndNode.NodeIDType"]] = parent, "LEI"
+            r[col["Relationship.RelationshipType"]], r[col["Relationship.RelationshipStatus"]] = rtype, "ACTIVE"
+            r[col["Relationship.Period.1.startDate"]] = start
+            r[col["Relationship.Period.1.periodType"]] = "RELATIONSHIP_PERIOD"
+            r[col["Registration.RegistrationStatus"]] = reg
+            r[col["Registration.NextRenewalDate"]] = renewal
+            r[col["Registration.LastUpdateDate"]] = "2025-11-20T09:40:02Z"
+            return r
+
+        extra = [row(HUTCHIN, DESJARDINS, "IS_ULTIMATELY_CONSOLIDATED_BY", "LAPSED", "2020-08-01T14:33:00Z", "2018-06-27"),
+                 row(HUTCHIN, SYN_CA_PARENT, "IS_DIRECTLY_CONSOLIDATED_BY", "LAPSED", "2026-06-01T00:00:00Z", "2019-08-01"),
+                 row(GOLD_COAST_KY, DESJARDINS, "IS_DIRECTLY_CONSOLIDATED_BY", "RETIRED", "2026-06-01T00:00:00Z", "2019-01-01"),
+                 row(GOLD_COAST_KY, SYN_CA_PARENT, "IS_DIRECTLY_CONSOLIDATED_BY", "DUPLICATE", "", "2019-01-01")]
+        with tempfile.TemporaryDirectory() as tmp:
+            rr = Path(tmp) / "rr.csv"
+            with open(rr, "w", encoding="utf-8", newline="") as f:
+                _csv.writer(f).writerows(rows + extra)
+            con = db.create()
+            stats = gleif.load(con, {"lei2": CSV_PATHS["lei2"], "rr": rr}, scope="all", as_of="2026-11-28")
+
+            def one(child, parent):
+                return con.execute("SELECT end_date, confidence FROM ownership_link WHERE child_id=? AND parent_id=?",
+                                   (eid(child), eid(parent))).fetchone()
+            self.assertEqual(tuple(one(HUTCHIN, DESJARDINS)), (None, gleif.STALE_CONFIDENCE))
+            self.assertEqual(tuple(one(HUTCHIN, SYN_CA_PARENT)), (None, gleif.LAPSED_CONFIDENCE))
+            self.assertEqual(tuple(one(GOLD_COAST_KY, DESJARDINS)), ("2025-11-20", gleif.LINK_CONFIDENCE))
+            self.assertEqual(one(GOLD_COAST_KY, SYN_CA_PARENT)["end_date"], "2025-11-20")
+            fb = stats["fallbacks"]
+            self.assertEqual((fb["rr_retired_written_ended"], fb["rr_duplicate_written_ended"]), (1, 1))
+            # 2 stale: ours plus the real Desjardins direct link (renewal due 2024-10-07)
+            self.assertEqual((fb["rr_lapsed_stale_open"], fb["rr_lapsed_open"]), (2, 1))
+            self.assertEqual(one(DESJARDINS, SYN_CA_PARENT)["confidence"], gleif.STALE_CONFIDENCE)
+            con.close()
+        self.assertEqual(gleif.link_confidence("PUBLISHED", None, "2026-11-28"), gleif.LINK_CONFIDENCE)
+        self.assertEqual(gleif.link_confidence("LAPSED", None, "2026-11-28"), gleif.STALE_CONFIDENCE)
+
     def test_limit(self):
         con = db.create()
         stats = gleif.load(con, CSV_PATHS, limit=5, scope="all")

@@ -48,8 +48,16 @@ Mapping decisions (see the module tests for each)
 * ``hq_state``: for a US headquarters the two letters after ``US-``; for other countries
   the full ISO 3166-2 code (``NG-LA``) so it can never collide with a US state code.
 * Relationship dates come from the period whose type is RELATIONSHIP_PERIOD (the column
-  order of periods varies between rows). A relationship whose status is not ACTIVE gets
+  order of periods varies between rows). A relationship whose status is not ACTIVE, or
+  whose record registration is RETIRED or DUPLICATE (the record no longer stands), gets
   an end date: the relationship period end, else the record's Registration.LastUpdateDate.
+* ``confidence`` grades the relationship record's own registration: 0.95 normally
+  (PUBLISHED, transfers, pending states); 0.7 for LAPSED when Registration.NextRenewalDate
+  is at most ``STALE_LAPSE_DAYS`` before the load date; 0.3 (``STALE_CONFIDENCE``) for a
+  LAPSED record overdue longer than that, or with no renewal date. Stale links are stored
+  open-ended (GLEIF still lists them as ACTIVE) but families does not follow them: a
+  record nobody has confirmed for years can name a wrong parent (Union Carbide, renewal
+  due 2020, still names Prudential as direct and ultimate parent).
 * Direction: GLEIF writes ``StartNode <RelationshipType> EndNode`` ("A IS_DIRECTLY_
   CONSOLIDATED_BY B"), so child = start node, parent = end node.
 * Only the ``lei`` identifier is stored. The file also carries registration-authority ids
@@ -66,7 +74,7 @@ import sys
 import tempfile
 import zipfile
 from collections import Counter, deque
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from .. import db, http, normalize
@@ -120,6 +128,12 @@ EXPAND_TYPES: set[str] | None = {
     "IS_DIRECTLY_CONSOLIDATED_BY", "IS_ULTIMATELY_CONSOLIDATED_BY", "IS_INTERNATIONAL_BRANCH_OF",
 }
 SKIP_REGISTRATION = {"ANNULLED"}
+# rr record registrations that no longer stand: the link is written as ended
+ENDED_REGISTRATION = {"RETIRED", "DUPLICATE"}
+STALE_LAPSE_DAYS = 365
+LINK_CONFIDENCE = 0.95
+LAPSED_CONFIDENCE = 0.7
+STALE_CONFIDENCE = 0.3
 
 ENTITY_KINDS = {
     "FUND": "fund",
@@ -260,8 +274,21 @@ ON CONFLICT(entity_id, name_norm, name_kind) DO UPDATE SET name=excluded.name, s
 _LINK_SQL = """
 INSERT INTO ownership_link (child_id, parent_id, link_kind, start_date, end_date, date_precision,
                             source_id, evidence_url, confidence)
-VALUES (?,?,?,?,?,?,?,?,0.95)
+VALUES (?,?,?,?,?,?,?,?,?)
 """
+
+
+def link_confidence(registration_status: str, next_renewal: str | None, as_of: str) -> float:
+    """Confidence of an rr link from its record's registration (see module notes)."""
+    if registration_status != "LAPSED":
+        return LINK_CONFIDENCE
+    if not next_renewal:
+        return STALE_CONFIDENCE
+    try:
+        overdue = (date.fromisoformat(as_of) - date.fromisoformat(next_renewal)).days
+    except ValueError:
+        return STALE_CONFIDENCE
+    return LAPSED_CONFIDENCE if overdue <= STALE_LAPSE_DAYS else STALE_CONFIDENCE
 
 
 class _Writer:
@@ -301,12 +328,14 @@ def _hq_state(region: str, country: str) -> str | None:
     return region
 
 
-def load(con, paths, *, limit=None, scope="us_related") -> dict:
+def load(con, paths, *, limit=None, scope="us_related", as_of: str | None = None) -> dict:
     """Load LEI entities, names and identifiers from paths['lei2'] and ownership links
-    from paths['rr']. Each path may be the golden-copy zip or a bare CSV."""
+    from paths['rr']. Each path may be the golden-copy zip or a bare CSV. ``as_of``
+    (YYYY-MM-DD, default today UTC) is the date lapsed relationship records are aged at."""
     if scope not in ("us_related", "all"):
         raise ValueError(f"unknown scope {scope!r}")
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    as_of = as_of or now[:10]
     skipped: Counter = Counter()   # rows or values not written, by reason
     info: Counter = Counter()      # rows written with a fallback, by reason
     stats: dict = {"scope": scope}
@@ -469,7 +498,7 @@ def load(con, paths, *, limit=None, scope="us_related") -> dict:
                     merged.append((parent, child))
                     first = False
                 succ_links.append((child, parent, "successor_of", expiry, None, "day" if expiry else "unknown",
-                                   "gleif_lei", RECORD_URL.format(lei=lei)))
+                                   "gleif_lei", RECORD_URL.format(lei=lei), LINK_CONFIDENCE))
                 links["successor_of"] += 1
         con.executemany("UPDATE entity SET merged_into=? WHERE entity_id=?", merged)
         con.executemany(_LINK_SQL, succ_links)
@@ -487,6 +516,7 @@ def load(con, paths, *, limit=None, scope="us_related") -> dict:
             e_id, e_type = g("Relationship.EndNode.NodeID"), g("Relationship.EndNode.NodeIDType")
             r_type, r_status = g("Relationship.RelationshipType"), g("Relationship.RelationshipStatus")
             reg, updated = g("Registration.RegistrationStatus"), g("Registration.LastUpdateDate")
+            renewal = g("Registration.NextRenewalDate")
             periods = []
             for c in cols.header:
                 m = _PERIOD_TYPE.match(c)
@@ -498,7 +528,8 @@ def load(con, paths, *, limit=None, scope="us_related") -> dict:
                 if s_type(row) != "LEI" or e_type(row) != "LEI":
                     skipped["rr_node_not_lei"] += 1
                     continue
-                if reg(row) in SKIP_REGISTRATION:
+                reg_status = reg(row)
+                if reg_status in SKIP_REGISTRATION:
                     skipped["rr_annulled"] += 1
                     continue
                 rtype = r_type(row)
@@ -518,9 +549,15 @@ def load(con, paths, *, limit=None, scope="us_related") -> dict:
                     if ptype(row) == "RELATIONSHIP_PERIOD":
                         start, end = _date(pstart(row)), _date(pend(row))
                         break
-                if r_status(row) != "ACTIVE" and end is None:
+                ended_reg = reg_status in ENDED_REGISTRATION
+                if (r_status(row) != "ACTIVE" or ended_reg) and end is None:
                     end = _date(updated(row))
                     info["inactive_link_end_from_last_update"] += 1
+                if ended_reg:
+                    info[f"rr_{reg_status.lower()}_written_ended"] += 1
+                conf = link_confidence(reg_status, _date(renewal(row)), as_of)
+                if conf < LINK_CONFIDENCE and end is None:
+                    info["rr_lapsed_open" if conf == LAPSED_CONFIDENCE else "rr_lapsed_stale_open"] += 1
                 child, parent = db.stable_id("de", "lei", child_lei), db.stable_id("de", "lei", parent_lei)
                 ident = (child, parent, kind, start, end)
                 if ident in seen_links:
@@ -528,7 +565,7 @@ def load(con, paths, *, limit=None, scope="us_related") -> dict:
                     continue
                 seen_links.add(ident)
                 batch.append((child, parent, kind, start, end, "day" if (start or end) else "unknown",
-                              "gleif_rr", RECORD_URL.format(lei=child_lei)))
+                              "gleif_rr", RECORD_URL.format(lei=child_lei), conf))
                 links[kind] += 1
                 if len(batch) >= BATCH:
                     con.executemany(_LINK_SQL, batch)

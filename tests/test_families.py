@@ -49,6 +49,46 @@ class FamilyTests(unittest.TestCase):
         self.assertEqual(members(con, fid(ultimate)), {ultimate: 0, child: 1})
         self.assertIsNone(con.execute("SELECT 1 FROM family_member WHERE entity_id = ?", (old,)).fetchone())
 
+    def test_stale_lapsed_links_are_not_followed_but_stay_visible(self):
+        # Union Carbide pattern: a lapsed GLEIF record names an unrelated group as direct and
+        # ultimate parent; it must not attach the entity (or its records) to that group.
+        con = new_db()
+        uc, pru_ins, pru = (gleif(con, lei(i), f"Entity {i}") for i in (70, 71, 72))
+        link(con, uc, pru, "ultimate_parent", start="2018-06-27", confidence=0.3)
+        link(con, uc, pru_ins, "direct_parent", start="2019-08-01", confidence=0.3)
+        link(con, pru_ins, pru, "direct_parent", start="2012-01-01")
+        own = families.prepare(con)
+        self.assertEqual(own.top(uc), uc)
+        self.assertEqual(own.top_at(uc, "2019-01-01"), uc)
+        self.assertEqual(own.chain(uc), [])
+        self.assertEqual(len(own.ignored[uc]), 2)
+        self.assertEqual((own.stats["stale_links_ignored"], own.stats["detached_by_stale"]), (2, 1))
+        stats = families.run(con, own)
+        self.assertEqual(set(members(con, fid(pru))), {pru, pru_ins})
+        self.assertEqual(stats["detached_by_stale"], 1)
+        # a recently lapsed link (0.7) is still followed
+        con2 = new_db()
+        a, b = (gleif(con2, lei(i), f"Entity {i}") for i in (73, 74))
+        link(con2, a, b, "direct_parent", confidence=0.7)
+        self.assertEqual(families.prepare(con2).top(a), b)
+
+    def test_chain_owned_since_and_ultimate_direct_disagreement(self):
+        con = new_db()
+        child, mid, top, other = (gleif(con, lei(i), f"Entity {i}") for i in (75, 76, 77, 78))
+        link(con, child, mid, "direct_parent", start="2010-01-01")
+        link(con, mid, top, "direct_parent", start="2026-01-02")
+        link(con, child, other, "ultimate_parent", start="2008-01-01", end="2009-12-31")   # ended
+        own = families.prepare(con)
+        hops = own.chain(child)
+        self.assertEqual([(h["kind"], h["child"], h["parent"], h["valid_from"]) for h in hops],
+                         [("direct_parent", child, mid, "2010-01-01"), ("direct_parent", mid, top, "2026-01-02")])
+        self.assertEqual(own.owned_since(child), "2026-01-02")
+        self.assertIsNone(own.owned_since(top))
+        self.assertEqual(own.stats["ultimate_direct_disagree"], 0)
+        link(con, child, other, "ultimate_parent")                                         # open, disagrees
+        own = families.prepare(con)
+        self.assertEqual((own.top(child), own.stats["ultimate_direct_disagree"]), (other, 1))
+
     def test_cycle_is_one_family_with_the_smallest_id_on_top(self):
         con = new_db()
         a, b, c = (gleif(con, lei(i), f"Loop {i}") for i in (20, 21, 22))

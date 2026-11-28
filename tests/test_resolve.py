@@ -1,6 +1,6 @@
 import unittest
 
-from entity_fixture import gleif, new_db, sec, snapshot
+from entity_fixture import gleif, name, new_db, sec, snapshot
 
 from diligraph import resolve  # noqa: E402
 
@@ -252,3 +252,52 @@ class ResolveTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def ticker(con, eid, value):
+    con.execute("INSERT INTO entity_identifier (scheme, value, entity_id, source_id) VALUES ('ticker',?,?,'sec_edgar')",
+                (value, eid))
+
+
+class PairedTwiceTests(unittest.TestCase):
+    def _gleif(self, con, lei, legal, *others):
+        g = gleif(con, lei, legal, jurisdiction="US-DE", hq_state="MN", hq_city="Saint Paul")
+        for text in others:
+            name(con, g, text, "former", source="gleif_lei")
+        return g
+
+    def _sec(self, con, cik, legal, tick=None):
+        s = sec(con, cik, legal, jurisdiction="US-DE", hq_state="MN", hq_city="Saint Paul")
+        if tick:
+            ticker(con, s, tick)
+        return s
+
+    def test_current_legal_name_beats_a_gleif_former_name(self):
+        # 3M COMPANY: SEC "3M CO" (legal key) vs an old SEC filer under GLEIF's former name
+        con = new_db()
+        g = self._gleif(con, LEI_A, "3M Company", "Minnesota Mining and Manufacturing Company")
+        cur = self._sec(con, 66740, "3M CO", "MMM")
+        old = self._sec(con, 66741, "MINNESOTA MINING & MANUFACTURING CO")
+        stats = resolve.run(con)
+        self.assertEqual(status(con, cur), ("merged", g))
+        self.assertEqual(status(con, old), ("active", None))
+        self.assertEqual(stats["not_merged"]["gleif_paired_twice"], 1)
+        self.assertEqual(stats["paired_twice_tiebreak"], {"won_by_legal_name": 1})
+
+    def test_ticker_breaks_a_tie_and_a_full_tie_is_refused(self):
+        con = new_db()
+        g = self._gleif(con, LEI_B, "Quillfeather Holdings Inc", "Quillfeather Corp", "Quillfeather Industries Inc")
+        with_ticker = self._sec(con, 501, "QUILLFEATHER CORP", "QFH")
+        without = self._sec(con, 502, "QUILLFEATHER INDUSTRIES INC")
+        h = self._gleif(con, LEI_C, "Marrowind Group Inc", "Marrowind Corp", "Marrowind Industries Inc")
+        a = self._sec(con, 503, "MARROWIND CORP")
+        b = self._sec(con, 504, "MARROWIND INDUSTRIES INC")
+        stats = resolve.run(con)
+        self.assertEqual(status(con, with_ticker), ("merged", g))
+        self.assertEqual(status(con, without), ("active", None))
+        self.assertEqual((status(con, a), status(con, b)), (("active", None), ("active", None)))
+        self.assertEqual(stats["paired_twice_tiebreak"], {"refused": 1, "won_by_ticker": 1})
+        self.assertEqual(stats["not_merged"]["gleif_paired_twice"], 3)
+        before = snapshot(con)
+        resolve.run(con)
+        self.assertEqual(snapshot(con), before)
