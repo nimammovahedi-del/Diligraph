@@ -64,26 +64,15 @@ class ResolveTests(unittest.TestCase):
         gleif(con, "5493000000000000GG07", "Lambda Mu Ltd", jurisdiction="KY", hq_state="NY")
         f = sec(con, 16, "LAMBDA MU LTD", hq_state="NY")
         stats = resolve.run(con)
-        # rule 3 takes the last pair: the key is unique on both sides and NULL jurisdiction is compatible
+        # the last pair merges: the key is unique on both sides and a NULL jurisdiction is compatible
         self.assertEqual(stats["merges_by_rule"], {"unique_name": 1})
         self.assertEqual(status(con, f)[0], "merged")
-        self.assertEqual(stats["rule3_rescued_by_rule2_reason"], {"no_us_state_jurisdiction": 1})
         for eid in (a, b, c1, c2, d, e):
             self.assertEqual(status(con, eid), ("active", None))
-        nm = stats["not_merged"]
-        self.assertEqual(nm["jurisdiction_differs"], 1)
-        self.assertEqual(nm["hq_state_conflict"], 1)
-        self.assertEqual(nm["several_sec_candidates"], 2)
-        self.assertEqual(nm["several_gleif_candidates"], 1)
-        self.assertEqual(nm["sec_states_lei"], 1)
-        self.assertEqual(nm["lei_not_in_gleif"], 1)
-        self.assertNotIn("no_us_state_jurisdiction", nm)
-        r3 = stats["rule3_refused"]
-        self.assertEqual(r3["jurisdiction_conflict"], 1)     # US-NY vs US-DE
-        self.assertEqual(r3["hq_state_conflict"], 1)
-        self.assertEqual(r3["key_on_several_sec"], 2)
-        self.assertEqual(r3["key_on_several_gleif"], 1)
-        self.assertEqual(r3["sec_states_lei"], 1)
+        self.assertEqual(stats["not_merged"], {
+            "jurisdiction_differs": 1, "hq_state_conflict": 2,            # b, and c2 (NV vs CA)
+            "several_sec_candidates": 1, "several_gleif_candidates": 1, "sec_states_lei": 1,
+            "lei_not_in_gleif": 1, "lei_claimed_by_several_sec": 0, "sec_states_several_leis": 0})
 
     def test_lei_claimed_by_two_sec_filers_is_refused(self):
         con = new_db()
@@ -157,7 +146,8 @@ class ResolveTests(unittest.TestCase):
         self.assertEqual(stats["merges_by_rule"], {})
         self.assertEqual(status(con, s1), ("active", None))
         self.assertEqual(status(con, s2), ("active", None))
-        self.assertEqual(stats["rule3_refused"], {"hq_state_conflict": 1, "key_on_several_sec": 2})
+        self.assertEqual(stats["not_merged"]["key_on_several_sec"], 2)
+        self.assertEqual(stats["not_merged"]["hq_state_conflict"], 1)
         self.assertTrue(resolve.jurisdictions_compatible("US", "US-DE"))
         self.assertTrue(resolve.jurisdictions_compatible(None, "GB"))
         self.assertFalse(resolve.jurisdictions_compatible("US-DE", "US-NY"))
@@ -167,13 +157,97 @@ class ResolveTests(unittest.TestCase):
         con = new_db()
         gleif(con, LEI_A, "Gamma Delta Inc", jurisdiction="US-DE", hq_state="GB-LND")
         sec(con, 80, "GAMMA DELTA INC", jurisdiction="US-DE", hq_state="TX")
-        gleif(con, LEI_B, "Alpha Beta Corp", jurisdiction="CA-ON")
+        gleif(con, LEI_B, "Alpha Beta Corp", jurisdiction="CA-ON", hq_state="NY")
         sec(con, 81, "ALPHA BETA CORP", jurisdiction="US-NY", hq_state="NY")
         sec(con, 82, "ALPHA BETA CORP.", jurisdiction="US-NY", hq_state="NY")
         b = resolve.run(con)["refusal_breakdown"]
-        self.assertEqual(b["hq_state_conflict"]["pattern"], {"us_state_vs_non_us_hq": 1})
-        self.assertEqual(b["jurisdiction_differs"]["pattern"], {"gleif_non_us_only": 2})
+        self.assertEqual(b["hq_state_conflict"]["pattern"], {"us_vs_non_us_hq": 1})
+        self.assertEqual(b["jurisdiction_differs"]["pattern"], {"sec_us_state_vs_gleif_non_us": 2})
         self.assertEqual(len(b["hq_state_conflict"]["examples"]), 1)
+
+
+    def test_registered_agent_hq_is_tolerated(self):
+        con = new_db()
+        g = gleif(con, LEI_A, "WALMART INC.", jurisdiction="US-DE", hq_state="DE", hq_city="Wilmington")
+        s = sec(con, 104169, "Walmart Inc.", jurisdiction="US-DE", hq_state="AR", hq_city="Bentonville")
+        gleif(con, LEI_B, "Boeing Widgets Inc", jurisdiction="US-NV", hq_state="DE")
+        s2 = sec(con, 90, "BOEING WIDGETS INC", jurisdiction="US-NV", hq_state="VA")    # DE is not NV
+        stats = resolve.run(con)
+        self.assertEqual(status(con, s), ("merged", g))
+        self.assertEqual(status(con, s2), ("active", None))
+        self.assertEqual(stats["not_merged"]["hq_state_conflict"], 1)
+        self.assertTrue(resolve.hq_compatible("AR", "DE", "US-DE", "US-DE"))
+        self.assertFalse(resolve.hq_compatible("AR", "DE", "US-DE", "US"))
+
+    def test_gleif_candidates_are_filtered_before_counting(self):
+        from entity_fixture import link, name
+        con = new_db()
+        # Honeywell: the Swiss SARL is dropped for a US SEC filer
+        hon = gleif(con, LEI_A, "HONEYWELL INTERNATIONAL INC.", jurisdiction="US-DE", hq_state="DE")
+        sarl = gleif(con, "5493000000000000HW02", "HONEYWELL INTERNATIONAL SÀRL", jurisdiction="CH", hq_state="CH-VD")
+        link(con, sarl, hon)
+        s_hon = sec(con, 773840, "HONEYWELL INTERNATIONAL INC", jurisdiction="US-DE", hq_state="NC")
+        # UPS: two US carriers in one family; the one with the SEC filer's legal form wins
+        ups = gleif(con, "5493000000000000UP01", "UNITED PARCEL SERVICE, INC.", jurisdiction="US-DE", hq_state="DE")
+        ups_co = gleif(con, "5493000000000000UP02", "UNITED PARCEL SERVICE CO.", jurisdiction="US-DE", hq_state="GA")
+        link(con, ups_co, ups)
+        s_ups = sec(con, 1090727, "UNITED PARCEL SERVICE INC", jurisdiction="US-DE", hq_state="GA")
+        # Wells Fargo: an inactive duplicate whose successor is the active carrier
+        wf = gleif(con, "5493000000000000WF01", "WELLS FARGO & COMPANY", jurisdiction="US-DE", hq_state="CA")
+        dup = gleif(con, "5493000000000000WF02", "Wells Fargo & Co", jurisdiction="US-DE", hq_state="CA",
+                    status="inactive")
+        con.execute("UPDATE entity SET merged_into = ? WHERE entity_id = ?", (wf, dup))
+        s_wf = sec(con, 72971, "WELLS FARGO & COMPANY/MN", jurisdiction="US-DE", hq_state="CA")
+        # a carrier through a former name only is dropped when another has it as legal name
+        acme = gleif(con, "5493000000000000AC01", "Acme Rotary Inc", jurisdiction="US-OH", hq_state="OH")
+        other = gleif(con, "5493000000000000AC02", "Newname Corp", jurisdiction="US-OH", hq_state="OH")
+        name(con, other, "Acme Rotary Inc", "former", source="gleif_lei")
+        s_acme = sec(con, 91, "ACME ROTARY INC", jurisdiction="US-OH", hq_state="OH")
+        # two US carriers in two families: refused
+        gleif(con, "5493000000000000ZZ01", "Twin Peaks Corp", jurisdiction="US-DE", hq_state="WA")
+        gleif(con, "5493000000000000ZZ02", "Twin Peaks Corporation", jurisdiction="US-DE", hq_state="WA")
+        s_twin = sec(con, 92, "TWIN PEAKS CORP", jurisdiction="US-DE", hq_state="WA")
+        stats = resolve.run(con)
+        self.assertEqual(status(con, s_hon), ("merged", hon))
+        self.assertEqual(status(con, s_ups), ("merged", ups))
+        self.assertEqual(status(con, s_wf), ("merged", wf))
+        self.assertEqual(status(con, s_acme), ("merged", acme))
+        self.assertEqual(status(con, s_twin), ("active", None))
+        self.assertEqual(stats["not_merged"]["several_gleif_candidates"], 1)
+        self.assertIsNotNone(other)
+
+    def test_same_filer_duplicates(self):
+        con = new_db()
+        dow = gleif(con, LEI_A, "The Dow Chemical Company", jurisdiction="US-DE", hq_state="MI", hq_city="Midland")
+        d1 = sec(con, 29915, "DOW CHEMICAL CO /DE/", jurisdiction="US-DE", hq_state="MI", hq_city="MIDLAND")
+        d2 = sec(con, 29916, "DOW CHEMICAL CO", hq_state="MI", hq_city="Midland")
+        d3 = sec(con, 29917, "DOW CHEMICAL CO", jurisdiction="US-MI", hq_state="TX", hq_city="Freeport")
+        uc = gleif(con, LEI_B, "Union Carbide Corporation", jurisdiction="US-NY", hq_state="TX", hq_city="Seadrift")
+        u1 = sec(con, 100790, "UNION CARBIDE CORP /NEW/", jurisdiction="US-NY", hq_state="TX", hq_city="SEADRIFT")
+        u2 = sec(con, 100791, "UNION CARBIDE CORP /NY/", jurisdiction="US-NY", hq_state="CT", hq_city="DANBURY")
+        stats = resolve.run(con)
+        self.assertEqual(status(con, d1), ("merged", dow))       # rule name
+        self.assertEqual(status(con, d2), ("merged", dow))       # same place, no jurisdiction
+        self.assertEqual(status(con, d3), ("active", None))      # another HQ
+        self.assertEqual(status(con, u1), ("active", None))
+        self.assertEqual(status(con, u2), ("active", None))
+        self.assertEqual(stats["merges_by_rule"], {"name": 1, "same_filer_duplicate": 1})
+        self.assertIsNotNone(uc)
+        self.assertEqual(resolve.run(con)["changes"], {"unmerged": 0, "merged_new_or_moved": 0})
+
+
+    def test_lei_merge_whose_name_key_points_elsewhere(self):
+        con = new_db()
+        g = gleif(con, LEI_A, "Parent Legal Name Inc", jurisdiction="US-DE", hq_state="OH")
+        other = gleif(con, LEI_B, "Brand Name Corp", jurisdiction="US-DE", hq_state="OH", hq_city="Akron")
+        s = sec(con, 95, "BRAND NAME CORP", lei=LEI_A, jurisdiction="US-DE", hq_state="OH", hq_city="AKRON")
+        s2 = sec(con, 96, "BRAND NAME CORP", jurisdiction="US-DE", hq_state="OH", hq_city="AKRON")
+        stats = resolve.run(con)
+        self.assertEqual(status(con, s), ("merged", g))
+        self.assertEqual(status(con, s2), ("active", None))    # no duplicate of s2 selected `other`
+        self.assertEqual(stats["merges_by_rule"], {"lei": 1})
+        self.assertEqual(stats["not_merged"]["several_sec_candidates"], 1)
+        self.assertIsNotNone(other)
 
 
 if __name__ == "__main__":

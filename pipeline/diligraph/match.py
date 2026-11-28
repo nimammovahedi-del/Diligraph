@@ -115,10 +115,18 @@ One strict candidate family (best entity and its best row as below):
      has 5+ entities (``ESTABLISHED_FAMILY_SIZE``). Uniqueness is given: only one family
      carries the key in any name row at all. SEC filing types are not stored, so "annual
      report filer" cannot be tested.
+  B  (rule:v3) established single-word name: one token of 2+ characters not on GENERIC
+     (3M, BASF), matched through a legal name row, and a ticker in the entity's merged group
   D  the key is a single GENERIC word (``generic_single_word``)
   C  everything else (single-token or generic name)
-2-5 strict candidate families: C for each (best entity per family); D when the key is a
-single GENERIC word. More than 5: C only for the corroborated families, when there are
+2-5 strict candidate families (rule:v3, ``_one_substantial``): B for one family only, and
+no row for the others, when exactly one family is substantial (a ticker in a candidate's
+merged group, or 5+ entities), it is not contradicted and matched through a current name
+(a single-word key also needs a ticker there), and every other family is a single entity
+with no ticker, matched through its primary legal name, with no HQ-state conflict with the
+substantial one (``resolve.hq_compatible``, registered-agent tolerance included). Evidence:
+"N same-named single filings treated as duplicates (ids)". Otherwise C for each (best
+entity per family); D when the key is a single GENERIC word. More than 5: C only for the corroborated families, when there are
 1-5 of them; otherwise D (``too_many_candidates``).
 Weak pass: C for each family when 1-5 families; otherwise D (``too_many_candidates``).
 
@@ -133,10 +141,10 @@ Row values
 ----------
 entity_id = the canonical entity; role 'respondent' (the subject of the record; the schema
 has no 'defendant' role); method 'identifier' / 'name_address' when corroborated that way
-(identifier wins), else 'name_only'; decided_by 'rule:v2'; evidence = one readable line;
+(identifier wins), else 'name_only'; decided_by 'rule:v3'; evidence = one readable line;
 owner_at_event = ``Ownership.top_at(entity, record.event_date)``.
-confidence: A identifier 0.97, A address 0.90; B 0.80 (0.70 through a former name, 0.75
-established name);
+confidence: A identifier 0.97, A address 0.90; B 0.80 (0.70 through a former name or one
+substantial family among several, 0.75 established name);
 C one family 0.40 (+0.10 corroborated); C several strict families 0.60/n (+0.10
 corroborated); C weak pass 0.25/n.
 
@@ -154,9 +162,9 @@ import unicodedata
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from . import families, normalize
+from . import families, normalize, resolve
 
-DECIDED_BY = "rule:v2"
+DECIDED_BY = "rule:v3"
 MAX_CANDIDATES = 5
 ESTABLISHED_FAMILY_SIZE = 5
 ROLE = "respondent"
@@ -368,6 +376,45 @@ def _row_key(row: tuple) -> tuple:
     return tuple((x is not None, x) if not isinstance(x, (int, float)) else (True, x) for x in row)
 
 
+def _ticker_in(f: dict, tickers: dict) -> str | None:
+    return next((tickers[e] for e in sorted(f["cands"]) if e in tickers), None)
+
+
+def _substance(f: dict, top: str, tickers: dict, family_size) -> str | None:
+    t = _ticker_in(f, tickers)
+    if t:
+        return f"ticker {t}"
+    if family_size.get(top, 1) >= ESTABLISHED_FAMILY_SIZE:
+        return f"family of {family_size[top]} entities"
+    return None
+
+
+def _one_substantial(fams, tokens, significant, tickers, family_size, group_hq):
+    """(substantial top, [other tops]) when exactly one candidate family is substantial (a ticker
+    in a candidate's merged group, or 5+ entities) and every other one looks like a duplicate
+    filing of it: a single-entity family, no ticker, matched through its primary legal name,
+    and no HQ-state conflict with the substantial one (registered-agent tolerance allowed)."""
+    subs = [t for t, f in fams.items() if _substance(f, t, tickers, family_size)]
+    if len(subs) != 1:
+        return None
+    top = subs[0]
+    f = fams[top]
+    if f["contra"] or f["basis"] != "current":
+        return None
+    if len(tokens) == 1 and not (significant and _ticker_in(f, tickers)):
+        return None
+    others = sorted(t for t in fams if t != top)
+    for t in others:
+        o = fams[t]
+        row = o["cands"][o["best"]]["row"]
+        if family_size.get(t, 1) > 1 or len(o["cands"]) > 1 or _ticker_in(o, tickers) or not row[10]:
+            return None
+        if not any(resolve.hq_compatible(a[0], b[0], a[1], b[1])
+                   for a in group_hq.get(o["best"], [(None, None)]) for b in group_hq.get(f["best"], [(None, None)])):
+            return None
+    return top, others
+
+
 def match_key(name: str) -> str:
     return normalize.name_key(_ET_AL.sub("", name or ""))
 
@@ -534,12 +581,14 @@ def run(con, own: families.Ownership | None = None) -> dict:
     cand_tops = {own.top(c) for c in canon_ids}
     # US-ness and tickers of each candidate's canonical group (the survivor and its merged duplicates)
     group_us: dict[str, bool] = {}
+    group_hq: dict[str, list[tuple]] = defaultdict(list)    # canon -> [(hq_state, jurisdiction)] of the group
     for canon, hq_state, jurisdiction in con.execute("""
             SELECT m.entity_id, e.hq_state, e.jurisdiction FROM temp.mc m JOIN entity e ON e.entity_id = m.entity_id
             UNION ALL
             SELECT c.canon_id, e.hq_state, e.jurisdiction FROM temp.canon c JOIN temp.mc m ON m.entity_id = c.canon_id
             JOIN entity e ON e.entity_id = c.entity_id"""):
         group_us[canon] = group_us.get(canon, False) or is_us(hq_state, jurisdiction)
+        group_hq[canon].append((hq_state, jurisdiction))
     tickers: dict[str, str] = {}
     for canon, value in con.execute("""
             SELECT coalesce(c.canon_id, i.entity_id), min(i.value) FROM entity_identifier i
@@ -623,6 +672,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
 
         fams: dict[str, dict] = {}
         for canon, raw, kind, vf, vt, nm, via, src, primary in rows:
+            primary = bool(primary and kind == "legal")
             top = own.top(canon)
             f = fams.setdefault(top, {"cands": {}})
             c = f["cands"].setdefault(canon, {"rows": []})
@@ -631,7 +681,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
             else:
                 b = "current"
             contra = contradiction(party_parens, party_form, nm, kind, src, primary, group_us.get(canon, False))
-            c["rows"].append((contra is not None, rank[b], kind, nm, vf, vt, via, raw, b, contra))
+            c["rows"].append((contra is not None, rank[b], kind, nm, vf, vt, via, raw, b, contra, primary))
         for f in fams.values():
             for c in f["cands"].values():
                 c["row"] = min(c["rows"], key=lambda r: _row_key(r[:8]))
@@ -661,7 +711,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
             f["method"] = "identifier" if f["ident"] else "name_address" if f["loc"] else "name_only"
 
         def name_text(f) -> str:
-            _flag, _r, kind, nm, vf, vt, via, raw, _b, contra = f["cands"][f["best"]]["row"]
+            _flag, _r, kind, nm, vf, vt, via, raw, _b, contra, _p = f["cands"][f["best"]]["row"]
             label = "former name" if kind == "former" else f"{kind} name"
             text = f"{label} '{_short(nm, 60)}'"
             if kind == "former":
@@ -721,6 +771,11 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 why = "one candidate family, corroborated"
             elif len(significant) >= 2:
                 grade, conf, why = "B", 0.80, f"one candidate family, distinctive name ({' '.join(significant)})"
+            elif len(tokens) == 1 and significant and row_kind == "legal" and tickers.get(canon):
+                grade, conf = "B", 0.75
+                why = (f"one candidate family, established single-word name: no other family carries the key "
+                       f"'{key}', and ticker {tickers[canon]}")
+                contra_stats["B:established_single_word"] += 1
             elif len(tokens) >= 2 and row_kind == "legal" and established:
                 grade, conf = "B", 0.75
                 why = (f"one candidate family, established name: no other family carries the key '{key}', "
@@ -737,7 +792,17 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 outcome["D:generic_single_word"] += 1
                 continue
             tops = sorted(fams)
-            if n > MAX_CANDIDATES:
+            dominant = _one_substantial(fams, tokens, significant, tickers, family_size, group_hq)
+            if dominant and n <= MAX_CANDIDATES:
+                top, others = dominant
+                f = fams[top]
+                outcome["B:several_families_one_substantial"] += 1
+                chosen.append((top, "B", 0.70, (
+                    f"{n} candidate families, one substantial ({_substance(f, top, tickers, family_size)}); "
+                    f"{len(others)} same-named single filings treated as duplicates "
+                    f"({', '.join(fams[o]['best'] for o in others)}): {name_text(f)}; {corr_text(f)}")))
+                tops = []
+            elif n > MAX_CANDIDATES:
                 tops = [t for t in tops if fams[t]["corroborated"]]
                 if not tops or len(tops) > MAX_CANDIDATES:
                     outcome["D:too_many_candidates"] += 1

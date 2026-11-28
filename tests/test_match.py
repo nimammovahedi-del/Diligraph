@@ -326,10 +326,12 @@ class RuleV2Tests(unittest.TestCase):
         self.assertEqual(matches(con, r2)[0][2:4], (pseg, "B"))
         self.assertIn("family of 5 entities", matches(con, r2)[0][6])
         self.assertEqual(matches(con, r3)[0][3], "C")
-        self.assertEqual(matches(con, r4)[0][3], "C")                            # single token stays C
+        self.assertEqual(matches(con, r4)[0][3], "B")             # v3: single token with a ticker
+        self.assertIn("established single-word name", matches(con, r4)[0][6])
         self.assertEqual(stats["contradictions"]["B:established_name"], 2)
+        self.assertEqual(stats["contradictions"]["B:established_single_word"], 1)
 
-    def test_rule_v1_rows_are_replaced_by_v2(self):
+    def test_older_rule_rows_are_replaced_by_the_current_rule(self):
         con = new_db()
         g = gleif(con, lei(73), "Quillon Rotary Works Inc", hq_state="OH")
         r = case(con, 74, ["QUILLON ROTARY WORKS INC"])
@@ -337,7 +339,64 @@ class RuleV2Tests(unittest.TestCase):
                     " decided_by, decided_at) VALUES (?,0,?,'name_only','B',0.8,'rule:v1','2026-01-01')", (r, g))
         run(con)
         self.assertEqual([tuple(x) for x in con.execute("SELECT decided_by, grade FROM record_match")],
-                         [("rule:v2", "B")])
+                         [(match.DECIDED_BY, "B")])
+        self.assertEqual(match.DECIDED_BY, "rule:v3")
+
+
+class RuleV3Tests(unittest.TestCase):
+    def ticker(self, con, eid, value):
+        con.execute("INSERT INTO entity_identifier (scheme, value, entity_id, source_id) VALUES ('ticker',?,?,"
+                    "'sec_edgar')", (value, eid))
+
+    def test_single_token_without_ticker_stays_c(self):
+        con = new_db()
+        gleif(con, lei(90), "Glaxorin Inc", hq_state="NJ")
+        r = case(con, 90, ["GLAXORIN INC"])
+        run(con)
+        self.assertEqual(matches(con, r)[0][3], "C")
+
+    def test_one_substantial_family_and_single_filings_gives_b(self):
+        con = new_db()
+        top = gleif(con, lei(91), "Koch Industries, Inc.", jurisdiction="US-KS", hq_state="KS", hq_city="Wichita")
+        for i in range(4):
+            link(con, gleif(con, lei(92 + i), f"Koch Kid {i} LLC"), top)
+        s1 = sec(con, 91, "KOCH INDUSTRIES INC", jurisdiction="US-DE", hq_state="KS")   # not merged: jurisdiction
+        s2 = sec(con, 92, "KOCH INDUSTRIES INC", jurisdiction="US-KS", hq_state="DE")   # registered agent HQ
+        r = case(con, 91, ["KOCH INDUSTRIES, INC."])
+        stats = run(con)
+        rows = matches(con, r)
+        self.assertEqual([(m[2], m[3]) for m in rows], [(top, "B")])
+        self.assertIn(f"1 same-named single filings treated as duplicates ({s1})", rows[0][6])
+        # s2 merged into the GLEIF top: same jurisdiction, GLEIF HQ in the state of incorporation
+        self.assertEqual(con.execute("SELECT merged_into FROM entity WHERE entity_id = ?", (s2,)).fetchone()[0], top)
+        self.assertEqual(stats["party_outcomes"]["B:several_families_one_substantial"], 1)
+
+    def test_single_filing_with_hq_conflict_keeps_c(self):
+        con = new_db()
+        top = gleif(con, lei(96), "Ostrava Pump Works Inc", jurisdiction="US-DE", hq_state="OH")
+        for i in range(4):
+            link(con, gleif(con, lei(97 + i), f"Ostrava Kid {i} LLC"), top)
+        sec(con, 96, "OSTRAVA PUMP WORKS INC", jurisdiction="US-NV", hq_state="TX")
+        r = case(con, 96, ["OSTRAVA PUMP WORKS INC"])
+        run(con)
+        self.assertEqual({m[3] for m in matches(con, r)}, {"C"})
+
+    def test_general_motors_stays_c(self):
+        con = new_db()
+        gm = gleif(con, lei(101), "General Motors Company", jurisdiction="US-DE", hq_state="MI", hq_city="Detroit")
+        for i in range(143):
+            link(con, gleif(con, f"5493000000000{i:03d}GM00", f"GM Subsidiary {i} LLC"), gm)
+        link(con, gleif(con, lei(102), "GENERAL MOTORS LLC", jurisdiction="US-DE", hq_state="MI"), gm)
+        sec_gm = sec(con, 1467858, "General Motors Co", jurisdiction="US-NV", hq_state="MI")   # stays apart
+        self.ticker(con, sec_gm, "GM")
+        sec(con, 40730, "Motors Liquidation Co", jurisdiction="US-DE", hq_state="MI",
+            formers=[("GENERAL MOTORS CORP", "1994-01-01", "2009-07-10")])
+        r = case(con, 102, ["GENERAL MOTORS CORPORATION"], event_date="2005-01-01")
+        stats = run(con)
+        rows = matches(con, r)
+        self.assertEqual({m[3] for m in rows}, {"C"})
+        self.assertEqual(len(rows), 3)
+        self.assertNotIn("B:several_families_one_substantial", stats["party_outcomes"])
 
 
 if __name__ == "__main__":
