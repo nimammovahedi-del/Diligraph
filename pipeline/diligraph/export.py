@@ -400,14 +400,23 @@ def _browse(companies: dict, order: list[str]) -> dict:
                                       "city": c["top_entity"].get("hq_city"), "record_count": t["record_count"],
                                       "penalty_total_usd": t["penalty_total_usd"]})
         for agency, v in t["by_agency"].items():
-            a = by_agency.setdefault(agency, {"families": 0, "records": 0, "penalty_usd": 0.0, "top": []})
+            a = by_agency.setdefault(agency, {"families": 0, "records": 0, "penalty_usd": 0.0, "top": [],
+                                              "by_decade": {}})
+            if len(t["by_agency"]) == 1:          # exact: every record of this family is this agency's
+                for dec, d in t["by_decade"].items():
+                    a["by_decade"].setdefault(dec, {"records": 0})["records"] += d["records"]
+            else:                                 # from the listed records (a long family may be capped)
+                for r in c["records"]:
+                    if (r["agency"] or "unknown") == agency:
+                        dec = (r["event_date"][:3] + "0s") if r["event_date"] else "undated"
+                        a["by_decade"].setdefault(dec, {"records": 0})["records"] += 1
             a["families"] += 1
             a["records"] += v["records"]
             a["penalty_usd"] = round(a["penalty_usd"] + v["penalty_usd"], 2)
             a["top"].append({"slug": c["slug"], "tier": c["tier"], "name": c["display_name"],
                              "n": v["records"], "pen": v["penalty_usd"]})
     for a in by_agency.values():
-        a["top"] = sorted(a["top"], key=lambda f: (-f["n"], f["name"]))[:25]
+        a["top"] = sorted(a["top"], key=lambda f: (-f["n"], f["name"]))[:site.AGENCY_LIST_CAP]
     return {"by_state": by_state, "by_agency": by_agency}
 
 

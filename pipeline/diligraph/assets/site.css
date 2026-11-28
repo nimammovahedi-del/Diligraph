@@ -362,3 +362,21 @@ details.poss[open] summary{margin-bottom:14px}
 .pick-row{display:flex;gap:8px;flex-wrap:wrap}
 .pick select{flex:1 1 260px;min-width:0;border:1px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);padding:13px 12px;font:inherit;font-size:16px}
 .pick button{border:0;cursor:pointer;font:inherit;font-size:15px}.pick button:disabled{background:var(--grey);cursor:default}
+.ag-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--ink);max-width:1680px;margin:0 auto}
+.ag-tabs.n1{grid-template-columns:1fr}.ag-tabs.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-tabs.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ag-tabs.n5{grid-template-columns:repeat(5,minmax(0,1fr))}.ag-tabs.n6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ag-tabs a{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:18px var(--gut);font-size:18px;font-weight:500;text-decoration:none;border-right:1px solid var(--line);min-width:0}
+.ag-tabs a:last-child{border-right:0}.ag-tabs a:hover{background:var(--mist)}
+.ag-tabs .ag-n{font-weight:400;font-size:15px;color:var(--grey)}
+.ag-tabs a[aria-current]{background:var(--blue);color:#fff}.ag-tabs a[aria-current] .ag-n{color:#dccdf7}
+.ag-tabs a:focus-visible{outline-offset:-3px}
+.ag-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 20px;padding-top:18px;border-top:1px solid var(--line)}
+.side-note.wide{max-width:34em}
+.ag-chart{margin-top:6px}
+.ag-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ag-tools .st-search{flex:1 1 260px;margin-bottom:0}
+.ag-tools .chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ag-more{display:flex;gap:14px;align-items:center;margin-top:14px}
+.ag-more button{cursor:pointer;font:inherit;font-size:14px;background:#fff;border:1px solid var(--ink)}
+.ag-panel+.ag-panel{border-top:1px solid var(--line)}
+@media (max-width:760px){.ag-tabs,.ag-tabs.n3,.ag-tabs.n5,.ag-tabs.n6{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-tabs a{font-size:16px;padding:14px var(--gut);border-bottom:1px solid var(--line)}.ag-nums{grid-template-columns:1fr 1fr}}

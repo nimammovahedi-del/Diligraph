@@ -198,6 +198,56 @@
     drawStates();
   }
 
+  /* ---- agencies: tabs, and a list per agency that can be searched and sorted ---- */
+  var agTabs = $('[data-ag-tabs]');
+  if (agTabs) {
+    var agLinks = $$('a', agTabs), agPanels = $$('[data-ag-panel]');
+    var showAgency = function () {
+      var id = location.hash.replace('#', '');
+      if (!agPanels.some(function (p) { return p.id === id; })) id = agPanels[0] ? agPanels[0].id : '';
+      agPanels.forEach(function (p) { p.hidden = p.id !== id; });
+      agLinks.forEach(function (a) { if (a.getAttribute('data-ag') === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    agLinks.forEach(function (a) {
+      a.addEventListener('click', function (ev) { ev.preventDefault(); history.replaceState(null, '', '#' + a.getAttribute('data-ag')); showAgency(); });
+    });
+    window.addEventListener('hashchange', showAgency);
+    showAgency();
+    agPanels.forEach(function (panel) {
+      var tools = $('[data-ag-tools]', panel), input = $('input', tools), body = $('tbody', panel), rows = $$('tr', body),
+        more = $('[data-ag-more]', panel), btn = $('button', more), count = $('[data-ag-count]', panel), limit = 10, mode = 'n';
+      var draw = function () {
+        var q = input.value.trim().toLowerCase(), shown = 0, match = 0;
+        rows.forEach(function (tr) {
+          var ok = !q || tr.getAttribute('data-k').indexOf(q) !== -1 || $('a', tr).textContent.toLowerCase().indexOf(q) !== -1;
+          if (ok) match++;
+          tr.hidden = !(ok && shown < limit);
+          if (!tr.hidden) shown++;
+        });
+        more.hidden = false;
+        btn.hidden = shown >= match;
+        btn.textContent = 'Show ' + Math.min(25, match - shown) + ' more';
+        count.textContent = match ? 'Showing ' + num(shown) + ' of ' + num(match) + '.' : 'No listed company matches that.';
+      };
+      $$('button', tools).forEach(function (b) {
+        b.addEventListener('click', function () {
+          $$('button', tools).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          mode = b.getAttribute('data-s');
+          rows.sort(function (x, y) {
+            if (mode === 'k') return x.getAttribute('data-k') < y.getAttribute('data-k') ? -1 : 1;
+            if (mode === 'p') return y.getAttribute('data-p') - x.getAttribute('data-p') || x.getAttribute('data-i') - y.getAttribute('data-i');
+            return x.getAttribute('data-i') - y.getAttribute('data-i');
+          }).forEach(function (tr) { body.appendChild(tr); });
+          draw();
+        });
+      });
+      input.addEventListener('input', function () { limit = 10; draw(); });
+      btn.addEventListener('click', function () { limit += 25; draw(); });
+      tools.hidden = false;
+      draw();
+    });
+  }
+
   /* ---- compare ---- */
   function loadCompany(slug) {
     return fetch('/api/v1/company/' + slug + '.json').then(function (r) {

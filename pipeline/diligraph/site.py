@@ -760,35 +760,81 @@ def state_html(st: str, info: dict) -> str:
                 description=f"Company families headquartered in {name} and the public enforcement records on file for them.")
 
 
+AGENCY_LIST_CAP = 100
+AGENCY_INFO = {
+    "EPA": ("EPA", "Environmental Protection Agency",
+            "Civil enforcement cases under federal environmental law, from the EPA's ECHO database."),
+    "Multiple agencies (FastDOL compilation)": (
+        "Multiple agencies", "Several agencies, compiled by FastDOL",
+        "Per-employer summaries of labour, safety and other federal violations. A summary row counts many "
+        "actions together and is not a single enforcement action."),
+    "FTC": ("FTC", "Federal Trade Commission",
+            "Orders and agreements. Each order's obligations are tracked by the sister project Aftermath."),
+    "HHS-OIG": ("HHS-OIG", "Health and Human Services, Office of Inspector General",
+                "Companies excluded from taking part in federal health care programmes."),
+}
+
+
+def _agency_id(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "agency"
+
+
 def agencies_html(ctx: dict) -> str:
+    """One tab per agency. Without JavaScript every panel is shown, one after another."""
     agencies = ctx["by_agency"]
     order = sorted(agencies, key=lambda a: (-agencies[a]["records"], a))
-    cells = "".join(
-        f'<li><p class="numeral sm">{compact(agencies[a]["records"])}</p><p class="src-name">'
-        f'<a href="#a{i}">{e(a)}</a></p><p class="small muted">{agencies[a]["families"]:,} company families · '
-        f'{e(money(agencies[a]["penalty_usd"]) or "no penalties stated")}</p></li>\n' for i, a in enumerate(order, 1))
-    secs = []
-    for i, a in enumerate(order, 1):
+    tabs, panels = [], []
+    for a in order:
         v = agencies[a]
+        short, full, what = AGENCY_INFO.get(a, (a, a, ""))
+        aid = _agency_id(short)
+        tabs.append(f'<a href="#{aid}" data-ag="{aid}"><span>{e(short)}</span>'
+                    f'<span class="ag-n">{compact(v["records"])}</span></a>')
         top = max((f["n"] for f in v["top"]), default=0)
         rows = "".join(
-            f'<tr><td class="r n">{j}</td><td><a href="{e(company_href(f["slug"], f["tier"]))}">{e(nice_name(f["name"]))}'
+            f'<tr data-i="{j}" data-n="{f["n"]}" data-p="{f["pen"] or 0}" data-k="{e(search_key(nice_name(f["name"])))}">'
+            f'<td class="r n">{j}</td><td><a href="{e(company_href(f["slug"], f["tier"]))}">{e(nice_name(f["name"]))}'
             f'</a></td><td class="r">{f["n"]:,}</td><td class="barcol">{share_svg(f["n"], top)}</td>'
             f'<td class="r">{e(money(f["pen"]) or "none")}</td></tr>\n' for j, f in enumerate(v["top"], 1))
-        secs.append('<section class="wrap rule sec tight"><div class="grid stack">\n'
-                    f'<div class="span3"><h2 class="mid" id="a{i}">{e(a)}</h2><p class="small muted side-note">'
-                    f'{v["records"]:,} confirmed records across {v["families"]:,} company families. The '
-                    f'{len(v["top"])} with the most are listed.</p></div>\n'
-                    '<div class="span9"><div class="scroll"><table class="dir">\n<thead><tr><th scope="col" class="r">#</th>'
-                    '<th scope="col">Company family</th><th scope="col" class="r">Records</th>'
-                    '<th scope="col" class="barcol"><span class="vh">Share of the largest</span></th>'
-                    '<th scope="col" class="r">Penalties</th></tr></thead>\n<tbody>\n' + rows
-                    + "</tbody>\n</table></div></div>\n</div></section>\n")
+        bars = _decade_bars(v.get("by_decade") or {})
+        chart = (f'<figure class="tile ag-chart"><figcaption><h3>Records by decade</h3></figcaption>'
+                 f'{bars_svg(bars, f"{short}: confirmed records by decade", height=170)}</figure>' if len(bars) > 1 else "")
+        listed = (f'The {len(v["top"]):,} company families with the most records are listed, of {v["families"]:,}.'
+                  if v["families"] > len(v["top"]) else f'All {v["families"]:,} company families are listed.')
+        panels.append(
+            f'<section class="wrap sec tight ag-panel" id="{aid}" data-ag-panel aria-labelledby="h-{aid}">\n'
+            '<div class="grid stack">\n<div class="span5">'
+            f'<h2 class="mid" id="h-{aid}">{e(full)}</h2>'
+            + (f'<p class="small muted side-note wide">{e(what)}</p>' if what else "")
+            + '<div class="ag-nums">'
+            f'<div><p class="numeral sm">{compact(v["records"])}</p><p class="small">confirmed records</p></div>'
+            f'<div><p class="numeral sm">{v["families"]:,}</p><p class="small">company families</p></div>'
+            f'<div><p class="numeral sm">{e(compact(v["penalty_usd"], "$")) if v["penalty_usd"] else "none"}</p>'
+            '<p class="small">penalties stated</p></div></div>'
+            + chart + "</div>\n"
+            '<div class="span7">'
+            '<div class="ag-tools" data-ag-tools hidden>'
+            f'<div class="search st-search"><label class="vh" for="q-{aid}">Find a company in {e(short)} records</label>'
+            f'<input id="q-{aid}" type="search" autocomplete="off" spellcheck="false" '
+            f'placeholder="Find a company in {e(short)} records"></div>'
+            '<div class="chips" role="group" aria-label="Sort">'
+            '<button type="button" data-s="n" aria-pressed="true">Most records</button>'
+            '<button type="button" data-s="p" aria-pressed="false">Largest penalties</button>'
+            '<button type="button" data-s="k" aria-pressed="false">A to Z</button></div></div>\n'
+            '<div class="scroll"><table class="dir">\n<thead><tr><th scope="col" class="r">#</th>'
+            '<th scope="col">Company family</th><th scope="col" class="r">Records</th>'
+            '<th scope="col" class="barcol"><span class="vh">Share of the largest</span></th>'
+            '<th scope="col" class="r">Penalties</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table></div>\n"
+            '<p class="more ag-more" data-ag-more hidden><button type="button" class="box">Show more</button>'
+            '<span class="small muted" data-ag-count></span></p>'
+            f'<p class="small muted after-note">{listed} Search covers the rest.</p>'
+            "</div>\n</div>\n</section>\n")
     body = ('<section class="wrap page-head" aria-labelledby="h-ag">\n<div class="grid stack head-row">\n'
             '<div class="span7"><h1 class="giant title-md" id="h-ag">Records by agency</h1></div>\n'
-            '<div class="span5"><p class="lead lead-b">Which agency or compiled list each confirmed record comes '
-            "from, and the companies named most often in each.</p></div>\n</div>\n"
-            f'<ul class="cells">\n{cells}</ul>\n</section>\n' + "".join(secs))
+            '<div class="span5"><p class="lead lead-b">Pick an agency to see what it publishes and the companies it '
+            "names most.</p></div>\n</div>\n</section>\n"
+            f'<nav class="ag-tabs n{min(len(tabs), 6)}" data-ag-tabs aria-label="Agencies">{"".join(tabs)}</nav>\n'
+            + "".join(panels))
     return page("Records by agency", body, current="agencies",
                 description=f"Public enforcement records on {config.PRODUCT}, grouped by the agency that published them.")
 
