@@ -1,8 +1,8 @@
 {
- "started_at": "2026-11-28T06:35:41Z",
+ "started_at": "2026-11-28T08:55:48Z",
  "collectors": {
   "echo": {
-   "fetch_seconds": 6.9,
+   "fetch_seconds": 8.9,
    "files": {
     "cases": 81294734
    },
@@ -56,11 +56,11 @@
     "matches_cleared": 0,
     "capture_id": 1
    },
-   "load_seconds": 83.4,
+   "load_seconds": 47.3,
    "peak_rss_mb": 477
   },
   "gleif": {
-   "fetch_seconds": 25.3,
+   "fetch_seconds": 20.4,
    "files": {
     "lei2": 512327610,
     "rr": 24570885
@@ -104,11 +104,11 @@
      "rr_lapsed_stale_open": 28980
     }
    },
-   "load_seconds": 152.6,
+   "load_seconds": 88.3,
    "peak_rss_mb": 477
   },
   "edgar": {
-   "fetch_seconds": 4.8,
+   "fetch_seconds": 9.9,
    "files": {
     "submissions": 1578485771
    },
@@ -421,11 +421,11 @@
     },
     "entities_not_in_this_file": 0
    },
-   "load_seconds": 331.1,
+   "load_seconds": 221.8,
    "peak_rss_mb": 477
   },
   "leie": {
-   "fetch_seconds": 0.9,
+   "fetch_seconds": 0.7,
    "files": {
     "leie": 10820754
    },
@@ -509,11 +509,11 @@
     "short_rows": 0,
     "capture_id": 3
    },
-   "load_seconds": 1.0,
+   "load_seconds": 0.5,
    "peak_rss_mb": 477
   },
   "violations": {
-   "fetch_seconds": 0.1,
+   "fetch_seconds": 0.3,
    "files": {
     "violations": 9671034
    },
@@ -606,7 +606,7 @@
     "amount_basis": "none (no total column)",
     "capture_id": 4
    },
-   "load_seconds": 17.1,
+   "load_seconds": 8.4,
    "peak_rss_mb": 477
   }
  },
@@ -695,7 +695,7 @@
     "merged_total": 37000,
     "survivors": 35750
    },
-   "seconds": 26.0,
+   "seconds": 16.6,
    "peak_rss_mb": 477
   },
   "match": {
@@ -779,7 +779,7 @@
      "inserted": 83522
     }
    },
-   "seconds": 28.1,
+   "seconds": 16.2,
    "peak_rss_mb": 477
   },
   "families": {
@@ -855,7 +855,7 @@
      }
     ]
    },
-   "seconds": 1.6,
+   "seconds": 1.4,
    "peak_rss_mb": 477
   },
   "export": {
@@ -866,21 +866,21 @@
     "slugs_made_safe": 0,
     "search_names": 24863,
     "search_names_unindexable": 74,
-    "files_planned": 1843,
+    "files_planned": 1853,
     "page_families": 500,
     "tail_families": 17078,
     "page_records": 8931,
     "tail_records": 9870,
     "possible_matches": 64174,
     "search_shards": 582,
-    "files_written": 1843,
-    "bytes_written": 101375135,
+    "files_written": 1853,
+    "bytes_written": 110640320,
     "largest_file": {
      "path": "api/v1/tail/78.json",
-     "bytes": 476845
+     "bytes": 478160
     }
    },
-   "seconds": 5.8,
+   "seconds": 4.4,
    "peak_rss_mb": 477
   },
   "audit": {
@@ -897,7 +897,7 @@
     "families": 183,
     "bytes": 745895
    },
-   "seconds": 39.5,
+   "seconds": 23.6,
    "peak_rss_mb": 477
   }
  },
@@ -8359,5 +8359,5 @@
   }
  ],
  "db_bytes": 1388134400,
- "finished_at": "2026-11-28T06:48:33Z"
+ "finished_at": "2026-11-28T09:04:06Z"
 }
