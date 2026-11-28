@@ -1,0 +1,24 @@
+{
+  "name": "diligraph-worker",
+  "private": true,
+  "type": "module",
+  "description": "Diligraph runtime Worker: search, lookup, keys, webhook subscriptions and the MCP endpoint.",
+  "scripts": {
+    "test": "node --test --test-reporter=spec test/*.test.ts",
+    "test:routing": "node --test --test-reporter=spec test/routing.integration.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p test/tsconfig.json",
+    "fixture": "python3 scripts/make_fixture.py",
+    "bench": "node scripts/bench.ts",
+    "dev": "wrangler dev",
+    "deploy:dry-run": "wrangler deploy --dry-run --outdir dist"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261128.1",
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3",
+    "wrangler": "4.169.0"
+  }
+}

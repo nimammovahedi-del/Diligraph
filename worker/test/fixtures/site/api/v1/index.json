@@ -1,0 +1,39 @@
+{
+ "built_at": "2026-12-01T06:00:00Z",
+ "counts": {
+  "page_families": 2,
+  "page_records": 4,
+  "possible_matches": 2,
+  "search_shards": 25,
+  "tail_families": 21,
+  "tail_records": 20
+ },
+ "endpoints": [
+  {
+   "description": "this file",
+   "path": "/api/v1/index.json"
+  },
+  {
+   "description": "every family with its own page: slug, name, record_count, penalty_total_usd",
+   "path": "/api/v1/companies.json"
+  },
+  {
+   "description": "one company family with its own page",
+   "path": "/api/v1/company/{slug}.json"
+  },
+  {
+   "description": "other families keyed by slug; hh = first 2 hex chars of sha256(slug)",
+   "path": "/api/v1/tail/{hh}.json"
+  },
+  {
+   "description": "search shard list",
+   "path": "/search/manifest.json"
+  },
+  {
+   "description": "[name, slug, tier, record_count] by name prefix",
+   "path": "/search/{prefix}.json"
+  }
+ ],
+ "product": "Diligraph",
+ "schema_version": 1
+}

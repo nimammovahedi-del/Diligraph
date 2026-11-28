@@ -1,0 +1,61 @@
+// Diligraph runtime Worker. Free plan: see worker/README.md for the limits this is built around.
+// account_id is deliberately absent: set CLOUDFLARE_ACCOUNT_ID in the environment.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "diligraph",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-28",
+  "upload_source_maps": true,
+  // Never set "cache": { "enabled": true } (Workers Caching): it bills every request,
+  // static assets included, as a Worker request.
+  "assets": {
+    "directory": "../build/site",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "html_handling": "auto-trailing-slash",
+    // Only these paths invoke the Worker. Negative rules ("!/...") are checked first and go
+    // straight to static assets (a missing file there is a plain 404 without the Worker):
+    // every path containing a dot (all data files, *.php probes, /.env ...) and the static
+    // trees. A dotless path outside all of these that matches no file still reaches the
+    // Worker, which answers 404 and counts it against the daily budget.
+    "run_worker_first": [
+      "/api/v1/search",
+      "/api/v1/lookup",
+      "/api/v1/keys",
+      "/api/v1/webhooks",
+      "/api/v1/webhooks/*",
+      "/mcp",
+      "!/*.*",
+      "!/c",
+      "!/c/*",
+      "!/t",
+      "!/t/*",
+      "!/search/*",
+      "!/api/v1/company/*",
+      "!/api/v1/tail/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "diligraph-runtime",
+      // PLACEHOLDER: replace with the id printed by `wrangler d1 create diligraph-runtime`.
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "vars": {
+    "DAILY_CALL_BUDGET": "50000",
+    "KEY_DAILY_CAP": "500",
+    "ANON_PER_MINUTE": "60",
+    "KEY_CREATES_PER_IP_PER_HOUR": "3",
+    "KEY_CREATES_PER_DAY": "500",
+    "DAILY_WRITE_BUDGET": "50000",
+    "FLUSH_EVERY_CALLS": "100",
+    "FLUSH_INTERVAL_SECONDS": "60",
+    "ALLOWED_ORIGINS": ""
+  },
+  // Secret, not a var: `wrangler secret put WEBHOOK_SIGNING_KEY`. Without it, webhook
+  // subscription returns 503 and everything else works.
+  "observability": { "enabled": false }
+}
