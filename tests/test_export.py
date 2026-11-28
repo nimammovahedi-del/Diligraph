@@ -134,6 +134,28 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(rec["epa_echo_cases:1"]["party_name"], "BIG PARENT INC")
         self.assertEqual(rec["epa_echo_cases:1"]["method"], "name_address")
 
+    def test_record_type_summary_label_and_sources(self):
+        r = case(self.con, 20, ["BIG PARENT INC"], event_date=None)
+        self.con.execute("UPDATE record SET record_type = 'violation_summary', summary = 'OSHA: 3 violations.' "
+                         "WHERE record_id = ?", (r,))
+        add_match(self.con, r, 0, self.e["big"], "B")
+        families.run(self.con)
+        out, _ = self.export()
+        c = json.loads((out / "api/v1/company" / f"{self.slug('big')}.json").read_text())
+        rec = {x["record_id"]: x for x in c["records"]}
+        self.assertEqual(rec["epa_echo_cases:1"]["record_type"], "enforcement")
+        self.assertNotIn("summary_label", rec["epa_echo_cases:1"])      # actions carry no summary label
+        self.assertNotIn("summary", rec["epa_echo_cases:1"])
+        self.assertEqual(rec[r]["summary_label"], export.SUMMARY_TYPES["violation_summary"])
+        self.assertEqual(rec[r]["summary"], "OSHA: 3 violations.")
+        self.assertEqual([s["source_id"] for s in c["sources"]], ["epa_echo_cases"])
+        page = (out / "c" / self.slug("big") / "index.html").read_text()
+        row = next(x for x in page.split("<tr>") if "id=20\"" in x)
+        self.assertIn("<td>summary, undated</td>", row)
+        self.assertIn("not a single enforcement action</strong><br>OSHA: 3 violations.", row)
+        self.assertNotIn("not a single enforcement action", next(x for x in page.split("<tr>") if "id=1\"" in x))
+        self.assertIn("<h2>Sources</h2>", page)
+
     def test_c_records_only_under_possible_matches(self):
         out, _ = self.export()
         c = json.loads((out / "api/v1/company" / f"{self.slug('big')}.json").read_text())

@@ -21,3 +21,9 @@ Rules:
 - Sources never decide matches. They write `record` and `record_party` rows (and, for
   registries, `entity` rows); matching is a separate step.
 - Tests use small fixture files under `tests/fixtures/<source>/` cut from real samples.
+
+Flat record sources (`leie.py`, `violations.py`) share their database writes through
+`_records.py` (same upsert, party-replacement and withdrawal rules as `echo.py`, plus a guard
+that withdraws nothing when a full run saw under half of the live records). Their sources
+publish no page per row, so `official_url` is the source's search page (LEIE) or dataset page
+(FastDOL); each record's `extra_json["official_url_kind"]` says which.

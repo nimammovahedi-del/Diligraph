@@ -39,7 +39,14 @@ members (member entities named in a published record: identifiers, hq, ownership
 the top, owned_since, counts), totals (A/B only: record_count, penalty_total_usd, by_decade,
 by_agency, by_source; possible_match_count), records (grade A/B), possible_matches
 (grade C, ``POSSIBLE_CAP`` on a page, labelled unconfirmed), records_not_shown,
-possible_matches_not_shown. Identifiers are lei, cik and ticker only (never ein).
+possible_matches_not_shown, sources (name, publisher, licence, home_url of each source with a
+row shown; a CC BY source's attribution is its licence text). Identifiers are lei, cik and
+ticker only (never ein); record_party identifiers are never exported.
+
+Each record carries record_type. Records of a type in ``SUMMARY_TYPES`` (FastDOL
+'violation_summary': one row per employer aggregating many agency records) also carry
+summary_label and summary, and the page shows the label and the summary text under the
+title, with "summary, undated" in the date column, so they never read as a single action.
 
 Per family each record appears once: in ``records`` when any of its matches to the family
 is A or B (the best match is shown: A over B, then confidence, party_seq, entity_id),
@@ -104,6 +111,11 @@ HOW_MADE = (
 )
 
 
+# Record types that summarise many records (one row per employer, not one action): shown with
+# this label and the record's summary text, never as a single enforcement action.
+SUMMARY_TYPES = {"violation_summary": "Summary across agencies, not a single enforcement action"}
+
+
 class ExportError(RuntimeError):
     pass
 
@@ -161,7 +173,8 @@ def _load(con, own, stats) -> tuple[dict, dict]:
     rows = con.execute(f"""
         SELECT fm.family_id, m.record_id, m.party_seq, coalesce(c.canon_id, m.entity_id) AS eid, m.grade,
                m.method, m.confidence, m.evidence, p.name_as_written AS party, r.source_id, r.agency, r.title,
-               r.event_date, r.status, r.amount_usd, r.amount_kind, r.official_url, r.withdrawn_at
+               r.event_date, r.status, r.amount_usd, r.amount_kind, r.official_url, r.withdrawn_at,
+               r.record_type, r.summary
         FROM record_match m
         JOIN record r ON r.record_id = m.record_id
         JOIN record_party p ON p.record_id = m.record_id AND p.party_seq = m.party_seq
@@ -196,7 +209,11 @@ def _load(con, own, stats) -> tuple[dict, dict]:
                 "event_date": r["event_date"], "status": r["status"], "penalty_usd": r["amount_usd"],
                 "amount_kind": r["amount_kind"], "official_url": r["official_url"].strip(),
                 "party_name": r["party"], "matched_entity_id": eid, "grade": r["grade"], "method": r["method"],
-                "evidence": r["evidence"], "predates_recorded_ownership": predates}
+                "evidence": r["evidence"], "predates_recorded_ownership": predates,
+                "record_type": r["record_type"]}
+        if r["record_type"] in SUMMARY_TYPES:
+            item["summary_label"] = SUMMARY_TYPES[r["record_type"]]
+            item["summary"] = r["summary"]
         out[fid]["records" if r["grade"] in config.PAGE_GRADES else "possible"].append(item)
     return dict(out), since_cache
 
@@ -267,7 +284,7 @@ def _totals(records: list[dict]) -> dict:
 
 
 def _company(fam: dict, data: dict, ents: _Entities, own, since: dict, *, record_cap: int | None,
-             possible_cap: int) -> dict:
+             possible_cap: int, sources: dict | None = None) -> dict:
     records = _date_desc(data["records"])
     possible = _date_desc(data["possible"])
     counts: dict[str, list[int]] = defaultdict(lambda: [0, 0])
@@ -293,7 +310,8 @@ def _company(fam: dict, data: dict, ents: _Entities, own, since: dict, *, record
     return {"family_id": fam["family_id"], "slug": fam["slug"], "display_name": fam["display_name"],
             "tier": fam["tier"], "top_entity": ents.public(fam["top_entity_id"]), "members": members,
             "totals": totals, "records": shown, "records_not_shown": len(records) - len(shown),
-            "possible_matches": pshown, "possible_matches_not_shown": len(possible) - len(pshown)}
+            "possible_matches": pshown, "possible_matches_not_shown": len(possible) - len(pshown),
+            "sources": [sources[s] for s in sorted({r["source"] for r in shown + pshown}) if s in (sources or {})]}
 
 
 # ---------------------------------------------------------------- HTML
@@ -323,8 +341,14 @@ def _rows_html(rows: list[dict], top: str) -> str:
             party += f"<br>matched to {_e(r['matched_entity'])}"
         if r["predates_recorded_ownership"]:
             party += f"<br><strong>before recorded ownership by {_e(top)}</strong>"
-        out.append(f"<tr><td>{_e(r['event_date'] or 'undated')}</td><td>{_e(r['agency'])}</td>"
-                   f"<td><a href=\"{_e(r['official_url'])}\">{_e(r['title'] or r['record_id'])}</a></td>"
+        title = f"<a href=\"{_e(r['official_url'])}\">{_e(r['title'] or r['record_id'])}</a>"
+        if r.get("summary_label"):
+            title += f"<br><strong>{_e(r['summary_label'])}</strong>"
+            if r.get("summary"):
+                title += f"<br>{_e(r['summary'])}"
+        undated = "summary, undated" if r.get("summary_label") else "undated"
+        out.append(f"<tr><td>{_e(r['event_date'] or undated)}</td><td>{_e(r['agency'])}</td>"
+                   f"<td>{title}</td>"
                    f"<td>{_e(r['status'])}</td><td>{_e(_money(r['penalty_usd']))}</td><td>{party}</td>"
                    f"<td>{_e(r['grade'])}</td></tr>\n")
     out.append("</tbody>\n</table>\n")
@@ -378,6 +402,12 @@ def company_html(c: dict) -> str:
         bits.append(f"{m['record_count']} records, {m['possible_match_count']} possible matches")
         out.append(f"<li>{_e('; '.join(bits))}</li>\n")
     out.append("</ul>\n")
+    if c.get("sources"):
+        out.append("<h2>Sources</h2>\n<ul>\n")
+        for src in c["sources"]:
+            out.append(f"<li><a href=\"{_e(src['home_url'])}\">{_e(src['name'])}</a> ({_e(src['publisher'])}). "
+                       f"Licence: {_e(src['licence'])}</li>\n")
+        out.append("</ul>\n")
     out.append(_how_made())
     out.append("</main>\n</body>\n</html>\n")
     return "".join(out)
@@ -422,9 +452,10 @@ TAIL_SCRIPT = """<script>
     ['Date', 'Agency', 'Title', 'Status', 'Penalty', 'Named party', 'Grade'].forEach(function (c) { el('th', c, h).scope = 'col'; });
     rows.forEach(function (r) {
       var tr = el('tr', null, b), td;
-      el('td', r.event_date || 'undated', tr); el('td', r.agency || '', tr);
+      el('td', r.event_date || (r.summary_label ? 'summary, undated' : 'undated'), tr); el('td', r.agency || '', tr);
       td = el('td', null, tr);
       if (/^https?:\\/\\//.test(r.official_url)) el('a', r.title || r.record_id, td).href = r.official_url;
+      if (r.summary_label) { el('br', null, td); el('strong', r.summary_label, td); if (r.summary) { el('br', null, td); td.appendChild(document.createTextNode(r.summary)); } }
       el('td', r.status || '', tr); el('td', money(r.penalty_usd), tr);
       td = el('td', r.party_name, tr);
       if (r.matched_entity && r.matched_entity !== r.party_name) { el('br', null, td); td.appendChild(document.createTextNode('matched to ' + r.matched_entity)); }
@@ -445,6 +476,8 @@ TAIL_SCRIPT = """<script>
     el('p', 'These records name a party with the same name as a company in this family but could not be confirmed. They may concern a different business and are not counted above.', main);
     table(c.possible_matches, c.display_name);
     if (c.possible_matches_not_shown) el('p', c.possible_matches_not_shown + ' more possible matches are not listed.', main);
+    if (c.sources && c.sources.length) { el('h2', 'Sources', main); var ul = el('ul', null, main);
+      c.sources.forEach(function (x) { el('li', x.name + ' (' + x.publisher + '). Licence: ' + x.licence, ul); }); }
   }
   if (!/^[a-z0-9][a-z0-9_-]*$/.test(s)) { main.textContent = 'No company given.'; return; }
   crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (d) {
@@ -557,12 +590,16 @@ def run(con, out_dir, *, page_families: int = 500, built_at: str | None = None, 
         ids.update(r["matched_entity_id"] for r in data[fid]["records"] + data[fid]["possible"])
     ents = _Entities(con, ids)
 
+    sources = {r["source_id"]: {"source_id": r["source_id"], "name": r["name"], "publisher": r["publisher"],
+                                "licence": r["licence"], "home_url": r["home_url"]}
+               for r in con.execute("SELECT source_id, name, publisher, licence, home_url FROM source")
+               if _ok_url(r["home_url"])}
     companies: dict[str, dict] = {}
     for fid in exported:
         f = fams[fid]
         page = f["tier"] == "page"
         companies[fid] = _company(f, data[fid], ents, own, since, record_cap=None if page else TAIL_RECORD_CAP,
-                                  possible_cap=POSSIBLE_CAP if page else TAIL_RECORD_CAP)
+                                  possible_cap=POSSIBLE_CAP if page else TAIL_RECORD_CAP, sources=sources)
     pages = [fid for fid in exported if fams[fid]["tier"] == "page"]
     tails = [fid for fid in exported if fams[fid]["tier"] != "page"]
 

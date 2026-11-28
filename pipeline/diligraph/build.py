@@ -21,9 +21,10 @@ import traceback
 from pathlib import Path
 
 from . import audit_export, db, export, families, http, match, normalize, resolve
-from .sources import echo, edgar, gleif
+from .sources import echo, edgar, gleif, leie, violations
 
-COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar}
+COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar, "leie": leie, "violations": violations}
+URL_CHECK_SOURCES = (leie.SOURCE_ID, violations.SOURCE_ID)   # one record each, after the ECHO three
 STEPS = ("resolve", "match", "families")
 OUTPUT_STEPS = ("export", "audit")   # run by run_steps only when given a site dir / audit path
 PAGE_FAMILIES = 500
@@ -57,6 +58,8 @@ def summarise(con) -> dict:
     out["entity_kinds"] = _rows(con, "select entity_kind, status, count(*) n from entity group by 1,2 order by n desc")
     out["link_kinds"] = _rows(con, "select link_kind, count(*) n, sum(end_date is null) open_ended from ownership_link group by 1")
     out["record_status"] = _rows(con, "select status, count(*) n from record group by 1 order by n desc limit 15")
+    out["records_by_source"] = _rows(con, "select source_id, record_type, count(*) n, sum(withdrawn_at is not null) "
+                                          "withdrawn from record group by 1, 2 order by 1, 2")
     out["record_years"] = _rows(con, "select substr(event_date,1,3)||'0s' decade, count(*) n, "
                                      "round(sum(coalesce(amount_usd,0))) penalties from record group by 1 order by 1")
     out["party_roles"] = _rows(con, "select role, count(*) n, count(distinct name_norm) names from record_party group by 1")
@@ -366,9 +369,16 @@ def run_steps(con, report: dict, site_dir=None, audit_path=None, built_at: str |
 
 
 def check_urls(con) -> list[dict]:
-    """Open a few official links so a broken URL pattern is caught before it ships."""
+    """Open a few official links so a broken URL pattern is caught before it ships: the three
+    latest ECHO records, then one record of each source in URL_CHECK_SOURCES (their links are
+    a search page and a dataset page, so mentions_id is expected to be false there)."""
     checks = []
-    for row in con.execute("select record_id, official_url from record order by event_date desc limit 3"):
+    rows = con.execute("select record_id, official_url from record where source_id = 'epa_echo_cases' "
+                       "order by event_date desc limit 3").fetchall()
+    for source_id in URL_CHECK_SOURCES:
+        rows += con.execute("select record_id, official_url from record where source_id = ? and withdrawn_at is null "
+                            "order by event_date desc, record_id limit 1", (source_id,)).fetchall()
+    for row in rows:
         resp = http.fetch(row["official_url"], retries=1, max_bytes=60_000)
         body = resp.body.decode("utf-8", "replace")
         native = row["record_id"].split(":", 1)[1]
