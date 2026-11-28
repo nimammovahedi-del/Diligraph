@@ -8,6 +8,7 @@ on:
     paths:
       - pipeline/diligraph/build.py
       - pipeline/diligraph/sources/echo.py
+      - pipeline/diligraph/sources/edgar.py
       - pipeline/diligraph/sources/gleif.py
       - .github/workflows/build.yml
 permissions:

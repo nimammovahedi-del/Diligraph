@@ -15,9 +15,9 @@ import traceback
 from pathlib import Path
 
 from . import db, http
-from .sources import echo, gleif
+from .sources import echo, edgar, gleif
 
-COLLECTORS = {"echo": echo, "gleif": gleif}
+COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar}
 
 
 def _rows(con, sql: str, args: tuple = ()) -> list[dict]:
@@ -44,6 +44,22 @@ def summarise(con) -> dict:
         select (select count(*) from party) party_names,
                (select count(*) from party p join reg r using (name_norm)) names_in_registry,
                (select count(*) from party p join reg r using (name_norm) where r.n = 1) names_unique_in_registry
+    """)
+    # Identifier overlap: SEC filers that state an LEI which GLEIF also has. A join key for
+    # the matching step, not a match.
+    out["sec_lei_in_gleif"] = _rows(con, """
+        with sec as (select distinct value from entity_identifier where scheme = 'lei' and source_id = 'sec_edgar'),
+             gl as (select distinct value from entity_identifier where scheme = 'lei' and source_id = 'gleif_lei')
+        select (select count(*) from sec) sec_lei_values,
+               (select count(*) from sec join gl using (value)) also_in_gleif
+    """)
+    out["echo_sec_name_overlap"] = _rows(con, """
+        with party as (select distinct p.name_norm from record_party p join record r using (record_id)
+                       where r.source_id = 'epa_echo_cases' and p.role in ('defendant','respondent') and p.name_norm <> ''),
+             sec as (select name_norm, count(distinct entity_id) n from entity_name where source_id = 'sec_edgar' group by 1)
+        select (select count(*) from party) party_names,
+               (select count(*) from party p join sec s using (name_norm)) names_in_sec,
+               (select count(*) from party p join sec s using (name_norm) where s.n = 1) names_unique_in_sec
     """)
     out["top_defendants"] = _rows(con, """
         select p.name_norm, count(distinct p.record_id) cases, round(sum(coalesce(r.amount_usd,0))) penalties
