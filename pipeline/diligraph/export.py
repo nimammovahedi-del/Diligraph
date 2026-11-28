@@ -91,7 +91,7 @@ TAIL_RECORD_CAP = 50
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 ASSET_FILES = ("site.css", "site.js", "sg-latin.woff2", "sg-latin-ext.woff2")
 # index, companies, method, docs, 404, t, favicon, _headers, companies.json, index.json, manifest + assets
-FIXED_FILES = 11 + len(ASSET_FILES)
+FIXED_FILES = 14 + len(site.STATES) + len(ASSET_FILES)     # + states index, agencies, compare, one per state
 MAX_FILE_BYTES = 20 * 1024 * 1024
 SEARCH_SHARD_BYTES = 1024 * 1024
 SEARCH_MAX_PREFIX = 8
@@ -290,6 +290,7 @@ def _company(fam: dict, data: dict, ents: _Entities, own, since: dict, *, record
     totals = _totals(records)
     totals["possible_match_count"] = len(possible)
     return {"family_id": fam["family_id"], "slug": fam["slug"], "display_name": fam["display_name"],
+            "label": site.nice_name(fam["display_name"]),
             "tier": fam["tier"], "top_entity": ents.public(fam["top_entity_id"]), "members": members,
             "family_size": family_size,
             "totals": totals, "records": shown, "records_not_shown": len(records) - len(shown),
@@ -367,6 +368,36 @@ def _highlights(companies: dict, order: list[str], built_at: str) -> dict:
     latest = sorted((r for r in rows if r["event_date"] and r["event_date"] <= today),
                     key=lambda r: r["event_date"], reverse=True)[:8]
     return {"top_penalties": biggest, "latest": latest}
+
+
+def _browse(companies: dict, order: list[str]) -> dict:
+    """Totals by headquarters state of the parent and by agency, with the leading families of each."""
+    by_state: dict[str, dict] = {}
+    by_agency: dict[str, dict] = {}
+    for fid in order:                      # already ranked by confirmed records
+        c = companies[fid]
+        t = c["totals"]
+        st = (c["top_entity"].get("hq_state") or "").upper()
+        if st in site.STATES and (t["record_count"] or t["possible_match_count"]):
+            s = by_state.setdefault(st, {"families": 0, "records": 0, "penalty_usd": 0.0, "list": []})
+            if t["record_count"]:
+                s["families"] += 1
+                s["records"] += t["record_count"]
+                s["penalty_usd"] = round(s["penalty_usd"] + t["penalty_total_usd"], 2)
+                if len(s["list"]) < site.STATE_LIST_CAP:
+                    s["list"].append({"slug": c["slug"], "tier": c["tier"], "name": c["display_name"],
+                                      "city": c["top_entity"].get("hq_city"), "record_count": t["record_count"],
+                                      "penalty_total_usd": t["penalty_total_usd"]})
+        for agency, v in t["by_agency"].items():
+            a = by_agency.setdefault(agency, {"families": 0, "records": 0, "penalty_usd": 0.0, "top": []})
+            a["families"] += 1
+            a["records"] += v["records"]
+            a["penalty_usd"] = round(a["penalty_usd"] + v["penalty_usd"], 2)
+            a["top"].append({"slug": c["slug"], "tier": c["tier"], "name": c["display_name"],
+                             "n": v["records"], "pen": v["penalty_usd"]})
+    for a in by_agency.values():
+        a["top"] = sorted(a["top"], key=lambda f: (-f["n"], f["name"]))[:25]
+    return {"by_state": by_state, "by_agency": by_agency}
 
 
 def _spotlight(companies: dict, ranked_pages: list[str]) -> dict | None:
@@ -482,12 +513,13 @@ def run(con, out_dir, *, page_families: int = 500, built_at: str | None = None, 
                 "spotlight": _spotlight(companies, ranked(pages)),
                 "sources": [sources[k] for k in sorted(sources)], "built_at": built_at}
     site_ctx.update(_highlights(companies, ranked(exported), built_at))
+    site_ctx.update(_browse(companies, ranked(exported)))
 
-    planned = 2 * len(pages) + 256 + len(shards) + FIXED_FILES
+    planned = 3 * len(pages) + 256 + len(shards) + FIXED_FILES
     stats["files_planned"] = planned
     if planned > max_files:
         raise ExportError(f"static export would write {planned} files, over the limit of {max_files} "
-                          f"({len(pages)} pages x 2, 256 tail bundles, {len(shards)} search shards, {FIXED_FILES} fixed); "
+                          f"({len(pages)} pages x 3, 256 tail bundles, {len(shards)} search shards, {FIXED_FILES} fixed); "
                           "lower page_families")
 
     final = Path(out_dir)
@@ -529,6 +561,7 @@ def _write_all(out, stats, companies, fams, pages, tails, shards, max_prefix, li
         c = companies[fid]
         write(f"c/{c['slug']}/index.html", company_html(c))
         write(f"api/v1/company/{c['slug']}.json", _json(c))
+        write(f"api/v1/company/{c['slug']}.csv", site.company_csv(c))
     bundles: dict[str, dict] = {f"{i:02x}": {} for i in range(256)}
     for fid in tails:
         c = companies[fid]
@@ -544,6 +577,12 @@ def _write_all(out, stats, companies, fams, pages, tails, shards, max_prefix, li
     write("companies/index.html", site.directory_html(site_ctx))
     write("method/index.html", site.method_html(site_ctx["sources"], site_ctx["stats"]))
     write("docs/index.html", site.docs_html())
+    write("states/index.html", site.states_html(site_ctx))
+    for st in sorted(site.STATES):
+        write(f"states/{st.lower()}/index.html", site.state_html(st, site_ctx["by_state"].get(st) or {
+            "families": 0, "records": 0, "penalty_usd": 0.0, "list": []}))
+    write("agencies/index.html", site.agencies_html(site_ctx))
+    write("compare/index.html", site.compare_html())
     write("404.html", site.notfound_html())
     write("t/index.html", tail_html())
     write("favicon.svg", site.FAVICON)

@@ -201,7 +201,9 @@ def _nav(current: str) -> str:
             f'<a class="brand" href="/">{MARK}<span>{e(config.PRODUCT)}</span></a>\n'
             f'<p class="nav-tag">{e(TAGLINE)}</p>\n'
             '<div class="nav-links">'
-            + link("/companies/", "Companies", "companies") + link("/method/", "Method", "method")
+            + link("/companies/", "Companies", "companies") + link("/states/", "States", "states")
+            + link("/agencies/", "Agencies", "agencies") + link("/compare/", "Compare", "compare")
+            + link("/method/", "Method", "method")
             + link("/docs/", "API and alerts", "docs") + "</div>\n"
             '<a class="box blue nav-cta" href="/#search">Search</a>\n'
             "</nav>\n</header>\n")
@@ -214,8 +216,8 @@ def _footer() -> str:
         return f'<div class="span3"><p class="small label">{title}</p><ol class="list links">{items}</ol></div>'
     return ('<footer class="wrap foot">\n<div class="grid stack">\n'
             f'<div class="span3"><p class="mid">{e(TAGLINE)}</p></div>\n'
-            + col("Records", [("/companies/", "Companies"), ("/method/#sources", "Sources"),
-                              ("/method/", "Method and grades")])
+            + col("Records", [("/companies/", "Companies"), ("/states/", "By state"), ("/agencies/", "By agency"),
+                              ("/compare/", "Compare companies"), ("/method/", "Method and grades")])
             + col("For builders", [("/docs/", "API"), ("/docs/#alerts", "Alerts"), ("/docs/#mcp", "MCP")])
             + '<div class="span3"><a class="tile ink card-link" href="/method/#corrections">'
               '<span>Spot a wrong match?</span><span class="box blue">How corrections work</span></a></div>\n'
@@ -484,7 +486,16 @@ def home_html(ctx: dict) -> str:
               "</div>\n</section>\n")
     desc = (f"{config.PRODUCT} is a free public record of what US agencies have published about each company "
             "family, every line linked to the official source.")
-    return page(config.PRODUCT, hero + nums + directory + _highlights_html(ctx) + steps + charts + _sources_html(ctx)
+    geo = ""
+    if ctx.get("by_state"):
+        geo = ('<section class="wrap rule sec" aria-labelledby="h-geo">\n<div class="grid stack">\n'
+               '<div class="span5 between"><div><h2 class="big" id="h-geo">Where the companies are</h2>'
+               '<p class="lead muted lead-gap">Confirmed records by the headquarters state of each parent company. '
+               "Pick a state to see its companies.</p></div>"
+               '<div class="pair"><a class="box blue" href="/states/">Browse by state</a>'
+               '<a class="box ink" href="/agencies/">Browse by agency</a></div></div>\n'
+               f'<div class="start7">{map_svg(ctx["by_state"])}{_map_legend()}</div>\n</div>\n</section>\n')
+    return page(config.PRODUCT, hero + nums + directory + _highlights_html(ctx) + geo + steps + charts + _sources_html(ctx)
                 + _faq_html() + _builders(), description=desc, current="home")
 
 
@@ -575,6 +586,226 @@ def _filters(records: list[dict]) -> str:
     return "".join(out)
 
 
+# ---------------------------------------------------------------- states, agencies, compare
+
+STATES = {
+    "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado",
+    "CT": "Connecticut", "DE": "Delaware", "DC": "District of Columbia", "FL": "Florida", "GA": "Georgia",
+    "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas",
+    "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts",
+    "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi", "MO": "Missouri", "MT": "Montana",
+    "NE": "Nebraska", "NV": "Nevada", "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico",
+    "NY": "New York", "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma",
+    "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota",
+    "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia", "WA": "Washington",
+    "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
+}
+# A tile map: every state the same size, placed roughly where it sits. (column, row)
+TILES = {
+    "AK": (0, 0), "ME": (10, 0), "VT": (9, 1), "NH": (10, 1),
+    "WA": (0, 2), "ID": (1, 2), "MT": (2, 2), "ND": (3, 2), "MN": (4, 2), "IL": (5, 2), "WI": (6, 2), "MI": (7, 2),
+    "NY": (8, 2), "RI": (9, 2), "MA": (10, 2),
+    "OR": (0, 3), "NV": (1, 3), "WY": (2, 3), "SD": (3, 3), "IA": (4, 3), "IN": (5, 3), "OH": (6, 3), "PA": (7, 3),
+    "NJ": (8, 3), "CT": (9, 3),
+    "CA": (0, 4), "UT": (1, 4), "CO": (2, 4), "NE": (3, 4), "MO": (4, 4), "KY": (5, 4), "WV": (6, 4), "VA": (7, 4),
+    "MD": (8, 4), "DE": (9, 4),
+    "AZ": (1, 5), "NM": (2, 5), "KS": (3, 5), "AR": (4, 5), "TN": (5, 5), "NC": (6, 5), "SC": (7, 5), "DC": (8, 5),
+    "OK": (3, 6), "LA": (4, 6), "MS": (5, 6), "AL": (6, 6), "GA": (7, 6),
+    "HI": (0, 7), "TX": (3, 7), "FL": (8, 7),
+}
+STATE_LIST_CAP = 150
+
+
+def map_svg(by_state: dict, *, link: bool = True) -> str:
+    """Tile map of confirmed records by headquarters state, five shades by rank."""
+    vals = sorted(v["records"] for v in by_state.values() if v["records"])
+    def shade(n):
+        if not n or not vals:
+            return 0
+        rank = sum(1 for v in vals if v <= n) / len(vals)
+        return 1 + min(3, int(rank * 4 - 1e-9))
+    size, gap = 54, 5
+    w, h = 11 * (size + gap) - gap, 8 * (size + gap) - gap
+    out = [f'<svg class="chart usmap" viewBox="0 0 {w} {h}" role="img" aria-label="Map of the United States, each '
+           'state shaded by the confirmed records of companies headquartered there">']
+    for st, (cx, cy) in sorted(TILES.items()):
+        n = by_state.get(st, {}).get("records", 0)
+        x, y = cx * (size + gap), cy * (size + gap)
+        k = shade(n)
+        inner = (f'<rect class="m{k}" x="{x}" y="{y}" width="{size}" height="{size}"/>'
+                 f'<text class="mt{k} m-st" x="{x + 8}" y="{y + 20}">{st}</text>'
+                 f'<text class="mt{k} m-n" x="{x + 8}" y="{y + size - 9}">{compact(n) if n else ""}</text>'
+                 f'<title>{e(STATES[st])}: {n:,} confirmed records</title>')
+        out.append(f'<a href="/states/{st.lower()}/">{inner}</a>' if link and n else f"<g>{inner}</g>")
+    out.append("</svg>")
+    return "".join(out)
+
+
+def _map_legend() -> str:
+    return ('<p class="small muted legend"><span class="sw m1"></span>fewest<span class="sw m2"></span>'
+            '<span class="sw m3"></span><span class="sw m4"></span>most confirmed records, by headquarters state</p>')
+
+
+def states_html(ctx: dict) -> str:
+    by_state = ctx["by_state"]
+    rows = []
+    top = max((v["records"] for v in by_state.values()), default=0)
+    for i, (st, v) in enumerate(sorted(by_state.items(), key=lambda kv: (-kv[1]["records"], kv[0])), 1):
+        rows.append(f'<tr><td class="r n">{i}</td><td><a href="/states/{st.lower()}/">{e(STATES[st])}</a></td>'
+                    f'<td class="r">{v["families"]:,}</td><td class="r">{v["records"]:,}</td>'
+                    f'<td class="barcol">{share_svg(v["records"], top)}</td>'
+                    f'<td class="r">{e(money(v["penalty_usd"]) or "none")}</td></tr>\n')
+    body = ('<section class="wrap page-head" aria-labelledby="h-st">\n<div class="grid stack head-row">\n'
+            '<div class="span7"><h1 class="giant title-md" id="h-st">Records by state</h1></div>\n'
+            '<div class="span5"><p class="lead lead-b">Company families grouped by the state of the parent company\'s '
+            "headquarters. A record can concern a site in another state.</p></div>\n</div>\n</section>\n"
+            '<section class="wrap rule sec tight"><div class="grid stack">\n'
+            f'<div class="span7">{map_svg(by_state)}{_map_legend()}</div>\n'
+            '<div class="span5"><div class="scroll"><table class="dir">\n<thead><tr><th scope="col" class="r">#</th>'
+            '<th scope="col">State</th><th scope="col" class="r">Companies</th><th scope="col" class="r">Records</th>'
+            '<th scope="col" class="barcol"><span class="vh">Share of the largest</span></th>'
+            '<th scope="col" class="r">Penalties</th></tr></thead>\n<tbody>\n' + "".join(rows)
+            + "</tbody>\n</table></div></div>\n</div></section>\n")
+    return page("Records by state", body, current="states",
+                description=f"Public enforcement records on {config.PRODUCT}, by the headquarters state of each company.")
+
+
+def state_html(st: str, info: dict) -> str:
+    name = STATES[st]
+    fams = info["list"]
+    top = max((f["record_count"] for f in fams), default=0)
+    rows = []
+    for i, f in enumerate(fams, 1):
+        rows.append(f'<tr><td class="r n">{i}</td><td><a href="{e(company_href(f["slug"], f["tier"]))}">'
+                    f'{e(nice_name(f["name"]))}</a>{"<br><span class=\"small muted\">" + e(f["city"]) + "</span>" if f.get("city") else ""}</td>'
+                    f'<td class="r">{f["record_count"]:,}</td><td class="barcol">{share_svg(f["record_count"], top)}</td>'
+                    f'<td class="r">{e(money(f["penalty_total_usd"]) or "none")}</td></tr>\n')
+    more = (f'<p class="small muted after-note">The {len(fams):,} companies with the most records are listed, of '
+            f'{info["families"]:,} in {e(name)}. Search finds the rest.</p>\n' if info["families"] > len(fams) else "")
+    body = ('<section class="wrap page-head" aria-labelledby="h-st">\n'
+            '<nav class="crumbs small" aria-label="Breadcrumb"><a href="/states/">States</a> / '
+            f"<span>{e(name)}</span></nav>\n"
+            '<div class="grid stack head-row">\n'
+            f'<div class="span7"><h1 class="giant title-md" id="h-st">{e(name)}</h1></div>\n'
+            f'<div class="span5"><p class="lead lead-b">Company families whose parent is headquartered in {e(name)}.'
+            "</p>\n" + _search_form("q") + "</div>\n</div>\n</section>\n"
+            '<section class="wrap rule nums" aria-label="Totals">\n<div class="grid stack">\n'
+            f'<div class="span4"><p class="numeral">{info["families"]:,}</p><p class="small cap">Company families<br>'
+            "with records on file</p></div>\n"
+            f'<div class="span4"><p class="numeral">{compact(info["records"])}</p><p class="small cap">Confirmed records'
+            "<br>match grades A and B</p></div>\n"
+            f'<div class="span4"><p class="numeral" title="{e(money(info["penalty_usd"]))}">'
+            f'{compact(info["penalty_usd"], "$")}</p><p class="small cap">Penalties on record<br>as stated in the '
+            "source records</p></div>\n</div>\n</section>\n"
+            '<section class="wrap rule sec tight">\n<div class="scroll"><table class="dir">\n<thead><tr>'
+            '<th scope="col" class="r">#</th><th scope="col">Company family</th><th scope="col" class="r">Records</th>'
+            '<th scope="col" class="barcol"><span class="vh">Share of the largest</span></th>'
+            '<th scope="col" class="r">Penalties</th></tr></thead>\n<tbody>\n' + "".join(rows)
+            + f"</tbody>\n</table></div>\n{more}</section>\n")
+    return page(f"{name} company records", body, current="states",
+                description=f"Company families headquartered in {name} and the public enforcement records on file for them.")
+
+
+def agencies_html(ctx: dict) -> str:
+    agencies = ctx["by_agency"]
+    order = sorted(agencies, key=lambda a: (-agencies[a]["records"], a))
+    cells = "".join(
+        f'<li><p class="numeral sm">{compact(agencies[a]["records"])}</p><p class="src-name">'
+        f'<a href="#a{i}">{e(a)}</a></p><p class="small muted">{agencies[a]["families"]:,} company families · '
+        f'{e(money(agencies[a]["penalty_usd"]) or "no penalties stated")}</p></li>\n' for i, a in enumerate(order, 1))
+    secs = []
+    for i, a in enumerate(order, 1):
+        v = agencies[a]
+        top = max((f["n"] for f in v["top"]), default=0)
+        rows = "".join(
+            f'<tr><td class="r n">{j}</td><td><a href="{e(company_href(f["slug"], f["tier"]))}">{e(nice_name(f["name"]))}'
+            f'</a></td><td class="r">{f["n"]:,}</td><td class="barcol">{share_svg(f["n"], top)}</td>'
+            f'<td class="r">{e(money(f["pen"]) or "none")}</td></tr>\n' for j, f in enumerate(v["top"], 1))
+        secs.append('<section class="wrap rule sec tight"><div class="grid stack">\n'
+                    f'<div class="span3"><h2 class="mid" id="a{i}">{e(a)}</h2><p class="small muted side-note">'
+                    f'{v["records"]:,} confirmed records across {v["families"]:,} company families. The '
+                    f'{len(v["top"])} with the most are listed.</p></div>\n'
+                    '<div class="span9"><div class="scroll"><table class="dir">\n<thead><tr><th scope="col" class="r">#</th>'
+                    '<th scope="col">Company family</th><th scope="col" class="r">Records</th>'
+                    '<th scope="col" class="barcol"><span class="vh">Share of the largest</span></th>'
+                    '<th scope="col" class="r">Penalties</th></tr></thead>\n<tbody>\n' + rows
+                    + "</tbody>\n</table></div></div>\n</div></section>\n")
+    body = ('<section class="wrap page-head" aria-labelledby="h-ag">\n<div class="grid stack head-row">\n'
+            '<div class="span7"><h1 class="giant title-md" id="h-ag">Records by agency</h1></div>\n'
+            '<div class="span5"><p class="lead lead-b">Which agency or compiled list each confirmed record comes '
+            "from, and the companies named most often in each.</p></div>\n</div>\n"
+            f'<ul class="cells">\n{cells}</ul>\n</section>\n' + "".join(secs))
+    return page("Records by agency", body, current="agencies",
+                description=f"Public enforcement records on {config.PRODUCT}, grouped by the agency that published them.")
+
+
+def compare_html() -> str:
+    body = ('<section class="wrap page-head" aria-labelledby="h-cmp">\n<div class="grid stack head-row">\n'
+            '<div class="span7"><h1 class="giant title-md" id="h-cmp">Compare companies</h1></div>\n'
+            '<div class="span5"><p class="lead lead-b">Put up to three company families side by side. Search for a '
+            "company and pick it to add a column.</p>\n" + _search_form("q", "Add a company")
+            + "</div>\n</div>\n</section>\n"
+            '<section class="wrap rule sec tight" aria-live="polite">\n<div class="cmp" data-compare>'
+            '<p class="lead muted">No companies picked yet.</p></div>\n'
+            '<noscript><p class="lead">Comparing needs JavaScript.</p></noscript>\n'
+            '<p class="small muted after-note">Totals count confirmed records only (grades A and B). A larger company '
+            "with more sites will usually have more records, so compare with care.</p>\n</section>\n")
+    return page("Compare companies", body, current="compare",
+                description=f"Compare the public enforcement records of up to three companies on {config.PRODUCT}.")
+
+
+def years_svg(records: list[dict], label: str) -> str:
+    years: dict[int, int] = {}
+    for r in records:
+        d = r["event_date"] or ""
+        if len(d) >= 4 and d[:4].isdigit() and 1960 <= int(d[:4]) <= 2099:
+            years[int(d[:4])] = years.get(int(d[:4]), 0) + 1
+    if len(years) < 3:
+        return ""
+    lo, hi = min(years), max(years)
+    n = hi - lo + 1
+    width, height, pad = 1000, 170, 24
+    step = width / n
+    bw = max(2.0, step - (3 if n <= 60 else 1))
+    top = max(years.values())
+    out = [f'<svg class="chart years" viewBox="0 0 {width} {height}" role="img" aria-label="{e(label)}">',
+           f'<line class="c-axis" x1="0" x2="{width}" y1="{height - pad}" y2="{height - pad}"/>']
+    for y in range(lo, hi + 1):
+        v = years.get(y, 0)
+        x = (y - lo) * step
+        if v:
+            h = max(2.0, (height - pad - 22) * v / top)
+            cls = "c-bar hi" if v == top else "c-bar"
+            out.append(f'<rect class="{cls}" x="{x:.1f}" y="{height - pad - h:.1f}" width="{bw:.1f}" height="{h:.1f}">'
+                       f"<title>{y}: {v:,} record{'' if v == 1 else 's'}</title></rect>")
+            if v == top:
+                out.append(f'<text class="c-val" x="{x + bw / 2:.1f}" y="{height - pad - h - 6:.1f}" '
+                           f'text-anchor="middle">{v:,}</text>')
+        if y % (5 if n <= 45 else 10) == 0 or y in (lo, hi) and n <= 12:
+            out.append(f'<text class="c-lab" x="{x + bw / 2:.1f}" y="{height - 6}" text-anchor="middle">{y}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def company_csv(c: dict) -> str:
+    import csv
+    import io
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["company_family", "list", "event_date", "agency", "title", "status", "penalty_usd", "named_party",
+                "matched_entity", "match_grade", "before_recorded_ownership", "official_url", "source", "record_id"])
+    def safe(v):
+        v = "" if v is None else str(v)
+        return "'" + v if v[:1] in ("=", "+", "-", "@") else v      # no spreadsheet formulas
+    for kind, rows in (("confirmed", c["records"]), ("possible", c["possible_matches"])):
+        for r in rows:
+            w.writerow([safe(c["display_name"]), kind, r["event_date"] or "", safe(r["agency"]), safe(r["title"]),
+                        safe(r["status"]), "" if r["penalty_usd"] is None else r["penalty_usd"], safe(r["party_name"]),
+                        safe(r["matched_entity"]), r["grade"], "yes" if r["predates_recorded_ownership"] else "",
+                        r["official_url"], r["source"], r["record_id"]])
+    return buf.getvalue()
+
+
 def _glance_html(c: dict) -> str:
     recs = [r for r in c["records"] if not r.get("summary_label")]
     by_agency: dict[str, int] = {}
@@ -631,7 +862,10 @@ def company_html(c: dict) -> str:
             '<div class="grid stack">\n<div class="span8 between co-title">\n'
             f'<div><p class="small muted eyebrow">Company record</p>'
             f'<h1 class="giant {_title_class(name)}" id="h-name">{e(name)}</h1></div>\n'
-            f'<ul class="chips static" aria-label="Identifiers">{chips_html}</ul>\n</div>\n'
+            f'<div class="title-foot"><ul class="chips static" aria-label="Identifiers">{chips_html}</ul>'
+            f'<p class="small actions"><a href="/compare/?c={e(c["slug"])}">Compare</a>'
+            f'<a href="/api/v1/company/{e(c["slug"])}.csv">CSV</a>'
+            f'<a href="/api/v1/company/{e(c["slug"])}.json">JSON</a></p></div>\n</div>\n'
             f'<div class="span4 vline">{tile}</div>\n</div>\n</section>\n')
     nums = ('<section class="wrap rule nums" aria-label="Totals">\n<div class="grid stack">\n'
             f'<div class="span4"><p class="numeral">{t["record_count"]:,}</p>'
@@ -644,6 +878,12 @@ def company_html(c: dict) -> str:
             "under one ultimate owner</p></div>\n</div>\n</section>\n")
     out = [head, nums, _glance_html(c)]
 
+    timeline = years_svg(c["records"], f"Confirmed records for {raw_name} by year")
+    if timeline:
+        out.append('<section class="wrap rule sec tight" aria-labelledby="h-years">\n<div class="grid stack">\n'
+                   '<div class="span3"><h2 class="mid" id="h-years">Records by year</h2><p class="small muted side-note">'
+                   "Confirmed records by the date the source gives. The tallest year is labelled.</p></div>\n"
+                   f'<div class="span9">{timeline}</div>\n</div>\n</section>\n')
     out.append('<section class="wrap rule sec tight" aria-labelledby="h-recs">\n<div class="grid stack">\n'
                '<div class="span3"><h2 class="mid" id="h-recs">Records</h2><p class="small muted side-note">Newest '
                "first. Each title links to the official record. Status is the source's own word.</p></div>\n"
@@ -718,7 +958,9 @@ def company_html(c: dict) -> str:
                        f'({e(src["publisher"])}). Licence: {e(src["licence"])}</li>\n')
         out.append("</ul>\n")
     out.append(f'<p class="small data-link"><a class="text-link" href="/api/v1/company/{e(c["slug"])}.json">This '
-               "record as JSON</a></p></div>\n"
+               'record as JSON</a><br>'
+               f'<a class="text-link" href="/api/v1/company/{e(c["slug"])}.csv">Download the records as CSV</a><br>'
+               f'<a class="text-link" href="/compare/?c={e(c["slug"])}">Compare with another company</a></p></div>\n'
                f'<div class="span9 prose">{how_made_html()}</div>\n</div>\n</section>\n')
     desc = (f"{t['record_count']:,} confirmed public records and {money(t['penalty_total_usd']) or '$0'} in "
             f"penalties on file for {name} and its corporate family, each linked to the official source.")
@@ -804,6 +1046,8 @@ def docs_html() -> str:
     static = (ep("GET", "/api/v1/index.json", "Build time, counts and the list of endpoints.", "no")
               + ep("GET", "/api/v1/companies.json", "Every company family that has its own page.", "no")
               + ep("GET", "/api/v1/company/{slug}.json", "One company family: totals, records, members, sources.", "no")
+              + ep("GET", "/api/v1/company/{slug}.csv", "The same company's confirmed and possible records as a "
+                   "spreadsheet file.", "no")
               + ep("GET", "/api/v1/tail/{hh}.json", "Smaller families, keyed by slug. <code>hh</code> is the first "
                    "two hex characters of the SHA-256 of the slug.", "no"))
     live = (ep("GET", "/api/v1/search?q=", "Name search. Up to 20 results with page and data links.", "optional")

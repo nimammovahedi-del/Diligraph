@@ -27,7 +27,19 @@
         return [];
       });
   }
-  function companyUrl(e) { return e[2] === 'page' ? '/c/' + e[1] + '/' : '/t/?s=' + encodeURIComponent(e[1]); }
+  var cmpHost = $('[data-compare]');
+  function picked() {
+    return (new URLSearchParams(location.search).get('c') || '').split(',').filter(function (x) { return /^[a-z0-9][a-z0-9_-]*$/.test(x); }).slice(0, 3);
+  }
+  function compareUrl(list) { return '/compare/' + (list.length ? '?c=' + list.join(',') : ''); }
+  function companyUrl(e) {
+    if (cmpHost) {
+      var list = picked().filter(function (x) { return x !== e[1]; });
+      if (list.length >= 3) list.pop();
+      return compareUrl(list.concat([e[1]]));
+    }
+    return e[2] === 'page' ? '/c/' + e[1] + '/' : '/t/?s=' + encodeURIComponent(e[1]);
+  }
   $$('[data-search]').forEach(function (form) {
     var box = $('input', form), list = document.getElementById(box.id + '-r'), status = document.getElementById(box.id + '-s');
     var timer, first = null;
@@ -153,6 +165,68 @@
     });
   }
 
+  /* ---- compare ---- */
+  function loadCompany(slug) {
+    return fetch('/api/v1/company/' + slug + '.json').then(function (r) {
+      if (r.ok && /json/.test(r.headers.get('Content-Type') || '')) return r.json();
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(slug)).then(function (d) {
+        return getJSON('/api/v1/tail/' + ('0' + new Uint8Array(d)[0].toString(16)).slice(-2) + '.json');
+      }).then(function (j) { return Object.prototype.hasOwnProperty.call(j, slug) ? j[slug] : null; });
+    }).catch(function () { return null; });
+  }
+  function svgEl(tag, attrs, parent) {
+    var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function decadeChart(byDecade, decades, parent) {
+    var W = 300, H = 120, pad = 18, gap = 6, bw = (W - (decades.length - 1) * gap) / decades.length, top = 1;
+    decades.forEach(function (d) { top = Math.max(top, (byDecade[d] || {}).records || 0); });
+    var svg = svgEl('svg', { 'class': 'chart', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Confirmed records by decade' }, parent);
+    svgEl('line', { 'class': 'c-axis', x1: 0, x2: W, y1: H - pad, y2: H - pad }, svg);
+    decades.forEach(function (d, i) {
+      var v = (byDecade[d] || {}).records || 0, h = v ? Math.max(2, (H - pad - 18) * v / top) : 0, x = i * (bw + gap);
+      if (v) svgEl('rect', { 'class': 'c-bar' + (v === top ? ' hi' : ''), x: x, y: H - pad - h, width: bw, height: h }, svg);
+      if (v) svgEl('text', { 'class': 'c-val', x: x + bw / 2, y: H - pad - h - 4, 'text-anchor': 'middle' }, svg).textContent = num(v);
+      svgEl('text', { 'class': 'c-lab', x: x + bw / 2, y: H - 4, 'text-anchor': 'middle' }, svg).textContent = "'" + d.slice(2, 4);
+    });
+  }
+  if (cmpHost) {
+    var slugs = picked();
+    if (slugs.length) Promise.all(slugs.map(loadCompany)).then(function (cs) {
+      cmpHost.textContent = '';
+      cmpHost.className = 'cmp n' + slugs.length;
+      var decades = {};
+      cs.forEach(function (c) { if (c) Object.keys(c.totals.by_decade).forEach(function (d) { if (/^(19[6-9]|20)\d0s$/.test(d)) decades[d] = 1; }); });
+      decades = Object.keys(decades).sort();
+      cs.forEach(function (c, i) {
+        var col = el('article', null, cmpHost, 'cmp-col'), rest = slugs.filter(function (x, j) { return j !== i; });
+        if (!c) { el('p', 'That company could not be loaded.', col, 'lead'); el('a', 'Remove', el('p', null, col, 'small')).href = compareUrl(rest); return; }
+        var h = el('h2', null, col, 'mid'), a = el('a', c.label || c.display_name, h);
+        a.href = c.tier === 'page' ? '/c/' + c.slug + '/' : '/t/?s=' + c.slug;
+        var where = [c.top_entity.hq_city, c.top_entity.hq_state].filter(Boolean).join(', ');
+        var meta = el('p', where || 'Headquarters not on file', col, 'small muted');
+        meta.appendChild(document.createTextNode(' · ')); el('a', 'Remove', meta).href = compareUrl(rest);
+        [[num(c.totals.record_count), 'Confirmed records'], [money(c.totals.penalty_total_usd) || '$0', 'Penalties on record'],
+         [c.family_size ? num(c.family_size) : 'n/a', 'Legal entities in the family'], [num(c.totals.possible_match_count), 'Possible matches, not counted']].forEach(function (n) {
+          el('p', n[0], col, 'numeral sm'); el('p', n[1], col, 'small cmp-cap');
+        });
+        if (decades.length) { el('h3', 'Records by decade', col, 'tile-h cmp-h'); decadeChart(c.totals.by_decade, decades, col); }
+        el('h3', 'Records by agency', col, 'tile-h cmp-h');
+        var ul = el('ul', null, col, 'bd'), ag = Object.keys(c.totals.by_agency).sort(function (x, y) { return c.totals.by_agency[y].records - c.totals.by_agency[x].records; });
+        ag.slice(0, 5).forEach(function (k) { var li = el('li', null, ul); el('span', k, li, 'bd-name'); el('span', num(c.totals.by_agency[k].records), li, 'v'); });
+        if (!ag.length) el('li', 'None', ul);
+        var dated = c.records.filter(function (r) { return r.event_date; }), big = c.records.filter(function (r) { return r.penalty_usd && !r.summary_label; }).sort(function (x, y) { return y.penalty_usd - x.penalty_usd; })[0];
+        el('h3', 'Dates and largest penalty', col, 'tile-h cmp-h');
+        ul = el('ul', null, col, 'bd');
+        [['Latest record', dated.length ? dated[0].event_date : 'none'], ['Earliest record', dated.length ? dated[dated.length - 1].event_date : 'none'],
+         ['Largest single penalty', big ? money(big.penalty_usd) : 'none']].forEach(function (p) { var li = el('li', null, ul); el('span', p[0], li, 'bd-name'); el('span', p[1], li, 'v strong'); });
+      });
+      if (slugs.length < 3) el('p', 'Search above to add ' + (slugs.length === 1 ? 'a second company.' : 'a third company.'), el('article', null, cmpHost, 'cmp-col cmp-add'), 'lead muted');
+    });
+  }
+
   /* ---- small-company page (/t/?s=slug) ---- */
   var host = $('[data-tail]');
   if (host) {
@@ -192,6 +266,7 @@
       return el('div', null, g, 'span9');
     };
     var show = function (c) {
+      var raw = c.display_name; c = Object.assign({}, c, { display_name: c.label || c.display_name });
       document.title = c.display_name + ' - ' + document.title.split(' - ').pop();
       host.textContent = '';
       var head = el('section', null, host, 'wrap page-head'), crumbs = el('nav', null, head, 'crumbs small');
@@ -213,11 +288,11 @@
         var cap = el('p', n[1], d, 'small cap'); el('br', null, cap); cap.appendChild(document.createTextNode(n[2]));
       });
       var body = block('Records', "Newest first. Each title links to the official record. Status is the source's own word.");
-      if (c.records.length) table(c.records, c.display_name, 'recs', body); else el('p', 'No confirmed records.', body, 'lead');
+      if (c.records.length) table(c.records, raw, 'recs', body); else el('p', 'No confirmed records.', body, 'lead');
       if (c.records_not_shown) el('p', num(c.records_not_shown) + ' more records are not listed.', body, 'small muted');
       body = block('Possible matches (not confirmed)');
       el('p', 'These records name a party with the same name as a company in this family but could not be confirmed. They may concern a different business and are not counted above.', body, 'lead poss-lead');
-      if (c.possible_matches.length) table(c.possible_matches, c.display_name, 'poss', body); else el('p', 'None.', body, 'small muted');
+      if (c.possible_matches.length) table(c.possible_matches, raw, 'poss', body); else el('p', 'None.', body, 'small muted');
       if (c.possible_matches_not_shown) el('p', num(c.possible_matches_not_shown) + ' more possible matches are not listed.', body, 'small muted');
       if (c.sources && c.sources.length) {
         body = block('Sources');
