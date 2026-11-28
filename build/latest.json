@@ -1,0 +1,583 @@
+{
+ "started_at": "2026-11-28T02:02:50Z",
+ "collectors": {
+  "echo": {
+   "fetch_seconds": 1.6,
+   "files": {
+    "cases": 81294734
+   },
+   "stats": {
+    "records_inserted": 137209,
+    "records_updated": 0,
+    "records_unchanged": 0,
+    "records_withdrawn": 0,
+    "records_restored": 0,
+    "parties_by_role": {
+     "defendant": 202489,
+     "facility": 164405,
+     "respondent": 614
+    },
+    "cases_without_defendants": 614,
+    "rows_skipped": {},
+    "child_rows_read": {
+     "CASE_DEFENDANTS": 202718,
+     "CASE_FACILITIES": 205719,
+     "CASE_PENALTIES": 125637,
+     "CASE_ENFORCEMENT_CONCLUSIONS": 128400,
+     "CASE_MILESTONES": 515502,
+     "CASE_LAW_SECTIONS": 180144,
+     "CASE_VIOLATIONS": 111317,
+     "CASE_ENFORCEMENT_TYPE": 145607,
+     "CASE_PROGRAMS": 385416,
+     "CASE_REGIONAL_DOCKETS": 98425
+    },
+    "child_rows_skipped": {},
+    "child_rows_orphaned": {
+     "CASE_PROGRAMS": 210479
+    },
+    "members_missing": [],
+    "member_problems": {},
+    "rows_with_replacement_chars": {
+     "CASE_DEFENDANTS": 61,
+     "CASE_FACILITIES": 55,
+     "CASE_ENFORCEMENT_CONCLUSIONS": 3,
+     "CASE_REGIONAL_DOCKETS": 1,
+     "CASE_ENFORCEMENTS": 765
+    },
+    "penalty_basis": {
+     "none": 74913,
+     "case_penalties.fed_penalty": 62273,
+     "case_enforcements.total_penalty_assessed_amt": 23
+    },
+    "penalty_summary_disagrees": 70,
+    "cases_with_several_penalty_rows": 0,
+    "bad_dates": 0,
+    "parties_truncated": 0,
+    "matches_cleared": 0,
+    "capture_id": 1
+   },
+   "load_seconds": 77.1,
+   "peak_rss_mb": 476
+  },
+  "gleif": {
+   "fetch_seconds": 17.5,
+   "files": {
+    "lei2": 512327610,
+    "rr": 24570885
+   },
+   "stats": {
+    "scope": "us_related",
+    "lei2_rows_read": 3510314,
+    "lei2_member": "20261128-0000-gleif-goldencopy-lei2-golden-copy.csv",
+    "lei_us_direct": 389972,
+    "lei_kept_by_relationship": 39509,
+    "merged_into_set": 3382,
+    "rr_rows_read": 494296,
+    "entities": 429481,
+    "identifiers": 429481,
+    "names": 492914,
+    "names_by_kind": {
+     "former": 55732,
+     "legal": 431104,
+     "trading": 6078
+    },
+    "links": {
+     "branch_of": 715,
+     "direct_parent": 49787,
+     "successor_of": 3385,
+     "ultimate_parent": 56183
+    },
+    "skipped": {
+     "lei_annulled": 1805,
+     "lei_out_of_scope": 3079028,
+     "name_empty_key": 7265,
+     "rr_end_not_loaded": 157168,
+     "rr_self_link": 9,
+     "rr_type_not_mapped:IS_FEEDER_TO": 1410,
+     "rr_type_not_mapped:IS_FUND-MANAGED_BY": 153707,
+     "rr_type_not_mapped:IS_SUBFUND_OF": 75317,
+     "successor_not_loaded": 81
+    },
+    "fallbacks": {
+     "inactive_link_end_from_last_update": 55
+    }
+   },
+   "load_seconds": 147.7,
+   "peak_rss_mb": 476
+  }
+ },
+ "summary": {
+  "tables": {
+   "source": 3,
+   "entity": 429481,
+   "entity_identifier": 429481,
+   "entity_name": 492914,
+   "ownership_link": 110070,
+   "record": 137209,
+   "record_party": 367508,
+   "capture": 1
+  },
+  "entity_kinds": [
+   {
+    "entity_kind": "company",
+    "status": "active",
+    "n": 355615
+   },
+   {
+    "entity_kind": "fund",
+    "status": "active",
+    "n": 50013
+   },
+   {
+    "entity_kind": "company",
+    "status": "inactive",
+    "n": 17074
+   },
+   {
+    "entity_kind": "fund",
+    "status": "inactive",
+    "n": 5931
+   },
+   {
+    "entity_kind": "government",
+    "status": "active",
+    "n": 841
+   },
+   {
+    "entity_kind": "government",
+    "status": "inactive",
+    "n": 7
+   }
+  ],
+  "link_kinds": [
+   {
+    "link_kind": "branch_of",
+    "n": 715,
+    "open_ended": 715
+   },
+   {
+    "link_kind": "direct_parent",
+    "n": 49787,
+    "open_ended": 49766
+   },
+   {
+    "link_kind": "successor_of",
+    "n": 3385,
+    "open_ended": 3385
+   },
+   {
+    "link_kind": "ultimate_parent",
+    "n": 56183,
+    "open_ended": 56146
+   }
+  ],
+  "record_status": [
+   {
+    "status": "Closed",
+    "n": 102782
+   },
+   {
+    "status": "Final Order Issued",
+    "n": 28828
+   },
+   {
+    "status": "Complaint Filed/AO Issued",
+    "n": 1945
+   },
+   {
+    "status": "Concluded",
+    "n": 1368
+   },
+   {
+    "status": "Final Order Entered",
+    "n": 1362
+   },
+   {
+    "status": "Settlement Present",
+    "n": 258
+   },
+   {
+    "status": "Closed Superseded",
+    "n": 216
+   },
+   {
+    "status": "Complaint Filed",
+    "n": 150
+   },
+   {
+    "status": "Compliance Achieved",
+    "n": 142
+   },
+   {
+    "status": "Demand for Stipulated Penalties",
+    "n": 106
+   },
+   {
+    "status": "Final Order Lodged",
+    "n": 32
+   },
+   {
+    "status": "Environmental Appeals Board Decision",
+    "n": 9
+   },
+   {
+    "status": "Enforcement Action Data Entered",
+    "n": 4
+   },
+   {
+    "status": "Administrative Law Judge Decision",
+    "n": 4
+   },
+   {
+    "status": "Stayed While Under Appeal",
+    "n": 1
+   }
+  ],
+  "record_years": [
+   {
+    "decade": "1900s",
+    "n": 1,
+    "penalties": 20000.0
+   },
+   {
+    "decade": "1970s",
+    "n": 1504,
+    "penalties": 68375839.0
+   },
+   {
+    "decade": "1980s",
+    "n": 12634,
+    "penalties": 374004803.0
+   },
+   {
+    "decade": "1990s",
+    "n": 27778,
+    "penalties": 1207614358.0
+   },
+   {
+    "decade": "2000s",
+    "n": 45754,
+    "penalties": 1261771975.0
+   },
+   {
+    "decade": "2010s",
+    "n": 28484,
+    "penalties": 10957301705.0
+   },
+   {
+    "decade": "2020s",
+    "n": 21054,
+    "penalties": 2557893139.0
+   }
+  ],
+  "party_roles": [
+   {
+    "role": "defendant",
+    "n": 202489,
+    "names": 136097
+   },
+   {
+    "role": "facility",
+    "n": 164405,
+    "names": 106571
+   },
+   {
+    "role": "respondent",
+    "n": 614,
+    "names": 604
+   }
+  ],
+  "name_overlap": [
+   {
+    "party_names": 136562,
+    "names_in_registry": 7280,
+    "names_unique_in_registry": 6529
+   }
+  ],
+  "top_defendants": [
+   {
+    "name_norm": "GENERAL ELECTRIC",
+    "cases": 320,
+    "penalties": 15305431.0
+   },
+   {
+    "name_norm": "GENERAL MOTORS",
+    "cases": 237,
+    "penalties": 21639552.0
+   },
+   {
+    "name_norm": "BASF",
+    "cases": 207,
+    "penalties": 8089173.0
+   },
+   {
+    "name_norm": "SYNGENTA CROP PROTECTION",
+    "cases": 205,
+    "penalties": 2592606.0
+   },
+   {
+    "name_norm": "UNION CARBIDE",
+    "cases": 178,
+    "penalties": 10130753.0
+   },
+   {
+    "name_norm": "FORD MOTOR",
+    "cases": 173,
+    "penalties": 15911030.0
+   },
+   {
+    "name_norm": "MONSANTO",
+    "cases": 168,
+    "penalties": 13243975.0
+   },
+   {
+    "name_norm": "ATLANTIC RICHFIELD",
+    "cases": 166,
+    "penalties": 23200086.0
+   },
+   {
+    "name_norm": "EI DUPONT DE NEMOURS",
+    "cases": 154,
+    "penalties": 19644388.0
+   },
+   {
+    "name_norm": "FMC",
+    "cases": 153,
+    "penalties": 18562527.0
+   },
+   {
+    "name_norm": "DOW CHEMICAL",
+    "cases": 149,
+    "penalties": 13696213.0
+   },
+   {
+    "name_norm": "CHEVRON US",
+    "cases": 147,
+    "penalties": 23154982.0
+   },
+   {
+    "name_norm": "OCCIDENTAL CHEMICAL",
+    "cases": 147,
+    "penalties": 14637210.0
+   },
+   {
+    "name_norm": "PHONESOAP",
+    "cases": 142,
+    "penalties": 0.0
+   },
+   {
+    "name_norm": "HONEYWELL INTERNATIONAL",
+    "cases": 138,
+    "penalties": 1626496.0
+   },
+   {
+    "name_norm": "PPG INDUSTRIES",
+    "cases": 132,
+    "penalties": 5585165.0
+   },
+   {
+    "name_norm": "INTERNATIONAL PAPER",
+    "cases": 130,
+    "penalties": 7071737.0
+   },
+   {
+    "name_norm": "SHELL OIL",
+    "cases": 128,
+    "penalties": 15989214.0
+   },
+   {
+    "name_norm": "PRASA",
+    "cases": 113,
+    "penalties": 2269156.0
+   },
+   {
+    "name_norm": "GOODYEAR TIRE AND RUBBER",
+    "cases": 108,
+    "penalties": 5365897.0
+   },
+   {
+    "name_norm": "HERCULES",
+    "cases": 104,
+    "penalties": 7634660.0
+   },
+   {
+    "name_norm": "OLIN",
+    "cases": 103,
+    "penalties": 6108931.0
+   },
+   {
+    "name_norm": "MOBIL OIL",
+    "cases": 102,
+    "penalties": 12360019.0
+   },
+   {
+    "name_norm": "SHERWIN WILLIAMS",
+    "cases": 99,
+    "penalties": 6675727.0
+   },
+   {
+    "name_norm": "WESTINGHOUSE ELECTRIC",
+    "cases": 98,
+    "penalties": 1770893.0
+   },
+   {
+    "name_norm": "UNION PACIFIC RAILROAD",
+    "cases": 97,
+    "penalties": 4352419.0
+   },
+   {
+    "name_norm": "GEORGIA PACIFIC",
+    "cases": 96,
+    "penalties": 19185156.0
+   },
+   {
+    "name_norm": "WATTS REGULATOR",
+    "cases": 95,
+    "penalties": 350758.0
+   },
+   {
+    "name_norm": "BETHLEHEM STEEL",
+    "cases": 93,
+    "penalties": 23143572.0
+   },
+   {
+    "name_norm": "EXXON MOBIL",
+    "cases": 90,
+    "penalties": 5509269.0
+   },
+   {
+    "name_norm": "TEXACO",
+    "cases": 88,
+    "penalties": 1826430.0
+   },
+   {
+    "name_norm": "AMERICAN CYANAMID",
+    "cases": 84,
+    "penalties": 5436593.0
+   },
+   {
+    "name_norm": "CSX TRANSPORTATION",
+    "cases": 84,
+    "penalties": 3417287.0
+   },
+   {
+    "name_norm": "ALLIED SIGNAL",
+    "cases": 82,
+    "penalties": 418860.0
+   },
+   {
+    "name_norm": "ASARCO",
+    "cases": 81,
+    "penalties": 5029161.0
+   },
+   {
+    "name_norm": "UNITED TECHNOLOGIES",
+    "cases": 81,
+    "penalties": 9065379.0
+   },
+   {
+    "name_norm": "ROHM AND HAAS",
+    "cases": 77,
+    "penalties": 1985460.0
+   },
+   {
+    "name_norm": "CONOCO",
+    "cases": 75,
+    "penalties": 2337474.0
+   },
+   {
+    "name_norm": "KOPPERS",
+    "cases": 74,
+    "penalties": 5991895.0
+   },
+   {
+    "name_norm": "SAFETY KLEEN",
+    "cases": 74,
+    "penalties": 4806136.0
+   }
+  ],
+  "sample_records": [
+   {
+    "record_id": "epa_echo_cases:3605308611",
+    "title": "Cape Cod Biofuels, Inc CAA Fuels CAFO",
+    "status": "Final Order Issued",
+    "event_date": "2026-11-19",
+    "resolved_date": "2026-11-19",
+    "amount_usd": 30000.0,
+    "name_as_written": "Cape Cod Biofuels, Inc",
+    "official_url": "https://echo.epa.gov/enforcement-case-report?id=HQ-2027-0001"
+   },
+   {
+    "record_id": "epa_echo_cases:3605307890",
+    "title": "Andersen E-Series dba Eagle Window and Door",
+    "status": "Final Order Issued",
+    "event_date": "2026-11-18",
+    "resolved_date": "2026-11-18",
+    "amount_usd": 5000.0,
+    "name_as_written": "Andersen E-Series dba Eagle Window and Door",
+    "official_url": "https://echo.epa.gov/enforcement-case-report?id=07-2026-0243"
+   },
+   {
+    "record_id": "epa_echo_cases:3605308034",
+    "title": "Sioux Chief Manufacturing CWA 309G2E AO For Class I Penalties - Storm Water Industria",
+    "status": "Final Order Issued",
+    "event_date": "2026-11-18",
+    "resolved_date": "2026-11-18",
+    "amount_usd": 10000.0,
+    "name_as_written": "Sioux Chief Manufacturing",
+    "official_url": "https://echo.epa.gov/enforcement-case-report?id=07-2026-0169"
+   },
+   {
+    "record_id": "epa_echo_cases:3605307912",
+    "title": "ANDERSON-SHAW CONSTRUCTION, INC.",
+    "status": "Final Order Issued",
+    "event_date": "2026-11-18",
+    "resolved_date": "2026-11-18",
+    "amount_usd": 6955.0,
+    "name_as_written": "Anderson-Shaw Construction, Inc.",
+    "official_url": "https://echo.epa.gov/enforcement-case-report?id=07-2027-0014"
+   },
+   {
+    "record_id": "epa_echo_cases:3605308614",
+    "title": "SINCLAIR MANUFACTURING CO. LLC (PACAERO NORTON)",
+    "status": "Final Order Issued",
+    "event_date": "2026-11-18",
+    "resolved_date": "2026-11-18",
+    "amount_usd": 80569.0,
+    "name_as_written": "Sinclair Manufacturing Company LLC, a/k/a PacAero",
+    "official_url": "https://echo.epa.gov/enforcement-case-report?id=01-2027-3001"
+   }
+  ]
+ },
+ "url_checks": [
+  {
+   "record_id": "epa_echo_cases:3605292241",
+   "url": "https://echo.epa.gov/enforcement-case-report?id=06-2027-1708",
+   "status": 200,
+   "final_url": "https://echo.epa.gov/enforcement-case-report?id=06-2027-1708",
+   "bytes": 60000,
+   "title": "Civil Enforcement Case Report | ECHO | US EPA",
+   "mentions_id": false
+  },
+  {
+   "record_id": "epa_echo_cases:3605308611",
+   "url": "https://echo.epa.gov/enforcement-case-report?id=HQ-2027-0001",
+   "status": 200,
+   "final_url": "https://echo.epa.gov/enforcement-case-report?id=HQ-2027-0001",
+   "bytes": 60000,
+   "title": "Civil Enforcement Case Report | ECHO | US EPA",
+   "mentions_id": false
+  },
+  {
+   "record_id": "epa_echo_cases:3605307616",
+   "url": "https://echo.epa.gov/enforcement-case-report?id=06-2027-1702",
+   "status": 200,
+   "final_url": "https://echo.epa.gov/enforcement-case-report?id=06-2027-1702",
+   "bytes": 60000,
+   "title": "Civil Enforcement Case Report | ECHO | US EPA",
+   "mentions_id": false
+  }
+ ],
+ "db_bytes": 753041408,
+ "finished_at": "2026-11-28T02:07:00Z"
+}
