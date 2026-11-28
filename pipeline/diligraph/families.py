@@ -1,7 +1,7 @@
 """Families: today's top parent and every canonical entity under it.
 
     stats = families.run(con)       # after resolve and match
-    families.rank_families(con, n)  # marks n families tier 'page' (not called by run)
+    families.rank_families(con, n)  # marks n families tier 'page' (called by export.run, not by run)
 
 Top parent
 ----------
@@ -337,12 +337,15 @@ def run(con, own: Ownership | None = None) -> dict:
     return stats
 
 
-def rank_families(con, n: int, order_by: str = "record_count DESC, penalty_total_usd DESC, family_id") -> int:
+def rank_families(con, n: int, order_by: str = "record_count DESC, penalty_total_usd DESC, family_id",
+                  where: str | None = None) -> int:
     """Set tier 'page' on the first ``n`` families by ``order_by`` (an SQL ORDER BY over the
-    family table; the size ranking is wired in later), 'tail' on the rest. Returns the
-    number of 'page' families."""
+    family table), among those passing ``where`` (an SQL condition, all families when None),
+    'tail' on the rest. Returns the number of 'page' families. ``export.run`` calls it with
+    ``where='record_count > 0'`` so a family without A/B records never gets a page."""
+    cond = f"WHERE {where}" if where else ""
     with con:
         con.execute("UPDATE family SET tier = 'tail' WHERE tier <> 'tail'")
         cur = con.execute(f"UPDATE family SET tier = 'page' WHERE family_id IN "
-                          f"(SELECT family_id FROM family ORDER BY {order_by} LIMIT ?)", (int(n),))
+                          f"(SELECT family_id FROM family {cond} ORDER BY {order_by} LIMIT ?)", (int(n),))
     return cur.rowcount

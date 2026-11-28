@@ -122,6 +122,35 @@ class BuildSummaryTests(unittest.TestCase):
                    if "event_predates_recorded_ownership" in r["flags"]]
         self.assertEqual(len(flagged), 3)
 
+    def test_export_and_audit_steps(self):
+        import json
+        import shutil
+        import tempfile
+
+        from entity_fixture import case, gleif as add_gleif, new_db
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        con = new_db()
+        self.addCleanup(con.close)
+        add_gleif(con, "254900BJCLE4N8FQ1991", "Occidental Chemical Corporation", hq_state="TX", hq_city="Dallas")
+        for i in range(3):
+            case(con, 410 + i, ["OCCIDENTAL CHEMICAL CORPORATION"], [("PLANT", "DALLAS", "TX", None)])
+        report: dict = {"started_at": "2026-12-01T06:00:00Z"}
+        self.assertFalse(build.run_steps(con, report, site_dir=tmp / "site", audit_path=tmp / "audit" / "sample.json"))
+        self.assertEqual(list(report["steps"]), ["resolve", "match", "families", "export", "audit"])
+        self.assertEqual(report["steps"]["export"]["stats"]["page_families"], 1)
+        self.assertTrue((tmp / "site" / "c" / "occidental-chemical-corporation" / "index.html").is_file())
+        index = json.loads((tmp / "site" / "api" / "v1" / "index.json").read_text())
+        self.assertEqual(index["built_at"], "2026-12-01T06:00:00Z")
+        self.assertEqual(report["steps"]["audit"]["stats"]["rows"], 3)
+        self.assertEqual(len(json.loads((tmp / "audit" / "sample.json").read_text())), 3)
+        # a failing export is reported and does not stop the audit
+        from unittest import mock
+        with mock.patch.object(build.export, "run", side_effect=RuntimeError("too many files")):
+            self.assertTrue(build.run_steps(con, report, site_dir=tmp / "site2", audit_path=tmp / "a2.json"))
+        self.assertEqual(report["steps"]["export"]["error"], "too many files")
+        self.assertIn("stats", report["steps"]["audit"])
+
 
 if __name__ == "__main__":
     unittest.main()
