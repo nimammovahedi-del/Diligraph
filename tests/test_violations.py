@@ -241,7 +241,7 @@ class MatchAndExportTests(unittest.TestCase):
         self.assertEqual([s["source_id"] for s in c["sources"]], ["fastdol_cross_agency"])
         self.assertIn("CC BY 4.0", c["sources"][0]["licence"])
         page = (out / "c" / slug / "index.html").read_text()
-        row = next(r for r in page.split("<tr ") if "QUORVANT" in r)
+        row = next(r for r in page.split("<tbody>", 1)[1].split("<tr ") if "QUORVANT" in r)
         self.assertIn(">summary, undated</td>", row)
         self.assertIn(">Summary across agencies, not a single enforcement action</strong>", row)
         self.assertIn("Multiple agencies (FastDOL compilation)", row)

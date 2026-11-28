@@ -135,6 +135,24 @@
     applyLetter();
   }
 
+  /* ---- directory: sorting ---- */
+  var sorts = $('[data-sorts]');
+  if (sorts && dir) {
+    sorts.hidden = false;
+    var body = $('tbody', dir);
+    $$('button', sorts).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('button', sorts).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var m = b.getAttribute('data-s');
+        $$('tr', body).sort(function (x, y) {
+          if (m === 'k') return x.getAttribute('data-k') < y.getAttribute('data-k') ? -1 : 1;
+          if (m === 'p') return y.getAttribute('data-p') - x.getAttribute('data-p') || x.getAttribute('data-i') - y.getAttribute('data-i');
+          return x.getAttribute('data-i') - y.getAttribute('data-i');
+        }).forEach(function (tr) { body.appendChild(tr); });
+      });
+    });
+  }
+
   /* ---- small-company page (/t/?s=slug) ---- */
   var host = $('[data-tail]');
   if (host) {

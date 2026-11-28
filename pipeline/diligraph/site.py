@@ -278,7 +278,8 @@ def _dir_table(listing: list[dict], *, start: int = 1) -> str:
            '<th scope="col" class="barcol"><span class="vh">Share of the largest</span></th>'
            '<th scope="col" class="r">Penalties</th><th scope="col" class="r">Entities</th></tr></thead>\n<tbody>\n']
     for i, f in enumerate(listing, start):
-        out.append(f'<tr data-l="{letter_of(f["name"])}"><td class="r n">{i}</td>'
+        out.append(f'<tr data-l="{letter_of(f["name"])}" data-i="{i}" data-r="{f["record_count"]}" '
+                   f'data-p="{f["penalty_total_usd"] or 0:.0f}" data-k="{e(search_key(f["name"]))}"><td class="r n">{i}</td>'
                    f'<td><a href="/c/{e(f["slug"])}/">{e(nice_name(f["name"]))}</a></td>'
                    f'<td class="r">{f["record_count"]:,}</td><td class="barcol">{share_svg(f["record_count"], top)}</td>'
                    f'<td class="r">{e(money(f["penalty_total_usd"]) or "none")}</td>'
@@ -334,6 +335,86 @@ def family_panel(spot: dict) -> str:
             f'<span class="fam-root-meta">{spot["record_count"]:,} confirmed records across '
             f'{spot["family_size"]:,} legal entities</span></a>\n'
             f'<ol class="fam-kids">\n{"".join(rows)}</ol>\n</div>\n{foot}')
+
+
+def company_href(slug: str, tier: str) -> str:
+    return f"/c/{slug}/" if tier == "page" else f"/t/?s={slug}"
+
+
+def _record_list(rows: list[dict], *, amount: bool) -> str:
+    out = ['<ol class="list recs-list">\n']
+    for i, r in enumerate(rows, 1):
+        right = money(r["penalty_usd"]) if amount else (r["event_date"] or "")
+        meta = [x for x in ((r["event_date"] if amount else money(r["penalty_usd"])), r["agency"], r["status"]) if x]
+        out.append(f'<li><span class="n">{i}</span><span><a href="{e(company_href(r["slug"], r["tier"]))}">'
+                   f'{e(nice_name(r["company"]))}</a><br><span class="small muted">'
+                   f'<a href="{e(r["official_url"])}" rel="noopener">{e(_clip(r["title"], 70))}</a>'
+                   f'{" · " + e(" · ".join(meta)) if meta else ""}</span></span>'
+                   f'<span class="v strong">{e(right)}</span></li>\n')
+    out.append("</ol>\n")
+    return "".join(out)
+
+
+def _highlights_html(ctx: dict) -> str:
+    big, latest = ctx.get("top_penalties") or [], ctx.get("latest") or []
+    if not big and not latest:
+        return ""
+    cols = []
+    if big:
+        cols.append('<div class="span6"><h3 class="mid list-h">Largest penalties on record</h3>'
+                    '<p class="small muted list-note">Single records, as stated by the source.</p>'
+                    + _record_list(big, amount=True) + "</div>\n")
+    if latest:
+        cols.append('<div class="span6"><h3 class="mid list-h">Most recent records</h3>'
+                    '<p class="small muted list-note">The newest dated records matched to a company.</p>'
+                    + _record_list(latest, amount=False) + "</div>\n")
+    return ('<section class="wrap rule sec" aria-labelledby="h-file">\n'
+            '<h2 class="big" id="h-file">On file right now</h2>\n<div class="grid stack file-grid">\n'
+            + "".join(cols) + "</div>\n</section>\n")
+
+
+def _sources_html(ctx: dict) -> str:
+    s = ctx["stats"]
+    cells = []
+    for src in sorted(ctx.get("sources") or [], key=lambda x: -s["by_source"].get(x["source_id"], 0)):
+        n = s["by_source"].get(src["source_id"], 0)
+        if not n:
+            continue
+        cells.append(f'<li><p class="numeral sm">{compact(n)}</p><p class="src-name">{e(src["name"])}</p>'
+                     f'<p class="small muted">{e(src["publisher"])}</p></li>\n')
+    cells.append(f'<li><p class="numeral sm">{compact(s["entities"])}</p><p class="src-name">Legal entities and '
+                 'ownership links</p><p class="small muted">SEC EDGAR and the Global Legal Entity Identifier '
+                 "Foundation</p></li>\n")
+    as_of = (ctx.get("built_at") or "")[:10]
+    return ('<section class="wrap rule sec" aria-labelledby="h-src">\n<div class="grid stack dir-head">\n'
+            '<div class="span7"><h2 class="big" id="h-src">Where the records come from</h2></div>\n'
+            '<div class="span5"><p class="lead">Only public sources, read in bulk and rebuilt from scratch on every '
+            f'build.{" Data as of " + e(as_of) + "." if as_of else ""} <a href="/method/#sources">Sources and '
+            "licences</a></p></div>\n</div>\n"
+            f'<ul class="cells">\n{"".join(cells)}</ul>\n</section>\n')
+
+
+FAQ = [
+    ("Does a record mean the company did something wrong?",
+     "No. A record shows that an agency opened a case, issued an order or listed the company. Many cases close "
+     "without a penalty or are settled without any admission. The linked official record is the authority."),
+    ("Why does a parent company show records filed under other names?",
+     "Agencies name the legal entity they acted against, which is often a subsidiary. Each company page groups the "
+     "subsidiaries that registries report under one ultimate owner and shows which entity each record names."),
+    ("How do you know a record belongs to this company?",
+     "By the name and location written in the record. Each match is graded. Grades A and B count toward totals. "
+     "Possible matches are listed apart and never counted."),
+    ("What does it cost?",
+     "Nothing. Pages, data files, search and the API are free, with no account needed to read."),
+]
+
+
+def _faq_html() -> str:
+    items = "".join(f'<details class="faq"><summary>{e(q)}</summary><p>{e(a)}</p></details>\n' for q, a in FAQ)
+    return ('<section class="wrap rule sec" aria-labelledby="h-faq">\n<div class="grid stack">\n'
+            '<div class="span5"><h2 class="big" id="h-faq">Questions people ask</h2></div>\n'
+            f'<div class="start7">{items}<p class="after-steps"><a class="text-link" href="/method/">Read the full '
+            "method</a></p></div>\n</div>\n</section>\n")
 
 
 def home_html(ctx: dict) -> str:
@@ -403,7 +484,8 @@ def home_html(ctx: dict) -> str:
               "</div>\n</section>\n")
     desc = (f"{config.PRODUCT} is a free public record of what US agencies have published about each company "
             "family, every line linked to the official source.")
-    return page(config.PRODUCT, hero + nums + directory + steps + charts + _builders(), description=desc, current="home")
+    return page(config.PRODUCT, hero + nums + directory + _highlights_html(ctx) + steps + charts + _sources_html(ctx)
+                + _faq_html() + _builders(), description=desc, current="home")
 
 
 # ---------------------------------------------------------------- directory
@@ -416,7 +498,11 @@ def directory_html(ctx: dict) -> str:
             f"records are listed here. Search covers all {s['families']:,}.</p>\n"
             + _search_form("q") + "</div>\n</div>\n"
             + _az(ctx["letters"], "")
-            + '<p class="small muted filter-note" data-filter-note hidden></p>\n'
+            + '<div class="chips sorts" data-sorts hidden><span class="small muted">Sort by</span>'
+              '<button type="button" aria-pressed="true" data-s="r">Most records</button>'
+              '<button type="button" aria-pressed="false" data-s="p">Largest penalties</button>'
+              '<button type="button" aria-pressed="false" data-s="k">A to Z</button></div>\n'
+              '<p class="small muted filter-note" data-filter-note hidden></p>\n'
             "</section>\n"
             '<section class="wrap sec tight" aria-label="Ranked list">\n'
             + _dir_table(listing)
@@ -489,6 +575,37 @@ def _filters(records: list[dict]) -> str:
     return "".join(out)
 
 
+def _glance_html(c: dict) -> str:
+    recs = [r for r in c["records"] if not r.get("summary_label")]
+    by_agency: dict[str, int] = {}
+    for r in c["records"]:
+        by_agency[r["agency"] or "Unknown"] = by_agency.get(r["agency"] or "Unknown", 0) + 1
+    by_status: dict[str, int] = {}
+    for r in recs:
+        if r["status"]:
+            by_status[r["status"]] = by_status.get(r["status"], 0) + 1
+    big = sorted((r for r in recs if r["penalty_usd"]), key=lambda r: (-r["penalty_usd"], r["record_id"]))[:5]
+    if len(c["records"]) < 3:
+        return ""
+
+    def breakdown(title, counts):
+        top = max(counts.values())
+        rows = "".join(f'<li><span class="bd-name">{e(k)}</span><span class="v">{n:,}</span>{share_svg(n, top)}</li>'
+                       for k, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:6])
+        return f'<div class="span4"><h2 class="tile-h glance-h">{title}</h2><ul class="bd">{rows}</ul></div>\n'
+    cols = [breakdown("Records by agency", by_agency)]
+    if by_status:
+        cols.append(breakdown("Records by status, in the source's words", by_status))
+    if big:
+        items = "".join(f'<li><span class="bd-name"><a href="{e(r["official_url"])}" rel="noopener">'
+                        f'{e(_clip(r["title"] or r["record_id"], 44))}</a><br><span class="small muted">'
+                        f'{e(r["event_date"] or "undated")}</span></span><span class="v strong">{e(money(r["penalty_usd"]))}'
+                        "</span></li>" for r in big)
+        cols.append(f'<div class="span4"><h2 class="tile-h glance-h">Largest penalties</h2><ul class="bd two">{items}</ul></div>\n')
+    return ('<section class="wrap rule sec tight" aria-label="At a glance">\n<div class="grid stack">\n'
+            + "".join(cols) + "</div>\n</section>\n")
+
+
 def company_html(c: dict) -> str:
     top = c["top_entity"]
     raw_name = c["display_name"]
@@ -525,7 +642,7 @@ def company_html(c: dict) -> str:
             f'<div class="span4"><p class="numeral">{size:,}</p>'
             f'<p class="small cap">{"Legal entities" if size != 1 else "Legal entity"} in the family<br>'
             "under one ultimate owner</p></div>\n</div>\n</section>\n")
-    out = [head, nums]
+    out = [head, nums, _glance_html(c)]
 
     out.append('<section class="wrap rule sec tight" aria-labelledby="h-recs">\n<div class="grid stack">\n'
                '<div class="span3"><h2 class="mid" id="h-recs">Records</h2><p class="small muted side-note">Newest '
