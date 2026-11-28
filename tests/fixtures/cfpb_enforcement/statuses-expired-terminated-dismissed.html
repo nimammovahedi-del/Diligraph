@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Enforcement actions | Consumer Financial Protection Bureau</title></head>
+<body>
+<!-- Cut from the real list page (2026-11-28): filter selects, notification, article blocks and pagination copied verbatim; counts edited; names of individuals replaced by Zztest names. -->
+<form method="get" action=".">
+<select name="categories"
+                            id="o-filterable-list-controls_categories"
+                            class="o-multiselect"
+                            data-placeholder="Search for categories"
+                            multiple>
+                    
+                        <option value="administrative-proceeding"
+                                >
+                            Administrative Proceeding
+                        </option>
+                    
+                        <option value="civil-action"
+                                >
+                            Civil Action
+                        </option>
+                    
+                    </select>
+<select name="statuses" id="o-filterable-list-controls_statuses" class="o-multiselect" data-placeholder="Search for statuses" multiple>
+  <option value="expired-terminated-dismissed">Expired/Terminated/Dismissed</option>
+
+  <option value="pending-litigation">Pending Litigation</option>
+
+  <option value="post-order-post-judgment">Post Order/Post Judgment</option>
+
+</select>
+</form>
+<div class="m-notification m-notification--success m-notification--visible">
+      <cfpb-icon name="approved-round"></cfpb-icon>
+      <div class="m-notification__content"
+          >
+          <div class="m-notification__message">0 filtered results</div>
+          
+      </div>
+  </div>
+<section class="block block--sub" data-cy="filterable-list-results">
+
+</section>
+<nav class="m-pagination"
+         role="navigation"
+         aria-label="Pagination">
+        <a class="a-btn
+                  a-btn--disabled
+                  m-pagination__btn-prev">
+        <cfpb-icon name="left"></cfpb-icon><span>Previous</span>
+        </a>
+
+        <form class="m-pagination__form" action="">
+            
+            <label class="m-pagination__label">
+                Page
+                <span class="u-visually-hidden">
+                    1 out of 1 total pages
+                </span>
+                <input id="m-pagination__current-page-0"
+                       class="m-pagination__current-page"
+                       name="page"
+                       type="number"
+                       min="1"
+                       max="1"
+                       pattern="[0-9]*"
+                       inputmode="numeric"
+                       value="1"> of 1</label>
+            <button class="a-btn
+                           a-btn--link
+                           m-pagination__btn-submit"
+                    type="submit">
+                Go
+            </button>
+        </form>
+        <a class="a-btn a-btn--disabled m-pagination__btn-next"><span>Next</span><cfpb-icon name="right"></cfpb-icon></a>
+    </nav>
+</body>
+</html>
