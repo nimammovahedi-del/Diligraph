@@ -27,3 +27,26 @@ Flat record sources (`leie.py`, `violations.py`) share their database writes thr
 that withdraws nothing when a full run saw under half of the live records). Their sources
 publish no page per row, so `official_url` is the source's search page (LEIE) or dataset page
 (FastDOL); each record's `extra_json["official_url_kind"]` says which.
+
+## Aftermath FTC orders (`aftermath.py`, source `aftermath_ftc_orders`)
+
+Reads the static export of the sister project Aftermath (contract v1:
+`<base>/exports/v1/manifest.json` and `obligations.ndjson.gz`, one line per obligation).
+The base URL is `DEFAULT_BASE_URL` unless the env var `AFTERMATH_EXPORT_URL` is set.
+`fetch` and `load` both refuse an export whose `schema_version` is not "1" or whose file
+sha256 differs from the manifest (`ExportError`).
+
+- One `record` per FTC order (`native_id` = `order_id`, `record_type` = the export's
+  `order` / `agreement` / `merger_remedy`), `official_url` = the FTC case page (the order PDF
+  when the case page is missing), `amount_usd` NULL.
+- `status` is built only from the export's status words: "Proposed order", or
+  "41 obligations: 2 not_yet_due, 30 in_force, ..." in the export's vocabulary order; a null
+  status (proposed order) is counted as "proposed". `extra_json` carries the Aftermath page
+  URL, the counts by status and category, `min_confidence` and the manifest's `generated_at`.
+- Parties: one per distinct respondent (name + role) that is an organisation. Natural
+  persons are never stored: `individual_defendant` roles, names "individually / as an officer
+  of", and names without an organisation word (`match.ORG_MARKERS`) are skipped and only
+  counted (`stats["persons_skipped"]`).
+- The build treats this collector as optional (`build.OPTIONAL_COLLECTORS`): if the export is
+  unreachable or fails a check, the report records the error with `"optional": true` and the
+  job does not fail.
