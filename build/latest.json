@@ -1,8 +1,8 @@
 {
- "started_at": "2026-11-28T20:07:27Z",
+ "started_at": "2026-11-28T21:46:15Z",
  "collectors": {
   "echo": {
-   "fetch_seconds": 1.5,
+   "fetch_seconds": 1.8,
    "files": {
     "cases": 81294734
    },
@@ -56,11 +56,11 @@
     "matches_cleared": 0,
     "capture_id": 1
    },
-   "load_seconds": 61.2,
+   "load_seconds": 68.9,
    "peak_rss_mb": 479
   },
   "gleif": {
-   "fetch_seconds": 18.7,
+   "fetch_seconds": 16.9,
    "files": {
     "lei2": 512452969,
     "rr": 24570360
@@ -104,11 +104,11 @@
      "rr_lapsed_stale_open": 28980
     }
    },
-   "load_seconds": 117.0,
+   "load_seconds": 128.8,
    "peak_rss_mb": 479
   },
   "edgar": {
-   "fetch_seconds": 11.7,
+   "fetch_seconds": 11.8,
    "files": {
     "submissions": 1578485771
    },
@@ -421,11 +421,11 @@
     },
     "entities_not_in_this_file": 0
    },
-   "load_seconds": 257.3,
+   "load_seconds": 310.5,
    "peak_rss_mb": 479
   },
   "leie": {
-   "fetch_seconds": 0.4,
+   "fetch_seconds": 0.5,
    "files": {
     "leie": 10820754
    },
@@ -509,11 +509,11 @@
     "short_rows": 0,
     "capture_id": 3
    },
-   "load_seconds": 0.7,
+   "load_seconds": 0.8,
    "peak_rss_mb": 479
   },
   "violations": {
-   "fetch_seconds": 0.3,
+   "fetch_seconds": 0.1,
    "files": {
     "violations": 9671034
    },
@@ -606,11 +606,11 @@
     "amount_basis": "none (no total column)",
     "capture_id": 4
    },
-   "load_seconds": 11.5,
+   "load_seconds": 13.8,
    "peak_rss_mb": 479
   },
   "aftermath": {
-   "fetch_seconds": 0.6,
+   "fetch_seconds": 1.0,
    "files": {
     "manifest": 244,
     "obligations": 1106848
@@ -674,11 +674,11 @@
     "order_url_conflicts": 0,
     "capture_id": 5
    },
-   "load_seconds": 0.6,
+   "load_seconds": 0.7,
    "peak_rss_mb": 479
   },
   "msha_assessed": {
-   "fetch_seconds": 1.6,
+   "fetch_seconds": 1.1,
    "files": {
     "mines": 7323049,
     "assessed": 109968903
@@ -730,13 +730,13 @@
     "assessed_header_columns": 58,
     "capture_id": 6
    },
-   "load_seconds": 57.5,
+   "load_seconds": 60.7,
    "peak_rss_mb": 479
   },
   "fda_warning_letters": {
-   "fetch_seconds": 0.5,
+   "fetch_seconds": 0.9,
    "files": {
-    "letters": 3278544
+    "letters": 3278625
    },
    "stats": {
     "records_inserted": 2200,
@@ -768,11 +768,11 @@
     "file_complete": true,
     "capture_id": 7
    },
-   "load_seconds": 0.4,
+   "load_seconds": 0.5,
    "peak_rss_mb": 479
   },
   "cpsc_recalls": {
-   "fetch_seconds": 6.0,
+   "fetch_seconds": 10.8,
    "files": {
     "recalls_2016": 907487,
     "recalls_2017": 816855,
@@ -820,36 +820,36 @@
     "duplicate_firm_roles": 297,
     "recalls_without_party": 418
    },
-   "load_seconds": 0.8,
+   "load_seconds": 1.0,
    "peak_rss_mb": 479
   },
   "ofac_enforcement": {
-   "fetch_seconds": 232.0,
+   "fetch_seconds": 227.2,
    "files": {
-    "index": 63433,
-    "year_2003": 123718,
-    "year_2004": 129690,
-    "year_2005": 74812,
+    "index": 63431,
+    "year_2003": 123716,
+    "year_2004": 129688,
+    "year_2005": 74811,
     "year_2006": 51981,
-    "year_2007": 61380,
-    "year_2008": 82650,
-    "year_2009": 54856,
-    "year_2010": 53646,
-    "year_2011": 50391,
-    "year_2012": 49862,
-    "year_2013": 53470,
+    "year_2007": 61379,
+    "year_2008": 82649,
+    "year_2009": 54855,
+    "year_2010": 53644,
+    "year_2011": 50389,
+    "year_2012": 49860,
+    "year_2013": 53469,
     "year_2014": 52189,
     "year_2015": 49621,
-    "year_2016": 47072,
-    "year_2017": 50298,
-    "year_2018": 44965,
-    "year_2019": 52085,
-    "year_2020": 48909,
-    "year_2021": 49389,
-    "year_2022": 48402,
-    "year_2023": 47951,
-    "year_2024": 46280,
-    "year_2025": 46978
+    "year_2016": 47071,
+    "year_2017": 50297,
+    "year_2018": 44963,
+    "year_2019": 52083,
+    "year_2020": 48907,
+    "year_2021": 49387,
+    "year_2022": 48400,
+    "year_2023": 47949,
+    "year_2024": 46278,
+    "year_2025": 46976
    },
    "stats": {
     "records_inserted": 345,
@@ -894,305 +894,388 @@
   "dol_osha": {
    "optional": true,
    "error": "OSHA inspection: no page came back (HTTP statuses [429, 429, 429])",
-   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/build.py\", line 429, in main\n    paths = module.fetch(Path(args.tmp) / name)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/sources/dol_osha.py\", line 169, in fetch\n    _dolapi.page_table(tmp_dir, \"OSHA\", \"inspection\", key, manifest, paths, page_size=PAGE_SIZE,\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/sources/_dolapi.py\", line 160, in page_table\n    raise SourceError(f\"{agency} {endpoint}: no page came back (HTTP statuses {statuses})\")\ndiligraph.sources._dolapi.SourceError: OSHA inspection: no page came back (HTTP statuses [429, 429, 429])\n",
+   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/build.py\", line 464, in main\n    paths = module.fetch(Path(args.tmp) / name)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/sources/dol_osha.py\", line 169, in fetch\n    _dolapi.page_table(tmp_dir, \"OSHA\", \"inspection\", key, manifest, paths, page_size=PAGE_SIZE,\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/sources/_dolapi.py\", line 160, in page_table\n    raise SourceError(f\"{agency} {endpoint}: no page came back (HTTP statuses {statuses})\")\ndiligraph.sources._dolapi.SourceError: OSHA inspection: no page came back (HTTP statuses [429, 429, 429])\n",
    "peak_rss_mb": 479
   },
   "dol_whd": {
    "optional": true,
    "error": "WHD enforcement: no page came back (HTTP statuses [429, 429, 429, 429])",
-   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/build.py\", line 429, in main\n    paths = module.fetch(Path(args.tmp) / name)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/sources/dol_whd.py\", line 99, in fetch\n    mode = _dolapi.page_table(tmp_dir, \"WHD\", \"enforcement\", key, manifest, paths, page_size=PAGE_SIZE,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/sources/_dolapi.py\", line 160, in page_table\n    raise SourceError(f\"{agency} {endpoint}: no page came back (HTTP statuses {statuses})\")\ndiligraph.sources._dolapi.SourceError: WHD enforcement: no page came back (HTTP statuses [429, 429, 429, 429])\n",
+   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/build.py\", line 464, in main\n    paths = module.fetch(Path(args.tmp) / name)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/sources/dol_whd.py\", line 99, in fetch\n    mode = _dolapi.page_table(tmp_dir, \"WHD\", \"enforcement\", key, manifest, paths, page_size=PAGE_SIZE,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/sources/_dolapi.py\", line 160, in page_table\n    raise SourceError(f\"{agency} {endpoint}: no page came back (HTTP statuses {statuses})\")\ndiligraph.sources._dolapi.SourceError: WHD enforcement: no page came back (HTTP statuses [429, 429, 429, 429])\n",
    "peak_rss_mb": 479
   },
   "sam_exclusions": {
    "optional": true,
    "error": "SAM exclusions: the extract and the API pages all failed (5 requests; extract failed: download failed for https://api.sam.gov/data-services/v1/extracts?fileType=EXCLUSION&api_key=REDACTED: HTTP 429)",
-   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/build.py\", line 429, in main\n    paths = module.fetch(Path(args.tmp) / name)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/sources/sam_exclusions.py\", line 159, in fetch\n    raise _dolapi.SourceError(\"SAM exclusions: the extract and the API pages all failed \"\ndiligraph.sources._dolapi.SourceError: SAM exclusions: the extract and the API pages all failed (5 requests; extract failed: download failed for https://api.sam.gov/data-services/v1/extracts?fileType=EXCLUSION&api_key=REDACTED: HTTP 429)\n",
+   "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/build.py\", line 464, in main\n    paths = module.fetch(Path(args.tmp) / name)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Diligraph/Diligraph/pipeline/diligraph/sources/sam_exclusions.py\", line 159, in fetch\n    raise _dolapi.SourceError(\"SAM exclusions: the extract and the API pages all failed \"\ndiligraph.sources._dolapi.SourceError: SAM exclusions: the extract and the API pages all failed (5 requests; extract failed: download failed for https://api.sam.gov/data-services/v1/extracts?fileType=EXCLUSION&api_key=REDACTED: HTTP 429)\n",
    "peak_rss_mb": 479
   },
   "doj_press": {
-   "fetch_seconds": 720.9,
+   "fetch_seconds": 931.6,
    "files": {
-    "page_0000": 27712,
+    "page_0000": 27713,
     "page_0001": 25619,
     "page_0002": 28275,
     "page_0003": 28730,
     "page_0004": 27905,
-    "page_0005": 27355,
+    "page_0005": 27356,
     "page_0006": 27393,
     "page_0007": 27333,
-    "page_0008": 27177,
+    "page_0008": 27176,
     "page_0009": 28818,
     "page_0010": 28949,
     "page_0011": 29252,
     "page_0012": 29261,
-    "page_0013": 28218,
+    "page_0013": 28219,
     "page_0014": 28770,
     "page_0015": 29515,
     "page_0016": 27179,
     "page_0017": 28315,
     "page_0018": 26760,
-    "page_0019": 27514,
+    "page_0019": 27515,
     "page_0020": 27128,
     "page_0021": 24531,
     "page_0022": 25498,
-    "page_0023": 23056,
-    "page_0024": 23730,
+    "page_0023": 23055,
+    "page_0024": 23729,
     "page_0025": 23005,
-    "page_0026": 24847,
+    "page_0026": 24846,
     "page_0027": 24173,
     "page_0028": 21096,
-    "page_0029": 27657,
-    "page_0030": 28578,
-    "page_0031": 30958,
-    "page_0032": 29384,
-    "page_0033": 29491,
-    "page_0034": 27247,
-    "page_0035": 30418,
-    "page_0036": 30599,
-    "page_0037": 30626,
-    "page_0038": 28432,
-    "page_0039": 30563,
-    "page_0040": 29079,
-    "page_0041": 26806,
-    "page_0042": 27939,
-    "page_0043": 27863,
-    "page_0044": 28952,
-    "page_0045": 28169,
-    "page_0046": 28714,
-    "page_0047": 27484,
-    "page_0048": 27915,
-    "page_0049": 29589,
-    "page_0050": 28005,
-    "page_0051": 27749,
-    "page_0052": 29336,
-    "page_0053": 28797,
-    "page_0054": 26694,
-    "page_0055": 27852,
-    "page_0056": 25839,
-    "page_0057": 30733,
-    "page_0058": 29544,
-    "page_0059": 29269,
-    "page_0060": 28127,
-    "page_0061": 28698,
-    "page_0062": 27854,
-    "page_0063": 28266,
-    "page_0064": 27246,
-    "page_0065": 27413,
-    "page_0066": 28445,
-    "page_0067": 27486,
-    "page_0068": 26512,
-    "page_0069": 28074,
-    "page_0070": 29469,
-    "page_0071": 27672,
-    "page_0072": 27665,
-    "page_0073": 23216,
-    "page_0074": 19162,
-    "page_0075": 30644,
-    "page_0076": 28521,
-    "page_0077": 27948,
-    "page_0078": 27613,
-    "page_0079": 28606,
-    "page_0080": 24286,
-    "page_0081": 22812,
-    "page_0082": 23160,
-    "page_0083": 24344,
-    "page_0084": 11886,
-    "page_0085": 29396,
-    "page_0086": 25673,
-    "page_0087": 21189,
-    "page_0088": 29184,
-    "page_0089": 28664,
-    "page_0090": 31994,
-    "page_0091": 27406,
-    "page_0092": 29058,
-    "page_0093": 26800,
-    "page_0094": 26250,
-    "page_0095": 27259,
-    "page_0096": 28053,
-    "page_0097": 27565,
-    "page_0098": 25922,
-    "page_0099": 26080,
-    "page_0100": 27618,
-    "page_0101": 27252,
-    "page_0102": 24925,
-    "page_0103": 24193,
-    "page_0104": 23046,
-    "page_0105": 22831,
-    "page_0106": 22216,
-    "page_0107": 23412,
-    "page_0108": 22028,
-    "page_0109": 24688,
-    "page_0110": 24135,
-    "page_0111": 16904,
-    "page_0112": 27861,
-    "page_0113": 28165,
-    "page_0114": 26980,
-    "page_0115": 28939,
-    "page_0116": 28834,
-    "page_0117": 28196,
-    "page_0118": 28543,
-    "page_0119": 27642,
-    "page_0120": 27292,
-    "page_0121": 27605,
-    "page_0122": 29934,
-    "page_0123": 29140,
-    "page_0124": 28248,
-    "page_0125": 28867,
-    "page_0126": 29508,
-    "page_0127": 27823,
-    "page_0128": 28550,
-    "page_0129": 28314,
-    "page_0130": 28182,
-    "page_0131": 27586,
-    "page_0132": 26845,
-    "page_0133": 28036,
-    "page_0134": 28309,
-    "page_0135": 27871,
-    "page_0136": 27507,
-    "page_0137": 28037,
-    "page_0138": 27179,
-    "page_0139": 26948,
-    "page_0140": 27818,
-    "page_0141": 28225,
-    "page_0142": 27382,
-    "page_0143": 26661,
-    "page_0144": 27144,
-    "page_0145": 27491,
-    "page_0146": 26240,
-    "page_0147": 27260,
-    "page_0148": 28515,
-    "page_0149": 27178,
-    "page_0150": 29199,
-    "page_0151": 26921,
-    "page_0152": 26728,
-    "page_0153": 24260,
-    "page_0154": 22495,
-    "page_0155": 14209,
-    "page_0156": 27631,
-    "page_0157": 5428,
-    "page_0158": 24954,
-    "page_0159": 24247,
-    "page_0160": 3063,
-    "page_0161": 7011,
-    "page_0162": 27449,
-    "page_0163": 4157,
-    "page_0164": 26173,
-    "page_0165": 27578,
-    "page_0166": 27015,
-    "page_0167": 26155,
-    "page_0168": 26800,
-    "page_0169": 27310,
-    "page_0170": 25436,
-    "page_0171": 26720,
-    "page_0172": 27265,
-    "page_0173": 25747,
-    "page_0174": 24781,
-    "page_0175": 25792,
-    "page_0176": 25750,
-    "page_0177": 25060,
-    "page_0178": 24791,
-    "page_0179": 25231,
-    "page_0180": 26833,
-    "page_0181": 25792,
-    "page_0182": 26820,
-    "page_0183": 24867,
-    "page_0184": 27619,
-    "page_0185": 25997,
-    "page_0186": 27150,
-    "page_0187": 26763,
-    "page_0188": 25202,
-    "page_0189": 25914,
-    "page_0190": 26966,
-    "page_0191": 25246,
-    "page_0192": 27005,
-    "page_0193": 26101,
-    "page_0194": 25797,
-    "page_0195": 25298,
-    "page_0196": 25989,
-    "page_0197": 27407,
-    "page_0198": 25409,
-    "page_0199": 25686,
-    "page_0200": 25748,
-    "page_0201": 27265,
-    "page_0202": 25363,
-    "page_0203": 25600,
-    "page_0204": 27844,
-    "page_0205": 27463,
-    "page_0206": 26651,
-    "page_0207": 27854,
-    "page_0208": 29853,
-    "page_0209": 28011,
-    "page_0210": 28050,
-    "page_0211": 28845,
-    "page_0212": 28967,
-    "page_0213": 27365,
-    "page_0214": 27620,
-    "page_0215": 26838,
-    "page_0216": 25999,
-    "page_0217": 27530,
-    "page_0218": 30265,
-    "page_0219": 28270,
-    "page_0220": 28924,
-    "page_0221": 28145,
-    "page_0222": 28658,
-    "page_0223": 28234,
-    "page_0224": 29334,
-    "page_0225": 28047,
-    "page_0226": 30885,
-    "page_0227": 30552,
-    "page_0228": 27495,
-    "page_0229": 25813,
-    "page_0230": 24075,
-    "page_0231": 23321,
-    "page_0232": 22928,
-    "page_0233": 24709,
-    "page_0234": 11937,
-    "page_0235": 27336,
-    "page_0236": 28833,
-    "page_0237": 28884,
-    "page_0238": 26723,
-    "page_0239": 28392,
-    "page_0240": 28286,
-    "page_0241": 29920,
-    "page_0242": 28263,
-    "page_0243": 27641,
-    "page_0244": 29582,
-    "page_0245": 28489,
-    "fetch_log": 61273
+    "page_0029": 27298,
+    "page_0030": 28295,
+    "page_0031": 28926,
+    "page_0032": 27429,
+    "page_0033": 29858,
+    "page_0034": 29015,
+    "page_0035": 28964,
+    "page_0036": 26979,
+    "page_0037": 26282,
+    "page_0038": 27421,
+    "page_0039": 27739,
+    "page_0040": 27882,
+    "page_0041": 27878,
+    "page_0042": 27814,
+    "page_0043": 28440,
+    "page_0044": 28764,
+    "page_0045": 26949,
+    "page_0046": 27434,
+    "page_0047": 28953,
+    "page_0048": 27585,
+    "page_0049": 28345,
+    "page_0050": 27117,
+    "page_0051": 27921,
+    "page_0052": 30038,
+    "page_0053": 27991,
+    "page_0054": 27282,
+    "page_0055": 26863,
+    "page_0056": 28003,
+    "page_0057": 28321,
+    "page_0058": 28105,
+    "page_0059": 28389,
+    "page_0060": 27047,
+    "page_0061": 30085,
+    "page_0062": 26920,
+    "page_0063": 27960,
+    "page_0064": 27852,
+    "page_0065": 27167,
+    "page_0066": 27039,
+    "page_0067": 27240,
+    "page_0068": 27403,
+    "page_0069": 27151,
+    "page_0070": 27681,
+    "page_0071": 27233,
+    "page_0072": 27764,
+    "page_0073": 27127,
+    "page_0074": 26076,
+    "page_0075": 28187,
+    "page_0076": 26851,
+    "page_0077": 27116,
+    "page_0078": 26606,
+    "page_0079": 27247,
+    "page_0080": 28695,
+    "page_0081": 26308,
+    "page_0082": 28341,
+    "page_0083": 26951,
+    "page_0084": 26508,
+    "page_0085": 26429,
+    "page_0086": 26784,
+    "page_0087": 25966,
+    "page_0088": 27282,
+    "page_0089": 27657,
+    "page_0090": 28578,
+    "page_0091": 30958,
+    "page_0092": 29384,
+    "page_0093": 29491,
+    "page_0094": 27246,
+    "page_0095": 30418,
+    "page_0096": 30599,
+    "page_0097": 30626,
+    "page_0098": 28432,
+    "page_0099": 30563,
+    "page_0100": 29079,
+    "page_0101": 26805,
+    "page_0102": 27939,
+    "page_0103": 27863,
+    "page_0104": 28952,
+    "page_0105": 28169,
+    "page_0106": 28714,
+    "page_0107": 27484,
+    "page_0108": 27915,
+    "page_0109": 29589,
+    "page_0110": 28005,
+    "page_0111": 27748,
+    "page_0112": 29336,
+    "page_0113": 28797,
+    "page_0114": 26694,
+    "page_0115": 27853,
+    "page_0116": 25839,
+    "page_0117": 30731,
+    "page_0118": 29544,
+    "page_0119": 29269,
+    "page_0120": 28127,
+    "page_0121": 28698,
+    "page_0122": 27854,
+    "page_0123": 28266,
+    "page_0124": 27246,
+    "page_0125": 27413,
+    "page_0126": 28445,
+    "page_0127": 27486,
+    "page_0128": 26512,
+    "page_0129": 26654,
+    "page_0130": 26983,
+    "page_0131": 26282,
+    "page_0132": 28610,
+    "page_0133": 28346,
+    "page_0134": 26697,
+    "page_0135": 28148,
+    "page_0136": 25766,
+    "page_0137": 26807,
+    "page_0138": 26695,
+    "page_0139": 25369,
+    "page_0140": 27020,
+    "page_0141": 27965,
+    "page_0142": 27097,
+    "page_0143": 26944,
+    "page_0144": 28580,
+    "page_0145": 27932,
+    "page_0146": 27198,
+    "page_0147": 26309,
+    "page_0148": 27443,
+    "page_0149": 29186,
+    "page_0150": 28663,
+    "page_0151": 31994,
+    "page_0152": 27406,
+    "page_0153": 29058,
+    "page_0154": 26801,
+    "page_0155": 26249,
+    "page_0156": 27259,
+    "page_0157": 28053,
+    "page_0158": 27565,
+    "page_0159": 25922,
+    "page_0160": 26079,
+    "page_0161": 27618,
+    "page_0162": 27252,
+    "page_0163": 24925,
+    "page_0164": 24193,
+    "page_0165": 23047,
+    "page_0166": 22831,
+    "page_0167": 22216,
+    "page_0168": 23412,
+    "page_0169": 22028,
+    "page_0170": 24688,
+    "page_0171": 24135,
+    "page_0172": 16903,
+    "page_0173": 30644,
+    "page_0174": 28521,
+    "page_0175": 27948,
+    "page_0176": 27613,
+    "page_0177": 28606,
+    "page_0178": 24286,
+    "page_0179": 22812,
+    "page_0180": 23160,
+    "page_0181": 24344,
+    "page_0182": 11886,
+    "page_0183": 28075,
+    "page_0184": 29469,
+    "page_0185": 27672,
+    "page_0186": 27665,
+    "page_0187": 23216,
+    "page_0188": 19162,
+    "page_0189": 27861,
+    "page_0190": 28165,
+    "page_0191": 26979,
+    "page_0192": 28939,
+    "page_0193": 28834,
+    "page_0194": 28196,
+    "page_0195": 28543,
+    "page_0196": 27641,
+    "page_0197": 27292,
+    "page_0198": 27605,
+    "page_0199": 29934,
+    "page_0200": 29141,
+    "page_0201": 28248,
+    "page_0202": 28867,
+    "page_0203": 29508,
+    "page_0204": 27823,
+    "page_0205": 28550,
+    "page_0206": 28314,
+    "page_0207": 28181,
+    "page_0208": 27586,
+    "page_0209": 26845,
+    "page_0210": 28036,
+    "page_0211": 28309,
+    "page_0212": 27871,
+    "page_0213": 27507,
+    "page_0214": 28037,
+    "page_0215": 27179,
+    "page_0216": 26948,
+    "page_0217": 27817,
+    "page_0218": 28225,
+    "page_0219": 27383,
+    "page_0220": 26662,
+    "page_0221": 27144,
+    "page_0222": 27491,
+    "page_0223": 26240,
+    "page_0224": 27260,
+    "page_0225": 28515,
+    "page_0226": 27178,
+    "page_0227": 29200,
+    "page_0228": 26921,
+    "page_0229": 28291,
+    "page_0230": 26061,
+    "page_0231": 29677,
+    "page_0232": 27576,
+    "page_0233": 27598,
+    "page_0234": 26938,
+    "page_0235": 26819,
+    "page_0236": 27766,
+    "page_0237": 26499,
+    "page_0238": 26810,
+    "page_0239": 26556,
+    "page_0240": 27184,
+    "page_0241": 26388,
+    "page_0242": 25957,
+    "page_0243": 25348,
+    "page_0244": 26805,
+    "page_0245": 26045,
+    "page_0246": 26432,
+    "page_0247": 26292,
+    "page_0248": 25123,
+    "page_0249": 26173,
+    "page_0250": 27578,
+    "page_0251": 27016,
+    "page_0252": 26155,
+    "page_0253": 26799,
+    "page_0254": 27310,
+    "page_0255": 25436,
+    "page_0256": 26720,
+    "page_0257": 27264,
+    "page_0258": 25747,
+    "page_0259": 24780,
+    "page_0260": 25792,
+    "page_0261": 25752,
+    "page_0262": 25060,
+    "page_0263": 24791,
+    "page_0264": 25231,
+    "page_0265": 26833,
+    "page_0266": 25792,
+    "page_0267": 26819,
+    "page_0268": 24867,
+    "page_0269": 27619,
+    "page_0270": 25997,
+    "page_0271": 27150,
+    "page_0272": 26763,
+    "page_0273": 25202,
+    "page_0274": 25914,
+    "page_0275": 26968,
+    "page_0276": 25246,
+    "page_0277": 27005,
+    "page_0278": 26101,
+    "page_0279": 25797,
+    "page_0280": 25299,
+    "page_0281": 25989,
+    "page_0282": 27407,
+    "page_0283": 25408,
+    "page_0284": 25687,
+    "page_0285": 25748,
+    "page_0286": 27265,
+    "page_0287": 25363,
+    "page_0288": 25600,
+    "page_0289": 24087,
+    "page_0290": 24921,
+    "page_0291": 24742,
+    "page_0292": 25490,
+    "page_0293": 25908,
+    "page_0294": 23999,
+    "page_0295": 25058,
+    "page_0296": 25311,
+    "page_0297": 24750,
+    "page_0298": 24770,
+    "page_0299": 25754,
+    "page_0300": 25530,
+    "page_0301": 25230,
+    "page_0302": 25032,
+    "page_0303": 24391,
+    "page_0304": 24445,
+    "page_0305": 25225,
+    "page_0306": 24766,
+    "page_0307": 25208,
+    "page_0308": 25058,
+    "page_0309": 27865,
+    "page_0310": 27933,
+    "page_0311": 27985,
+    "page_0312": 27982,
+    "page_0313": 27195,
+    "page_0314": 27880,
+    "page_0315": 26845,
+    "page_0316": 27633,
+    "page_0317": 27935,
+    "page_0318": 27596,
+    "page_0319": 31247,
+    "page_0320": 28785,
+    "page_0321": 28399,
+    "page_0322": 29696,
+    "page_0323": 28889,
+    "page_0324": 28222,
+    "page_0325": 27921,
+    "page_0326": 29848,
+    "page_0327": 29146,
+    "page_0328": 28284,
+    "fetch_log": 80820
    },
    "stats": {
-    "records_inserted": 2615,
+    "records_inserted": 2883,
     "records_updated": 0,
     "records_unchanged": 0,
     "records_withdrawn": 0,
     "records_restored": 0,
     "matches_cleared": 0,
-    "pages_read": 246,
+    "pages_read": 329,
     "pages_bad": 0,
-    "releases_read": 12030,
-    "records_loaded": 2615,
-    "releases_without_org": 7868,
-    "duplicates": 1309,
+    "releases_read": 16394,
+    "records_loaded": 2883,
+    "releases_without_org": 11897,
+    "duplicates": 1386,
     "skipped": {
      "no_url": 1
     },
-    "parties_stored": 2720,
+    "parties_stored": 2991,
     "parties_by_role": {
-     "defendant": 1631,
-     "mentioned": 1089
+     "defendant": 1613,
+     "mentioned": 1378
     },
-    "persons_skipped": 22,
-    "government_skipped": 20,
+    "persons_skipped": 9,
+    "government_skipped": 22,
     "candidates_rejected": {
-     "no_distinctive_word": 1024,
-     "too_short_for_word_ending": 559,
+     "no_distinctive_word": 1365,
+     "too_short_for_word_ending": 851,
      "estate_or_trustee": 3,
-     "government": 20,
-     "person_like": 19
+     "government": 22,
+     "person_like": 6
     },
     "bad_dates": 0,
-    "listed_company_subjects": 115,
-    "same_matter_duplicates": 237,
+    "listed_company_subjects": 82,
+    "same_matter_duplicates": 227,
     "known_company_keys": 13401,
     "date_range": [
      "2009-01-06",
@@ -1201,9 +1284,9 @@
     "api_count": "276736",
     "fetch_log": {
      "stop_reason": "time_budget",
-     "seconds": 720.9,
-     "max_pages": 260,
-     "pages_fetched": 246,
+     "seconds": 931.6,
+     "max_pages": 330,
+     "pages_fetched": 329,
      "queries": {
       "(newest)": {
        "pages": 10,
@@ -1213,70 +1296,46 @@
        "pages": 19,
        "stop": "short_page"
       },
-      "Inc": {
-       "pages": 40,
+      "to pay": {
+       "pages": 60,
        "stop": "page_cap"
       },
-      "LLC": {
-       "pages": 6,
+      "Inc": {
+       "pages": 60,
+       "stop": "page_cap"
+      },
+      "Corp": {
+       "pages": 24,
        "stop": "short_page"
       },
       "Corporation": {
        "pages": 10,
        "stop": "short_page"
       },
-      "Corp.": {
-       "pages": 3,
-       "stop": "short_page"
-      },
-      "Corp": {
-       "pages": 24,
+      "LLC": {
+       "pages": 6,
        "stop": "short_page"
       },
       "Company": {
-       "pages": 40,
+       "pages": 60,
        "stop": "page_cap"
-      },
-      "Co.": {
-       "pages": 4,
-       "stop": "short_page"
-      },
-      "Ltd.": {
-       "pages": 2,
-       "stop": "short_page"
-      },
-      "LLP": {
-       "pages": 3,
-       "stop": "short_page"
-      },
-      "L.P.": {
-       "pages": 1,
-       "stop": "short_page"
-      },
-      "Holdings": {
-       "pages": 2,
-       "stop": "short_page"
       },
       "Bank": {
-       "pages": 40,
+       "pages": 60,
        "stop": "page_cap"
       },
-      "agrees to pay": {
-       "pages": 31,
-       "stop": "short_page"
-      },
-      "agree to pay": {
-       "pages": 11,
+      "settle": {
+       "pages": 20,
        "stop": "time_budget"
       }
      }
     }
    },
-   "load_seconds": 1.1,
+   "load_seconds": 1.5,
    "peak_rss_mb": 479
   },
   "sec_enforcement": {
-   "fetch_seconds": 113.2,
+   "fetch_seconds": 105.9,
    "files": {
     "litigation_release_0000": 228885,
     "litigation_release_0001": 233944,
@@ -1426,7 +1485,7 @@
      ]
     },
     "fetch_log": {
-     "seconds": 113.2,
+     "seconds": 105.9,
      "lists": {
       "litigation_release": {
        "pages": 50,
@@ -1439,7 +1498,7 @@
      }
     }
    },
-   "load_seconds": 1.7,
+   "load_seconds": 2.1,
    "peak_rss_mb": 479
   },
   "frb_enforcement": {
@@ -1503,13 +1562,13 @@
     },
     "records_without_party": 1,
     "repeated_keys": 1,
-    "capture_id": 389
+    "capture_id": 472
    },
    "load_seconds": 0.4,
    "peak_rss_mb": 479
   },
   "cfpb_enforcement": {
-   "fetch_seconds": 27.7,
+   "fetch_seconds": 24.5,
    "files": {
     "manifest": 10521
    },
@@ -1557,7 +1616,7 @@
     "actions_on_several_statuses": 0,
     "et_al": 12,
     "summaries_dropped": 98,
-    "capture_id": 390
+    "capture_id": 473
    },
    "load_seconds": 0.4,
    "peak_rss_mb": 479
@@ -1648,19 +1707,19 @@
     "merged_total": 37001,
     "survivors": 35751
    },
-   "seconds": 17.6,
+   "seconds": 21.0,
    "peak_rss_mb": 479
   },
   "match": {
    "stats": {
-    "parties_considered": 320797,
-    "parties_matchable": 284922,
-    "parties_with_no_candidate": 212038,
+    "parties_considered": 320779,
+    "parties_matchable": 284905,
+    "parties_with_no_candidate": 212116,
     "skipped": {
      "empty_key": 52,
      "government": 19348,
      "government_entity": 105,
-     "person": 16412,
+     "person": 16411,
      "placeholder": 63
     },
     "skipped_detail": {
@@ -1678,61 +1737,61 @@
      "government:united_states": 487,
      "government:us_federal": 1249,
      "person:first_name": 5382,
-     "person:initial": 3666,
+     "person:initial": 3665,
      "person:last_comma_first": 5020,
      "person:spouse_or_estate": 226,
      "person:title_or_suffix": 2118
     },
     "party_outcomes": {
      "A:strict_one_family": 7150,
-     "B:several_families_one_substantial": 1045,
-     "B:strict_one_family": 25373,
+     "B:several_families_one_substantial": 1042,
+     "B:strict_one_family": 25351,
      "C:many_families_corroborated_subset": 54,
-     "C:several_families": 14823,
-     "C:strict_one_family": 22340,
-     "C:weak_pass": 1438,
-     "D:generic_single_word": 62,
-     "D:too_many_candidates": 494,
+     "C:several_families": 14785,
+     "C:strict_one_family": 22310,
+     "C:weak_pass": 1439,
+     "D:generic_single_word": 61,
+     "D:too_many_candidates": 492,
      "capped_C:compiled_list_name_only": 9453,
-     "no_candidate": 212038
+     "no_candidate": 212116
     },
     "matches_by_grade": {
      "A": 7150,
-     "B": 16965,
-     "C": 73223
+     "B": 16940,
+     "C": 73084
     },
     "ab_event_predates_recorded_ownership": {
      "A": 281,
-     "B": 1473
+     "B": 1474
     },
     "matches_by_grade_method": {
      "A:name_address": 7150,
      "B:name_address": 349,
-     "B:name_only": 16616,
+     "B:name_only": 16591,
      "C:name_address": 3943,
-     "C:name_only": 69280
+     "C:name_only": 69141
     },
     "former_name_only": {
      "former_only_not_qualifying": 3264,
-     "former_only_qualifying": 1693
+     "former_only_qualifying": 1690
     },
     "contradictions": {
-     "B:established_name": 4099,
+     "B:established_name": 4095,
      "B:established_single_word": 2868,
      "capped_C:gleif_other_name_non_us": 175,
-     "capped_C:non_us_affiliate": 929,
-     "capped_C:parenthetical": 230,
-     "uncontradicted_member_preferred": 3655
+     "capped_C:non_us_affiliate": 925,
+     "capped_C:parenthetical": 228,
+     "uncontradicted_member_preferred": 3644
     },
-    "strict_keys_with_candidates": 20368,
+    "strict_keys_with_candidates": 20330,
     "weak_names_with_candidates": 911,
-    "rows_written": 97338,
+    "rows_written": 97174,
     "changes": {
      "deleted": 0,
-     "inserted": 97338
+     "inserted": 97174
     }
    },
-   "seconds": 22.5,
+   "seconds": 25.4,
    "peak_rss_mb": 479
   },
   "families": {
@@ -1741,16 +1800,16 @@
     "detached_by_stale": 16077,
     "ultimate_direct_disagree": 593,
     "graph_entities": 47767,
-    "slug_collisions": 981,
+    "slug_collisions": 977,
     "families_deleted": 0,
     "stale_kept_referenced": 0,
-    "families_written": 26776,
-    "members_written": 69060,
+    "families_written": 26731,
+    "members_written": 69015,
     "families_multi_member": 5053,
-    "families_single_with_match": 21723,
-    "families_with_ab_records": 9193,
+    "families_single_with_match": 21678,
+    "families_with_ab_records": 9181,
     "families_by_size": {
-     "1": 21723,
+     "1": 21678,
      "2-9": 4208,
      "100+": 59,
      "10-99": 786
@@ -1808,7 +1867,7 @@
      }
     ]
    },
-   "seconds": 1.5,
+   "seconds": 1.6,
    "peak_rss_mb": 479
   },
   "export": {
@@ -1817,23 +1876,23 @@
     "skipped_missing_official_url": 0,
     "skipped_withdrawn": 0,
     "slugs_made_safe": 0,
-    "search_names": 34181,
+    "search_names": 34111,
     "search_names_unindexable": 96,
     "files_planned": 2471,
     "page_families": 500,
-    "tail_families": 22687,
-    "page_records": 10199,
-    "tail_records": 13713,
-    "possible_matches": 72704,
+    "tail_families": 22641,
+    "page_records": 10191,
+    "tail_records": 13696,
+    "possible_matches": 72565,
     "search_shards": 646,
     "files_written": 2471,
-    "bytes_written": 142708373,
+    "bytes_written": 142482808,
     "largest_file": {
      "path": "api/v1/tail/78.json",
-     "bytes": 571427
+     "bytes": 569705
     }
    },
-   "seconds": 6.7,
+   "seconds": 8.0,
    "peak_rss_mb": 548
   },
   "audit": {
@@ -1848,9 +1907,9 @@
      "B:one_substantial": 40
     },
     "families": 189,
-    "bytes": 723199
+    "bytes": 722486
    },
-   "seconds": 29.0,
+   "seconds": 31.9,
    "peak_rss_mb": 548
   }
  },
@@ -1861,9 +1920,9 @@
    "entity_identifier": 1462182,
    "entity_name": 1209929,
    "ownership_link": 110070,
-   "record": 253323,
-   "record_party": 489317,
-   "capture": 390
+   "record": 253591,
+   "record_party": 489588,
+   "capture": 473
   },
   "entity_kinds": [
    {
@@ -1942,7 +2001,7 @@
   "record_status": [
    {
     "status": null,
-    "n": 110351
+    "n": 110619
    },
    {
     "status": "Closed",
@@ -2023,7 +2082,7 @@
    {
     "source_id": "doj_press",
     "record_type": "press_release",
-    "n": 2615,
+    "n": 2883,
     "withdrawn": 0
    },
    {
@@ -2109,17 +2168,17 @@
    },
    {
     "decade": "2000s",
-    "n": 52217,
+    "n": 52209,
     "penalties": 2586186205.0
    },
    {
     "decade": "2010s",
-    "n": 41218,
+    "n": 41439,
     "penalties": 22222821216.0
    },
    {
     "decade": "2020s",
-    "n": 39832,
+    "n": 39887,
     "penalties": 4796525956.0
    }
   ],
@@ -2131,8 +2190,8 @@
    },
    {
     "role": "defendant",
-    "n": 207672,
-    "names": 139847
+    "n": 207654,
+    "names": 139845
    },
    {
     "role": "distributor",
@@ -2156,8 +2215,8 @@
    },
    {
     "role": "mentioned",
-    "n": 1089,
-    "names": 720
+    "n": 1378,
+    "names": 891
    },
    {
     "role": "relief_defendant",
@@ -2177,9 +2236,9 @@
   ],
   "name_overlap": [
    {
-    "party_names": 191009,
-    "names_in_registry": 20415,
-    "names_unique_in_registry": 15116
+    "party_names": 191022,
+    "names_in_registry": 20377,
+    "names_unique_in_registry": 15091
    }
   ],
   "sec_lei_in_gleif": [
@@ -2293,7 +2352,7 @@
    },
    {
     "name_norm": "GOODYEAR TIRE AND RUBBER",
-    "cases": 109,
+    "cases": 108,
     "penalties": 5365897.0
    },
    {
@@ -2313,7 +2372,7 @@
    },
    {
     "name_norm": "SHERWIN WILLIAMS",
-    "cases": 99,
+    "cases": 100,
     "penalties": 6675727.0
    },
    {
@@ -2467,8 +2526,8 @@
    {
     "grade": "B",
     "method": "name_only",
-    "n": 16616,
-    "records": 12176
+    "n": 16591,
+    "records": 12151
    },
    {
     "grade": "C",
@@ -2479,8 +2538,8 @@
    {
     "grade": "C",
     "method": "name_only",
-    "n": 69280,
-    "records": 38386
+    "n": 69141,
+    "records": 38320
    }
   ],
   "top_families": [
@@ -2576,7 +2635,7 @@
     "family_id": "df_wbdcpm3cfm",
     "display_name": "THE GOODYEAR TIRE & RUBBER COMPANY",
     "slug": "the-goodyear-tire-and-rubber-company",
-    "record_count": 113,
+    "record_count": 112,
     "penalty_total_usd": 5365897.0,
     "members": 13
    },
@@ -2592,7 +2651,7 @@
     "family_id": "df_kdnypvmnds",
     "display_name": "THE SHERWIN-WILLIAMS COMPANY",
     "slug": "the-sherwin-williams-company",
-    "record_count": 99,
+    "record_count": 100,
     "penalty_total_usd": 6675727.0,
     "members": 4
    },
@@ -2600,7 +2659,7 @@
     "family_id": "df_nb8yr7qpsw",
     "display_name": "PFIZER INC.",
     "slug": "pfizer-inc",
-    "record_count": 95,
+    "record_count": 93,
     "penalty_total_usd": 4428720.0,
     "members": 91
    },
@@ -2677,14 +2736,6 @@
     "members": 4
    },
    {
-    "family_id": "df_243z2e378k",
-    "display_name": "LOCKHEED MARTIN CORPORATION",
-    "slug": "lockheed-martin-corporation",
-    "record_count": 64,
-    "penalty_total_usd": 1466175.0,
-    "members": 6
-   },
-   {
     "family_id": "df_hghf5nrhec",
     "display_name": "TEXTRON INC.",
     "slug": "textron-inc",
@@ -2699,6 +2750,14 @@
     "record_count": 61,
     "penalty_total_usd": 3027698.0,
     "members": 2
+   },
+   {
+    "family_id": "df_243z2e378k",
+    "display_name": "LOCKHEED MARTIN CORPORATION",
+    "slug": "lockheed-martin-corporation",
+    "record_count": 61,
+    "penalty_total_usd": 1466175.0,
+    "members": 6
    },
    {
     "family_id": "df_72wmad6bz1",
@@ -2807,8 +2866,8 @@
   ],
   "audit_flagged_counts": {
    "A": 448,
-   "B": 2017,
-   "C": 22658
+   "B": 2007,
+   "C": 22567
   },
   "audit_sample": {
    "A": [
@@ -5121,36 +5180,6 @@
      ]
     },
     {
-     "party": "Herbalife Nutrition Ltd.",
-     "party_role": "defendant",
-     "case_title": "Herbalife Nutrition Ltd. Agrees to Pay Over $122 Million to Resolve FCPA Case",
-     "case_date": "2020-08-28",
-     "penalty_usd": null,
-     "entity": "HERBALIFE LTD.",
-     "entity_id": "de_jb83fb0sff",
-     "entity_status": "active",
-     "hq_city": "GEORGE TOWN",
-     "hq_state": null,
-     "jurisdiction": null,
-     "method": "name_only",
-     "confidence": 0.7,
-     "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'HERBALIFE NUTRITION LTD.' (used 2018-04-27 to 2023-04-11; case dated 2020-08-28) of [de_jb83fb0sff]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "non_us_entity"
-     ],
-     "record_id": "doj_press:30dee022-799b-49a2-9c79-653e0b740b64",
-     "party_seq": 0,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0001180262",
-      "ticker:HLF"
-     ],
-     "case_facilities": []
-    },
-    {
      "party": "HIGH PLAINS CORPORATION",
      "party_role": "defendant",
      "case_title": "HIGH PLAINS CORPORATION",
@@ -5183,6 +5212,41 @@
      "case_facilities": [
       "OZARK, MO 65721",
       "YORK, NE 68467"
+     ]
+    },
+    {
+     "party": "SOUTH CAROLINA ELECTRIC & GAS COMPANY",
+     "party_role": "defendant",
+     "case_title": "AMERICAN ELECTRIC/ELLIS ROAD SUPERFUND SITE",
+     "case_date": "2012-09-19",
+     "penalty_usd": null,
+     "entity": "Dominion Energy South Carolina, Inc.",
+     "entity_id": "de_k72z8j7tre",
+     "entity_status": "active",
+     "hq_city": "Cayce",
+     "hq_state": "SC",
+     "jurisdiction": "US-SC",
+     "method": "name_only",
+     "confidence": 0.7,
+     "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'SOUTH CAROLINA ELECTRIC & GAS CO' (used 1994-03-15 to 2019-03-26; case dated 2012-09-19) of [de_k72z8j7tre] (merged duplicate [de_8m3xex945x]); no address or identifier corroboration",
+     "owner_at_event": "de_x4zv9nkq3a",
+     "owner_name": "Dominion Energy, Inc.",
+     "flags": [
+      "legal_form_differs"
+     ],
+     "record_id": "epa_echo_cases:3000063123",
+     "party_seq": 88,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:3QRVFYR22IUIEOORTK28",
+      "cik:0000091882",
+      "ein:570248695"
+     ],
+     "case_facilities": [
+      "JACKSONVILLE, FL 32205"
      ]
     },
     {
@@ -5837,6 +5901,37 @@
      "case_facilities": []
     },
     {
+     "party": "EyePoint Pharmaceuticals",
+     "party_role": "defendant",
+     "case_title": "EyePoint Pharmaceuticals to Pay $4.6 Million to Resolve False Claims Act Allegations",
+     "case_date": "2026-07-17",
+     "penalty_usd": null,
+     "entity": "EYEPOINT, INC.",
+     "entity_id": "de_9w7qbbme1h",
+     "entity_status": "active",
+     "hq_city": "Watertown",
+     "hq_state": "MA",
+     "jurisdiction": "US-DE",
+     "method": "name_only",
+     "confidence": 0.7,
+     "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'EyePoint Pharmaceuticals, Inc.' (used 2018-04-02 to 2025-12-08; case dated 2026-07-17) of [de_9w7qbbme1h] (merged duplicate [de_dnecgypty9]); no address or identifier corroboration",
+     "owner_at_event": "(itself)",
+     "flags": [],
+     "record_id": "doj_press:15a5a6f3-8b16-46b8-9c5a-adbf9d79eae0",
+     "party_seq": 0,
+     "entity_sources": [
+      "gleif_lei",
+      "sec_edgar"
+     ],
+     "entity_identifiers": [
+      "lei:549300QE1RU34T50MR69",
+      "cik:0001314102",
+      "ein:262774444",
+      "ticker:EYPT"
+     ],
+     "case_facilities": []
+    },
+    {
      "party": "BURLINGTON NORTHERN RAILROAD",
      "party_role": "defendant",
      "case_title": "SAND CREEK NPL SITE",
@@ -6381,40 +6476,6 @@
       "ein:371554450"
      ],
      "case_facilities": []
-    },
-    {
-     "party": "International Paper Company",
-     "party_role": "defendant",
-     "case_title": "LDW CD with Boeing, City of Seattle, King County, et al.",
-     "case_date": "2020-05-06",
-     "penalty_usd": null,
-     "entity": "INTERNATIONAL PAPER COMPANY",
-     "entity_id": "de_3t7es9cszf",
-     "entity_status": "active",
-     "hq_city": "Memphis",
-     "hq_state": "TN",
-     "jurisdiction": "US-NY",
-     "method": "name_only",
-     "confidence": 0.7,
-     "evidence": "2 candidate families, one substantial (ticker INPAP); 1 same-named single filings treated as duplicates (de_qztz32ah8a): legal name 'INTERNATIONAL PAPER CO /NEW/' of [de_3t7es9cszf] (merged duplicate [de_n2y72c7158]); no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:3605225174",
-     "party_seq": 55,
-     "entity_sources": [
-      "gleif_lei",
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "lei:824LMFJDH41EY779Q875",
-      "cik:0000051434",
-      "ein:130872805",
-      "ticker:INPAP",
-      "ticker:IP"
-     ],
-     "case_facilities": [
-      "SEATTLE, WA 98168"
-     ]
     }
    ],
    "C": [
@@ -8409,7 +8470,7 @@
        "ultimate_parent: THE DOW CHEMICAL COMPANY [de_jbajy6mvz1] -> DOW INC. [de_fg1ht0a3fc] 2018-08-30..open conf 0.95 gleif_rr"
       ],
       "owned_since": "2018-08-30",
-      "ab_records_before_owned_since": 136
+      "ab_records_before_owned_since": 137
      }
     ]
    },
@@ -8482,12 +8543,12 @@
     "family_id": "df_wbdcpm3cfm",
     "display_name": "THE GOODYEAR TIRE & RUBBER COMPANY",
     "top": "THE GOODYEAR TIRE & RUBBER COMPANY [de_wbdcpm3cfm]",
-    "record_count": 113,
+    "record_count": 112,
     "penalty_total_usd": 5365897.0,
     "top_members": [
      {
       "entity": "THE GOODYEAR TIRE & RUBBER COMPANY [de_wbdcpm3cfm]",
-      "ab_records": 113,
+      "ab_records": 112,
       "penalty_usd": 5365897.0,
       "chain": []
      }
@@ -8512,12 +8573,12 @@
     "family_id": "df_kdnypvmnds",
     "display_name": "THE SHERWIN-WILLIAMS COMPANY",
     "top": "THE SHERWIN-WILLIAMS COMPANY [de_kdnypvmnds]",
-    "record_count": 99,
+    "record_count": 100,
     "penalty_total_usd": 6675727.0,
     "top_members": [
      {
       "entity": "THE SHERWIN-WILLIAMS COMPANY [de_kdnypvmnds]",
-      "ab_records": 99,
+      "ab_records": 100,
       "penalty_usd": 6675727.0,
       "chain": []
      }
@@ -8527,12 +8588,12 @@
     "family_id": "df_nb8yr7qpsw",
     "display_name": "PFIZER INC.",
     "top": "PFIZER INC. [de_nb8yr7qpsw]",
-    "record_count": 95,
+    "record_count": 93,
     "penalty_total_usd": 4428720.0,
     "top_members": [
      {
       "entity": "PFIZER INC. [de_nb8yr7qpsw]",
-      "ab_records": 64,
+      "ab_records": 62,
       "penalty_usd": 4260200.0,
       "chain": []
      },
@@ -8758,31 +8819,6 @@
     ]
    },
    {
-    "family_id": "df_243z2e378k",
-    "display_name": "LOCKHEED MARTIN CORPORATION",
-    "top": "LOCKHEED MARTIN CORPORATION [de_243z2e378k]",
-    "record_count": 64,
-    "penalty_total_usd": 1466175.0,
-    "top_members": [
-     {
-      "entity": "LOCKHEED MARTIN CORPORATION [de_243z2e378k]",
-      "ab_records": 59,
-      "penalty_usd": 1466175.0,
-      "chain": []
-     },
-     {
-      "entity": "LOCKHEED MARTIN INVESTMENT MANAGEMENT COMPANY [de_mad0xthm7k]",
-      "ab_records": 6,
-      "penalty_usd": 1000000.0,
-      "chain": [
-       "ultimate_parent: LOCKHEED MARTIN INVESTMENT MANAGEMENT COMPANY [de_mad0xthm7k] -> LOCKHEED MARTIN CORPORATION [de_243z2e378k] 2017-11-16..open conf 0.95 gleif_rr"
-      ],
-      "owned_since": "2017-11-16",
-      "ab_records_before_owned_since": 6
-     }
-    ]
-   },
-   {
     "family_id": "df_hghf5nrhec",
     "display_name": "TEXTRON INC.",
     "top": "TEXTRON INC. [de_hghf5nrhec]",
@@ -8809,6 +8845,31 @@
       "ab_records": 61,
       "penalty_usd": 3027698.0,
       "chain": []
+     }
+    ]
+   },
+   {
+    "family_id": "df_243z2e378k",
+    "display_name": "LOCKHEED MARTIN CORPORATION",
+    "top": "LOCKHEED MARTIN CORPORATION [de_243z2e378k]",
+    "record_count": 61,
+    "penalty_total_usd": 1466175.0,
+    "top_members": [
+     {
+      "entity": "LOCKHEED MARTIN CORPORATION [de_243z2e378k]",
+      "ab_records": 56,
+      "penalty_usd": 1466175.0,
+      "chain": []
+     },
+     {
+      "entity": "LOCKHEED MARTIN INVESTMENT MANAGEMENT COMPANY [de_mad0xthm7k]",
+      "ab_records": 6,
+      "penalty_usd": 1000000.0,
+      "chain": [
+       "ultimate_parent: LOCKHEED MARTIN INVESTMENT MANAGEMENT COMPANY [de_mad0xthm7k] -> LOCKHEED MARTIN CORPORATION [de_243z2e378k] 2017-11-16..open conf 0.95 gleif_rr"
+      ],
+      "owned_since": "2017-11-16",
+      "ab_records_before_owned_since": 6
      }
     ]
    },
@@ -9132,9 +9193,9 @@
      "de_pazvg2vh7q | WFC HOLDINGS CORP | sec_edgar | merged->de_097jd5dcbh | - | SAN FRANCISCO, CA | cik:0000105598 | names:former | family df_94vhr7mhnc top de_94vhr7mhnc size 47 | resolve:merged:unique_name | chain: ultimate_parent: WFC HOLDINGS, LLC [de_097jd5dcbh] -> WELLS FARGO & COMPANY [de_94vhr7mhnc] 2012-06-06..open conf 0.95 gleif_rr",
      "de_w0zh0ym2s8 | WELLS FARGO & COMPANY | gleif_lei | inactive (gleif successor de_94vhr7mhnc) | US-DE | San Francisco, CA | lei:54930004W6Z9H2LPE588 | names:legal | no family row (standalone) | resolve:-"
     ],
-    "parties": 33,
+    "parties": 31,
     "parties_by_best_grade": {
-     "B": 24,
+     "B": 22,
      "C": 9
     }
    },
@@ -9294,6 +9355,6 @@
    "mentions_id": false
   }
  ],
- "db_bytes": 1466441728,
- "finished_at": "2026-11-28T20:40:29Z"
+ "db_bytes": 1466724352,
+ "finished_at": "2026-11-28T22:24:24Z"
 }
