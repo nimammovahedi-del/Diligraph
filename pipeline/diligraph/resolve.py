@@ -27,9 +27,25 @@ Rules, in order (the first that fires names the merge)
           LEI contradicts the GLEIF candidate), nor into a GLEIF entity that already
           absorbed an SEC entity by LEI.
 
-Non-merges are counted by reason in ``stats["not_merged"]``: one reason per SEC entity
-whose name key equals the legal-name key of at least one GLEIF entity (first reason in
-the order listed in ``NAME_REASONS``), plus the LEI refusals above.
+``unique_name`` (rule 3, rule:v2) The key of a current legal name (entity_name rows of kind
+          'legal', any spelling) is carried by exactly one SEC entity and exactly one GLEIF
+          entity in the whole database; HQ states not in conflict (equal, or NULL on either
+          side); jurisdictions not in conflict (equal, or NULL or bare 'US' on either side,
+          ``jurisdictions_compatible``). Not tried for an SEC entity that states an LEI or was
+          merged by rule 1 or 2, nor into a GLEIF entity that already survives a merge; a GLEIF
+          entity reached by two SEC entities through two of its keys takes neither.
+          Refusals in ``stats["rule3_refused"]``: key_on_several_sec, key_on_several_gleif,
+          sec_states_lei, gleif_already_survivor, jurisdiction_conflict, hq_state_conflict,
+          gleif_paired_twice.
+
+Non-merges are counted by reason in ``stats["not_merged"]``: one rule-2 reason per SEC entity
+whose name key equals the legal-name key of at least one GLEIF entity (first reason in the
+order listed in ``NAME_REASONS``) and that rule 3 did not merge either, plus the LEI
+refusals above. ``stats["rule3_rescued_by_rule2_reason"]`` counts the rule-3 merges by the
+reason rule 2 had refused them. ``stats["refusal_breakdown"]`` splits the rule-2
+hq_state_conflict and jurisdiction_differs refusals by pattern, with examples.
+``temp.resolve_outcome(entity_id, rule2, rule3, outcome)`` is left on the connection for
+the build report's probes.
 
 Merge, re-runs, and the canonical view
 --------------------------------------
@@ -174,16 +190,152 @@ def _desired(con, stats: dict) -> None:
         LEFT JOIN gl_n gn ON gn.gl_id = sn.gl_id
     """)
     merges = []
+    rule2: dict[str, str] = {}
     for entity_id, gl_id, outcome in rows:
+        rule2[entity_id] = outcome
         if outcome == "merge":
             merges.append((entity_id, gl_id))
-        else:
-            refused[outcome] += 1
     con.executemany("INSERT INTO temp.rs_want (loser, survivor, rule) VALUES (?,?,'name')", merges)
+
+    # ---- rule 3: the key is carried by exactly one SEC and one GLEIF entity nationwide
+    rule3 = _rule3(con)
+    for entity_id, (outcome, gl_id) in rule3.items():
+        if outcome == "merge":
+            con.execute("INSERT INTO temp.rs_want (loser, survivor, rule) VALUES (?,?,'unique_name')",
+                        (entity_id, gl_id))
+
+    # ---- one outcome per SEC entity that had a same-name GLEIF entity (kept for the build report)
+    con.execute("DROP TABLE IF EXISTS temp.resolve_outcome")
+    con.execute("CREATE TEMP TABLE resolve_outcome (entity_id TEXT PRIMARY KEY, rule2 TEXT, rule3 TEXT, outcome TEXT)")
+    lei_rule = {r[0] for r in con.execute("SELECT loser FROM temp.rs_want WHERE rule = 'lei'")}
+    out_rows = []
+    for entity_id in sorted(set(rule2) | set(rule3) | lei_rule):
+        r2, r3 = rule2.get(entity_id), rule3.get(entity_id, (None,))[0]
+        if entity_id in lei_rule:
+            final = "merged:lei"
+        elif r2 == "merge":
+            final = "merged:name"
+        elif r3 == "merge":
+            final = "merged:unique_name"
+            stats["rule3_rescued_by_rule2_reason"][r2 or "no_rule2_candidate"] += 1
+        else:
+            final = f"refused:rule2={r2 or '-'},rule3={r3 or '-'}"
+            if r2 and r2 != "merge":
+                refused[r2] += 1
+            if r3:
+                stats["rule3_refused"][r3] += 1
+        out_rows.append((entity_id, r2, r3, final))
+    con.executemany("INSERT INTO temp.resolve_outcome VALUES (?,?,?,?)", out_rows)
+    stats["refusal_breakdown"] = _breakdown(con)
+
+
+def _rule3(con) -> dict[str, tuple[str, str | None]]:
+    """SEC entity -> (outcome, GLEIF id) for every SEC entity whose current legal-name key is
+    also a GLEIF entity's current legal-name key, and that no earlier rule merged."""
+    con.execute("DROP TABLE IF EXISTS temp.rs_key")
+    con.execute("CREATE TEMP TABLE rs_key (k TEXT, entity_id TEXT, side TEXT, PRIMARY KEY (k, entity_id))")
+    con.execute("""INSERT OR IGNORE INTO temp.rs_key SELECT n.name_norm, n.entity_id, 's' FROM entity_name n
+                   JOIN temp.rs_sec s ON s.entity_id = n.entity_id WHERE n.name_kind = 'legal' AND n.name_norm <> ''""")
+    con.execute("""INSERT OR IGNORE INTO temp.rs_key SELECT n.name_norm, n.entity_id, 'g' FROM entity_name n
+                   JOIN temp.rs_gl g ON g.entity_id = n.entity_id WHERE n.name_kind = 'legal' AND n.name_norm <> ''""")
+    rows = con.execute("""
+        WITH kc AS (SELECT k, sum(side = 's') ns, sum(side = 'g') ng, max(CASE WHEN side = 'g' THEN entity_id END) g_id
+                    FROM temp.rs_key GROUP BY k HAVING ns >= 1 AND ng >= 1)
+        SELECT r.entity_id, kc.k, kc.ns, kc.ng, kc.g_id, s.states_lei, s.jurisdiction, g.jurisdiction,
+               s.hq_state, g.hq_state,
+               r.entity_id IN (SELECT loser FROM temp.rs_want), kc.g_id IN (SELECT survivor FROM temp.rs_want)
+        FROM kc JOIN temp.rs_key r ON r.k = kc.k AND r.side = 's'
+        JOIN temp.rs_sec s ON s.entity_id = r.entity_id
+        LEFT JOIN temp.rs_gl g ON g.entity_id = kc.g_id
+        ORDER BY r.entity_id, kc.k""").fetchall()
+    con.execute("DROP TABLE IF EXISTS temp.rs_key")
+    order = ("merged_earlier", "sec_states_lei", "key_on_several_sec", "key_on_several_gleif",
+             "gleif_already_survivor", "jurisdiction_conflict", "hq_state_conflict", "merge")
+    out: dict[str, tuple[str, str | None]] = {}
+    for sec_id, _k, ns, ng, g_id, states_lei, s_jur, g_jur, s_hq, g_hq, sec_merged, g_taken in rows:
+        if sec_merged:
+            reason = "merged_earlier"
+        elif states_lei:
+            reason = "sec_states_lei"
+        elif ns > 1:
+            reason = "key_on_several_sec"
+        elif ng > 1:
+            reason = "key_on_several_gleif"
+        elif g_taken:
+            reason = "gleif_already_survivor"
+        elif not jurisdictions_compatible(s_jur, g_jur):
+            reason = "jurisdiction_conflict"
+        elif s_hq and g_hq and s_hq != g_hq:
+            reason = "hq_state_conflict"
+        else:
+            reason = "merge"
+        prev = out.get(sec_id)
+        if prev is None or order.index(reason) > order.index(prev[0]):   # keep the furthest outcome
+            out[sec_id] = (reason, g_id if reason == "merge" else None)
+    # one-to-one: a GLEIF entity reached through two keys by two SEC entities takes neither
+    survivors = Counter(g for r, g in out.values() if r == "merge")
+    for sec_id, (reason, g_id) in list(out.items()):
+        if reason == "merge" and survivors[g_id] > 1:
+            out[sec_id] = ("gleif_paired_twice", None)
+    return {k: v for k, v in out.items() if v[0] != "merged_earlier"}
+
+
+def jurisdictions_compatible(a: str | None, b: str | None) -> bool:
+    """Rule 3: equal, or NULL or bare 'US' on either side."""
+    return not a or not b or a == "US" or b == "US" or a == b
+
+
+def _breakdown(con) -> dict:
+    """Why rule 2 refused hq_state_conflict and jurisdiction_differs: counts by pattern and a
+    few examples, so the refusals can be judged without the database."""
+    out: dict = {}
+    rows = con.execute("""
+        SELECT s.entity_id, s.hq_state, g.hq_state, e.legal_name, g.entity_id, ge.legal_name, e.hq_city, ge.hq_city,
+               s.jurisdiction, o.outcome
+        FROM temp.resolve_outcome o JOIN temp.rs_sec s ON s.entity_id = o.entity_id
+        JOIN entity e ON e.entity_id = s.entity_id
+        JOIN temp.rs_pair p ON p.sec_id = s.entity_id JOIN temp.rs_gl g ON g.entity_id = p.gl_id
+        JOIN entity ge ON ge.entity_id = g.entity_id
+        WHERE o.rule2 = 'hq_state_conflict' ORDER BY s.entity_id""").fetchall()
+    pattern = Counter()
+    examples = []
+    for r in rows:
+        kind = "us_state_vs_us_state" if r[2] and len(r[2]) == 2 else "us_state_vs_non_us_hq"
+        pattern[kind] += 1
+        if len(examples) < 10:
+            examples.append({"sec": f"{r[3]} [{r[0]}] {r[6]}, {r[1]}", "gleif": f"{r[5]} [{r[4]}] {r[7]}, {r[2]}",
+                             "jurisdiction": r[8], "after_rule3": r[9]})
+    out["hq_state_conflict"] = {"pattern": dict(pattern), "examples": examples}
+    rows = con.execute("""
+        SELECT s.entity_id, s.jurisdiction, e.legal_name, e.hq_city, s.hq_state,
+               group_concat(DISTINCT coalesce(g.jurisdiction, 'NULL')), min(g.entity_id), o.outcome
+        FROM temp.resolve_outcome o JOIN temp.rs_sec s ON s.entity_id = o.entity_id
+        JOIN entity e ON e.entity_id = s.entity_id
+        JOIN temp.rs_gl g ON g.name_norm = s.name_norm
+        WHERE o.rule2 = 'jurisdiction_differs' GROUP BY s.entity_id ORDER BY s.entity_id""").fetchall()
+    pattern = Counter()
+    examples = []
+    for r in rows:
+        jurs = set(r[5].split(","))
+        if "US" in jurs:
+            kind = "gleif_bare_US"
+        elif "NULL" in jurs:
+            kind = "gleif_null"
+        elif any(j.startswith("US-") for j in jurs):
+            kind = "gleif_other_us_state"
+        else:
+            kind = "gleif_non_us_only"
+        pattern[kind] += 1
+        if len(examples) < 10 or (kind != "gleif_non_us_only" and len(examples) < 14):
+            examples.append({"sec": f"{r[2]} [{r[0]}] {r[3]}, {r[4]}", "sec_jurisdiction": r[1],
+                             "gleif_jurisdictions": sorted(jurs)[:5], "gleif_example": r[6], "after_rule3": r[7]})
+    out["jurisdiction_differs"] = {"pattern": dict(pattern), "examples": examples}
+    return out
 
 
 def run(con) -> dict:
-    stats: dict = {"merges_by_rule": {}, "not_merged": Counter(), "changes": {}}
+    stats: dict = {"merges_by_rule": {}, "not_merged": Counter(), "rule3_refused": Counter(),
+                   "rule3_rescued_by_rule2_reason": Counter(), "changes": {}}
     ensure_canon_view(con)
     with con:
         for statement in _SETUP.split(";"):
@@ -222,5 +374,6 @@ def run(con) -> dict:
         stats["survivors"] = con.execute("SELECT count(DISTINCT survivor) FROM temp.rs_want").fetchone()[0]
         for t in ("rs_sec", "rs_gl", "rs_lei", "rs_want", "rs_pair"):
             con.execute(f"DROP TABLE IF EXISTS temp.{t}")
-    stats["not_merged"] = dict(sorted(stats["not_merged"].items()))
+    for key in ("not_merged", "rule3_refused", "rule3_rescued_by_rule2_reason"):
+        stats[key] = dict(sorted(stats[key].items()))
     return stats

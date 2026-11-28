@@ -61,5 +61,33 @@ class BuildSummaryTests(unittest.TestCase):
         self.assertIn("stats", report["steps"]["families"])
 
 
+    def test_probes_and_stratified_b_sample(self):
+        from entity_fixture import case, gleif as add_gleif, new_db, sec as add_sec
+        con = new_db()
+        g = add_gleif(con, "5493000000000000WM01", "Walmart Inc.", jurisdiction="US", hq_state="AR")
+        s = add_sec(con, 104169, "Walmart Inc.", jurisdiction="US-DE", hq_state="AR")
+        add_sec(con, 104170, "WALMART INC /OLD/", jurisdiction="US-DE", hq_state="AR")   # blocks rule 3
+        for i in range(25):
+            add_gleif(con, f"54930000000000{i:04d}NU", f"Zentrix Plovo {i} GmbH", hq_state="DE-BY")
+            case(con, 100 + i, [f"ZENTRIX PLOVO {i} GMBH"])          # B on a non-US entity: flagged
+            add_gleif(con, f"54930000000000{i:04d}US", f"Quarnel Ostrum {i} Inc", hq_state="OH")
+            case(con, 200 + i, [f"QUARNEL OSTRUM {i} INC"])          # plain B
+        case(con, 300, ["WAL-MART INC"])
+        build.run_steps(con, {})
+        rep = build.match_report(con)
+        probe = rep["probes"]["WALMART"]
+        self.assertEqual(probe["entities_total"], 3)
+        self.assertEqual(probe["parties"], 0)                         # WAL-MART keys to "WAL MART"
+        line = next(x for x in probe["entities"] if x.startswith(s))
+        self.assertIn("resolve:refused:rule2=jurisdiction_differs,rule3=key_on_several_sec", line)
+        self.assertIn("cik:0000104169", line)
+        self.assertTrue(any(x.startswith(g) for x in probe["entities"]))
+        self.assertIn("GENERAL ELECTRIC", rep["probes"])
+        b = rep["audit_sample"]["B"]
+        self.assertEqual(len(b), 50)
+        self.assertEqual([r["flags"] for r in b[:20]], [["non_us_entity"]] * 20)
+        self.assertEqual(rep["audit_flagged_counts"]["B"], 25)
+
+
 if __name__ == "__main__":
     unittest.main()

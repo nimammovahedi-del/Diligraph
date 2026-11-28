@@ -226,5 +226,119 @@ class MatchTests(unittest.TestCase):
         self.assertEqual(con.execute("SELECT count(*) FROM record_match WHERE entity_id = ?", (g,)).fetchone()[0], 1)
 
 
+class RuleV2Tests(unittest.TestCase):
+    def test_form_and_parenthetical_helpers(self):
+        self.assertEqual(match.legal_form("Akzo Nobel Coatings, Inc."), ("us", "inc"))
+        self.assertEqual(match.legal_form("AKZO NOBEL COATINGS LTD."), ("foreign", "ltd"))
+        self.assertEqual(match.legal_form("Foo Holdings Limited"), ("foreign", "ltd"))
+        self.assertEqual(match.legal_form("Kranzler Werkzeug GmbH & Co. KG"), ("foreign", "kg"))
+        self.assertEqual(match.legal_form("常州奇华顿香料有限公司"), ("foreign", "script"))
+        self.assertIsNone(match.legal_form("SOLVAY INTEROX"))
+        self.assertEqual(match.parentheticals("BP EXPLORATION (CASPIAN SEA) LIMITED"), {"CASPIAN SEA"})
+        self.assertEqual(match.parentheticals("ACME (THE) (INC.)"), set())
+
+    def test_row_key_is_none_safe(self):
+        rows = [(False, 1, "former", "OLD NAME INC", None, None, "strict", "de_b"),
+                (False, 1, "former", "OLD NAME INC", "2001-01-01", "2005-01-01", "strict", "de_a")]
+        self.assertEqual(min(rows, key=match._row_key)[4], None)
+
+    def test_same_name_rows_with_and_without_dates_do_not_crash(self):
+        con = new_db()
+        g = gleif(con, lei(60), "Brightwater Pumps Inc", jurisdiction="US-OH", hq_state="OH")
+        s = sec(con, 60, "BRIGHTWATER PUMPS INC", jurisdiction="US-OH", hq_state="OH",
+                formers=[("Old Kettleby Pumps Inc", "2001-01-01", "2005-01-01")])
+        name(con, g, "Old Kettleby Pumps Inc", "former", source="gleif_lei")   # same text, no dates
+        r = case(con, 60, ["OLD KETTLEBY PUMPS INC"], event_date="2003-01-01")
+        run(con)
+        self.assertEqual(con.execute("SELECT status FROM entity WHERE entity_id = ?", (s,)).fetchone()[0], "merged")
+        self.assertEqual(matches(con, r)[0][2:4], (g, "B"))      # the dated SEC former name qualifies
+
+    def test_parenthetical_qualifier_caps_at_c(self):
+        con = new_db()
+        bp = gleif(con, lei(61), "BP EXPLORATION (CASPIAN SEA) LIMITED", hq_state="AZ-BA")
+        r = case(con, 61, ["BP EXPLORATION (ALASKA) INC."])
+        ok = gleif(con, lei(62), "Tundra Drilling (Alaska) Inc", hq_state="AK")
+        r2 = case(con, 62, ["TUNDRA DRILLING (ALASKA) INC"])
+        stats = run(con)
+        self.assertEqual(matches(con, r)[0][2:4], (bp, "C"))
+        self.assertIn("qualifier '(CASPIAN SEA)'", matches(con, r)[0][6])
+        self.assertEqual(matches(con, r2)[0][2:4], (ok, "B"))
+        self.assertEqual(stats["contradictions"]["capped_C:parenthetical"], 1)
+
+    def test_us_member_of_the_family_is_preferred_over_a_non_us_affiliate(self):
+        con = new_db()
+        top = gleif(con, lei(63), "Dartex Coatings Limited", hq_state="GB-NTT", jurisdiction="GB")
+        us = gleif(con, lei(64), "Dartex Coatings, Inc.", hq_state="RI", jurisdiction="US-RI")
+        link(con, us, top)
+        r = case(con, 63, ["Dartex Coatings, Inc."])
+        stats = run(con)
+        (m,) = matches(con, r)
+        self.assertEqual((m[2], m[3], m[5]), (us, "B", top))
+        self.assertEqual(stats["contradictions"]["uncontradicted_member_preferred"], 1)
+
+    def test_non_us_affiliate_alone_is_c_unless_the_forms_agree(self):
+        con = new_db()
+        solvay = gleif(con, lei(65), "Solvay Interox Limited", hq_state="GB-CHS", jurisdiction="GB")
+        r1 = case(con, 65, ["SOLVAY INTEROX"])
+        herman = gleif(con, lei(66), "Herman Miller Limited", hq_state="GB-BKM", jurisdiction="GB")
+        r2 = case(con, 66, ["HERMAN MILLER INC."])
+        kranz = gleif(con, lei(67), "Kranzler Werkzeug GmbH", hq_state="DE-BY", jurisdiction="DE")
+        r3 = case(con, 67, ["KRANZLER WERKZEUG GMBH"])
+        toyo = sec(con, 67, "TOYOKAWA SEIKI CORP")                        # foreign SEC filer: no US state at all
+        r4 = case(con, 68, ["Toyokawa Seiki Corporation"])
+        run(con)
+        self.assertEqual(matches(con, r1)[0][2:4], (solvay, "C"))
+        self.assertIn("non-US affiliate", matches(con, r1)[0][6])
+        self.assertEqual(matches(con, r2)[0][2:4], (herman, "C"))
+        self.assertIn("entity form ltd, party form inc", matches(con, r2)[0][6])
+        self.assertEqual(matches(con, r3)[0][2:4], (kranz, "B"))
+        self.assertEqual(matches(con, r4)[0][2:4], (toyo, "B"))
+
+    def test_gleif_other_name_of_a_non_us_entity_caps_at_c(self):
+        con = new_db()
+        g = gleif(con, lei(68), "常州奇华顿香料有限公司", hq_state="CN-JS", jurisdiction="CN")
+        name(con, g, "Givaudan Fragrances Corp", "as_written", source="gleif_lei")
+        r = case(con, 69, ["Givaudan Fragrances Corp."])
+        stats = run(con)
+        self.assertEqual(matches(con, r)[0][2:4], (g, "C"))
+        self.assertEqual(stats["contradictions"]["capped_C:gleif_other_name_non_us"], 1)
+
+    def test_established_generic_name_reaches_b(self):
+        con = new_db()
+        ge = gleif(con, lei(69), "General Electric Company", jurisdiction="US-NY", hq_state="MA", hq_city="Boston")
+        s = sec(con, 69, "GENERAL ELECTRIC CO", jurisdiction="US-NY", hq_state="MA")
+        con.execute("INSERT INTO entity_identifier (scheme, value, entity_id, source_id) VALUES ('ticker','GE',?,"
+                    "'sec_edgar')", (s,))
+        r1 = case(con, 70, ["GENERAL ELECTRIC CO."], [("PLANT", "SCHENECTADY", "NY", "12345")])
+        pseg = gleif(con, lei(70), "Public Service Electric and Gas Company", hq_state="NJ")
+        for i in range(4):
+            link(con, gleif(con, lei(80 + i), f"PSEG Kid {i} LLC"), pseg)
+        r2 = case(con, 71, ["PUBLIC SERVICE ELECTRIC AND GAS"])
+        gleif(con, lei(71), "Birmingham Steel Corp", hq_state="AL")              # no ticker, no family
+        r3 = case(con, 72, ["BIRMINGHAM STEEL CORP"])
+        basf = gleif(con, lei(72), "BASF Corporation", hq_state="NJ")
+        con.execute("INSERT INTO entity_identifier (scheme, value, entity_id, source_id) VALUES ('ticker','BASFY',?,"
+                    "'gleif_lei')", (basf,))
+        r4 = case(con, 73, ["BASF CORPORATION"])
+        stats = run(con)
+        self.assertEqual(matches(con, r1)[0][2:4], (ge, "B"))
+        self.assertIn("ticker GE", matches(con, r1)[0][6])
+        self.assertEqual(matches(con, r2)[0][2:4], (pseg, "B"))
+        self.assertIn("family of 5 entities", matches(con, r2)[0][6])
+        self.assertEqual(matches(con, r3)[0][3], "C")
+        self.assertEqual(matches(con, r4)[0][3], "C")                            # single token stays C
+        self.assertEqual(stats["contradictions"]["B:established_name"], 2)
+
+    def test_rule_v1_rows_are_replaced_by_v2(self):
+        con = new_db()
+        g = gleif(con, lei(73), "Quillon Rotary Works Inc", hq_state="OH")
+        r = case(con, 74, ["QUILLON ROTARY WORKS INC"])
+        con.execute("INSERT INTO record_match (record_id, party_seq, entity_id, method, grade, confidence,"
+                    " decided_by, decided_at) VALUES (?,0,?,'name_only','B',0.8,'rule:v1','2026-01-01')", (r, g))
+        run(con)
+        self.assertEqual([tuple(x) for x in con.execute("SELECT decided_by, grade FROM record_match")],
+                         [("rule:v2", "B")])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -80,30 +80,63 @@ of the family is name_kind 'former'. Such a match qualifies (at most B) when the
 has an event_date, the name row has at least one date, and the event date is not before
 the name's valid_from (within or after the period the name was used); otherwise at most C.
 
+Contradictions (rule:v2)
+------------------------
+For each matched name row, ``contradiction`` checks, in order (first hit wins):
+* ``parenthetical``: the row's name carries a part in parentheses (other than an empty one or
+  a bare legal form) whose key is not also in parentheses in the party's name
+  ("BP EXPLORATION (CASPIAN SEA) LIMITED" vs "BP EXPLORATION (ALASKA) INC.").
+* For a non-US entity only (no entity of its canonical group has a US HQ state or a
+  jurisdiction starting with US; ``is_us``):
+  ``gleif_other_name_non_us``: the row is a GLEIF name other than the entity's primary
+  legal name (other, trading, transliterated or alternative-language rows);
+  ``non_us_affiliate``: the party and the row do not agree on legal form, i.e. not both
+  end in a form word of the same group (``legal_form``: INC=INCORPORATED, CORP=CORPORATION,
+  CO=COMPANY, LLC, LP ... / LTD=LIMITED, PLC, GMBH, AG, SA, BV, NV, KG ...; a non-Latin name
+  is its own group). A party with no form word never agrees. So "TOYOTA X CORP" may match
+  a foreign "Toyota X Corporation", but "HERMAN MILLER INC." never a UK "Herman Miller
+  Limited" and "SOLVAY INTEROX" no non-US entity at all. ECHO parties are US enforcement
+  targets, so a non-US entity is only accepted when the party names its exact form.
+A candidate entity takes its best row (uncontradicted first, then current over qualifying
+former over other former). A contradicted entity cannot be better than C; the evidence
+says why. US entities are never contradicted on form (a party "ACME LTD" against a US
+"ACME INC" is not tested).
+
 Grades (D = not written)
 ------------------------
-One strict candidate family:
-  A  corroborated (address or identifier), 2+ tokens in the key, and not former-only
-  B  former-only but qualifying (whether or not corroborated); or not corroborated,
-     current name, distinctive
+One strict candidate family (best entity and its best row as below):
+  C  the entity is contradicted (above)
+  B  former-only but qualifying (whether or not corroborated)
+  C  former-only, not qualifying
+  A  corroborated (address or identifier) and 2+ tokens in the key
+  B  not corroborated, current name, distinctive
+  B  ``established``: 2+ tokens (all or all-but-one GENERIC), matched through a legal name
+     row, and the entity is substantial: its canonical group has a ticker, or its family
+     has 5+ entities (``ESTABLISHED_FAMILY_SIZE``). Uniqueness is given: only one family
+     carries the key in any name row at all. SEC filing types are not stored, so "annual
+     report filer" cannot be tested.
   D  the key is a single GENERIC word (``generic_single_word``)
-  C  everything else (single-token or generic name, non-qualifying former name)
+  C  everything else (single-token or generic name)
 2-5 strict candidate families: C for each (best entity per family); D when the key is a
 single GENERIC word. More than 5: C only for the corroborated families, when there are
 1-5 of them; otherwise D (``too_many_candidates``).
 Weak pass: C for each family when 1-5 families; otherwise D (``too_many_candidates``).
 
-Within one family the entity written is the best candidate: corroborated by its own HQ
-first, then matched through a current (non-former) name, then active over inactive, then
-the family top, then the smallest id. One party gives at most one row per family.
+Within one family the entity written is the best candidate: not contradicted first, then
+corroborated by its own HQ, then matched through a current (non-former) name, then active
+over inactive, then the family top, then the smallest id. One party gives at most one
+row per family. ``stats["contradictions"]`` counts the caps by code,
+``uncontradicted_member_preferred`` (a family where a contradicted candidate was passed
+over for an uncontradicted one) and ``B:established_name``.
 
 Row values
 ----------
 entity_id = the canonical entity; role 'respondent' (the subject of the record; the schema
 has no 'defendant' role); method 'identifier' / 'name_address' when corroborated that way
-(identifier wins), else 'name_only'; decided_by 'rule:v1'; evidence = one readable line;
+(identifier wins), else 'name_only'; decided_by 'rule:v2'; evidence = one readable line;
 owner_at_event = ``Ownership.top_at(entity, record.event_date)``.
-confidence: A identifier 0.97, A address 0.90; B 0.80 (0.70 through a former name);
+confidence: A identifier 0.97, A address 0.90; B 0.80 (0.70 through a former name, 0.75
+established name);
 C one family 0.40 (+0.10 corroborated); C several strict families 0.60/n (+0.10
 corroborated); C weak pass 0.25/n.
 
@@ -123,8 +156,9 @@ from datetime import datetime, timezone
 
 from . import families, normalize
 
-DECIDED_BY = "rule:v1"
+DECIDED_BY = "rule:v2"
 MAX_CANDIDATES = 5
+ESTABLISHED_FAMILY_SIZE = 5
 ROLE = "respondent"
 US_STATES = frozenset(
     "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM "
@@ -257,6 +291,83 @@ def person_reason(name: str) -> str | None:
     return None
 
 
+# Legal-form words, by group. A party and an entity "agree on form" when the last form word
+# of each name falls in the same group (INC = INCORPORATED, LTD = LIMITED, ...).
+US_FORMS = {"INC": "inc", "INCORPORATED": "inc", "CORP": "corp", "CORPORATION": "corp", "CO": "co",
+            "COMPANY": "co", "LLC": "llc", "LC": "llc", "LP": "lp", "LLP": "llp", "LLLP": "lllp", "PLLC": "pllc",
+            "PC": "pc", "NA": "na"}
+FOREIGN_FORMS = {"LIMITED": "ltd", "LTD": "ltd", "PLC": "plc", "GMBH": "gmbh", "AG": "ag", "SA": "sa", "SAS": "sa",
+                 "SAU": "sa", "SAB": "sa", "SARL": "sarl", "SRL": "srl", "SPA": "spa", "BV": "bv", "NV": "nv",
+                 "SE": "se", "KG": "kg", "KGAA": "kg", "AB": "ab", "ASA": "as", "OY": "oy", "OYJ": "oy", "KK": "kk",
+                 "PTY": "pty", "PTE": "pte", "BHD": "bhd", "ULC": "ulc", "CV": "cv", "SL": "sl", "LTDA": "ltda",
+                 "SPRL": "sprl", "BVBA": "bvba", "APS": "aps", "SRO": "sro", "KFT": "kft", "ZRT": "zrt", "PJSC": "jsc",
+                 "OJSC": "jsc", "JSC": "jsc", "OOO": "ooo", "SAPI": "sa", "EIRL": "eirl", "LDA": "lda", "SCA": "sca"}
+_FORM_PASS = frozenset({"HOLDINGS", "HOLDING", "GROUP", "TRUST", "AND", "DE", "THE"})
+
+
+def legal_form(name: str) -> tuple[str, str] | None:
+    """('us'|'foreign', group) from the last legal-form word at the end of the name (parts in
+    parentheses and after d/b/a ignored); ('foreign', 'script') for a name written in a
+    non-Latin script; None when the name ends in no form word."""
+    if non_latin(name):
+        return ("foreign", "script")
+    for token in reversed(normalize._tokens(name)):
+        if token in FOREIGN_FORMS:
+            return ("foreign", FOREIGN_FORMS[token])
+        if token in US_FORMS:
+            return ("us", US_FORMS[token])
+        if token not in _FORM_PASS:
+            return None
+    return None
+
+
+def non_latin(name: str) -> bool:
+    """True when the name has letters that are not Latin even after removing accents."""
+    text = unicodedata.normalize("NFKD", name or "")
+    return any(ch.isalpha() and ord(ch) > 0x24F and not unicodedata.combining(ch) for ch in text)
+
+
+def parentheticals(name: str) -> set[str]:
+    """Name keys of the parts in parentheses, ignoring empty ones and bare legal forms."""
+    out = set()
+    for inner in re.findall(r"\(([^)]*)\)", name or ""):
+        key = normalize.name_key(inner)
+        if key and not all(t in normalize.LEGAL_FORMS or t in US_FORMS or t in FOREIGN_FORMS for t in key.split()):
+            out.add(key)
+    return out
+
+
+def is_us(hq_state: str | None, jurisdiction: str | None) -> bool:
+    return (hq_state or "").upper() in US_STATES or (jurisdiction or "").upper().startswith("US")
+
+
+def contradiction(party_parens: set[str], party_form, row_name: str, row_kind: str, row_source: str,
+                  row_primary: bool, entity_us: bool) -> tuple[str, str] | None:
+    """(code, text) when the matched name row contradicts the party, else None. See module doc."""
+    extra = parentheticals(row_name) - party_parens
+    if extra:
+        return ("parenthetical", f"entity name carries the qualifier '({sorted(extra)[0]})' that the party name lacks")
+    if entity_us:
+        return None
+    if row_source == "gleif_lei" and not (row_kind == "legal" and row_primary):
+        return ("gleif_other_name_non_us", "matched through a GLEIF other/transliterated name of a non-US entity")
+    entity_form = legal_form(row_name)
+    if party_form and entity_form and party_form[1] == entity_form[1]:
+        return None
+    return ("non_us_affiliate", "name matches a non-US affiliate (entity form "
+            f"{entity_form[1] if entity_form else 'none'}, party form {party_form[1] if party_form else 'none'})")
+
+
+def form_differs(party_name: str, entity_name: str) -> bool:
+    a, b = legal_form(party_name), legal_form(entity_name)
+    return bool(a and b and a[1] != b[1])
+
+
+def _row_key(row: tuple) -> tuple:
+    """Sort key for candidate name rows: None sorts first, never compared with a string."""
+    return tuple((x is not None, x) if not isinstance(x, (int, float)) else (True, x) for x in row)
+
+
 def match_key(name: str) -> str:
     return normalize.name_key(_ET_AL.sub("", name or ""))
 
@@ -373,11 +484,12 @@ def run(con, own: families.Ownership | None = None) -> dict:
     con.execute("CREATE TEMP TABLE mk (key TEXT PRIMARY KEY)")
     con.executemany("INSERT OR IGNORE INTO temp.mk VALUES (?)", ((p[3],) for p in parties))
     strict: dict[str, list[tuple]] = defaultdict(list)
-    for key, canon, raw, kind, vf, vt, nm in con.execute("""
-            SELECT k.key, coalesce(c.canon_id, n.entity_id), n.entity_id, n.name_kind, n.valid_from, n.valid_to, n.name
-            FROM temp.mk k JOIN entity_name n ON n.name_norm = k.key
+    for key, canon, raw, kind, vf, vt, nm, src, primary in con.execute("""
+            SELECT k.key, coalesce(c.canon_id, n.entity_id), n.entity_id, n.name_kind, n.valid_from, n.valid_to, n.name,
+                   n.source_id, n.name_norm = e.name_norm
+            FROM temp.mk k JOIN entity_name n ON n.name_norm = k.key JOIN entity e ON e.entity_id = n.entity_id
             LEFT JOIN temp.canon c ON c.entity_id = n.entity_id"""):
-        strict[key].append((canon, raw, kind, vf, vt, nm, "strict"))
+        strict[key].append((canon, raw, kind, vf, vt, nm, "strict", src, bool(primary)))
 
     # ---- weak candidates, per party name, only when the strict pass found nothing
     weak: dict[str, list[tuple]] = {}
@@ -389,24 +501,26 @@ def run(con, own: families.Ownership | None = None) -> dict:
         if len(lk.split()) >= 2:
             if lk not in loose_cache:
                 found = []
-                for canon, raw, kind, vf, vt, nm, norm in con.execute("""
+                for canon, raw, kind, vf, vt, nm, norm, src, primary in con.execute("""
                         SELECT coalesce(c.canon_id, n.entity_id), n.entity_id, n.name_kind, n.valid_from, n.valid_to,
-                               n.name, n.name_norm
-                        FROM entity_name n LEFT JOIN temp.canon c ON c.entity_id = n.entity_id
+                               n.name, n.name_norm, n.source_id, n.name_norm = e.name_norm
+                        FROM entity_name n JOIN entity e ON e.entity_id = n.entity_id
+                        LEFT JOIN temp.canon c ON c.entity_id = n.entity_id
                         WHERE n.name_norm = ? OR (n.name_norm >= ? AND n.name_norm < ?)""",
                         (lk, lk + " ", lk + "!")):
                     if norm != key and normalize.loose_key(norm) == lk:
-                        found.append((canon, raw, kind, vf, vt, nm, f"loose key '{lk}'"))
+                        found.append((canon, raw, kind, vf, vt, nm, f"loose key '{lk}'", src, bool(primary)))
                 loose_cache[lk] = found
             rows.extend(loose_cache[lk])
         for tk in normalize.trading_names(name):
             if len(tk.split()) < 2 or tk == key:
                 continue
-            for canon, raw, kind, vf, vt, nm in con.execute("""
-                    SELECT coalesce(c.canon_id, n.entity_id), n.entity_id, n.name_kind, n.valid_from, n.valid_to, n.name
-                    FROM entity_name n LEFT JOIN temp.canon c ON c.entity_id = n.entity_id WHERE n.name_norm = ?""",
-                    (tk,)):
-                rows.append((canon, raw, kind, vf, vt, nm, f"trading name '{tk}'"))
+            for canon, raw, kind, vf, vt, nm, src, primary in con.execute("""
+                    SELECT coalesce(c.canon_id, n.entity_id), n.entity_id, n.name_kind, n.valid_from, n.valid_to, n.name,
+                           n.source_id, n.name_norm = e.name_norm
+                    FROM entity_name n JOIN entity e ON e.entity_id = n.entity_id
+                    LEFT JOIN temp.canon c ON c.entity_id = n.entity_id WHERE n.name_norm = ?""", (tk,)):
+                rows.append((canon, raw, kind, vf, vt, nm, f"trading name '{tk}'", src, bool(primary)))
         if rows:
             weak[name] = rows
 
@@ -418,6 +532,22 @@ def run(con, own: families.Ownership | None = None) -> dict:
     ent = {r[0]: {"name": r[1], "status": r[2], "kind": r[3]} for r in con.execute(
         "SELECT e.entity_id, e.legal_name, e.status, e.entity_kind FROM entity e JOIN temp.mc USING (entity_id)")}
     cand_tops = {own.top(c) for c in canon_ids}
+    # US-ness and tickers of each candidate's canonical group (the survivor and its merged duplicates)
+    group_us: dict[str, bool] = {}
+    for canon, hq_state, jurisdiction in con.execute("""
+            SELECT m.entity_id, e.hq_state, e.jurisdiction FROM temp.mc m JOIN entity e ON e.entity_id = m.entity_id
+            UNION ALL
+            SELECT c.canon_id, e.hq_state, e.jurisdiction FROM temp.canon c JOIN temp.mc m ON m.entity_id = c.canon_id
+            JOIN entity e ON e.entity_id = c.entity_id"""):
+        group_us[canon] = group_us.get(canon, False) or is_us(hq_state, jurisdiction)
+    tickers: dict[str, str] = {}
+    for canon, value in con.execute("""
+            SELECT coalesce(c.canon_id, i.entity_id), min(i.value) FROM entity_identifier i
+            LEFT JOIN temp.canon c ON c.entity_id = i.entity_id
+            WHERE i.scheme = 'ticker' AND coalesce(c.canon_id, i.entity_id) IN (SELECT entity_id FROM temp.mc)
+            GROUP BY 1"""):
+        tickers[canon] = value
+    family_size = Counter(t for t, _ in own.tops.values())
 
     # ---- locations of every entity in a candidate family (merged duplicates included)
     fam_loc: dict[str, dict] = defaultdict(dict)     # top -> loc key -> entity id (first by id)
@@ -471,6 +601,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
     by_grade: Counter = Counter()
     by_method: Counter = Counter()
     former: Counter = Counter()
+    contra_stats: Counter = Counter()
     for record_id, seq, name, key, event_date in parties:
         rows = strict.get(key)
         pass_name = "strict"
@@ -486,22 +617,25 @@ def run(con, own: families.Ownership | None = None) -> dict:
             continue
         tokens, significant = name_profile(key)
         generic_single = len(tokens) == 1 and not significant
+        party_parens = parentheticals(name)
+        party_form = legal_form(name)
+        rank = {"current": 0, "former_ok": 1, "former_bad": 2}
 
         fams: dict[str, dict] = {}
-        for canon, raw, kind, vf, vt, nm, via in rows:
+        for canon, raw, kind, vf, vt, nm, via, src, primary in rows:
             top = own.top(canon)
-            f = fams.setdefault(top, {"cands": {}, "basis": "former_bad"})
-            c = f["cands"].setdefault(canon, {"basis": "former_bad", "names": []})
+            f = fams.setdefault(top, {"cands": {}})
+            c = f["cands"].setdefault(canon, {"rows": []})
             if kind == "former":
                 b = "former_ok" if _former_ok(event_date, vf, vt) else "former_bad"
             else:
                 b = "current"
-            rank = {"current": 0, "former_ok": 1, "former_bad": 2}
-            if rank[b] < rank[c["basis"]]:
-                c["basis"] = b
-            if rank[b] < rank[f["basis"]]:
-                f["basis"] = b
-            c["names"].append((rank[b], kind, nm, vf, vt, via, raw))
+            contra = contradiction(party_parens, party_form, nm, kind, src, primary, group_us.get(canon, False))
+            c["rows"].append((contra is not None, rank[b], kind, nm, vf, vt, via, raw, b, contra))
+        for f in fams.values():
+            for c in f["cands"].values():
+                c["row"] = min(c["rows"], key=lambda r: _row_key(r[:8]))
+                c["basis"], c["contra"] = c["row"][8], c["row"][9]
 
         # corroboration per family and per entity
         flocs = fac_loc.get(record_id, [])
@@ -518,20 +652,26 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 own_locs = ent_loc.get(canon, set())
                 c["corroborated"] = any(lk in own_locs for lk, _ in flocs) or bool(f["ident"] and f["ident"][0] == canon)
             f["best"] = min(f["cands"], key=lambda e: (
-                not f["cands"][e]["corroborated"], f["cands"][e]["basis"] != "current",
-                ent.get(e, {}).get("status") != "active", e != top, e))
+                f["cands"][e]["contra"] is not None, not f["cands"][e]["corroborated"],
+                f["cands"][e]["basis"] != "current", ent.get(e, {}).get("status") != "active", e != top, e))
+            best = f["cands"][f["best"]]
+            f["basis"], f["contra"] = best["basis"], best["contra"]
+            if best["contra"] is None and any(c["contra"] for c in f["cands"].values()):
+                contra_stats["uncontradicted_member_preferred"] += 1
             f["method"] = "identifier" if f["ident"] else "name_address" if f["loc"] else "name_only"
 
         def name_text(f) -> str:
-            c = f["cands"][f["best"]]
-            _r, kind, nm, vf, vt, via, raw = min(c["names"], key=lambda t: tuple("" if x is None else str(x) for x in t[1:]) if False else (t[0],) + tuple("" if x is None else str(x) for x in t[1:]))
+            _flag, _r, kind, nm, vf, vt, via, raw, _b, contra = f["cands"][f["best"]]["row"]
             label = "former name" if kind == "former" else f"{kind} name"
             text = f"{label} '{_short(nm, 60)}'"
             if kind == "former":
                 text += f" (used {vf or '?'} to {vt or '?'}; case dated {event_date or '?'})"
             if via != "strict":
                 text += f" via {via}"
-            return text + f" of [{f['best']}]"
+            text += f" of [{f['best']}]"
+            if raw != f["best"]:
+                text += f" (merged duplicate [{raw}])"
+            return text
 
         def corr_text(f) -> str:
             if f["ident"]:
@@ -548,8 +688,9 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 continue
             for top in sorted(fams):
                 f = fams[top]
-                chosen.append((top, "C", round(0.25 / n, 3),
-                               f"weak pass, {n} candidate famil{'y' if n == 1 else 'ies'}: {name_text(f)}; {corr_text(f)}"))
+                note = f"; {f['contra'][1]}" if f["contra"] else ""
+                chosen.append((top, "C", round(0.25 / n, 3), f"weak pass, {n} candidate famil{'y' if n == 1 else 'ies'}: "
+                                                              f"{name_text(f)}; {corr_text(f)}{note}"))
             outcome["C:weak_pass"] += 1
         elif n == 1:
             top, f = next(iter(fams.items()))
@@ -561,7 +702,15 @@ def run(con, own: families.Ownership | None = None) -> dict:
             if generic_single:
                 outcome["D:generic_single_word"] += 1
                 continue
-            if basis == "former_ok":
+            canon = f["best"]
+            row_kind = f["cands"][canon]["row"][2]
+            established = tickers.get(canon) and f"ticker {tickers[canon]}" or (
+                family_size.get(top, 1) >= ESTABLISHED_FAMILY_SIZE and f"family of {family_size[top]} entities")
+            if f["contra"]:
+                grade, conf = "C", 0.40 + (0.10 if f["corroborated"] else 0)
+                why = f"one candidate family, but {f['contra'][1]}"
+                contra_stats[f"capped_C:{f['contra'][0]}"] += 1
+            elif basis == "former_ok":
                 grade, conf, why = "B", 0.70, "one candidate family, matched through a former name in use or retired by the case date"
             elif basis == "former_bad":
                 grade, conf, why = "C", 0.40 + (0.10 if f["corroborated"] else 0), \
@@ -572,6 +721,11 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 why = "one candidate family, corroborated"
             elif len(significant) >= 2:
                 grade, conf, why = "B", 0.80, f"one candidate family, distinctive name ({' '.join(significant)})"
+            elif len(tokens) >= 2 and row_kind == "legal" and established:
+                grade, conf = "B", 0.75
+                why = (f"one candidate family, established name: no other family carries the key '{key}', "
+                       f"and {established}")
+                contra_stats["B:established_name"] += 1
             else:
                 grade, conf = "C", 0.40 + (0.10 if f["corroborated"] else 0)
                 why = ("one candidate family, single-word name" if len(tokens) == 1 else
@@ -594,7 +748,8 @@ def run(con, own: families.Ownership | None = None) -> dict:
             for top in tops:
                 f = fams[top]
                 conf = round(0.60 / n + (0.10 if f["corroborated"] else 0), 3)
-                chosen.append((top, "C", conf, f"{n} candidate families: {name_text(f)}; {corr_text(f)}"))
+                note = f"; {f['contra'][1]}" if f["contra"] else ""
+                chosen.append((top, "C", conf, f"{n} candidate families: {name_text(f)}; {corr_text(f)}{note}"))
 
         for top, grade, conf, evidence in chosen:
             f = fams[top]
@@ -638,6 +793,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
     stats["matches_by_grade"] = dict(sorted(by_grade.items()))
     stats["matches_by_grade_method"] = dict(sorted(by_method.items()))
     stats["former_name_only"] = dict(sorted(former.items()))
+    stats["contradictions"] = dict(sorted(contra_stats.items()))
     stats["strict_keys_with_candidates"] = len(strict)
     stats["weak_names_with_candidates"] = len(weak)
     stats["rows_written"] = written
