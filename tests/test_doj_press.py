@@ -1,4 +1,5 @@
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -129,6 +130,34 @@ class FetchTest(unittest.TestCase):
         patcher = mock.patch.object(doj_press, "TITLE_QUERIES", ())   # newest-first paging only
         patcher.start()
         self.addCleanup(patcher.stop)
+
+    def test_store_continues_between_builds(self):
+        calls = []
+
+        def fake(url, **kw):
+            calls.append(url)
+            n = 50 if "parameters" in url and "page=3" not in url else 3
+            items = [{"uuid": f"u{len(calls)}-{i}", "title": "Acme Widgets Inc. Agrees to Pay $1 Million" if i == 0
+                      else "Local Man Sentenced", "date": "1700000000", "url": "https://www.justice.gov/x"}
+                     for i in range(n)]
+            return http.Response(url, 200, {}, json.dumps({"results": items}).encode())
+
+        store = self.tmp / "cache"
+        with mock.patch.dict(os.environ, {doj_press.ENV_CACHE: str(store)}), \
+                mock.patch.object(doj_press, "TITLE_QUERIES", ("Inc.",)), \
+                mock.patch.object(doj_press, "MAX_PAGES", 4), \
+                mock.patch.object(http, "fetch", side_effect=fake):
+            first = doj_press.fetch(self.tmp / "a")
+            state = json.loads((store / "doj_press" / "state.json").read_text())
+            self.assertEqual(state["cursors"], {"Inc.": 3})          # newest, two head pages, one deeper
+            second = doj_press.fetch(self.tmp / "b")
+        state = json.loads((store / "doj_press" / "state.json").read_text())
+        self.assertEqual(state["cursors"], {"Inc.": "done"})
+        self.assertIn("page=3", calls[-1])
+        kept = json.loads(second[doj_press.STORE_KEY].read_text())["results"]
+        self.assertEqual(len(kept), 8)                               # one company headline per page, both builds
+        self.assertTrue(all("Acme" in k["title"] for k in kept))
+        self.assertEqual(len(json.loads(first[doj_press.STORE_KEY].read_text())["results"]), 4)
 
     def test_title_queries(self):
         calls = []
