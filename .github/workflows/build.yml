@@ -16,12 +16,10 @@ on:
       - worker/src/**
       - pages/**
       - pipeline/diligraph/audit_export.py
-      - pipeline/diligraph/sources/echo.py
-      - pipeline/diligraph/sources/edgar.py
-      - pipeline/diligraph/sources/gleif.py
-      - pipeline/diligraph/sources/leie.py
-      - pipeline/diligraph/sources/violations.py
-      - pipeline/diligraph/sources/_records.py
+      - pipeline/diligraph/sources/**
+      - "!pipeline/diligraph/sources/probe.py"
+      - "!pipeline/diligraph/sources/sample.py"
+      - "!pipeline/diligraph/sources/README.md"
       - .github/workflows/build.yml
 permissions:
   contents: write
