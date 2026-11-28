@@ -569,6 +569,12 @@ def rows_html(rows: list[dict], top: str, table_id: str) -> str:
             title += f'<br><strong class="flag">{e(r["summary_label"])}</strong>'
             if r.get("summary"):
                 title += f'<br><span class="small">{e(r["summary"])}</span>'
+        if r.get("note_label"):
+            title += f'<br><span class="small strong">{e(r["note_label"])}</span>'
+            if r.get("summary"):
+                title += f'<br><span class="small">{e(r["summary"])}</span>'
+            if r.get("more_url"):
+                title += f'<br><a class="small" href="{e(r["more_url"])}" rel="noopener">Obligations on Aftermath</a>'
         undated = "summary, undated" if r.get("summary_label") else "undated"
         pen = r["penalty_usd"]
         grade = e(r["grade"])
@@ -835,7 +841,7 @@ def _glance_html(c: dict) -> str:
         by_agency[r["agency"] or "Unknown"] = by_agency.get(r["agency"] or "Unknown", 0) + 1
     by_status: dict[str, int] = {}
     for r in recs:
-        if r["status"]:
+        if r["status"] and not r.get("note_label"):
             by_status[r["status"]] = by_status.get(r["status"], 0) + 1
     big = sorted((r for r in recs if r["penalty_usd"]), key=lambda r: (-r["penalty_usd"], r["record_id"]))[:5]
     if len(c["records"]) < 3:
