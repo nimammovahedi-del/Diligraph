@@ -62,6 +62,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import time
 from datetime import datetime, timezone
@@ -77,7 +78,7 @@ API_URL = "https://www.justice.gov/api/v1/press_releases.json"
 FIELDS = "title,date,url,uuid,component,topic,number"
 PAGE_SIZE = 50
 MAX_PAGES = 330
-TIME_BUDGET_SECONDS = 930
+TIME_BUDGET_SECONDS = 720
 COMMIT_EVERY = 500
 
 SOURCE = {
@@ -355,8 +356,8 @@ def _role(toks, j, i) -> tuple[str, str]:
 # names. The API can filter on words in the headline (``parameters[title]``), which reaches
 # company releases across the whole archive. Each query is paged newest first.
 LATEST_PAGES = 10
-TITLE_QUERIES = ("Inc.", "to pay", "Inc", "Corp", "Corporation", "LLC", "Company", "Bank", "settle", "settles",
-                 "Corp.", "Co.", "Ltd.", "LLP", "L.P.", "Holdings")
+TITLE_QUERIES = ("Inc.", "Inc", "Corp", "Corporation", "LLC", "Corp.", "Co.", "Ltd.", "LLP", "L.P.", "Holdings",
+                 "agrees to pay", "agree to pay", "Company", "Bank", "to pay", "settle", "settles")
 PAGES_PER_QUERY = 60
 
 
@@ -382,19 +383,78 @@ def _get_page(url: str) -> tuple[bytes | None, int, str | None]:
     return resp.body, n, None
 
 
+ENV_CACHE = "DILIGRAPH_CACHE"       # set by the build: a directory kept between builds
+HEAD_PAGES = 2                      # with a store: newest pages of each headline search, every build
+STORE_KEY = "page_9999"             # the releases kept from earlier builds, read like one more page
+
+
+def _store_dir() -> Path | None:
+    root = os.environ.get(ENV_CACHE, "").strip()
+    return Path(root) / SOURCE_ID if root else None
+
+
+def _worth_keeping(item) -> bool:
+    """A release goes into the store only when its headline may name a company."""
+    if not isinstance(item, dict) or not item.get("uuid"):
+        return False
+    title = clean_title(item.get("title"))
+    return bool(_SUBJECT.match(title) or title_orgs(title))
+
+
+def _read_state(store: Path | None) -> dict:
+    try:
+        state = json.loads((store / "state.json").read_text())
+        return state if isinstance(state.get("cursors"), dict) else {"cursors": {}}
+    except (OSError, ValueError, AttributeError, TypeError):
+        return {"cursors": {}}
+
+
+def _read_kept(store: Path | None) -> dict:
+    kept: dict[str, dict] = {}
+    try:
+        with open(store / "kept.jsonl", encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    item = json.loads(line)
+                    kept[item["uuid"]] = item
+                except (ValueError, KeyError, TypeError):
+                    continue
+    except (OSError, TypeError):
+        pass
+    return kept
+
+
 def fetch(tmp_dir) -> dict[str, Path]:
+    """Without a store: the newest pages, then each headline search from its first page.
+    With a store (``DILIGRAPH_CACHE``): the newest pages and the head of each search, then each
+    search is continued from where the last build stopped, so the archive fills in over builds.
+    Releases whose headline may name a company are kept in the store and read again each build."""
     out = Path(tmp_dir) / SOURCE_ID
     out.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
+    store = _store_dir()
+    state = _read_state(store)
+    cursors = state["cursors"]
+    kept = _read_kept(store)
+    kept_before = len(kept)
     paths: dict[str, Path] = {}
-    log = {"max_pages": MAX_PAGES, "page_size": PAGE_SIZE, "pages": [], "queries": {}, "stop_reason": "done"}
+    log = {"max_pages": MAX_PAGES, "page_size": PAGE_SIZE, "pages": [], "queries": {}, "stop_reason": "done",
+           "store": bool(store)}
     seq = 0
-    plans = [(None, LATEST_PAGES)] + [(q, PAGES_PER_QUERY) for q in TITLE_QUERIES]
-    for title, cap in plans:
-        label = title or "(newest)"
+    plans = [(None, 0, LATEST_PAGES)]
+    if store:
+        plans += [(q, 0, HEAD_PAGES) for q in TITLE_QUERIES]
+        plans += [(q, max(int(cursors.get(q) or 0), HEAD_PAGES), None) for q in TITLE_QUERIES
+                  if cursors.get(q) != "done"]
+    else:
+        plans += [(q, 0, PAGES_PER_QUERY) for q in TITLE_QUERIES]
+    for title, first, cap in plans:
+        deep = cap is None
+        label = (title or "(newest)") + (" (continued)" if deep else "")
         why = "page_cap"
         got = 0
-        for page in range(cap):
+        page = first
+        while cap is None or page < first + cap:
             if seq >= MAX_PAGES:
                 why = log["stop_reason"] = "page_cap"
                 break
@@ -412,16 +472,36 @@ def fetch(tmp_dir) -> dict[str, Path]:
             path.write_bytes(body)
             paths[f"page_{seq:04d}"] = path
             log["pages"].append({"page": page, "title": title, "url": url, "results": n})
+            if store:
+                for item in json.loads(body.decode("utf-8")).get("results") or []:
+                    if _worth_keeping(item):
+                        kept[item["uuid"]] = {k: item.get(k) for k in FIELDS.split(",")}
             seq += 1
             got += 1
+            page += 1
+            if deep:
+                cursors[title] = page
             if n < PAGE_SIZE:
                 why = "short_page"
+                if deep:
+                    cursors[title] = "done"
                 break
-        log["queries"][label] = {"pages": got, "stop": why}
+        log["queries"][label] = {"pages": got, "stop": why, **({"from_page": first} if deep else {})}
         if log["stop_reason"] != "done":
             break
         if title is None and not TITLE_QUERIES:
             log["stop_reason"] = why
+    if store:
+        store.mkdir(parents=True, exist_ok=True)
+        with open(store / "kept.jsonl", "w", encoding="utf-8") as fh:
+            for item in kept.values():
+                fh.write(json.dumps(item, ensure_ascii=False) + "\n")
+        (store / "state.json").write_text(json.dumps({"cursors": cursors}))
+        kept_path = out / f"{STORE_KEY}.json"
+        kept_path.write_text(json.dumps({"results": list(kept.values())}, ensure_ascii=False), encoding="utf-8")
+        paths[STORE_KEY] = kept_path
+        log["kept"] = {"before": kept_before, "after": len(kept)}
+        log["cursors"] = cursors
     log["seconds"] = round(time.monotonic() - started, 1)
     log_path = out / "fetch_log.json"
     log_path.write_text(json.dumps(log, indent=1))
@@ -508,6 +588,8 @@ def load(con, paths: dict, *, limit: int | None = None) -> dict:
         stats["fetch_log"] = {k: log.get(k) for k in ("stop_reason", "seconds", "max_pages")}
         stats["fetch_log"]["pages_fetched"] = len(log.get("pages") or [])
         stats["fetch_log"]["queries"] = log.get("queries")
+        stats["fetch_log"]["kept"] = log.get("kept")
+        stats["fetch_log"]["cursors"] = log.get("cursors")
         urls = [pg.get("url") for pg in log.get("pages") or []]
     else:
         urls = []
@@ -531,8 +613,8 @@ def load(con, paths: dict, *, limit: int | None = None) -> dict:
             if stats["api_count"] is None:
                 stats["api_count"] = ((data.get("metadata") or {}).get("resultset") or {}).get("count")
             page_no = int(key.split("_")[1])
-            capture_id = _records.capture(con, SOURCE_ID, urls[page_no] if page_no < len(urls) and urls[page_no]
-                                           else page_url(page_no), path, when)
+            capture_id = _records.capture(con, SOURCE_ID, API_URL if key == STORE_KEY else urls[page_no]
+                                           if page_no < len(urls) and urls[page_no] else page_url(page_no), path, when)
             for item in results:
                 if limit is not None and stats["releases_read"] >= limit:
                     break

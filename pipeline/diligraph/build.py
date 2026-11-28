@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import resource
 import sys
@@ -445,6 +446,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-steps", action="store_true", help="skip resolve, match, families, export and audit")
     args = parser.parse_args(argv)
 
+    if args.cache:
+        os.environ["DILIGRAPH_CACHE"] = str(Path(args.cache).resolve())   # collectors that keep their own store
     db_path = Path(args.db)
     db_path.parent.mkdir(parents=True, exist_ok=True)
     con = db.create(db_path) if not db_path.exists() else db.connect(db_path)
