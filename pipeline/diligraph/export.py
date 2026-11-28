@@ -82,34 +82,21 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
-from . import config, families, match, resolve
+from . import config, families, match, resolve, site
+from .site import GRADE_TEXT, HOW_MADE, company_html, search_key, tail_html  # noqa: F401
 
 SCHEMA_VERSION = 1
 POSSIBLE_CAP = 200
 TAIL_RECORD_CAP = 50
-TOP_LIST = 100
+ASSETS_DIR = Path(__file__).resolve().parent / "assets"
+ASSET_FILES = ("site.css", "site.js", "sg-latin.woff2", "sg-latin-ext.woff2")
+# index, companies, method, docs, 404, t, favicon, _headers, companies.json, index.json, manifest + assets
+FIXED_FILES = 11 + len(ASSET_FILES)
 MAX_FILE_BYTES = 20 * 1024 * 1024
 SEARCH_SHARD_BYTES = 1024 * 1024
 SEARCH_MAX_PREFIX = 8
 PUBLIC_SCHEMES = ("cik", "lei", "ticker")
 SAFE_SLUG = re.compile(r"^[a-z0-9][a-z0-9_-]{0,119}$")
-GRADE_TEXT = {
-    "A": "A: the name matches and the record is corroborated by an address or identifier of the company.",
-    "B": "B: the name matches one company family only, without address confirmation.",
-    "C": "C: possible match, not confirmed; it may be a different business with the same name.",
-}
-HOW_MADE = (
-    "Records on this page come from public enforcement data published by government agencies. "
-    "They are matched to this company family by the name and location written in each record; "
-    "nothing is added to what the source says, and each status is shown in the source's own words. "
-    "Grade A means the name matches and an address or identifier in the record corroborates it. "
-    "Grade B means the name matches this company family and no other, without address confirmation. "
-    "Possible matches (grade C) share a name with the company but could not be confirmed and may "
-    "concern a different business. Every row links to the official record, which is the authority. "
-    "A row marked \"before recorded ownership\" is dated before the date from which our sources "
-    "record the named company as owned by its current parent; the parent may not have owned it then."
-)
-
 
 # Record types that summarise many records (one row per employer, not one action): shown with
 # this label and the record's summary text, never as a single enforcement action.
@@ -132,11 +119,6 @@ def _sha(text: str) -> str:
 
 def tail_shard(slug: str) -> str:
     return _sha(slug)[:2]
-
-
-def search_key(name: str | None) -> str:
-    text = unicodedata.normalize("NFKD", name or "").lower()
-    return re.sub(r"[^a-z0-9]+", "", text)
 
 
 def safe_slug(slug: str | None, family_id: str) -> str:
@@ -284,7 +266,7 @@ def _totals(records: list[dict]) -> dict:
 
 
 def _company(fam: dict, data: dict, ents: _Entities, own, since: dict, *, record_cap: int | None,
-             possible_cap: int, sources: dict | None = None) -> dict:
+             possible_cap: int, sources: dict | None = None, family_size: int | None = None) -> dict:
     records = _date_desc(data["records"])
     possible = _date_desc(data["possible"])
     counts: dict[str, list[int]] = defaultdict(lambda: [0, 0])
@@ -309,206 +291,10 @@ def _company(fam: dict, data: dict, ents: _Entities, own, since: dict, *, record
     totals["possible_match_count"] = len(possible)
     return {"family_id": fam["family_id"], "slug": fam["slug"], "display_name": fam["display_name"],
             "tier": fam["tier"], "top_entity": ents.public(fam["top_entity_id"]), "members": members,
+            "family_size": family_size,
             "totals": totals, "records": shown, "records_not_shown": len(records) - len(shown),
             "possible_matches": pshown, "possible_matches_not_shown": len(possible) - len(pshown),
             "sources": [sources[s] for s in sorted({r["source"] for r in shown + pshown}) if s in (sources or {})]}
-
-
-# ---------------------------------------------------------------- HTML
-
-def _head(title: str, extra: str = "") -> str:
-    return ("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
-            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-            f"<title>{_e(title)}</title>\n{extra}</head>\n<body>\n"
-            f"<header><p><a href=\"/\">{_e(config.PRODUCT)}</a></p></header>\n")
-
-
-def _ids_text(ids: dict) -> str:
-    return "; ".join(f"{k.upper()} {', '.join(v)}" for k, v in sorted(ids.items()))
-
-
-def _place(city, state) -> str:
-    return ", ".join(x for x in (city, state) if x)
-
-
-def _rows_html(rows: list[dict], top: str) -> str:
-    out = ["<table>\n<thead><tr><th scope=\"col\">Date</th><th scope=\"col\">Agency</th><th scope=\"col\">Title</th>"
-           "<th scope=\"col\">Status</th><th scope=\"col\">Penalty</th><th scope=\"col\">Named party</th>"
-           "<th scope=\"col\">Grade</th></tr></thead>\n<tbody>\n"]
-    for r in rows:
-        party = _e(r["party_name"])
-        if r["matched_entity"] and search_key(r["matched_entity"]) != search_key(r["party_name"]):
-            party += f"<br>matched to {_e(r['matched_entity'])}"
-        if r["predates_recorded_ownership"]:
-            party += f"<br><strong>before recorded ownership by {_e(top)}</strong>"
-        title = f"<a href=\"{_e(r['official_url'])}\">{_e(r['title'] or r['record_id'])}</a>"
-        if r.get("summary_label"):
-            title += f"<br><strong>{_e(r['summary_label'])}</strong>"
-            if r.get("summary"):
-                title += f"<br>{_e(r['summary'])}"
-        undated = "summary, undated" if r.get("summary_label") else "undated"
-        out.append(f"<tr><td>{_e(r['event_date'] or undated)}</td><td>{_e(r['agency'])}</td>"
-                   f"<td>{title}</td>"
-                   f"<td>{_e(r['status'])}</td><td>{_e(_money(r['penalty_usd']))}</td><td>{party}</td>"
-                   f"<td>{_e(r['grade'])}</td></tr>\n")
-    out.append("</tbody>\n</table>\n")
-    return "".join(out)
-
-
-def _how_made() -> str:
-    grades = "".join(f"<li>{_e(t)}</li>" for t in GRADE_TEXT.values())
-    return f"<h2>How this page was made</h2>\n<p>{_e(HOW_MADE)}</p>\n<ul>{grades}</ul>\n"
-
-
-def company_html(c: dict) -> str:
-    top = c["top_entity"]
-    name = c["display_name"]
-    t = c["totals"]
-    facts = [("Parent company", top["name"]),
-             ("Identifiers", _ids_text(top["identifiers"])),
-             ("Headquarters", _place(top["hq_city"], top["hq_state"])),
-             ("Records", str(t["record_count"])),
-             ("Total penalties", _money(t["penalty_total_usd"])),
-             ("Possible matches (not confirmed)", str(t["possible_match_count"])),
-             ("Sources", ", ".join(sorted(t["by_source"]))),
-             ("Data", f"/api/v1/company/{c['slug']}.json")]
-    out = [_head(f"{name} - {config.PRODUCT}",
-                 f"<link rel=\"alternate\" type=\"application/json\" href=\"/api/v1/company/{_e(c['slug'])}.json\">\n"),
-           f"<main>\n<h1>{_e(name)}</h1>\n<dl>\n"]
-    for k, v in facts:
-        if v:
-            out.append(f"<dt>{_e(k)}</dt><dd>{_e(v)}</dd>\n")
-    out.append("</dl>\n<h2>Records</h2>\n")
-    out.append(_rows_html(c["records"], name) if c["records"] else "<p>No confirmed records.</p>\n")
-    if c["records_not_shown"]:
-        out.append(f"<p>{c['records_not_shown']} more records are in the data file.</p>\n")
-    out.append("<h2>Possible matches (not confirmed)</h2>\n<p>These records name a party with the same name as a "
-               "company in this family but could not be confirmed. They may concern a different business and are "
-               "not counted above.</p>\n")
-    out.append(_rows_html(c["possible_matches"], name) if c["possible_matches"] else "<p>None.</p>\n")
-    if c["possible_matches_not_shown"]:
-        out.append(f"<p>{c['possible_matches_not_shown']} more possible matches are not listed.</p>\n")
-    out.append("<h2>Companies named in these records</h2>\n<ul>\n")
-    for m in c["members"]:
-        bits = [m["name"]]
-        if _place(m["hq_city"], m["hq_state"]):
-            bits.append(_place(m["hq_city"], m["hq_state"]))
-        if _ids_text(m["identifiers"]):
-            bits.append(_ids_text(m["identifiers"]))
-        if m["chain_to_top"]:
-            bits.append("owned via " + " then ".join(h["parent_name"] for h in m["chain_to_top"]))
-        if m["owned_since"]:
-            bits.append(f"ownership recorded since {m['owned_since']}")
-        bits.append(f"{m['record_count']} records, {m['possible_match_count']} possible matches")
-        out.append(f"<li>{_e('; '.join(bits))}</li>\n")
-    out.append("</ul>\n")
-    if c.get("sources"):
-        out.append("<h2>Sources</h2>\n<ul>\n")
-        for src in c["sources"]:
-            out.append(f"<li><a href=\"{_e(src['home_url'])}\">{_e(src['name'])}</a> ({_e(src['publisher'])}). "
-                       f"Licence: {_e(src['licence'])}</li>\n")
-        out.append("</ul>\n")
-    out.append(_how_made())
-    out.append("</main>\n</body>\n</html>\n")
-    return "".join(out)
-
-
-INDEX_SCRIPT = """<script>
-var m, box = document.getElementById('q'), list = document.getElementById('results');
-function key(s) { return s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, ''); }
-function getJSON(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : []; }); }
-function find() {
-  var q = key(box.value);
-  list.textContent = '';
-  if (q.length < 2) return;
-  (m ? Promise.resolve(m) : getJSON('/search/manifest.json').then(function (j) { return m = j; }))
-  .then(function (man) {
-    for (var n = Math.min(q.length, man.max_prefix); n > 0; n--)
-      if (man.shards.indexOf(q.slice(0, n)) >= 0) return getJSON('/search/' + q.slice(0, n) + '.json');
-    return [];
-  }).then(function (rows) {
-    if (key(box.value) !== q) return;
-    rows.filter(function (e) { return key(e[0]).indexOf(q) === 0; }).slice(0, 50).forEach(function (e) {
-      var li = document.createElement('li'), a = document.createElement('a');
-      a.href = e[2] === 'page' ? '/c/' + e[1] + '/' : '/t/?s=' + encodeURIComponent(e[1]);
-      a.textContent = e[0] + ' (' + e[3] + ' records)';
-      li.appendChild(a);
-      list.appendChild(li);
-    });
-  });
-}
-box.addEventListener('input', find);
-</script>
-"""
-
-TAIL_SCRIPT = """<script>
-(function () {
-  var s = new URLSearchParams(location.search).get('s') || '', main = document.getElementById('company');
-  function el(t, x, p) { var e = document.createElement(t); if (x != null) e.textContent = x; if (p) p.appendChild(e); return e; }
-  function money(v) { return v == null ? '' : '$' + Number(v).toLocaleString('en-US', {maximumFractionDigits: 2}); }
-  function table(rows, top) {
-    if (!rows.length) { el('p', 'None.', main); return; }
-    var t = el('table', null, main), h = el('tr', null, el('thead', null, t)), b = el('tbody', null, t);
-    ['Date', 'Agency', 'Title', 'Status', 'Penalty', 'Named party', 'Grade'].forEach(function (c) { el('th', c, h).scope = 'col'; });
-    rows.forEach(function (r) {
-      var tr = el('tr', null, b), td;
-      el('td', r.event_date || (r.summary_label ? 'summary, undated' : 'undated'), tr); el('td', r.agency || '', tr);
-      td = el('td', null, tr);
-      if (/^https?:\\/\\//.test(r.official_url)) el('a', r.title || r.record_id, td).href = r.official_url;
-      if (r.summary_label) { el('br', null, td); el('strong', r.summary_label, td); if (r.summary) { el('br', null, td); td.appendChild(document.createTextNode(r.summary)); } }
-      el('td', r.status || '', tr); el('td', money(r.penalty_usd), tr);
-      td = el('td', r.party_name, tr);
-      if (r.matched_entity && r.matched_entity !== r.party_name) { el('br', null, td); td.appendChild(document.createTextNode('matched to ' + r.matched_entity)); }
-      if (r.predates_recorded_ownership) { el('br', null, td); el('strong', 'before recorded ownership by ' + top, td); }
-      el('td', r.grade, tr);
-    });
-  }
-  function show(c) {
-    document.title = c.display_name + ' - Diligraph';
-    main.textContent = '';
-    el('h1', c.display_name, main);
-    var dl = el('dl', null, main);
-    [['Parent company', c.top_entity.name], ['Records', c.totals.record_count], ['Total penalties', money(c.totals.penalty_total_usd)],
-     ['Possible matches (not confirmed)', c.totals.possible_match_count]].forEach(function (f) { el('dt', f[0], dl); el('dd', String(f[1]), dl); });
-    el('h2', 'Records', main); table(c.records, c.display_name);
-    if (c.records_not_shown) el('p', c.records_not_shown + ' more records are not listed.', main);
-    el('h2', 'Possible matches (not confirmed)', main);
-    el('p', 'These records name a party with the same name as a company in this family but could not be confirmed. They may concern a different business and are not counted above.', main);
-    table(c.possible_matches, c.display_name);
-    if (c.possible_matches_not_shown) el('p', c.possible_matches_not_shown + ' more possible matches are not listed.', main);
-    if (c.sources && c.sources.length) { el('h2', 'Sources', main); var ul = el('ul', null, main);
-      c.sources.forEach(function (x) { el('li', x.name + ' (' + x.publisher + '). Licence: ' + x.licence, ul); }); }
-  }
-  if (!/^[a-z0-9][a-z0-9_-]*$/.test(s)) { main.textContent = 'No company given.'; return; }
-  crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (d) {
-    return fetch('/api/v1/tail/' + ('0' + new Uint8Array(d)[0].toString(16)).slice(-2) + '.json');
-  }).then(function (r) { return r.json(); }).then(function (j) {
-    if (Object.prototype.hasOwnProperty.call(j, s)) show(j[s]); else main.textContent = 'Company not found.';
-  }).catch(function () { main.textContent = 'This company could not be loaded.'; });
-})();
-</script>
-"""
-
-
-def index_html(top: list[dict]) -> str:
-    out = [_head(config.PRODUCT),
-           f"<main>\n<h1>{_e(config.PRODUCT)}</h1>\n",
-           "<p>Diligraph is a free public record of the enforcement actions official US sources have published "
-           "about each company family, every one linked to the official record.</p>\n",
-           "<form role=\"search\" action=\"/\" onsubmit=\"return false\">\n<label for=\"q\">Search companies</label>\n"
-           "<input id=\"q\" type=\"search\" autocomplete=\"off\">\n</form>\n<ul id=\"results\"></ul>\n",
-           "<noscript><p>Search needs JavaScript. The list below and /api/v1/companies.json work without it.</p></noscript>\n",
-           f"<h2>Companies with the most records</h2>\n<ol>\n"]
-    for f in top:
-        out.append(f"<li><a href=\"/c/{_e(f['slug'])}/\">{_e(f['name'])}</a> ({f['record_count']} records)</li>\n")
-    out.append("</ol>\n</main>\n" + INDEX_SCRIPT + "</body>\n</html>\n")
-    return "".join(out)
-
-
-def tail_html() -> str:
-    return (_head(f"Company record - {config.PRODUCT}") +
-            "<main>\n<div id=\"company\"><p>Loading.</p></div>\n" + _how_made() +
-            "</main>\n" + TAIL_SCRIPT + "</body>\n</html>\n")
 
 
 # ---------------------------------------------------------------- search
@@ -541,6 +327,41 @@ def build_search(entries: list[tuple[str, str, str, str, int]]) -> tuple[dict[st
     for p in sorted(first):
         place(p, first[p])
     return shards, max((len(p) for p in shards), default=2)
+
+
+def _site_stats(con, companies: dict, sources: dict, grades: dict) -> dict:
+    """Whole-dataset figures for the home page and the method page."""
+    by_source = dict(con.execute(
+        "SELECT source_id, count(*) FROM record WHERE withdrawn_at IS NULL GROUP BY source_id").fetchall())
+    by_decade: dict[str, dict] = {}
+    for dec, n, pen in con.execute(
+            "SELECT substr(event_date, 1, 3) || '0s', count(*), coalesce(sum(amount_usd), 0) FROM record "
+            "WHERE withdrawn_at IS NULL AND event_date GLOB '[12][0-9][0-9][0-9]*' GROUP BY 1 ORDER BY 1"):
+        by_decade[dec] = {"records": n, "penalty_usd": round(pen, 2)}
+    penalties = con.execute("SELECT coalesce(sum(amount_usd), 0) FROM record WHERE withdrawn_at IS NULL "
+                            "AND amount_kind IS NOT 'contract'").fetchone()[0]
+    names = [sources[k]["publisher"] for k in sorted(by_source, key=lambda k: -by_source[k]) if k in sources]
+    return {"records": sum(by_source.values()), "by_source": by_source,
+            "records_note": "from " + ", ".join(dict.fromkeys(names)) if names else "from public sources",
+            "entities": con.execute("SELECT count(*) FROM entity").fetchone()[0],
+            "penalties": round(penalties, 2), "by_decade": by_decade,
+            "dated": sum(d["records"] for d in by_decade.values()),
+            "grades": grades, "families": len(companies)}
+
+
+def _spotlight(companies: dict, ranked_pages: list[str]) -> dict | None:
+    """The best-ranked family whose records are filed under at least two other company names."""
+    for fid in ranked_pages[:50]:
+        c = companies[fid]
+        kids = sorted(((m["name"], m["record_count"]) for m in c["members"] if not m["is_top"] and m["record_count"]),
+                      key=lambda k: (-k[1], k[0]))
+        if len(kids) >= 2:
+            own = sum(m["record_count"] for m in c["members"] if m["is_top"])
+            return {"name": c["display_name"], "slug": c["slug"], "kids": kids[:4], "own_count": own,
+                    "family_size": c["family_size"] or len(c["members"]),
+                    "record_count": c["totals"]["record_count"]}
+    return None
+
 
 
 # ---------------------------------------------------------------- run
@@ -594,12 +415,14 @@ def run(con, out_dir, *, page_families: int = 500, built_at: str | None = None, 
                                 "licence": r["licence"], "home_url": r["home_url"]}
                for r in con.execute("SELECT source_id, name, publisher, licence, home_url FROM source")
                if _ok_url(r["home_url"])}
+    sizes = dict(con.execute("SELECT family_id, count(*) FROM family_member GROUP BY family_id").fetchall())
     companies: dict[str, dict] = {}
     for fid in exported:
         f = fams[fid]
         page = f["tier"] == "page"
         companies[fid] = _company(f, data[fid], ents, own, since, record_cap=None if page else TAIL_RECORD_CAP,
-                                  possible_cap=POSSIBLE_CAP if page else TAIL_RECORD_CAP, sources=sources)
+                                  possible_cap=POSSIBLE_CAP if page else TAIL_RECORD_CAP, sources=sources,
+                                  family_size=sizes.get(fid))
     pages = [fid for fid in exported if fams[fid]["tier"] == "page"]
     tails = [fid for fid in exported if fams[fid]["tier"] != "page"]
 
@@ -628,13 +451,22 @@ def run(con, out_dir, *, page_families: int = 500, built_at: str | None = None, 
                                            -companies[f]["totals"]["penalty_total_usd"], f))
     listing = [{"slug": fams[f]["slug"], "name": companies[f]["display_name"],
                 "record_count": companies[f]["totals"]["record_count"],
-                "penalty_total_usd": companies[f]["totals"]["penalty_total_usd"]} for f in ranked(pages)]
+                "penalty_total_usd": companies[f]["totals"]["penalty_total_usd"],
+                "family_size": companies[f]["family_size"]} for f in ranked(pages)]
+    grades = {"A": 0, "B": 0, "C": 0}
+    for fid in exported:
+        for r in data[fid]["records"] + data[fid]["possible"]:
+            grades[r["grade"]] += 1
+    site_ctx = {"stats": _site_stats(con, companies, sources, grades), "listing": listing,
+                "letters": {site.letter_of(f["name"]) for f in listing},
+                "spotlight": _spotlight(companies, ranked(pages)),
+                "sources": [sources[k] for k in sorted(sources)]}
 
-    planned = 2 * len(pages) + 256 + len(shards) + 5
+    planned = 2 * len(pages) + 256 + len(shards) + FIXED_FILES
     stats["files_planned"] = planned
     if planned > max_files:
         raise ExportError(f"static export would write {planned} files, over the limit of {max_files} "
-                          f"({len(pages)} pages x 2, 256 tail bundles, {len(shards)} search shards, 5 fixed); "
+                          f"({len(pages)} pages x 2, 256 tail bundles, {len(shards)} search shards, {FIXED_FILES} fixed); "
                           "lower page_families")
 
     final = Path(out_dir)
@@ -644,7 +476,8 @@ def run(con, out_dir, *, page_families: int = 500, built_at: str | None = None, 
         shutil.rmtree(out)
     out.mkdir(parents=True)
     try:
-        _write_all(out, stats, companies, fams, pages, tails, shards, max_prefix, listing, built_at, max_files)
+        _write_all(out, stats, companies, fams, pages, tails, shards, max_prefix, listing, built_at, max_files,
+                   site_ctx)
     except BaseException:
         shutil.rmtree(out, ignore_errors=True)
         raise
@@ -652,7 +485,8 @@ def run(con, out_dir, *, page_families: int = 500, built_at: str | None = None, 
     return stats
 
 
-def _write_all(out, stats, companies, fams, pages, tails, shards, max_prefix, listing, built_at, max_files):
+def _write_all(out, stats, companies, fams, pages, tails, shards, max_prefix, listing, built_at, max_files,
+               site_ctx):
     written = {"files": 0, "bytes": 0, "largest": ("", 0)}
 
     def write(rel: str, data: bytes | str):
@@ -685,8 +519,16 @@ def _write_all(out, stats, companies, fams, pages, tails, shards, max_prefix, li
     write("search/manifest.json", _json({"key": "NFKD, lower case, only a-z and 0-9 kept", "max_prefix": max_prefix,
                                          "min_query": 2, "shards": sorted(shards),
                                          "entry": ["name", "slug", "tier", "record_count"]}))
-    write("index.html", index_html(listing[:TOP_LIST]))
+    write("index.html", site.home_html(site_ctx))
+    write("companies/index.html", site.directory_html(site_ctx))
+    write("method/index.html", site.method_html(site_ctx["sources"], site_ctx["stats"]))
+    write("docs/index.html", site.docs_html())
+    write("404.html", site.notfound_html())
     write("t/index.html", tail_html())
+    write("favicon.svg", site.FAVICON)
+    write("_headers", site.HEADERS)
+    for name in ASSET_FILES:
+        write(f"assets/{name}", (ASSETS_DIR / name).read_bytes())
     write("api/v1/companies.json", _json(listing))
     counts = {"page_families": len(pages), "tail_families": len(tails),
               "page_records": sum(companies[f]["totals"]["record_count"] for f in pages),

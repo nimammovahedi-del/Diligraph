@@ -1,0 +1,755 @@
+"""HTML, CSS and browser script for the public site.
+
+Everything here is a pure function of the data handed in by ``export.py``. Pages carry no inline
+script and no inline style, so the site can run under a strict Content-Security-Policy
+(``_headers``): one stylesheet (``/assets/site.css``), one script (``/assets/site.js``), two
+self-hosted font files and inline SVG charts whose colours come from classes.
+
+The look: a ruled sheet with hairlines, very large light headlines, square corners, one electric
+blue, large grey numerals, and charts or diagrams wherever a photo would otherwise sit.
+"""
+from __future__ import annotations
+
+import html
+import re
+import unicodedata
+
+from . import config
+
+GRADE_TEXT = {
+    "A": "A: the name matches and the record is corroborated by an address or identifier of the company.",
+    "B": "B: the name matches one company family only, without address confirmation.",
+    "C": "C: possible match, not confirmed; it may be a different business with the same name.",
+}
+HOW_MADE = (
+    "Records on this page come from public data published by government agencies and from public "
+    "compilations of agency data, each named under Sources. "
+    "They are matched to this company family by the name and location written in each record; "
+    "nothing is added to what the source says, and each status is shown in the source's own words. "
+    "Grade A means the name matches and an address or identifier in the record corroborates it. "
+    "Grade B means the name matches this company family and no other, without address confirmation. "
+    "Possible matches (grade C) share a name with the company but could not be confirmed and may "
+    "concern a different business. Every row links to the official record, which is the authority. "
+    "A row marked \"before recorded ownership\" is dated before the date from which our sources "
+    "record the named company as owned by its current parent; the parent may not have owned it then."
+)
+TAGLINE = "The public record, by company"
+ROWS_STEP = 25
+
+
+# ---------------------------------------------------------------- small helpers
+
+def search_key(name: str | None) -> str:
+    text = unicodedata.normalize("NFKD", name or "").lower()
+    return re.sub(r"[^a-z0-9]", "", text)
+
+
+def e(value) -> str:
+    return html.escape("" if value is None else str(value), quote=True)
+
+
+def money(value) -> str:
+    if value is None:
+        return ""
+    return f"${value:,.0f}" if float(value).is_integer() else f"${value:,.2f}"
+
+
+def compact(value: float, prefix: str = "") -> str:
+    """217050 -> 217k, 1082020 -> 1.08M, 16.4e9 -> 16.4B; small numbers stay exact."""
+    v = float(value or 0)
+    for size, unit in ((1e9, "B"), (1e6, "M"), (1e4, "k")):
+        if abs(v) >= size:
+            x = v / (1e3 if unit == "k" else size)
+            text = f"{x:.0f}" if x >= 100 else f"{x:.1f}" if x >= 10 else f"{x:.2f}"
+            if "." in text:
+                text = text.rstrip("0").rstrip(".")
+            return f"{prefix}{text}{unit}"
+    return f"{prefix}{v:,.0f}"
+
+
+def place(city, state) -> str:
+    return ", ".join(x for x in (city, state) if x)
+
+
+_KEEP_LOWER = {"and", "of", "the", "for", "de", "du", "la", "le", "von", "van", "plc"}
+_KEEP_UPPER = {"llc", "lp", "llp", "usa", "us", "na", "ii", "iii", "iv", "lllp", "pllc"}
+_SHORT_WORDS = {"inc", "co", "the", "and", "of", "for", "new", "oil", "gas", "air", "sun", "dow", "big", "red",
+                "one", "two", "sea", "bay", "ltd", "van", "von", "del", "los", "las", "san", "old", "all", "tri",
+                "pet", "tea", "ice", "sky", "car", "bus", "box", "can", "pan", "pro", "eco", "bio", "tex", "mid",
+                "tin", "day", "son", "st", "mt", "ft", "de", "la", "le", "el", "du", "plc", "at", "on", "in",
+                "by", "to", "up", "ag", "sa", "nv", "bv", "ab", "oy", "as", "se"} - {"ag", "sa", "nv", "bv", "ab", "oy", "as", "se"}
+
+
+def _nice_part(part: str) -> str:
+    low = part.lower()
+    if low.startswith("mc") and len(part) > 3:
+        return "Mc" + part[2:].capitalize()
+    return part.capitalize()
+
+
+def _nice_token(tok: str, first: bool) -> str:
+    core = tok.strip(".,()\"")
+    if not core or re.search(r"[\d&.]", core):
+        return tok                                   # 3M, AT&T, U.S., L.L.C.
+    low = core.lower()
+    if low in _KEEP_UPPER:
+        return tok
+    if low in _KEEP_LOWER and not first:
+        return tok.lower()
+    if len(core) <= 3 and low not in _SHORT_WORDS:
+        return tok                                   # FMC, PPG, GE, BP
+    pieces = re.split(r"([-/'])", tok)
+    out = []
+    for i, piece in enumerate(pieces):
+        if piece in ("-", "/", "'"):
+            out.append(piece)
+        elif i >= 2 and pieces[i - 1] == "'" and len(piece.strip(".,()")) == 1:
+            out.append(piece.lower())                # McDonald's
+        else:
+            out.append(_nice_part(piece))
+    return "".join(out)
+
+
+def nice_name(name: str | None) -> str:
+    """Soften an ALL-CAPS registry name for display only. Mixed-case names are left alone."""
+    name = name or ""
+    if name != name.upper() or not re.search(r"[A-Z]{2}", name):
+        return name
+    return " ".join(_nice_token(t, i == 0) for i, t in enumerate(name.split(" ")))
+
+
+def ids_chips(ids: dict) -> list[str]:
+    labels = {"ticker": "Ticker", "cik": "SEC CIK", "lei": "LEI"}
+    out = []
+    for scheme in ("ticker", "cik", "lei"):
+        vals = ids.get(scheme) or []
+        if vals:
+            more = f" +{len(vals) - 2}" if len(vals) > 2 else ""
+            out.append(f"{labels[scheme]} {', '.join(vals[:2])}{more}")
+    return out
+
+
+def ids_text(ids: dict) -> str:
+    return "; ".join(f"{k.upper()} {', '.join(v)}" for k, v in sorted(ids.items()))
+
+
+# ---------------------------------------------------------------- charts (inline SVG, class-coloured)
+
+MARK = ('<svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+        '<path class="mk-f" d="M4 4h6v6H4zM14 14h6v6h-6z"/><path class="mk-s" d="M10 7h7v7"/></svg>')
+FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" fill="#5b10c9"/>'
+           '<path d="M5 5h5v5H5zM14 14h5v5h-5z" fill="#fff"/><path d="M10 7.500h6.500V14" fill="none" stroke="#fff" '
+           'stroke-width="1.6"/></svg>\n')
+
+
+def bars_svg(data: list[tuple[str, float, str]], label: str, *, height: int = 210) -> str:
+    """data: (axis label, value, value label). The largest bar is the emphasised one."""
+    if not data:
+        return ""
+    width, pad, gap = 420, 22, 10
+    bw = (width - (len(data) - 1) * gap) / len(data)
+    top = max(v for _l, v, _t in data) or 1
+    out = [f'<svg class="chart" viewBox="0 0 {width} {height}" role="img" aria-label="{e(label)}">',
+           f'<line class="c-axis" x1="0" x2="{width}" y1="{height - pad}" y2="{height - pad}"/>']
+    for i, (axis, value, text) in enumerate(data):
+        h = max(2.0, (height - pad - 26) * value / top) if value else 0.0
+        x, y = i * (bw + gap), height - pad - h
+        cls = "c-bar hi" if value == top else "c-bar"
+        out.append(f'<rect class="{cls}" x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{h:.1f}"/>')
+        out.append(f'<text class="c-val" x="{x + bw / 2:.1f}" y="{y - 6:.1f}" text-anchor="middle">{e(text)}</text>')
+        out.append(f'<text class="c-lab" x="{x + bw / 2:.1f}" y="{height - 6}" text-anchor="middle">{e(axis)}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def _clip(text: str, n: int) -> str:
+    return text if len(text) <= n else text[:n - 1].rstrip() + "…"
+
+
+def tree_svg(root: str, kids: list[tuple[str, str]], label: str) -> str:
+    """An ownership sketch: one filled box for the parent, outlined boxes for the named companies."""
+    width = 420
+    height = 60 + 44 * len(kids)
+    out = [f'<svg class="chart tree" viewBox="0 0 {width} {height}" role="img" aria-label="{e(label)}">',
+           '<rect class="t-root" x="0" y="6" width="250" height="40"/>',
+           f'<text class="t-root-text" x="12" y="31">{e(_clip(root, 30))}</text>']
+    for i, (name, note) in enumerate(kids):
+        y = 66 + i * 44
+        out.append(f'<path class="t-line" d="M24 46V{y + 17}H64"/>')
+        out.append(f'<rect class="t-box" x="64" y="{y}" width="262" height="34"/>')
+        out.append(f'<text class="t-text" x="76" y="{y + 22}">{e(_clip(name, 33))}</text>')
+        if note:
+            out.append(f'<text class="t-note" x="{width - 2}" y="{y + 22}" text-anchor="end">{e(note)}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def share_svg(part: float, whole: float) -> str:
+    pct = 0 if not whole else max(1.0, min(100.0, 100.0 * part / whole))
+    return (f'<svg class="share" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+            f'<rect class="s-bg" width="100" height="6"/><rect class="s-fg" width="{pct:.1f}" height="6"/></svg>')
+
+
+# ---------------------------------------------------------------- page frame
+
+def _nav(current: str) -> str:
+    def link(href, text, key):
+        cur = ' aria-current="page"' if key == current else ""
+        return f'<a href="{href}"{cur}>{text}</a>'
+    return ('<a class="skip" href="#main">Skip to content</a>\n'
+            '<header class="top">\n<nav class="nav" aria-label="Site">\n'
+            f'<a class="brand" href="/">{MARK}<span>{e(config.PRODUCT)}</span></a>\n'
+            f'<p class="nav-tag">{e(TAGLINE)}</p>\n'
+            '<div class="nav-links">'
+            + link("/companies/", "Companies", "companies") + link("/method/", "Method", "method")
+            + link("/docs/", "API and alerts", "docs") + "</div>\n"
+            '<a class="box blue nav-cta" href="/#search">Search</a>\n'
+            "</nav>\n</header>\n")
+
+
+def _footer() -> str:
+    def col(title, links):
+        items = "".join(f'<li><span class="n">{i}</span><a href="{href}">{text}</a></li>'
+                        for i, (href, text) in enumerate(links, 1))
+        return f'<div class="span3"><p class="small label">{title}</p><ol class="list links">{items}</ol></div>'
+    return ('<footer class="wrap foot">\n<div class="grid stack">\n'
+            f'<div class="span3"><p class="mid">{e(TAGLINE)}</p></div>\n'
+            + col("Records", [("/companies/", "Companies"), ("/method/#sources", "Sources"),
+                              ("/method/", "Method and grades")])
+            + col("For builders", [("/docs/", "API"), ("/docs/#alerts", "Alerts"), ("/docs/#mcp", "MCP")])
+            + '<div class="span3"><a class="tile ink card-link" href="/method/#corrections">'
+              '<span>Spot a wrong match?</span><span class="box blue">How corrections work</span></a></div>\n'
+            "</div>\n"
+            f'<p class="wordmark" aria-hidden="true">{MARK}<span>{e(config.PRODUCT)}</span></p>\n'
+            '<p class="small muted">Built from public records. Each line links to its official source, which is '
+            "the authority. Nothing here is legal advice.</p>\n</footer>\n")
+
+
+def page(title: str, body: str, *, description: str, current: str = "", head: str = "", script: bool = True) -> str:
+    full = title if title == config.PRODUCT else f"{title} - {config.PRODUCT}"
+    return ("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+            f"<title>{e(full)}</title>\n"
+            f"<meta name=\"description\" content=\"{e(description)}\">\n"
+            "<meta name=\"theme-color\" content=\"#5b10c9\">\n"
+            "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n"
+            "<link rel=\"preload\" href=\"/assets/sg-latin.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n"
+            "<link rel=\"stylesheet\" href=\"/assets/site.css\">\n"
+            + head +
+            ("<script src=\"/assets/site.js\" defer></script>\n" if script else "") +
+            "</head>\n<body>\n" + _nav(current) + f"<main id=\"main\">\n{body}</main>\n" + _footer() +
+            "</body>\n</html>\n")
+
+
+def _search_form(input_id: str, placeholder: str = "Search a company") -> str:
+    return (f'<form class="search" role="search" action="/companies/" data-search>\n'
+            f'<label class="vh" for="{input_id}">Search companies by name</label>\n'
+            f'<input id="{input_id}" name="q" type="search" autocomplete="off" spellcheck="false" '
+            f'placeholder="{e(placeholder)}" aria-describedby="{input_id}-s" aria-controls="{input_id}-r">\n'
+            '<button type="submit">Search</button>\n</form>\n'
+            f'<p class="vh" id="{input_id}-s" role="status" aria-live="polite"></p>\n'
+            f'<ul class="results" id="{input_id}-r" hidden></ul>\n'
+            '<noscript><p class="small">Search needs JavaScript. The <a href="/companies/">company list</a> '
+            "works without it.</p></noscript>\n")
+
+
+def _az(letters: set[str], base: str) -> str:
+    cells = []
+    for ch in "abcdefghijklmnopqrstuvwxyz#":
+        shown = "0-9" if ch == "#" else ch.upper()
+        key = "0" if ch == "#" else ch
+        if key in letters:
+            cells.append(f'<a href="{base}#{key}" data-l="{key}">{shown}</a>')
+        else:
+            cells.append(f'<span aria-hidden="true">{shown}</span>')
+    return ('<nav class="az" aria-label="Browse companies by first letter" data-az>'
+            f'<a href="{base}#all" data-l="all">All</a>' + "".join(cells) + "</nav>\n")
+
+
+def letter_of(name: str) -> str:
+    k = search_key(name)
+    return k[0] if k and k[0].isalpha() else "0"
+
+
+def _dir_table(listing: list[dict], *, start: int = 1) -> str:
+    top = max((f["record_count"] for f in listing), default=0)
+    out = ['<div class="scroll"><table class="dir">\n<thead><tr><th scope="col" class="r">#</th>'
+           '<th scope="col">Company family</th><th scope="col" class="r">Records</th>'
+           '<th scope="col" class="barcol"><span class="vh">Share of the largest</span></th>'
+           '<th scope="col" class="r">Penalties</th><th scope="col" class="r">Entities</th></tr></thead>\n<tbody>\n']
+    for i, f in enumerate(listing, start):
+        out.append(f'<tr data-l="{letter_of(f["name"])}"><td class="r n">{i}</td>'
+                   f'<td><a href="/c/{e(f["slug"])}/">{e(nice_name(f["name"]))}</a></td>'
+                   f'<td class="r">{f["record_count"]:,}</td><td class="barcol">{share_svg(f["record_count"], top)}</td>'
+                   f'<td class="r">{e(money(f["penalty_total_usd"]) or "none")}</td>'
+                   f'<td class="r">{f.get("family_size") or ""}</td></tr>\n')
+    out.append("</tbody>\n</table></div>\n")
+    return "".join(out)
+
+
+def _builders() -> str:
+    return ('<section class="wrap rule sec" aria-labelledby="h-build">\n<div class="grid stack">\n'
+            '<div class="span5 between"><h2 class="big pale" id="h-build">Building something on this data?</h2>'
+            '<div class="pair"><p class="small muted">A free API, change alerts by webhook, and an MCP server for '
+            'AI tools.</p><a class="box ink" href="/docs/">Read the docs</a></div></div>\n'
+            '<div class="start7"><div class="tile"><h3>What a builder gets</h3><ol class="list">'
+            '<li><span class="n">1</span><span>Company record as JSON</span><span class="v">no key</span></li>'
+            '<li><span class="n">2</span><span>Search by name</span><span class="v">no key</span></li>'
+            '<li><span class="n">3</span><span>Alerts when a record changes</span><span class="v">free key</span></li>'
+            '<li><span class="n">4</span><span>MCP server for assistants</span><span class="v">no key</span></li>'
+            "</ol></div></div>\n</div>\n</section>\n")
+
+
+# ---------------------------------------------------------------- home
+
+def _decade_bars(by_decade: dict, key: str = "records", money_axis: bool = False) -> list[tuple[str, float, str]]:
+    out = []
+    for dec in sorted(d for d in by_decade if d != "undated"):
+        v = by_decade[dec][key]
+        out.append((dec, v, compact(v, "$" if money_axis else "")))
+    return out[-7:]
+
+
+def family_panel(spot: dict) -> str:
+    """The hero's 'one family, many names' panel: the parent, then each named company with its count."""
+    total = spot["record_count"] or 1
+    top_n = max([c for _n, c in spot["kids"]] + [spot.get("own_count") or 0]) or 1
+    rows = []
+    for name, count in spot["kids"]:
+        rows.append(f'<li><span class="fam-name">{e(nice_name(name))}</span>'
+                    f'<span class="fam-num">{count:,}</span>'
+                    f'<span class="fam-lab">record{"" if count == 1 else "s"}<br>{round(100 * count / total)}% of the family</span>'
+                    f'{share_svg(count, top_n)}</li>\n')
+    own = spot.get("own_count")
+    if own:
+        rows.append(f'<li class="fam-own"><span class="fam-name">Under the parent\'s own name</span>'
+                    f'<span class="fam-num">{own:,}</span>'
+                    f'<span class="fam-lab">record{"" if own == 1 else "s"}<br>{round(100 * own / total)}% of the family</span>'
+                    f'{share_svg(own, top_n)}</li>\n')
+    others = spot["family_size"] - 1 - len(spot["kids"])
+    foot = (f'<p class="small fam-foot">{others:,} more legal entities in this family are checked against every '
+            "new record.</p>\n" if others > 0 else "")
+    return ('<p class="small fam-eyebrow">One family, many names</p>\n<div class="fam">\n'
+            f'<a class="fam-root" href="/c/{e(spot["slug"])}/"><span class="fam-root-name">{e(nice_name(spot["name"]))}</span>'
+            f'<span class="fam-root-meta">{spot["record_count"]:,} confirmed records across '
+            f'{spot["family_size"]:,} legal entities</span></a>\n'
+            f'<ol class="fam-kids">\n{"".join(rows)}</ol>\n</div>\n{foot}')
+
+
+def home_html(ctx: dict) -> str:
+    """ctx: stats (see export._site_stats), listing (ranked page families), spotlight, letters."""
+    s, listing, spot = ctx["stats"], ctx["listing"], ctx.get("spotlight")
+    if spot:
+        aside = family_panel(spot)
+    else:
+        aside = ('<p class="small on-blue">Records by decade</p>\n'
+                 + bars_svg(_decade_bars(s["by_decade"]), "Dated records by decade") + "\n")
+    hero = ('<section class="blueblock" aria-labelledby="h-hero">\n<div class="wrap">\n<div class="grid stack hero">\n'
+            '<div class="span7 between">\n'
+            '<h1 class="giant hero-title" id="h-hero">The record behind the name</h1>\n'
+            '<div id="search">\n<p class="lead hero-lead">See which legal entity an agency acted against, who owns it, '
+            "and what else is on file for the same corporate family.</p>\n"
+            + _search_form("q") + "</div>\n</div>\n"
+            f'<div class="span5 hero-aside">\n{aside}</div>\n'
+            "</div>\n</div>\n</section>\n")
+    nums = ('<section class="wrap sec" aria-label="What is on file">\n<div class="grid stack">\n'
+            f'<div class="span4"><p class="numeral" title="{s["records"]:,}">{compact(s["records"])}</p>'
+            f'<p class="small cap">Public records loaded<br>{e(s["records_note"])}</p></div>\n'
+            f'<div class="span4"><p class="numeral" title="{s["entities"]:,}">{compact(s["entities"])}</p>'
+            '<p class="small cap">Legal entities checked<br>from SEC and global entity registries</p></div>\n'
+            f'<div class="span4"><p class="numeral" title="{e(money(s["penalties"]))}">{compact(s["penalties"], "$")}</p>'
+            '<p class="small cap">Penalties on record<br>as stated in the source records</p></div>\n'
+            "</div>\n</section>\n")
+    directory = ('<section class="wrap rule sec" aria-labelledby="h-dir">\n<div class="grid stack dir-head">\n'
+                 '<div class="span7"><h2 class="big" id="h-dir">Company records</h2></div>\n'
+                 f'<div class="span5"><p class="lead">{s["families"]:,} company families have public records on '
+                 "file. These are the ones with the most.</p></div>\n</div>\n"
+                 + _az(ctx["letters"], "/companies/")
+                 + _dir_table(listing[:10])
+                 + '<div class="after-table"><p class="small muted">Confirmed records only (grades A and B). '
+                   "Possible matches are listed apart on each company page and are never counted.</p>"
+                   f'<a class="box blue" href="/companies/">Browse all {len(listing):,} listed companies</a></div>\n'
+                 "</section>\n")
+    steps = ('<section class="wrap rule sec" aria-labelledby="h-how">\n'
+             '<h2 class="big" id="h-how">How a record gets here</h2>\n<ol class="grid stack steps">\n'
+             '<li class="span3"><h3 class="mid">Collect</h3><p class="small muted">Bulk public files from federal '
+             "agencies and entity registries, refreshed with every build.</p></li>\n"
+             '<li class="span3"><h3 class="mid">Match</h3><p class="small muted">Names in agency files are tied to '
+             "legal entities, with a grade for how sure the match is.</p></li>\n"
+             '<li class="span3"><h3 class="mid">Roll up</h3><p class="small muted">Subsidiaries are grouped under '
+             "their current owner, with dates where the registry gives them.</p></li>\n"
+             '<li class="span3"><h3 class="mid">Cite</h3><p class="small muted">Every line links to the official '
+             "record. Status words are shown exactly as the source wrote them.</p></li>\n</ol>\n"
+             '<p class="after-steps"><a class="text-link" href="/method/">Read the full method</a></p>\n</section>\n')
+    g = s["grades"]
+    charts = ('<section class="wrap rule sec" aria-labelledby="h-sure">\n<div class="grid stack">\n'
+              '<div class="span6"><h2 class="big" id="h-sure">How sure is each match</h2>'
+              '<p class="lead muted lead-gap">A name in a government file is not a company ID. Every match carries a '
+              "grade, and only the strong ones count toward a company's totals.</p></div>\n"
+              '<div class="span6"><figure class="tile"><figcaption><h3>Matches by grade</h3></figcaption>'
+              + bars_svg([("Grade A", g["A"], f"{g['A']:,}"), ("Grade B", g["B"], f"{g['B']:,}"),
+                          ("Possible (C)", g["C"], f"{g['C']:,}")],
+                         f"Matches by grade: {g['A']:,} grade A, {g['B']:,} grade B, {g['C']:,} possible", height=190)
+              + '<p class="capt">A: name and location agree. B: the name fits one company family only. '
+                "C: possible, shown apart and never counted.</p></figure></div>\n"
+              '<div class="span6"><figure class="tile"><figcaption><h3>Records by decade</h3></figcaption>'
+              + bars_svg(_decade_bars(s["by_decade"]), "Dated records by decade")
+              + f'<p class="capt">{s["dated"]:,} dated records.</p></figure></div>\n'
+              '<div class="span6"><figure class="tile blue"><figcaption><h3>Penalties on record by decade</h3>'
+              "</figcaption>"
+              + bars_svg(_decade_bars(s["by_decade"], "penalty_usd", True), "Penalties on record by decade, in dollars")
+              + f'<p class="capt">{e(compact(s["penalties"], "$"))} in total, as stated in the source records.</p>'
+                "</figure></div>\n"
+              "</div>\n</section>\n")
+    desc = (f"{config.PRODUCT} is a free public record of what US agencies have published about each company "
+            "family, every line linked to the official source.")
+    return page(config.PRODUCT, hero + nums + directory + steps + charts + _builders(), description=desc, current="home")
+
+
+# ---------------------------------------------------------------- directory
+
+def directory_html(ctx: dict) -> str:
+    s, listing = ctx["stats"], ctx["listing"]
+    body = ('<section class="wrap page-head" aria-labelledby="h-dir">\n<div class="grid stack head-row">\n'
+            '<div class="span7"><h1 class="giant title-md" id="h-dir">Company records</h1></div>\n'
+            f'<div class="span5"><p class="lead lead-b">The {len(listing):,} company families with the most public '
+            f"records are listed here. Search covers all {s['families']:,}.</p>\n"
+            + _search_form("q") + "</div>\n</div>\n"
+            + _az(ctx["letters"], "")
+            + '<p class="small muted filter-note" data-filter-note hidden></p>\n'
+            "</section>\n"
+            '<section class="wrap sec tight" aria-label="Ranked list">\n'
+            + _dir_table(listing)
+            + '<p class="small muted after-note">Ranked by confirmed records (grades A and B). Penalties are the '
+              "amounts stated in the source records. Entities is the number of legal entities in the family.</p>\n"
+            "</section>\n" + _builders())
+    return page("Company records", body, current="companies",
+                description=f"Browse the company families with the most public enforcement records on {config.PRODUCT}.")
+
+
+# ---------------------------------------------------------------- company page
+
+def _title_class(name: str) -> str:
+    n = len(name)
+    return "title-xl" if n <= 18 else "title-lg" if n <= 34 else "title-md" if n <= 60 else "title-sm"
+
+
+def rows_html(rows: list[dict], top: str, table_id: str) -> str:
+    out = [f'<div class="scroll"><table class="recs" id="{table_id}">\n<thead><tr><th scope="col">Date</th>'
+           '<th scope="col">Agency</th><th scope="col">Record</th><th scope="col">Status</th>'
+           '<th scope="col" class="r">Penalty</th><th scope="col">Named party</th>'
+           '<th scope="col">Match</th></tr></thead>\n<tbody>\n']
+    for r in rows:
+        party = e(r["party_name"])
+        if r["matched_entity"] and search_key(r["matched_entity"]) != search_key(r["party_name"]):
+            party += f'<br><span class="small muted">matched to {e(r["matched_entity"])}</span>'
+        if r["predates_recorded_ownership"]:
+            party += f'<br><strong class="flag">before recorded ownership by {e(top)}</strong>'
+        title = f'<a href="{e(r["official_url"])}" rel="noopener">{e(r["title"] or r["record_id"])}</a>'
+        if r.get("summary_label"):
+            title += f'<br><strong class="flag">{e(r["summary_label"])}</strong>'
+            if r.get("summary"):
+                title += f'<br><span class="small">{e(r["summary"])}</span>'
+        undated = "summary, undated" if r.get("summary_label") else "undated"
+        pen = r["penalty_usd"]
+        grade = e(r["grade"])
+        out.append(f'<tr data-p="{1 if pen else 0}" data-a="{e(r["agency"])}">'
+                   f'<td data-h="Date" class="nw">{e(r["event_date"] or undated)}</td>'
+                   f'<td data-h="Agency">{e(r["agency"])}</td>'
+                   f'<td data-h="Record">{title}</td>'
+                   f'<td data-h="Status">{e(r["status"])}</td>'
+                   f'<td data-h="Penalty" class="r">{e(money(pen)) if pen is not None else ""}</td>'
+                   f'<td data-h="Named party">{party}</td>'
+                   f'<td data-h="Match"><span class="pill g-{grade.lower()}" title="{e(GRADE_TEXT.get(r["grade"], ""))}">'
+                   f"{grade}</span></td></tr>\n")
+    out.append("</tbody>\n</table></div>\n")
+    return "".join(out)
+
+
+def how_made_html() -> str:
+    grades = "".join(f"<li>{e(t)}</li>" for t in GRADE_TEXT.values())
+    return (f'<h2 class="mid" id="h-made">How this page was made</h2>\n<p>{e(HOW_MADE)}</p>\n'
+            f'<ul class="plain">{grades}</ul>\n<p><a class="text-link" href="/method/">Read the full method</a></p>\n')
+
+
+def _filters(records: list[dict]) -> str:
+    agencies: dict[str, int] = {}
+    for r in records:
+        if r["agency"]:
+            agencies[r["agency"]] = agencies.get(r["agency"], 0) + 1
+    with_pen = sum(1 for r in records if r["penalty_usd"])
+    out = [f'<div class="chips" data-filters="recs" hidden>'
+           f'<button type="button" aria-pressed="true" data-f="all">All {len(records):,}</button>']
+    if 0 < with_pen < len(records):
+        out.append(f'<button type="button" aria-pressed="false" data-f="p">With a penalty {with_pen:,}</button>')
+    if len(agencies) > 1:
+        for a, n in sorted(agencies.items(), key=lambda kv: (-kv[1], kv[0]))[:5]:
+            out.append(f'<button type="button" aria-pressed="false" data-f="a" data-v="{e(a)}">{e(a)} {n:,}</button>')
+    out.append("</div>\n")
+    return "".join(out)
+
+
+def company_html(c: dict) -> str:
+    top = c["top_entity"]
+    raw_name = c["display_name"]
+    name = nice_name(raw_name)
+    t = c["totals"]
+    chips = ids_chips(top["identifiers"])
+    if place(top["hq_city"], top["hq_state"]):
+        chips.append(place(top["hq_city"], top["hq_state"]))
+    chips_html = "".join(f"<li>{e(x)}</li>" for x in chips)
+    dec = _decade_bars(t["by_decade"])
+    if dec:
+        tile = ('<figure class="tile blue"><figcaption><h2 class="tile-h">Confirmed records by decade</h2></figcaption>'
+                + bars_svg(dec, f"Confirmed records for {raw_name} by decade", height=190)
+                + f'<p class="capt">{t["record_count"]:,} confirmed records. Possible matches are not counted.</p>'
+                  "</figure>")
+    else:
+        tile = ('<div class="tile blue"><h2 class="tile-h">No confirmed records</h2><p class="capt">Only possible '
+                "matches are on file for this company family. They are listed below.</p></div>")
+    size = c.get("family_size") or len(c["members"]) or 1
+    head = ('<section class="wrap page-head" aria-labelledby="h-name">\n'
+            '<nav class="crumbs small" aria-label="Breadcrumb"><a href="/companies/">Companies</a> / '
+            f"<span>{e(name)}</span></nav>\n"
+            '<div class="grid stack">\n<div class="span8 between co-title">\n'
+            f'<div><p class="small muted eyebrow">Company record</p>'
+            f'<h1 class="giant {_title_class(name)}" id="h-name">{e(name)}</h1></div>\n'
+            f'<ul class="chips static" aria-label="Identifiers">{chips_html}</ul>\n</div>\n'
+            f'<div class="span4 vline">{tile}</div>\n</div>\n</section>\n')
+    nums = ('<section class="wrap rule nums" aria-label="Totals">\n<div class="grid stack">\n'
+            f'<div class="span4"><p class="numeral">{t["record_count"]:,}</p>'
+            '<p class="small cap">Confirmed records<br>match grades A and B</p></div>\n'
+            f'<div class="span4"><p class="numeral" title="{e(money(t["penalty_total_usd"]))}">'
+            f'{compact(t["penalty_total_usd"], "$")}</p>'
+            '<p class="small cap">Penalties on record<br>as stated in the source records</p></div>\n'
+            f'<div class="span4"><p class="numeral">{size:,}</p>'
+            f'<p class="small cap">{"Legal entities" if size != 1 else "Legal entity"} in the family<br>'
+            "under one ultimate owner</p></div>\n</div>\n</section>\n")
+    out = [head, nums]
+
+    out.append('<section class="wrap rule sec tight" aria-labelledby="h-recs">\n<div class="grid stack">\n'
+               '<div class="span3"><h2 class="mid" id="h-recs">Records</h2><p class="small muted side-note">Newest '
+               "first. Each title links to the official record. Status is the source's own word.</p></div>\n"
+               '<div class="span9">\n')
+    if c["records"]:
+        out.append(_filters(c["records"]))
+        out.append(rows_html(c["records"], raw_name, "recs"))
+        out.append('<p class="small muted" data-count="recs" role="status" hidden></p>\n'
+                   '<p class="more" data-more="recs" hidden><button type="button" class="box mist" data-step>Show more'
+                   '</button><button type="button" class="text-btn" data-all>Show all</button></p>\n')
+    else:
+        out.append('<p class="lead">No confirmed records.</p>\n')
+    if c["records_not_shown"]:
+        out.append(f'<p class="small muted">{c["records_not_shown"]:,} more records are in the data file.</p>\n')
+    out.append("</div>\n</div>\n</section>\n")
+
+    kids = sorted((m for m in c["members"] if not m["is_top"] and m["record_count"]),
+                  key=lambda m: (-m["record_count"], m["name"]))
+    out.append('<section class="wrap rule sec tight" aria-labelledby="h-fam">\n<div class="grid stack">\n'
+               '<div class="span3"><h2 class="mid" id="h-fam">Companies named in these records</h2>'
+               '<p class="small muted side-note">Ownership as reported to the entity registries, with the date each '
+               "link was first recorded where one is given.</p></div>\n")
+    if kids:
+        out.append('<div class="span4">'
+                   + tree_svg(nice_name(top["name"]), [(nice_name(m["name"]), f"{m['record_count']:,}") for m in kids[:4]],
+                              f"Ownership sketch of {top['name']} and the companies named most often in its records")
+                   + "</div>\n<div class=\"span5\">")
+    else:
+        out.append('<div class="span9">')
+    out.append('<ol class="list members">\n')
+    for i, m in enumerate(sorted(c["members"], key=lambda m: (not m["is_top"], -m["record_count"], m["name"])), 1):
+        bits = []
+        if place(m["hq_city"], m["hq_state"]):
+            bits.append(place(m["hq_city"], m["hq_state"]))
+        if ids_text(m["identifiers"]):
+            bits.append(ids_text(m["identifiers"]))
+        if m["chain_to_top"]:
+            bits.append("owned via " + " then ".join(h["parent_name"] for h in m["chain_to_top"]))
+        if m["owned_since"]:
+            bits.append(f"ownership recorded since {m['owned_since']}")
+        counts = f"{m['record_count']:,} record{'' if m['record_count'] == 1 else 's'}"
+        if m["possible_match_count"]:
+            counts += f", {m['possible_match_count']:,} possible"
+        sub = f'<br><span class="small muted">{e("; ".join(bits))}</span>' if bits else ""
+        out.append(f'<li><span class="n">{i}</span><span>{e(m["name"])}{sub}</span>'
+                   f'<span class="v">{e(counts)}</span></li>\n')
+    out.append("</ol></div>\n</div>\n</section>\n")
+
+    pm = t["possible_match_count"]
+    out.append('<section class="wrap rule sec tight" aria-labelledby="h-poss">\n<div class="grid stack">\n'
+               '<div class="span3"><h2 class="mid" id="h-poss">Possible matches (not confirmed)</h2></div>\n'
+               '<div class="span9"><p class="lead poss-lead">These records name a party with the same name as a '
+               "company in this family but could not be confirmed. They may concern a different business and are "
+               "not counted above.</p>\n")
+    if c["possible_matches"]:
+        out.append(f'<details class="poss"><summary>Show {len(c["possible_matches"]):,} possible '
+                   f'{"match" if len(c["possible_matches"]) == 1 else "matches"}</summary>\n'
+                   + rows_html(c["possible_matches"], raw_name, "poss") + "</details>\n")
+    else:
+        out.append('<p class="small muted">None.</p>\n')
+    if c["possible_matches_not_shown"]:
+        out.append(f'<p class="small muted">{c["possible_matches_not_shown"]:,} more possible matches are not '
+                   f"listed ({pm:,} in total).</p>\n")
+    out.append("</div>\n</div>\n</section>\n")
+
+    out.append('<section class="wrap rule sec tight" aria-labelledby="h-made">\n<div class="grid stack">\n'
+               '<div class="span3">')
+    if c.get("sources"):
+        out.append('<h2 class="mid" id="h-src">Sources</h2>\n<ul class="plain small">\n')
+        for src in c["sources"]:
+            out.append(f'<li><a href="{e(src["home_url"])}" rel="noopener">{e(src["name"])}</a> '
+                       f'({e(src["publisher"])}). Licence: {e(src["licence"])}</li>\n')
+        out.append("</ul>\n")
+    out.append(f'<p class="small data-link"><a class="text-link" href="/api/v1/company/{e(c["slug"])}.json">This '
+               "record as JSON</a></p></div>\n"
+               f'<div class="span9 prose">{how_made_html()}</div>\n</div>\n</section>\n')
+    desc = (f"{t['record_count']:,} confirmed public records and {money(t['penalty_total_usd']) or '$0'} in "
+            f"penalties on file for {name} and its corporate family, each linked to the official source.")
+    return page(name, "".join(out), description=desc, current="companies",
+                head=f'<link rel="alternate" type="application/json" href="/api/v1/company/{e(c["slug"])}.json">\n')
+
+
+def tail_html() -> str:
+    body = ('<div id="company" data-tail>\n<section class="wrap page-head"><p class="lead">Loading the record.</p>'
+            "</section>\n</div>\n"
+            '<noscript><section class="wrap"><p class="lead">This page needs JavaScript. The same data is at '
+            '<a href="/docs/">the API</a>.</p></section></noscript>\n'
+            f'<section class="wrap rule sec tight"><div class="grid stack"><div class="span3"></div>'
+            f'<div class="span9 prose">{how_made_html()}</div></div></section>\n')
+    return page("Company record", body, current="companies",
+                description=f"A company record on {config.PRODUCT}, built from public sources.")
+
+
+# ---------------------------------------------------------------- method, docs, 404
+
+def method_html(sources: list[dict], stats: dict) -> str:
+    rows = "".join(
+        f'<tr><td><a href="{e(s["home_url"])}" rel="noopener">{e(s["name"])}</a></td><td>{e(s["publisher"])}</td>'
+        f'<td class="r">{stats["by_source"].get(s["source_id"], 0):,}</td><td>{e(s["licence"])}</td></tr>\n'
+        for s in sources)
+    body = ('<section class="wrap page-head" aria-labelledby="h-m">\n<div class="grid stack head-row">\n'
+            '<div class="span7"><h1 class="giant title-md" id="h-m">Method</h1></div>\n'
+            '<div class="span5"><p class="lead lead-b">How records are collected, matched to companies and graded, '
+            "and what the pages do not tell you.</p></div>\n</div>\n</section>\n"
+            '<section class="wrap rule sec tight"><div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="grades">Match grades</h2></div>\n<div class="span9 prose">'
+            "<p>A government record names a party in words. It rarely carries a company identifier. Each record is "
+            "matched to a legal entity by the name and the location written in it, and every match gets a grade.</p>\n"
+            '<ol class="list grades">'
+            '<li><span class="pill g-a">A</span><span>The name matches and an address or identifier in the record '
+            "corroborates it.</span><span></span></li>"
+            '<li><span class="pill g-b">B</span><span>The name matches this company family and no other, without '
+            "address confirmation.</span><span></span></li>"
+            '<li><span class="pill g-c">C</span><span>A possible match. The name is shared, but it could be a '
+            "different business. Shown apart, never counted in totals.</span><span></span></li></ol>\n"
+            "<p>Weaker candidates are not shown at all. Totals on every page count grades A and B only.</p>"
+            "</div>\n</div></section>\n"
+            '<section class="wrap rule sec tight"><div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="families">Company families</h2></div>\n<div class="span9 prose">'
+            "<p>Subsidiaries are grouped under their ultimate owner using ownership links that companies report to "
+            "the global legal entity registry, together with SEC filer data. Lapsed and stale links are not "
+            "followed. A record dated before the first recorded date of ownership is marked "
+            "\"before recorded ownership\", because the parent may not have owned the company then.</p>"
+            "<p>A company page lists every entity that is named in its records. Ownership changes over time, and "
+            "registries can lag, so a family shown here is the family as the registries currently report it.</p>"
+            "</div>\n</div></section>\n"
+            '<section class="wrap rule sec tight"><div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="sources">Sources</h2></div>\n<div class="span9">'
+            '<div class="scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th>'
+            '<th scope="col" class="r">Records</th><th scope="col">Licence</th></tr></thead>\n<tbody>\n'
+            + rows + "</tbody></table></div>\n"
+            '<p class="small muted after-note">Status words, titles and amounts are shown as the source wrote '
+            "them. A summary row from a compiled list is labelled as a summary and is not a single enforcement "
+            "action.</p></div>\n</div></section>\n"
+            '<section class="wrap rule sec tight"><div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="limits">What this is not</h2></div>\n<div class="span9 prose">'
+            "<p>A record on file is not a finding of wrongdoing. Many cases end without a penalty, are settled "
+            "without admission, or name several parties. The official record linked on each line is the authority, "
+            "and nothing on this site is legal advice.</p>"
+            "<p>The site is built by an automated pipeline with no person reviewing each match. Sampled checks of "
+            "confirmed matches found most to be right and a small share to point at the wrong company in the right "
+            "family or at a namesake. Treat a match as a lead to verify, not as proof.</p>"
+            "</div>\n</div></section>\n"
+            '<section class="wrap rule sec tight"><div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="corrections">Corrections</h2></div>\n<div class="span9 prose">'
+            "<p>If a record is matched to the wrong company, the match can be removed or regraded, and a company can "
+            "ask for a short reply to be shown next to a record. A contact address for corrections will be listed "
+            "here. Until then this is a preview build.</p>"
+            "</div>\n</div></section>\n")
+    return page("Method", body, current="method",
+                description=f"How {config.PRODUCT} collects public records, matches them to companies and grades each match.")
+
+
+def docs_html() -> str:
+    def ep(method, path, what, key):
+        return (f'<tr><td class="nw"><code>{method}</code></td><td><code>{e(path)}</code></td><td>{what}</td>'
+                f"<td>{key}</td></tr>\n")
+    static = (ep("GET", "/api/v1/index.json", "Build time, counts and the list of endpoints.", "no")
+              + ep("GET", "/api/v1/companies.json", "Every company family that has its own page.", "no")
+              + ep("GET", "/api/v1/company/{slug}.json", "One company family: totals, records, members, sources.", "no")
+              + ep("GET", "/api/v1/tail/{hh}.json", "Smaller families, keyed by slug. <code>hh</code> is the first "
+                   "two hex characters of the SHA-256 of the slug.", "no"))
+    live = (ep("GET", "/api/v1/search?q=", "Name search. Up to 20 results with page and data links.", "optional")
+            + ep("GET", "/api/v1/lookup?slug=", "The company JSON for any slug, large or small.", "optional")
+            + ep("POST", "/api/v1/keys", "Create a free key. It is shown once.", "no")
+            + ep("POST", "/api/v1/webhooks", "Subscribe a URL to changes. Up to 5 per key.", "required")
+            + ep("GET", "/api/v1/webhooks", "List your subscriptions.", "required")
+            + ep("DELETE", "/api/v1/webhooks/{id}", "Remove a subscription.", "required")
+            + ep("POST", "/mcp", "MCP server (Streamable HTTP, stateless).", "optional"))
+    thead = ('<thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">What it returns</th>'
+             '<th scope="col">Key</th></tr></thead>\n')
+    body = ('<section class="wrap page-head" aria-labelledby="h-d">\n<div class="grid stack head-row">\n'
+            '<div class="span7"><h1 class="giant title-md" id="h-d">API and alerts</h1></div>\n'
+            '<div class="span5"><p class="lead lead-b">Everything on the site is also plain JSON. Reading needs no '
+            "key. A free key raises your limits and lets you subscribe to changes.</p></div>\n</div>\n</section>\n"
+            '<section class="wrap rule sec tight"><div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="files">Data files</h2><p class="small muted side-note">Static '
+            "files, rebuilt with each data build. Fetch them as often as you like.</p></div>\n"
+            f'<div class="span9"><div class="scroll"><table class="eps">{thead}<tbody>\n{static}</tbody></table></div>'
+            '<pre class="code" tabindex="0"><code>curl https://THIS-SITE/api/v1/companies.json</code></pre></div>\n'
+            "</div></section>\n"
+            '<section class="wrap rule sec tight"><div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="live">Search, keys and alerts</h2><p class="small muted side-note">'
+            "These calls share a daily budget. Without a key you get 60 calls a minute. Send a key as "
+            "<code>Authorization: Bearer &lt;key&gt;</code>.</p></div>\n"
+            f'<div class="span9"><div class="scroll"><table class="eps">{thead}<tbody>\n{live}</tbody></table></div>'
+            '<pre class="code" tabindex="0"><code>curl "https://THIS-SITE/api/v1/search?q=general+electric"\n'
+            "curl -X POST https://THIS-SITE/api/v1/keys</code></pre></div>\n"
+            "</div></section>\n"
+            '<section class="wrap rule sec tight"><div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="alerts">Alerts</h2></div>\n<div class="span9 prose">'
+            "<p>A webhook subscription stores a URL against your key. Deliveries are signed so you can check they "
+            "came from this site. Subscriptions can be created today; delivery of change events starts once the "
+            "weekly data build is scheduled.</p></div>\n</div></section>\n"
+            '<section class="wrap rule sec tight"><div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="mcp">MCP</h2></div>\n<div class="span9 prose">'
+            "<p>AI assistants that speak the Model Context Protocol can connect to <code>/mcp</code> on this site "
+            "to search companies and read a company record. The server is read-only and uses no AI itself.</p>"
+            "</div>\n</div></section>\n"
+            '<section class="wrap rule sec tight"><div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="terms">Fair use</h2></div>\n<div class="span9 prose">'
+            "<p>The service is free and runs on a small budget. When the daily budget is spent, live calls return "
+            "429 until midnight UTC, while pages and data files keep working. Cite the official record linked on "
+            "each line, and keep the match grade with any record you reuse.</p></div>\n</div></section>\n")
+    return page("API and alerts", body, current="docs",
+                description=f"The free {config.PRODUCT} API, change alerts by webhook and MCP server.")
+
+
+def notfound_html() -> str:
+    body = ('<section class="wrap page-head" aria-labelledby="h-nf">\n<div class="grid stack head-row">\n'
+            '<div class="span7"><h1 class="giant title-md" id="h-nf">Not found</h1></div>\n'
+            '<div class="span5"><p class="lead lead-b">There is no page at this address. Try a search, or browse '
+            'the <a href="/companies/">company list</a>.</p>\n' + _search_form("q") + "</div>\n</div>\n</section>\n")
+    return page("Not found", body, description="Page not found.")
+
+
+HEADERS = """/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Robots-Tag: noindex
+
+/assets/*
+  Cache-Control: public, max-age=3600
+"""

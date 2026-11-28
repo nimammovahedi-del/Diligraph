@@ -1,9 +1,11 @@
-// Diligraph runtime Worker. Free plan: see worker/README.md for the limits this is built around.
+// Diligentic runtime Worker. Free plan: see worker/README.md for the limits this is built around.
 // account_id is deliberately absent: set CLOUDFLARE_ACCOUNT_ID in the environment.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "diligraph",
+  "name": "diligentic",
   "main": "src/index.ts",
+  "workers_dev": true,
+  "preview_urls": false,
   "compatibility_date": "2026-11-28",
   "upload_source_maps": true,
   // Never set "cache": { "enabled": true } (Workers Caching): it bills every request,
@@ -11,7 +13,7 @@
   "assets": {
     "directory": "../build/site",
     "binding": "ASSETS",
-    "not_found_handling": "none",
+    "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
     // Only these paths invoke the Worker. Negative rules ("!/...") are checked first and go
     // straight to static assets (a missing file there is a plain 404 without the Worker):
@@ -30,6 +32,13 @@
       "!/c/*",
       "!/t",
       "!/t/*",
+      "!/companies",
+      "!/companies/*",
+      "!/method",
+      "!/method/*",
+      "!/docs",
+      "!/docs/*",
+      "!/assets/*",
       "!/search/*",
       "!/api/v1/company/*",
       "!/api/v1/tail/*"
@@ -38,9 +47,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "diligraph-runtime",
-      // PLACEHOLDER: replace with the id printed by `wrangler d1 create diligraph-runtime`.
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_name": "diligentic-runtime",
+      "database_id": "9bd15931-868a-4afd-abb0-9b553e9a2428"
     }
   ],
   "version_metadata": { "binding": "CF_VERSION_METADATA" },

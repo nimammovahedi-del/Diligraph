@@ -17,10 +17,10 @@ export const MODERN_VERSIONS = ["2026-07-28"];
 export const LEGACY_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 export const SUPPORTED_VERSIONS = [...MODERN_VERSIONS, ...LEGACY_VERSIONS];
 const META_VERSION = "io.modelcontextprotocol/protocolVersion";
-const SERVER_INFO = { name: "diligraph", title: "Diligraph", version: "1.0.0" };
+const SERVER_INFO = { name: "diligentic", title: "Diligentic", version: "1.0.0" };
 
 export const NOTICE =
-  "Diligraph matches public enforcement records to companies by the name and location written in each record. " +
+  "Diligentic matches public enforcement records to companies by the name and location written in each record. " +
   "Grade A and B matches are shown as records; grade C matches are possible matches only, not confirmed, and may concern a different business. " +
   "Every record links to its official source, which is the authority. This is information, not legal advice.";
 

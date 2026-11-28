@@ -83,7 +83,7 @@ test("unknown, malformed or revoked keys are refused rather than downgraded", as
   const { key } = (await (await newKey(deps)).json()) as { key: string };
   const bad = await handle(req("/api/v1/search?q=big", { headers: { Authorization: "Bearer dg_" + "A".repeat(43) } }), deps);
   assert.equal(bad.status, 401);
-  assert.equal(bad.headers.get("WWW-Authenticate"), 'Bearer realm="diligraph"');
+  assert.equal(bad.headers.get("WWW-Authenticate"), 'Bearer realm="diligentic"');
   assert.equal(((await bad.json()) as { error: { code: string } }).error.code, "invalid_api_key");
   assert.equal((await handle(req("/api/v1/search?q=big", { headers: { Authorization: "Bearer nope" } }), deps)).status, 401);
   deps.db.db.prepare("UPDATE api_key SET revoked_at = 'x'").run();

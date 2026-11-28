@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import os
 
-PRODUCT = "Diligraph"
-CLIENT_NAME = "Diligraph-pipeline/0.1"
+PRODUCT = "Diligentic"
+CLIENT_NAME = "Diligentic-pipeline/0.1"
 
 # Hard limits the build checks before it publishes.
 MAX_STATIC_FILES = 19_000          # Cloudflare free tier allows 20,000 per Worker

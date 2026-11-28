@@ -14,7 +14,7 @@ import { createWebhook, deleteWebhook, listWebhooks } from "./webhooks.ts";
 /** The paths wrangler.jsonc routes to the Worker. Kept here so a test can compare. */
 export const WORKER_PATHS = ["/api/v1/search", "/api/v1/lookup", "/api/v1/keys", "/api/v1/webhooks", "/api/v1/webhooks/*", "/mcp"];
 
-const SERVED_BY = { "X-Served-By": "diligraph-worker" };
+const SERVED_BY = { "X-Served-By": "diligentic-worker" };
 
 export async function handle(request: Request, deps: Deps): Promise<Response> {
   let res: Response;
@@ -94,7 +94,7 @@ async function optionalCaller(deps: Deps, request: Request): Promise<Response | 
 
 function cacheKey(deps: Deps, url: URL, kind: string, value: string): Request {
   // Normalised, versioned key: one entry per deployed data version, host and query key.
-  const k = new URL(`https://cache.diligraph.internal/${kind}`);
+  const k = new URL(`https://cache.diligentic.internal/${kind}`);
   k.searchParams.set("v", deps.versionId);
   k.searchParams.set("h", url.host);
   k.searchParams.set("q", value);
@@ -154,7 +154,7 @@ async function lookupRoute(request: Request, url: URL, deps: Deps): Promise<Resp
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": CACHE_PUBLIC,
     "X-Content-Type-Options": "nosniff",
-    "X-Diligraph-Tier": found.tier,
+    "X-Diligentic-Tier": found.tier,
   };
   const res = found.response ? new Response(found.response.body, { status: 200, headers }) : new Response(found.text ?? "", { status: 200, headers });
   return store(deps, key, res);

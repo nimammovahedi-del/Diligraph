@@ -3,50 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diligraph</title>
+<title>Diligentic</title>
+<meta name="description" content="Diligentic is a free public record of what US agencies have published about each company family, every line linked to the official source.">
+<meta name="theme-color" content="#5b10c9">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
-<header><p><a href="/">Diligraph</a></p></header>
-<main>
-<h1>Diligraph</h1>
-<p>Diligraph is a free public record of the enforcement actions official US sources have published about each company family, every one linked to the official record.</p>
-<form role="search" action="/" onsubmit="return false">
-<label for="q">Search companies</label>
-<input id="q" type="search" autocomplete="off">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<nav class="nav" aria-label="Site">
+<a class="brand" href="/"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="mk-f" d="M4 4h6v6H4zM14 14h6v6h-6z"/><path class="mk-s" d="M10 7h7v7"/></svg><span>Diligentic</span></a>
+<p class="nav-tag">The public record, by company</p>
+<div class="nav-links"><a href="/companies/">Companies</a><a href="/method/">Method</a><a href="/docs/">API and alerts</a></div>
+<a class="box blue nav-cta" href="/#search">Search</a>
+</nav>
+</header>
+<main id="main">
+<section class="blueblock" aria-labelledby="h-hero">
+<div class="wrap">
+<div class="grid stack hero">
+<div class="span7 between">
+<h1 class="giant hero-title" id="h-hero">The record behind the name</h1>
+<div id="search">
+<p class="lead hero-lead">See which legal entity an agency acted against, who owns it, and what else is on file for the same corporate family.</p>
+<form class="search" role="search" action="/companies/" data-search>
+<label class="vh" for="q">Search companies by name</label>
+<input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a company" aria-describedby="q-s" aria-controls="q-r">
+<button type="submit">Search</button>
 </form>
-<ul id="results"></ul>
-<noscript><p>Search needs JavaScript. The list below and /api/v1/companies.json work without it.</p></noscript>
-<h2>Companies with the most records</h2>
-<ol>
-<li><a href="/c/big-parent-inc/">Big Parent Inc</a> (3 records)</li>
-<li><a href="/c/at-and-t-style-corp/">AT&amp;T-Style   Corp</a> (1 records)</li>
+<p class="vh" id="q-s" role="status" aria-live="polite"></p>
+<ul class="results" id="q-r" hidden></ul>
+<noscript><p class="small">Search needs JavaScript. The <a href="/companies/">company list</a> works without it.</p></noscript>
+</div>
+</div>
+<div class="span5 hero-aside">
+<p class="small on-blue">Records by decade</p>
+<svg class="chart" viewBox="0 0 420 210" role="img" aria-label="Dated records by decade"><line class="c-axis" x1="0" x2="420" y1="188" y2="188"/><rect class="c-bar hi" x="0.0" y="26.0" width="205.0" height="162.0"/><text class="c-val" x="102.5" y="20.0" text-anchor="middle">25</text><text class="c-lab" x="102.5" y="204" text-anchor="middle">2010s</text><rect class="c-bar" x="215.0" y="181.5" width="205.0" height="6.5"/><text class="c-val" x="317.5" y="175.5" text-anchor="middle">1</text><text class="c-lab" x="317.5" y="204" text-anchor="middle">2020s</text></svg>
+</div>
+</div>
+</div>
+</section>
+<section class="wrap sec" aria-label="What is on file">
+<div class="grid stack">
+<div class="span4"><p class="numeral" title="26">26</p><p class="small cap">Public records loaded<br>from p</p></div>
+<div class="span4"><p class="numeral" title="24">24</p><p class="small cap">Legal entities checked<br>from SEC and global entity registries</p></div>
+<div class="span4"><p class="numeral" title="$1,231.50">$1,232</p><p class="small cap">Penalties on record<br>as stated in the source records</p></div>
+</div>
+</section>
+<section class="wrap rule sec" aria-labelledby="h-dir">
+<div class="grid stack dir-head">
+<div class="span7"><h2 class="big" id="h-dir">Company records</h2></div>
+<div class="span5"><p class="lead">23 company families have public records on file. These are the ones with the most.</p></div>
+</div>
+<nav class="az" aria-label="Browse companies by first letter" data-az><a href="/companies/#all" data-l="all">All</a><a href="/companies/#a" data-l="a">A</a><a href="/companies/#b" data-l="b">B</a><span aria-hidden="true">C</span><span aria-hidden="true">D</span><span aria-hidden="true">E</span><span aria-hidden="true">F</span><span aria-hidden="true">G</span><span aria-hidden="true">H</span><span aria-hidden="true">I</span><span aria-hidden="true">J</span><span aria-hidden="true">K</span><span aria-hidden="true">L</span><span aria-hidden="true">M</span><span aria-hidden="true">N</span><span aria-hidden="true">O</span><span aria-hidden="true">P</span><span aria-hidden="true">Q</span><span aria-hidden="true">R</span><span aria-hidden="true">S</span><span aria-hidden="true">T</span><span aria-hidden="true">U</span><span aria-hidden="true">V</span><span aria-hidden="true">W</span><span aria-hidden="true">X</span><span aria-hidden="true">Y</span><span aria-hidden="true">Z</span><span aria-hidden="true">0-9</span></nav>
+<div class="scroll"><table class="dir">
+<thead><tr><th scope="col" class="r">#</th><th scope="col">Company family</th><th scope="col" class="r">Records</th><th scope="col" class="barcol"><span class="vh">Share of the largest</span></th><th scope="col" class="r">Penalties</th><th scope="col" class="r">Entities</th></tr></thead>
+<tbody>
+<tr data-l="b"><td class="r n">1</td><td><a href="/c/big-parent-inc/">Big Parent Inc</a></td><td class="r">3</td><td class="barcol"><svg class="share" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="s-bg" width="100" height="6"/><rect class="s-fg" width="100.0" height="6"/></svg></td><td class="r">$1,057.50</td><td class="r">2</td></tr>
+<tr data-l="a"><td class="r n">2</td><td><a href="/c/at-and-t-style-corp/">AT&amp;T-Style   Corp</a></td><td class="r">1</td><td class="barcol"><svg class="share" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="s-bg" width="100" height="6"/><rect class="s-fg" width="33.3" height="6"/></svg></td><td class="r">$18</td><td class="r">1</td></tr>
+</tbody>
+</table></div>
+<div class="after-table"><p class="small muted">Confirmed records only (grades A and B). Possible matches are listed apart on each company page and are never counted.</p><a class="box blue" href="/companies/">Browse all 2 listed companies</a></div>
+</section>
+<section class="wrap rule sec" aria-labelledby="h-how">
+<h2 class="big" id="h-how">How a record gets here</h2>
+<ol class="grid stack steps">
+<li class="span3"><h3 class="mid">Collect</h3><p class="small muted">Bulk public files from federal agencies and entity registries, refreshed with every build.</p></li>
+<li class="span3"><h3 class="mid">Match</h3><p class="small muted">Names in agency files are tied to legal entities, with a grade for how sure the match is.</p></li>
+<li class="span3"><h3 class="mid">Roll up</h3><p class="small muted">Subsidiaries are grouped under their current owner, with dates where the registry gives them.</p></li>
+<li class="span3"><h3 class="mid">Cite</h3><p class="small muted">Every line links to the official record. Status words are shown exactly as the source wrote them.</p></li>
 </ol>
+<p class="after-steps"><a class="text-link" href="/method/">Read the full method</a></p>
+</section>
+<section class="wrap rule sec" aria-labelledby="h-sure">
+<div class="grid stack">
+<div class="span6"><h2 class="big" id="h-sure">How sure is each match</h2><p class="lead muted lead-gap">A name in a government file is not a company ID. Every match carries a grade, and only the strong ones count toward a company's totals.</p></div>
+<div class="span6"><figure class="tile"><figcaption><h3>Matches by grade</h3></figcaption><svg class="chart" viewBox="0 0 420 190" role="img" aria-label="Matches by grade: 8 grade A, 16 grade B, 2 possible"><line class="c-axis" x1="0" x2="420" y1="168" y2="168"/><rect class="c-bar" x="0.0" y="97.0" width="133.3" height="71.0"/><text class="c-val" x="66.7" y="91.0" text-anchor="middle">8</text><text class="c-lab" x="66.7" y="184" text-anchor="middle">Grade A</text><rect class="c-bar hi" x="143.3" y="26.0" width="133.3" height="142.0"/><text class="c-val" x="210.0" y="20.0" text-anchor="middle">16</text><text class="c-lab" x="210.0" y="184" text-anchor="middle">Grade B</text><rect class="c-bar" x="286.7" y="150.2" width="133.3" height="17.8"/><text class="c-val" x="353.3" y="144.2" text-anchor="middle">2</text><text class="c-lab" x="353.3" y="184" text-anchor="middle">Possible (C)</text></svg><p class="capt">A: name and location agree. B: the name fits one company family only. C: possible, shown apart and never counted.</p></figure></div>
+<div class="span6"><figure class="tile"><figcaption><h3>Records by decade</h3></figcaption><svg class="chart" viewBox="0 0 420 210" role="img" aria-label="Dated records by decade"><line class="c-axis" x1="0" x2="420" y1="188" y2="188"/><rect class="c-bar hi" x="0.0" y="26.0" width="205.0" height="162.0"/><text class="c-val" x="102.5" y="20.0" text-anchor="middle">25</text><text class="c-lab" x="102.5" y="204" text-anchor="middle">2010s</text><rect class="c-bar" x="215.0" y="181.5" width="205.0" height="6.5"/><text class="c-val" x="317.5" y="175.5" text-anchor="middle">1</text><text class="c-lab" x="317.5" y="204" text-anchor="middle">2020s</text></svg><p class="capt">26 dated records.</p></figure></div>
+<div class="span6"><figure class="tile blue"><figcaption><h3>Penalties on record by decade</h3></figcaption><svg class="chart" viewBox="0 0 420 210" role="img" aria-label="Penalties on record by decade, in dollars"><line class="c-axis" x1="0" x2="420" y1="188" y2="188"/><rect class="c-bar" x="0.0" y="150.5" width="205.0" height="37.5"/><text class="c-val" x="102.5" y="144.5" text-anchor="middle">$232</text><text class="c-lab" x="102.5" y="204" text-anchor="middle">2010s</text><rect class="c-bar hi" x="215.0" y="26.0" width="205.0" height="162.0"/><text class="c-val" x="317.5" y="20.0" text-anchor="middle">$1,000</text><text class="c-lab" x="317.5" y="204" text-anchor="middle">2020s</text></svg><p class="capt">$1,232 in total, as stated in the source records.</p></figure></div>
+</div>
+</section>
+<section class="wrap rule sec" aria-labelledby="h-build">
+<div class="grid stack">
+<div class="span5 between"><h2 class="big pale" id="h-build">Building something on this data?</h2><div class="pair"><p class="small muted">A free API, change alerts by webhook, and an MCP server for AI tools.</p><a class="box ink" href="/docs/">Read the docs</a></div></div>
+<div class="start7"><div class="tile"><h3>What a builder gets</h3><ol class="list"><li><span class="n">1</span><span>Company record as JSON</span><span class="v">no key</span></li><li><span class="n">2</span><span>Search by name</span><span class="v">no key</span></li><li><span class="n">3</span><span>Alerts when a record changes</span><span class="v">free key</span></li><li><span class="n">4</span><span>MCP server for assistants</span><span class="v">no key</span></li></ol></div></div>
+</div>
+</section>
 </main>
-<script>
-var m, box = document.getElementById('q'), list = document.getElementById('results');
-function key(s) { return s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, ''); }
-function getJSON(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : []; }); }
-function find() {
-  var q = key(box.value);
-  list.textContent = '';
-  if (q.length < 2) return;
-  (m ? Promise.resolve(m) : getJSON('/search/manifest.json').then(function (j) { return m = j; }))
-  .then(function (man) {
-    for (var n = Math.min(q.length, man.max_prefix); n > 0; n--)
-      if (man.shards.indexOf(q.slice(0, n)) >= 0) return getJSON('/search/' + q.slice(0, n) + '.json');
-    return [];
-  }).then(function (rows) {
-    if (key(box.value) !== q) return;
-    rows.filter(function (e) { return key(e[0]).indexOf(q) === 0; }).slice(0, 50).forEach(function (e) {
-      var li = document.createElement('li'), a = document.createElement('a');
-      a.href = e[2] === 'page' ? '/c/' + e[1] + '/' : '/t/?s=' + encodeURIComponent(e[1]);
-      a.textContent = e[0] + ' (' + e[3] + ' records)';
-      li.appendChild(a);
-      list.appendChild(li);
-    });
-  });
-}
-box.addEventListener('input', find);
-</script>
+<footer class="wrap foot">
+<div class="grid stack">
+<div class="span3"><p class="mid">The public record, by company</p></div>
+<div class="span3"><p class="small label">Records</p><ol class="list links"><li><span class="n">1</span><a href="/companies/">Companies</a></li><li><span class="n">2</span><a href="/method/#sources">Sources</a></li><li><span class="n">3</span><a href="/method/">Method and grades</a></li></ol></div><div class="span3"><p class="small label">For builders</p><ol class="list links"><li><span class="n">1</span><a href="/docs/">API</a></li><li><span class="n">2</span><a href="/docs/#alerts">Alerts</a></li><li><span class="n">3</span><a href="/docs/#mcp">MCP</a></li></ol></div><div class="span3"><a class="tile ink card-link" href="/method/#corrections"><span>Spot a wrong match?</span><span class="box blue">How corrections work</span></a></div>
+</div>
+<p class="wordmark" aria-hidden="true"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="mk-f" d="M4 4h6v6H4zM14 14h6v6h-6z"/><path class="mk-s" d="M10 7h7v7"/></svg><span>Diligentic</span></p>
+<p class="small muted">Built from public records. Each line links to its official source, which is the authority. Nothing here is legal advice.</p>
+</footer>
 </body>
 </html>

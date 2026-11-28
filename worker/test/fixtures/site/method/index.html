@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method - Diligentic</title>
+<meta name="description" content="How Diligentic collects public records, matches them to companies and grades each match.">
+<meta name="theme-color" content="#5b10c9">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<nav class="nav" aria-label="Site">
+<a class="brand" href="/"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="mk-f" d="M4 4h6v6H4zM14 14h6v6h-6z"/><path class="mk-s" d="M10 7h7v7"/></svg><span>Diligentic</span></a>
+<p class="nav-tag">The public record, by company</p>
+<div class="nav-links"><a href="/companies/">Companies</a><a href="/method/" aria-current="page">Method</a><a href="/docs/">API and alerts</a></div>
+<a class="box blue nav-cta" href="/#search">Search</a>
+</nav>
+</header>
+<main id="main">
+<section class="wrap page-head" aria-labelledby="h-m">
+<div class="grid stack head-row">
+<div class="span7"><h1 class="giant title-md" id="h-m">Method</h1></div>
+<div class="span5"><p class="lead lead-b">How records are collected, matched to companies and graded, and what the pages do not tell you.</p></div>
+</div>
+</section>
+<section class="wrap rule sec tight"><div class="grid stack">
+<div class="span3"><h2 class="mid" id="grades">Match grades</h2></div>
+<div class="span9 prose"><p>A government record names a party in words. It rarely carries a company identifier. Each record is matched to a legal entity by the name and the location written in it, and every match gets a grade.</p>
+<ol class="list grades"><li><span class="pill g-a">A</span><span>The name matches and an address or identifier in the record corroborates it.</span><span></span></li><li><span class="pill g-b">B</span><span>The name matches this company family and no other, without address confirmation.</span><span></span></li><li><span class="pill g-c">C</span><span>A possible match. The name is shared, but it could be a different business. Shown apart, never counted in totals.</span><span></span></li></ol>
+<p>Weaker candidates are not shown at all. Totals on every page count grades A and B only.</p></div>
+</div></section>
+<section class="wrap rule sec tight"><div class="grid stack">
+<div class="span3"><h2 class="mid" id="families">Company families</h2></div>
+<div class="span9 prose"><p>Subsidiaries are grouped under their ultimate owner using ownership links that companies report to the global legal entity registry, together with SEC filer data. Lapsed and stale links are not followed. A record dated before the first recorded date of ownership is marked "before recorded ownership", because the parent may not have owned the company then.</p><p>A company page lists every entity that is named in its records. Ownership changes over time, and registries can lag, so a family shown here is the family as the registries currently report it.</p></div>
+</div></section>
+<section class="wrap rule sec tight"><div class="grid stack">
+<div class="span3"><h2 class="mid" id="sources">Sources</h2></div>
+<div class="span9"><div class="scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th><th scope="col" class="r">Records</th><th scope="col">Licence</th></tr></thead>
+<tbody>
+<tr><td><a href="https://example.gov" rel="noopener">epa_echo_cases</a></td><td>p</td><td class="r">26</td><td>public domain</td></tr>
+<tr><td><a href="https://example.gov" rel="noopener">gleif_lei</a></td><td>p</td><td class="r">0</td><td>public domain</td></tr>
+<tr><td><a href="https://example.gov" rel="noopener">gleif_rr</a></td><td>p</td><td class="r">0</td><td>public domain</td></tr>
+<tr><td><a href="https://example.gov" rel="noopener">sec_edgar</a></td><td>p</td><td class="r">0</td><td>public domain</td></tr>
+</tbody></table></div>
+<p class="small muted after-note">Status words, titles and amounts are shown as the source wrote them. A summary row from a compiled list is labelled as a summary and is not a single enforcement action.</p></div>
+</div></section>
+<section class="wrap rule sec tight"><div class="grid stack">
+<div class="span3"><h2 class="mid" id="limits">What this is not</h2></div>
+<div class="span9 prose"><p>A record on file is not a finding of wrongdoing. Many cases end without a penalty, are settled without admission, or name several parties. The official record linked on each line is the authority, and nothing on this site is legal advice.</p><p>The site is built by an automated pipeline with no person reviewing each match. Sampled checks of confirmed matches found most to be right and a small share to point at the wrong company in the right family or at a namesake. Treat a match as a lead to verify, not as proof.</p></div>
+</div></section>
+<section class="wrap rule sec tight"><div class="grid stack">
+<div class="span3"><h2 class="mid" id="corrections">Corrections</h2></div>
+<div class="span9 prose"><p>If a record is matched to the wrong company, the match can be removed or regraded, and a company can ask for a short reply to be shown next to a record. A contact address for corrections will be listed here. Until then this is a preview build.</p></div>
+</div></section>
+</main>
+<footer class="wrap foot">
+<div class="grid stack">
+<div class="span3"><p class="mid">The public record, by company</p></div>
+<div class="span3"><p class="small label">Records</p><ol class="list links"><li><span class="n">1</span><a href="/companies/">Companies</a></li><li><span class="n">2</span><a href="/method/#sources">Sources</a></li><li><span class="n">3</span><a href="/method/">Method and grades</a></li></ol></div><div class="span3"><p class="small label">For builders</p><ol class="list links"><li><span class="n">1</span><a href="/docs/">API</a></li><li><span class="n">2</span><a href="/docs/#alerts">Alerts</a></li><li><span class="n">3</span><a href="/docs/#mcp">MCP</a></li></ol></div><div class="span3"><a class="tile ink card-link" href="/method/#corrections"><span>Spot a wrong match?</span><span class="box blue">How corrections work</span></a></div>
+</div>
+<p class="wordmark" aria-hidden="true"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="mk-f" d="M4 4h6v6H4zM14 14h6v6h-6z"/><path class="mk-s" d="M10 7h7v7"/></svg><span>Diligentic</span></p>
+<p class="small muted">Built from public records. Each line links to its official source, which is the authority. Nothing here is legal advice.</p>
+</footer>
+</body>
+</html>

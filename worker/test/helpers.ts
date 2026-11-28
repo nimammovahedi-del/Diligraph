@@ -188,7 +188,7 @@ export function makeDeps(over: Partial<Config> = {}, opts: { signingKey?: string
   } as TestDeps;
 }
 
-export const ORIGIN = "https://diligraph.example";
+export const ORIGIN = "https://diligentic.example";
 
 export function req(path: string, init: RequestInit & { ip?: string } = {}): Request {
   const headers = new Headers(init.headers);

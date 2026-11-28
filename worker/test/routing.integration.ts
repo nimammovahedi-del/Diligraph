@@ -26,7 +26,7 @@ let proc: ChildProcess | undefined;
 let log = "";
 
 before(async () => {
-  dir = mkdtempSync(join(tmpdir(), "diligraph-routing-"));
+  dir = mkdtempSync(join(tmpdir(), "diligentic-routing-"));
   const cfg = {
     ...config,
     $schema: undefined,
@@ -63,7 +63,7 @@ after(() => {
 async function servedBy(path: string, init: RequestInit = {}): Promise<{ status: number; worker: boolean }> {
   const r = await fetch(BASE + path, { redirect: "manual", ...init });
   await r.arrayBuffer();
-  return { status: r.status, worker: r.headers.get("X-Served-By") === "diligraph-worker" };
+  return { status: r.status, worker: r.headers.get("X-Served-By") === "diligentic-worker" };
 }
 
 test("static files and static paths never invoke the Worker", async () => {
@@ -86,7 +86,7 @@ test("static files and static paths never invoke the Worker", async () => {
 
 test("API paths invoke the Worker", async () => {
   const s = await fetch(`${BASE}/api/v1/search?q=big`);
-  assert.equal(s.headers.get("X-Served-By"), "diligraph-worker");
+  assert.equal(s.headers.get("X-Served-By"), "diligentic-worker");
   assert.equal(s.status, 200);
   const body = (await s.json()) as { results: Array<{ slug: string }> };
   assert.equal(body.results[0]?.slug, "big-parent-inc");
@@ -109,7 +109,7 @@ test("API paths invoke the Worker", async () => {
   const out = (await m.json()) as { result: { structuredContent: { records: Array<{ official_source_url: string }> } } };
   assert.equal(out.result.structuredContent.records.length, 3);
   for (const p of ["/mcp", "/api/v1/webhooks/wh_x"]) assert.equal((await servedBy(p)).worker, true, p);
-  // the documented gap: a dotless unknown path with no file reaches the Worker, which says 404
+  // with not_found_handling "404-page", a dotless unknown path gets the static 404 page, not the Worker
   const gap = await servedBy("/admin");
-  assert.deepEqual(gap, { status: 404, worker: true });
+  assert.deepEqual(gap, { status: 404, worker: false });
 });

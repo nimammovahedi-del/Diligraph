@@ -1,4 +1,4 @@
-// Diligraph runtime Worker entry point. See worker/README.md.
+// Diligentic runtime Worker entry point. See worker/README.md.
 
 import { handle } from "./app.ts";
 import { configFrom } from "./budget.ts";

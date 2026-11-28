@@ -54,7 +54,7 @@ test("webhook URL validation rejects unsafe targets", () => {
     null,
   ];
   for (const u of rejected) assert.equal(validateWebhookUrl(u).ok, false, String(u));
-  for (const u of ["https://hooks.example.com/diligraph", "https://hooks.example.com:443/x?y=1", "https://8.8.8.8/x", "https://[2606:4700::1111]/x", "https://Example.COM/Path"]) {
+  for (const u of ["https://hooks.example.com/diligentic", "https://hooks.example.com:443/x?y=1", "https://8.8.8.8/x", "https://[2606:4700::1111]/x", "https://Example.COM/Path"]) {
     assert.equal(validateWebhookUrl(u).ok, true, u);
   }
   const r = validateWebhookUrl("https://Example.COM:443/Path");
@@ -103,7 +103,7 @@ test("subscribe, list and unsubscribe; the signing secret is returned once and o
   assert.equal(res.status, 201);
   const created = (await res.json()) as { id: string; signing_secret: string; url: string; events: string[]; companies: string[] };
   assert.match(created.id, /^wh_[A-Za-z0-9_-]{22}$/);
-  const expected = "whsec_" + createHmac("sha256", SIGNING_KEY).update("diligraph-webhook-v1:" + created.id).digest("base64url");
+  const expected = "whsec_" + createHmac("sha256", SIGNING_KEY).update("diligentic-webhook-v1:" + created.id).digest("base64url");
   assert.equal(created.signing_secret, expected, "the delivery job can derive the same secret from the id");
   const row = deps.db.row<Record<string, unknown>>("SELECT * FROM webhook_subscription");
   assert.equal(row.secret_hash, createHash("sha256").update(created.signing_secret).digest("hex"));

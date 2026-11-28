@@ -11,6 +11,10 @@ on:
       - pipeline/diligraph/match.py
       - pipeline/diligraph/families.py
       - pipeline/diligraph/export.py
+      - pipeline/diligraph/site.py
+      - pipeline/diligraph/assets/**
+      - worker/src/**
+      - worker/wrangler.jsonc
       - pipeline/diligraph/audit_export.py
       - pipeline/diligraph/sources/echo.py
       - pipeline/diligraph/sources/edgar.py
@@ -76,6 +80,25 @@ jobs:
           git -c user.name="diligraph-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Data build $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q origin reports
+      - uses: actions/setup-node@v4
+        if: steps.collect.outcome == 'success' && github.ref == 'refs/heads/main'
+        with:
+          node-version: "22"
+      - name: Deploy to Cloudflare (workers.dev)
+        if: steps.collect.outcome == 'success' && github.ref == 'refs/heads/main'
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 605419df56f382e24ff5b0e9f69da85f
+        run: |
+          set -euo pipefail
+          test -f ../build/site/index.html
+          npm ci
+          npx wrangler deploy
+          # Webhook sign-up needs a signing key; create one once, never printed.
+          if ! npx wrangler secret list 2>/dev/null | grep -q WEBHOOK_SIGNING_KEY; then
+            openssl rand -hex 32 | npx wrangler secret put WEBHOOK_SIGNING_KEY || echo "could not set WEBHOOK_SIGNING_KEY"
+          fi
       - name: Fail if a collector failed
         if: steps.collect.outcome == 'failure'
         run: exit 1

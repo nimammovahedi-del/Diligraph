@@ -168,7 +168,7 @@ class EinTests(ViolationsTestCase):
         families.run(con, own)
         out = self.tmp / "site"
         export.run(con, out, page_families=5, built_at="2026-12-01T06:00:00Z", own=own)
-        text = "".join(p.read_text() for p in out.rglob("*") if p.is_file())
+        text = "".join(p.read_text() for p in out.rglob("*") if p.is_file() and p.suffix != ".woff2")
         self.assertIn("QUORVANT PLASTICS LLC", text)
         self.assertNotIn(EIN, text)
 
@@ -241,9 +241,9 @@ class MatchAndExportTests(unittest.TestCase):
         self.assertEqual([s["source_id"] for s in c["sources"]], ["fastdol_cross_agency"])
         self.assertIn("CC BY 4.0", c["sources"][0]["licence"])
         page = (out / "c" / slug / "index.html").read_text()
-        row = next(r for r in page.split("<tr>") if "QUORVANT" in r)
-        self.assertIn("<td>summary, undated</td>", row)
-        self.assertIn("<strong>Summary across agencies, not a single enforcement action</strong>", row)
+        row = next(r for r in page.split("<tr ") if "QUORVANT" in r)
+        self.assertIn(">summary, undated</td>", row)
+        self.assertIn(">Summary across agencies, not a single enforcement action</strong>", row)
         self.assertIn("Multiple agencies (FastDOL compilation)", row)
         self.assertIn("Licence: CC BY 4.0. Attribution: FastDOL (2026)", page)
 

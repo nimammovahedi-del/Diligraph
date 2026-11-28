@@ -1,4 +1,4 @@
-# Diligraph runtime Worker
+# Diligentic runtime Worker
 
 One Cloudflare Worker (free plan, account "unvault") in front of the static site that
 `pipeline/diligraph/export.py` writes to `build/site`. Static files are served by Cloudflare's
@@ -21,7 +21,7 @@ No AI, no outbound fetches: the only subrequests are to the `ASSETS` binding (an
 All JSON responses: `Content-Type: application/json; charset=utf-8`; errors are always
 `{"error": {"status": 404, "code": "not_found", "message": "..."}}`; GET endpoints send
 `Access-Control-Allow-Origin: *` and `Cache-Control: public, max-age=300, s-maxage=3600`;
-everything else `no-store`. Every Worker response carries `X-Served-By: diligraph-worker`
+everything else `no-store`. Every Worker response carries `X-Served-By: diligentic-worker`
 (the routing test uses it).
 
 ## What was verified, and where (2026-11-28)
@@ -76,7 +76,7 @@ run_worker_first: /api/v1/search, /api/v1/lookup, /api/v1/keys, /api/v1/webhooks
 
 The negative rules send to the asset router (never the Worker) every path containing a dot
 (all JSON and HTML files, `/wp-login.php`, `/.env`, `/favicon.ico`) and the static trees, so
-missing files there are plain 404s at no cost. **Known gap:** a dotless path outside these
+missing files there are plain 404s at no cost. **Update 2026-11-28:** with `not_found_handling: "404-page"` the local routing test shows such a path now gets the static `404.html` without the Worker. Earlier note, **Known gap:** a dotless path outside these
 (say `/admin`) that matches no file still invokes the Worker, which answers a JSON 404 and
 counts it against the daily budget. Glob rules cannot express "everything except the API",
 and 100 entries are not enough to enumerate it.
@@ -139,7 +139,7 @@ to 3 MiB and links to larger ones instead.
 - `url` is `/c/<slug>/` for page-tier and `/t/?s=<slug>` for tail-tier; `api_url` is the page
   JSON file or `/api/v1/lookup?slug=<slug>`.
 - Lookup returns the page file byte-for-byte, or the tail object as the exporter wrote it,
-  with `X-Diligraph-Tier`.
+  with `X-Diligentic-Tier`.
 
 ## MCP
 
@@ -217,8 +217,8 @@ cd worker
 npm ci
 export CLOUDFLARE_ACCOUNT_ID=...   # the unvault account (npx wrangler whoami lists it)
 export CLOUDFLARE_API_TOKEN=...    # or: npx wrangler login
-npx wrangler d1 create diligraph-runtime          # put the printed id in wrangler.jsonc
-npx wrangler d1 execute diligraph-runtime --remote --file=../db/runtime-d1.sql
+npx wrangler d1 create diligentic-runtime          # put the printed id in wrangler.jsonc
+npx wrangler d1 execute diligentic-runtime --remote --file=../db/runtime-d1.sql
 openssl rand -base64 32 | npx wrangler secret put WEBHOOK_SIGNING_KEY
 npx wrangler deploy --dry-run --outdir dist       # check bindings and file count
 npx wrangler deploy

@@ -32,7 +32,8 @@ test("API paths invoke the Worker", () => {
 });
 
 test("every file the exporter writes, and its URLs, are served from assets without the Worker", () => {
-  const all = files(FIXTURE_SITE).map((f) => "/" + relative(FIXTURE_SITE, f).split("\\").join("/"));
+  // _headers is a rules file read by Cloudflare at deploy time; it is not served.
+  const all = files(FIXTURE_SITE).map((f) => "/" + relative(FIXTURE_SITE, f).split("\\").join("/")).filter((f) => f !== "/_headers");
   assert.ok(all.length > 280);
   const urls = new Set<string>();
   for (const f of all) {
@@ -48,7 +49,7 @@ test("every file the exporter writes, and its URLs, are served from assets witho
     else assert.equal(d, "assets", u);
   }
   // Missing files under the static trees and anything with a dot never reach the Worker.
-  for (const p of ["/c/nope/", "/c/nope", "/t/", "/search/zz.json", "/api/v1/company/nope.json", "/api/v1/tail/zz.json", "/wp-login.php", "/.env", "/favicon.ico", "/api/v1/search.json", "/mcp.json"]) {
+  for (const p of ["/companies", "/companies/", "/method/", "/docs/", "/assets/nope", "/c/nope/", "/c/nope", "/t/", "/search/zz.json", "/api/v1/company/nope.json", "/api/v1/tail/zz.json", "/wp-login.php", "/.env", "/favicon.ico", "/api/v1/search.json", "/mcp.json"]) {
     assert.equal(decide(p, rules), "assets", p);
   }
   // Known gap: a dotless path outside these trees with no file reaches the Worker (404 JSON).
@@ -61,7 +62,7 @@ test("assets, D1 and account settings", () => {
   assert.equal(config.account_id, undefined, "account_id comes from CLOUDFLARE_ACCOUNT_ID");
   assert.equal(config.cache, undefined, "Workers Caching would bill static asset requests");
   assert.equal(config.d1_databases[0].binding, "DB");
-  assert.equal(config.d1_databases[0].database_id, "00000000-0000-0000-0000-000000000000");
+  assert.match(config.d1_databases[0].database_id, /^[0-9a-f-]{36}$/);
   assert.match(config.compatibility_date, /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(config.vars.DAILY_CALL_BUDGET, "50000");
   assert.equal(config.vars.KEY_DAILY_CAP, "500");
