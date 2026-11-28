@@ -94,14 +94,14 @@
   "ofac_enforcement.html": {
    "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information",
    "status": 200,
-   "bytes": 63432,
+   "bytes": 63434,
    "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information",
    "content_type": "text/html; charset=UTF-8"
   },
   "ofac_enforcement_2025.html": {
    "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2025-enforcement-information",
    "status": 200,
-   "bytes": 46977,
+   "bytes": 46979,
    "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2025-enforcement-information",
    "content_type": "text/html; charset=UTF-8"
   },
@@ -143,7 +143,7 @@
   "fda_warning_letters_page.html": {
    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
    "status": 200,
-   "bytes": 77629,
+   "bytes": 77597,
    "final_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
    "content_type": "text/html; charset=UTF-8"
   },
@@ -223,6 +223,68 @@
    "zip_bytes": 4515298,
    "bytes": 26630286,
    "lines_total": 170607
+  }
+ },
+ "keyed": {
+  "dol_datasets.json": {
+   "status": 200,
+   "bytes": 11725,
+   "content_type": "application/json"
+  },
+  "dol_osha_inspection.json": {
+   "status": 502,
+   "bytes": 36,
+   "content_type": "application/json"
+  },
+  "dol_osha_inspection_meta.json": {
+   "status": 200,
+   "bytes": 36428,
+   "content_type": "\"application/json\""
+  },
+  "dol_osha_violation.json": {
+   "status": 200,
+   "bytes": 16630,
+   "content_type": "application/json"
+  },
+  "dol_osha_violation_meta.json": {
+   "status": 200,
+   "bytes": 28337,
+   "content_type": "\"application/json\""
+  },
+  "dol_whd_enforcement.json": {
+   "status": 200,
+   "bytes": 69889,
+   "content_type": "application/json"
+  },
+  "dol_whd_enforcement_meta.json": {
+   "status": 200,
+   "bytes": 112384,
+   "content_type": "\"application/json\""
+  },
+  "dol_osha_inspection_sorted.json": {
+   "status": 502,
+   "bytes": 36,
+   "content_type": "application/json"
+  },
+  "dol_osha_inspection_offset.json": {
+   "status": 200,
+   "bytes": 4456,
+   "content_type": "application/json"
+  },
+  "sam_exclusions.json": {
+   "status": 200,
+   "bytes": 83844,
+   "content_type": "application/hal+json"
+  },
+  "sam_exclusions_all.json": {
+   "status": 200,
+   "bytes": 26185,
+   "content_type": "application/hal+json"
+  },
+  "sam_exclusions_extract.json": {
+   "status": 200,
+   "bytes": 600000,
+   "content_type": "application/zip"
   }
  }
 }
