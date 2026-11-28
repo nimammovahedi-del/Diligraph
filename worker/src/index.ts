@@ -13,7 +13,7 @@ export default {
       cache,
       keyLimiter: env.KEY_CREATE_LIMITER,
       signingKey: env.WEBHOOK_SIGNING_KEY || undefined,
-      versionId: env.CF_VERSION_METADATA?.id ?? "dev",
+      versionId: env.CF_VERSION_METADATA?.id ?? env.BUILD_ID ?? "dev",
       config: configFrom(env as unknown as Record<string, string | undefined>),
       now: () => Date.now(),
       ctx,
