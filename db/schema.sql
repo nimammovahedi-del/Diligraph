@@ -135,8 +135,30 @@ CREATE TABLE record (
 CREATE INDEX record_event_date ON record(event_date);
 CREATE INDEX record_source ON record(source_id);
 
+-- A record can name several parties (co-defendants, facilities, a parent and a
+-- subsidiary). Each party is matched on its own. party_seq 0 is the primary party
+-- and repeats record.name_as_written.
+CREATE TABLE record_party (
+  record_id      TEXT NOT NULL REFERENCES record(record_id),
+  party_seq      INTEGER NOT NULL,
+  role           TEXT NOT NULL,              -- respondent, defendant, facility, contractor, registrant, client
+  name_as_written TEXT NOT NULL,
+  name_norm      TEXT NOT NULL,
+  addr_street    TEXT,
+  addr_city      TEXT,
+  addr_state     TEXT,
+  addr_postal    TEXT,
+  sic            TEXT,
+  naics          TEXT,
+  identifiers_json TEXT,                     -- {"frs": "110000123456", "cik": "..."} as given by the source
+  PRIMARY KEY (record_id, party_seq)
+);
+CREATE INDEX record_party_name ON record_party(name_norm);
+CREATE INDEX record_party_state_name ON record_party(addr_state, name_norm);
+
 CREATE TABLE record_match (
   record_id      TEXT NOT NULL REFERENCES record(record_id),
+  party_seq      INTEGER NOT NULL DEFAULT 0,
   entity_id      TEXT NOT NULL REFERENCES entity(entity_id),
   role           TEXT NOT NULL DEFAULT 'respondent', -- respondent, parent_named, contractor, registrant, client
   method         TEXT NOT NULL,              -- identifier, name_address, name_state_industry, name_only, manual
@@ -145,7 +167,8 @@ CREATE TABLE record_match (
   owner_at_event TEXT REFERENCES entity(entity_id), -- top parent on event_date
   decided_by     TEXT NOT NULL,              -- 'rule:v3', 'audit:2026-12', 'manual'
   decided_at     TEXT NOT NULL,
-  PRIMARY KEY (record_id, entity_id, role)
+  PRIMARY KEY (record_id, party_seq, entity_id, role),
+  FOREIGN KEY (record_id, party_seq) REFERENCES record_party(record_id, party_seq)
 );
 CREATE INDEX record_match_entity ON record_match(entity_id, grade);
 
