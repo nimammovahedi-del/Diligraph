@@ -799,7 +799,8 @@ def agencies_html(ctx: dict) -> str:
         bars = _decade_bars(v.get("by_decade") or {})
         chart = (f'<figure class="tile ag-chart"><figcaption><h3>Records by decade</h3></figcaption>'
                  f'{bars_svg(bars, f"{short}: confirmed records by decade", height=170)}</figure>' if len(bars) > 1 else "")
-        listed = (f'The {len(v["top"]):,} company families with the most records are listed, of {v["families"]:,}.'
+        listed = (f'The {len(v["top"]):,} company families with the most records are listed, of {v["families"]:,}. '
+                  'Search covers the rest.'
                   if v["families"] > len(v["top"]) else f'All {v["families"]:,} company families are listed.')
         panels.append(
             f'<section class="wrap sec tight ag-panel" id="{aid}" data-ag-panel aria-labelledby="h-{aid}">\n'
@@ -827,7 +828,7 @@ def agencies_html(ctx: dict) -> str:
             '<th scope="col" class="r">Penalties</th></tr></thead>\n<tbody>\n' + rows + "</tbody>\n</table></div>\n"
             '<p class="more ag-more" data-ag-more hidden><button type="button" class="box">Show more</button>'
             '<span class="small muted" data-ag-count></span></p>'
-            f'<p class="small muted after-note">{listed} Search covers the rest.</p>'
+            f'<p class="small muted after-note">{listed}</p>'
             "</div>\n</div>\n</section>\n")
     body = ('<section class="wrap page-head" aria-labelledby="h-ag">\n<div class="grid stack head-row">\n'
             '<div class="span7"><h1 class="giant title-md" id="h-ag">Records by agency</h1></div>\n'
