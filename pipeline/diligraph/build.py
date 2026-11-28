@@ -25,11 +25,18 @@ import traceback
 from pathlib import Path
 
 from . import audit_export, db, export, families, http, match, normalize, resolve
-from .sources import aftermath, echo, edgar, gleif, leie, violations
+from .sources import (aftermath, cpsc_recalls, dol_osha, dol_whd, echo, edgar, fda_warning_letters, gleif, leie,
+                      msha_assessed, ofac_enforcement, sam_exclusions, violations)
 
 COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar, "leie": leie, "violations": violations,
               "aftermath": aftermath}
-OPTIONAL_COLLECTORS = frozenset(("aftermath",))   # a failure is reported, the job does not fail
+# Agency sources added 2026-11-28. Each reads an agency page, file or keyed API that can change
+# or refuse a runner, so a failure is reported and the job carries on without that source.
+AGENCY_COLLECTORS = {"msha_assessed": msha_assessed, "fda_warning_letters": fda_warning_letters,
+                     "cpsc_recalls": cpsc_recalls, "ofac_enforcement": ofac_enforcement,
+                     "dol_osha": dol_osha, "dol_whd": dol_whd, "sam_exclusions": sam_exclusions}
+COLLECTORS.update(AGENCY_COLLECTORS)
+OPTIONAL_COLLECTORS = frozenset(("aftermath", *AGENCY_COLLECTORS))   # a failure is reported, the job does not fail
 URL_CHECK_SOURCES = (leie.SOURCE_ID, violations.SOURCE_ID)   # one record each, after the ECHO three
 STEPS = ("resolve", "match", "families")
 OUTPUT_STEPS = ("export", "audit")   # run by run_steps only when given a site dir / audit path

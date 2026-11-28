@@ -175,7 +175,11 @@ from . import families, normalize, resolve
 DECIDED_BY = "rule:v6"
 # rule:v6: sources whose parties state their own address (one party per record): that address
 # corroborates like a facility of the record (leie: HHS-OIG LEIE; violations: FastDOL summaries).
-OWN_ADDRESS_SOURCES = ("hhs_oig_leie", "fastdol_cross_agency")
+OWN_ADDRESS_SOURCES = ("hhs_oig_leie", "fastdol_cross_agency", "dol_osha", "dol_whd", "sam_exclusions")
+# Roles that name the company a record is about. CPSC recalls name the recalling firm by its
+# part in the supply chain.
+PARTY_ROLES = ("defendant", "respondent", "manufacturer", "importer", "distributor", "retailer")
+_ROLE_SQL = ", ".join(f"'{r}'" for r in PARTY_ROLES)
 NAME_ONLY_CAPPED_PREFIXES = ("fastdol_cross_agency:",)
 # evidence prefix on A/B rows whose event_date is before the date the chain to the top is
 # recorded from (families.Ownership.owned_since): the record counts on the current family
@@ -515,10 +519,10 @@ def run(con, own: families.Ownership | None = None) -> dict:
     parties = []          # (record_id, seq, name, key, event_date)
     name_cache: dict[str, tuple] = {}
     considered = 0
-    for record_id, seq, name, event_date, withdrawn in con.execute("""
+    for record_id, seq, name, event_date, withdrawn in con.execute(f"""
             SELECT p.record_id, p.party_seq, p.name_as_written, r.event_date, r.withdrawn_at
             FROM record_party p JOIN record r ON r.record_id = p.record_id
-            WHERE p.role IN ('defendant', 'respondent') ORDER BY p.record_id, p.party_seq"""):
+            WHERE p.role IN ({_ROLE_SQL}) ORDER BY p.record_id, p.party_seq"""):
         considered += 1
         if withdrawn:
             skipped["record_withdrawn"] += 1
@@ -652,7 +656,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
     for rid, city, state, postal in con.execute(f"""
             SELECT p.record_id, p.addr_city, p.addr_state, p.addr_postal
             FROM record_party p JOIN temp.mr USING (record_id) JOIN record r ON r.record_id = p.record_id
-            WHERE p.role IN ('defendant', 'respondent')
+            WHERE p.role IN ({_ROLE_SQL})
               AND r.source_id IN ({','.join('?' * len(OWN_ADDRESS_SOURCES))})
             ORDER BY p.record_id, p.party_seq""", OWN_ADDRESS_SOURCES):
         for lk in _loc_keys(state, city, postal):
