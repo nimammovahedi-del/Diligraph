@@ -302,7 +302,11 @@ details.poss[open] summary{margin-bottom:14px}
 .usmap a:hover rect,.usmap a:focus-visible rect{stroke:var(--ink);stroke-width:2}
 .m0{fill:var(--mist)}.m1{fill:#e3d7f7}.m2{fill:#bb9cec}.m3{fill:#8650dc}.m4{fill:var(--blue)}
 .mt0{fill:#7b8594}.mt1,.mt2{fill:var(--ink)}.mt3,.mt4{fill:#fff}
-.m-st{font-size:13px;font-weight:500}.m-n{font-size:11.5px}
+.m-st{font-size:16px;font-weight:600}.m-n{font-size:11.5px}
+.usmap a{cursor:pointer}.usmap a rect{transition:fill .12s}
+.usmap a:hover rect,.usmap a:focus-visible rect{fill:var(--ink)}
+.usmap a:hover text,.usmap a:focus-visible text{fill:#fff}
+.usmap a:focus-visible{outline:none}.usmap a:focus-visible rect{stroke:var(--blue);stroke-width:3}
 .legend{display:flex;align-items:center;gap:6px;margin-top:14px}
 .legend .sw{display:inline-block;width:18px;height:12px}
 .sw.m1{background:#e3d7f7}.sw.m2{background:#bb9cec}.sw.m3{background:#8650dc}.sw.m4{background:var(--blue)}

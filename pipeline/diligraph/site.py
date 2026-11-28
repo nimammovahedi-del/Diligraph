@@ -675,7 +675,7 @@ def map_svg(by_state: dict, *, link: bool = True) -> str:
         x, y = cx * (size + gap), cy * (size + gap)
         k = shade(n)
         inner = (f'<rect class="m{k}" x="{x}" y="{y}" width="{size}" height="{size}"/>'
-                 f'<text class="mt{k} m-st" x="{x + 8}" y="{y + 20}">{st}</text>'
+                 f'<text class="mt{k} m-st" x="{x + 8}" y="{y + 22}">{st}</text>'
                  f'<text class="mt{k} m-n" x="{x + 8}" y="{y + size - 9}">{compact(n) if n else ""}</text>'
                  f'<title>{e(STATES[st])}: {n:,} confirmed records</title>')
         out.append(f'<a href="/states/{st.lower()}/">{inner}</a>' if link and n else f"<g>{inner}</g>")
@@ -685,7 +685,8 @@ def map_svg(by_state: dict, *, link: bool = True) -> str:
 
 def _map_legend() -> str:
     return ('<p class="small muted legend"><span class="sw m1"></span>fewest<span class="sw m2"></span>'
-            '<span class="sw m3"></span><span class="sw m4"></span>most confirmed records, by headquarters state</p>')
+            '<span class="sw m3"></span><span class="sw m4"></span>most confirmed records, by headquarters state. '
+            'Select a state to open its page.</p>')
 
 
 def states_html(ctx: dict) -> str:
