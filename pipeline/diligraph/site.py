@@ -136,10 +136,11 @@ def ids_text(ids: dict) -> str:
 # ---------------------------------------------------------------- charts (inline SVG, class-coloured)
 
 MARK = ('<svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-        '<path class="mk-f" d="M4 4h6v6H4zM14 14h6v6h-6z"/><path class="mk-s" d="M10 7h7v7"/></svg>')
+        '<path class="mk-f" d="M1 1h6v6H1zM9 9h6v6H9zM17 17h6v6h-6z"/>'
+        '<path class="mk-s" d="M7 4h5v5M15 12h5v5"/></svg>')
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" fill="#5b10c9"/>'
-           '<path d="M5 5h5v5H5zM14 14h5v5h-5z" fill="#fff"/><path d="M10 7.500h6.500V14" fill="none" stroke="#fff" '
-           'stroke-width="1.6"/></svg>\n')
+           '<path d="M3 3h5v5H3zM9.500 9.500h5v5h-5zM16 16h5v5h-5z" fill="#fff"/>'
+           '<path d="M8 5.500h4v4M14.500 12h4v4" fill="none" stroke="#fff" stroke-width="1.5"/></svg>\n')
 
 
 def bars_svg(data: list[tuple[str, float, str]], label: str, *, height: int = 210) -> str:
