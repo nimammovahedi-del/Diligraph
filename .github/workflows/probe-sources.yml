@@ -1,0 +1,49 @@
+name: Source check
+# Fetches a small slice of every public source and stores the result on the
+# `reports` branch, so collectors are written against what sources return today.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - pipeline/diligraph/sources/probe.py
+      - .github/workflows/probe-sources.yml
+permissions:
+  contents: write
+concurrency:
+  group: probe-sources
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check sources
+        env:
+          SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+          PYTHONPATH: pipeline
+        run: python -m diligraph.sources.probe --out build/probe.json
+      - name: Store report on the reports branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          cd "$work"
+          git init -q
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin reports; then
+            git checkout -q -b reports FETCH_HEAD
+          else
+            git checkout -q --orphan reports
+          fi
+          mkdir -p probe
+          cp "$GITHUB_WORKSPACE/build/probe.json" probe/latest.json
+          git add -A
+          git -c user.name="diligraph-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Source check $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q origin reports
