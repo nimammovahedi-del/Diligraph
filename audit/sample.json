@@ -10878,6 +10878,80 @@
  },
  {
   "case": {
+   "agency": "DOJ",
+   "amount_kind": null,
+   "event_date": "2021-09-30",
+   "official_url": "https://www.justice.gov/archives/opa/pr/justice-department-secures-settlement-santander-consumer-usa-inc-remedy-violations",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "doj_press",
+   "status": null,
+   "title": "Justice Department Secures Settlement with Santander Consumer USA Inc. to Remedy Violations of the Servicemembers Civil Relief Act"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_g19evqk2s4",
+   "entity_kind": "company",
+   "hq_city": "Dallas",
+   "hq_state": "TX",
+   "identifiers": {
+    "cik": [
+     "0001540151"
+    ],
+    "lei": [
+     "549300CKTOSVCXZTTR71"
+    ]
+   },
+   "jurisdiction": "US-IL",
+   "legal_name": "SANTANDER CONSUMER USA INC.",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "SANTANDER CONSUMER USA INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "Santander Consumer USA Inc.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 2,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_d4sp0zg5ga",
+   "size": 177,
+   "slug": "banco-santander-s-a",
+   "top": "BANCO SANTANDER S.A.",
+   "top_entity_id": "de_d4sp0zg5ga"
+  },
+  "match": {
+   "confidence": 0.8,
+   "decided_by": "rule:v6",
+   "evidence": "one candidate family, distinctive name (SANTANDER CONSUMER): legal name 'SANTANDER CONSUMER USA INC.' of [de_g19evqk2s4]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_d4sp0zg5ga",
+    "name": "BANCO SANTANDER S.A."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Santander Consumer USA Inc.",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "doj_press:1dabf672-5b63-4896-9a23-b6d6740c9f52",
+  "stratum": "B:distinctive_name"
+ },
+ {
+  "case": {
    "agency": "MSHA",
    "amount_kind": "proposed_penalty_total",
    "event_date": "2023-11-15",
@@ -12389,114 +12463,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "msha_assessed:4609060-P23768",
-  "stratum": "B:distinctive_name"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "04-2000-0119",
-   "enforcement_types": [
-    "CERCLA 122h Agrmt For Cost Recovery"
-   ],
-   "event_date": "2000-03-03",
-   "law_sections": [
-    "CERCLA 107: Superfund"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=04-2000-0119",
-   "penalty_usd": null,
-   "programs": [
-    "To Support Conversion"
-   ],
-   "resolved_date": "2000-03-03",
-   "source": "epa_echo_cases",
-   "status": "Final Order Issued",
-   "statutes": [
-    "CERCLA"
-   ],
-   "title": "DANMARK SUPERFUND SITE (AOC FOR COST RECOVERY)"
-  },
-  "co_defendants": [
-   "ACURA OF ORLANDO",
-   "APAC-FLORIDA, INC. MACASPHALT DIVISION",
-   "AUTOMOTIVE SERVICE CENTERS, INC.",
-   "BARTOW CHEVROLET CO., INC.",
-   "BEST LINE OIL CO., INC.",
-   "BFI WASTE SYSTEMS OF NORTH AMERICA, INC.",
-   "BRIDGESTONE/FIRESTONE, INC.",
-   "BUILDING MATERIALS CORP. OF AMERICA"
-  ],
-  "co_defendants_total": 77,
-  "entity": {
-   "entity_id": "de_b382rce40t",
-   "entity_kind": "company",
-   "hq_city": "Reading",
-   "hq_state": "PA",
-   "identifiers": {
-    "cik": [
-     "0000921086"
-    ],
-    "lei": [
-     "549300ZX07JYMI8GHQ39"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "PENSKE TRUCK LEASING CO., L.P.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "Hertz Penske Truck Leasing, Inc.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "PENSKE TRUCK LEASING CO LP",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "PENSKE TRUCK LEASING CO., L.P.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": "7510",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "TAMPA",
-    "name": "DANMARK SITE",
-    "state": "FL"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_b382rce40t",
-   "size": 1,
-   "slug": "penske-truck-leasing-co-l-p",
-   "top": "PENSKE TRUCK LEASING CO., L.P.",
-   "top_entity_id": "de_b382rce40t"
-  },
-  "match": {
-   "confidence": 0.8,
-   "decided_by": "rule:v6",
-   "evidence": "one candidate family, distinctive name (PENSKE TRUCK LEASING): legal name 'PENSKE TRUCK LEASING CO LP' of [de_b382rce40t] (merged duplicate [de_xj5cc4tf3x]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_b382rce40t",
-    "name": "PENSKE TRUCK LEASING CO., L.P."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "PENSKE TRUCK LEASING CO., L.P.",
-  "party_role": "defendant",
-  "party_seq": 50,
-  "record_id": "epa_echo_cases:23524",
   "stratum": "B:distinctive_name"
  },
  {
@@ -17874,6 +17840,91 @@
  },
  {
   "case": {
+   "agency": "DOJ",
+   "amount_kind": null,
+   "event_date": "2013-04-08",
+   "official_url": "https://www.justice.gov/archives/opa/pr/justice-department-requires-divestiture-merger-ecolab-inc-and-permian-mud-service-inc",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "doj_press",
+   "status": null,
+   "title": "Justice Department Requires Divestiture in Merger<br /> of Ecolab Inc. and Permian Mud Service Inc."
+  },
+  "co_defendants": [
+   "Permian Mud Service Inc."
+  ],
+  "co_defendants_total": 1,
+  "entity": {
+   "entity_id": "de_h1t03vg9dr",
+   "entity_kind": "company",
+   "hq_city": "SAINT PAUL",
+   "hq_state": "MN",
+   "identifiers": {
+    "cik": [
+     "0000031462"
+    ],
+    "lei": [
+     "82DYEISM090VG8LTLS26"
+    ],
+    "ticker": [
+     "ECL"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "ECOLAB INC.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "ECOLAB INC",
+     "valid_from": "1994-02-10",
+     "valid_to": "2015-09-10"
+    },
+    {
+     "kind": "former",
+     "name": "ECONOMICS LABORATORY, INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "ECOLAB INC.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": "2840",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_h1t03vg9dr",
+   "size": 11,
+   "slug": "ecolab-inc",
+   "top": "ECOLAB INC.",
+   "top_entity_id": "de_h1t03vg9dr"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v6",
+   "evidence": "one candidate family, established single-word name: no other family carries the key 'ECOLAB', and ticker ECL: legal name 'ECOLAB INC.' of [de_h1t03vg9dr] (merged duplicate [de_dt6922x7d8]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_h1t03vg9dr",
+    "name": "ECOLAB INC."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Ecolab Inc.",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "doj_press:be1cdef2-3f0f-44b8-98ec-78ea9ba96375",
+  "stratum": "B:established_single"
+ },
+ {
+  "case": {
    "agency": "FRB",
    "amount_kind": null,
    "event_date": "2004-05-27",
@@ -19161,6 +19212,95 @@
  },
  {
   "case": {
+   "agency": "OFAC",
+   "amount_kind": "penalty_or_settlement",
+   "event_date": "2011-10-03",
+   "official_url": "https://ofac.treasury.gov/media/13881/download?inline",
+   "penalty_usd": 502408.0,
+   "resolved_date": null,
+   "source": "ofac_enforcement",
+   "status": null,
+   "title": "Flowserve Corporation"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_39grp9bsjm",
+   "entity_kind": "company",
+   "hq_city": "IRVING",
+   "hq_state": "TX",
+   "identifiers": {
+    "cik": [
+     "0000030625"
+    ],
+    "lei": [
+     "6Y0GK87T6V7NJKZJVM41"
+    ],
+    "ticker": [
+     "FLS"
+    ]
+   },
+   "jurisdiction": "US-NY",
+   "legal_name": "FLOWSERVE CORPORATION",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "DURCO INTERNATIONAL INC",
+     "valid_from": "1997-07-23",
+     "valid_to": "1997-05-15"
+    },
+    {
+     "kind": "former",
+     "name": "DURIRON CO INC",
+     "valid_from": "1994-05-13",
+     "valid_to": "1997-03-14"
+    },
+    {
+     "kind": "legal",
+     "name": "FLOWSERVE CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "FLOWSERVE CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "3561",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_39grp9bsjm",
+   "size": 3,
+   "slug": "flowserve-corporation",
+   "top": "FLOWSERVE CORPORATION",
+   "top_entity_id": "de_39grp9bsjm"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v6",
+   "evidence": "one candidate family, established single-word name: no other family carries the key 'FLOWSERVE', and ticker FLS: legal name 'FLOWSERVE CORP' of [de_39grp9bsjm] (merged duplicate [de_y8n8m36e8a]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_39grp9bsjm",
+    "name": "FLOWSERVE CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Flowserve Corporation",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "ofac_enforcement:media-13881",
+  "stratum": "B:established_single"
+ },
+ {
+  "case": {
    "agency": "EPA",
    "amount_kind": null,
    "case_number": "09-1996-0028",
@@ -19534,110 +19674,6 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:3601320958",
-  "stratum": "B:established_single"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "08-2023-0018",
-   "enforcement_types": [
-    "FIFRA 17C Importation"
-   ],
-   "event_date": "2022-12-06",
-   "law_sections": [
-    "FIFRA 12A2N: Failure to File Reports",
-    "FIFRA 12A1A: Unregistered Pesticide"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=08-2023-0018",
-   "penalty_usd": null,
-   "programs": [
-    "Recordkeeping",
-    "Unregistered"
-   ],
-   "resolved_date": "2022-12-06",
-   "source": "epa_echo_cases",
-   "status": "Closed",
-   "statutes": [
-    "FIFRA"
-   ],
-   "title": "ECOLAB, INC. (007)"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_h1t03vg9dr",
-   "entity_kind": "company",
-   "hq_city": "SAINT PAUL",
-   "hq_state": "MN",
-   "identifiers": {
-    "cik": [
-     "0000031462"
-    ],
-    "lei": [
-     "82DYEISM090VG8LTLS26"
-    ],
-    "ticker": [
-     "ECL"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "ECOLAB INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "ECOLAB INC",
-     "valid_from": "1994-02-10",
-     "valid_to": "2015-09-10"
-    },
-    {
-     "kind": "former",
-     "name": "ECONOMICS LABORATORY, INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "ECOLAB INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": "2840",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "SAINT PAUL",
-    "name": "ECOLAB, INC.",
-    "state": "MN"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_h1t03vg9dr",
-   "size": 11,
-   "slug": "ecolab-inc",
-   "top": "ECOLAB INC.",
-   "top_entity_id": "de_h1t03vg9dr"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v6",
-   "evidence": "one candidate family, established single-word name: no other family carries the key 'ECOLAB', and ticker ECL: legal name 'ECOLAB INC.' of [de_h1t03vg9dr] (merged duplicate [de_dt6922x7d8]); facility 'ECOLAB, INC.' at SAINT PAUL, MN 55102-2739 = HQ of ECOLAB INC. [de_dt6922x7d8] SAINT PAUL, MN 55102",
-   "grade": "B",
-   "method": "name_address",
-   "owner_at_event": {
-    "entity_id": "de_h1t03vg9dr",
-    "name": "ECOLAB INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "ECOLAB, INC.",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:3603464986",
   "stratum": "B:established_single"
  },
  {
@@ -20555,108 +20591,6 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:3603499657",
-  "stratum": "B:established_single"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "04-1998-0130",
-   "enforcement_types": [
-    "CERCLA 122A/104A Agrmt For RI/FS"
-   ],
-   "event_date": "1998-03-24",
-   "law_sections": [
-    "CERCLA 122: Superfund"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=04-1998-0130",
-   "penalty_usd": null,
-   "programs": [
-    "To Support Conversion"
-   ],
-   "resolved_date": "1998-03-24",
-   "source": "epa_echo_cases",
-   "status": "Final Order Issued",
-   "statutes": [
-    "CERCLA"
-   ],
-   "title": "WEYERHAEUSER COMPANY SITE - AOC FOR RI/FS"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_ygbmvsxkw7",
-   "entity_kind": "company",
-   "hq_city": "SEATTLE",
-   "hq_state": "WA",
-   "identifiers": {
-    "cik": [
-     "0000106535"
-    ],
-    "lei": [
-     "08IRJODWFYBI7QWRGS31"
-    ],
-    "ticker": [
-     "WY"
-    ]
-   },
-   "jurisdiction": "US-WA",
-   "legal_name": "Weyerhaeuser Company",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "Weyerhaeuser Timber Company",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "WEYERHAEUSER CO",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "Weyerhaeuser Company",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": "6798",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "PLYMOUTH",
-    "name": "WEYERHAUSER CO LANDFILL",
-    "state": "NC"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_ygbmvsxkw7",
-   "size": 2,
-   "slug": "weyerhaeuser-company",
-   "top": "Weyerhaeuser Company",
-   "top_entity_id": "de_ygbmvsxkw7"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v6",
-   "evidence": "one candidate family, established single-word name: no other family carries the key 'WEYERHAEUSER', and ticker WY: legal name 'WEYERHAEUSER CO' of [de_ygbmvsxkw7] (merged duplicate [de_70g79t6eph]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_ygbmvsxkw7",
-    "name": "Weyerhaeuser Company"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "WEYERHAEUSER COMPANY",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:22500",
   "stratum": "B:established_single"
  },
  {
@@ -21716,6 +21650,107 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:103044",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "DOJ",
+   "amount_kind": null,
+   "event_date": "2017-12-19",
+   "official_url": "https://www.justice.gov/usao-ct/pr/united-technologies-corporation-pays-more-1-million-resolve-false-claims-violations",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "doj_press",
+   "status": null,
+   "title": "United Technologies Corporation Pays More Than $1 Million to Resolve False Claims Violations"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_6c0gnzm4dw",
+   "entity_kind": "company",
+   "hq_city": "WILMINGTON",
+   "hq_state": "DE",
+   "identifiers": {
+    "cik": [
+     "0000101829"
+    ],
+    "lei": [
+     "I07WOS4YJ0N7YRFE7309"
+    ],
+    "ticker": [
+     "RTX"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "RTX CORPORATION",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "RAYTHEON TECHNOLOGIES CORP",
+     "valid_from": "2020-04-07",
+     "valid_to": "2023-06-29"
+    },
+    {
+     "kind": "former",
+     "name": "RAYTHEON TECHNOLOGIES CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "UNITED TECHNOLOGIES CORP /DE/",
+     "valid_from": "1994-01-24",
+     "valid_to": "2020-04-06"
+    },
+    {
+     "kind": "former",
+     "name": "UNITED TECHNOLOGIES CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "RTX CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "RTX Corp",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 6,
+   "sic": "3724",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_6c0gnzm4dw",
+   "size": 177,
+   "slug": "rtx-corporation",
+   "top": "RTX CORPORATION",
+   "top_entity_id": "de_6c0gnzm4dw"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v6",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'UNITED TECHNOLOGIES CORP /DE/' (used 1994-01-24 to 2020-04-06; case dated 2017-12-19) of [de_6c0gnzm4dw] (merged duplicate [de_6tdq2yev2v]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_6c0gnzm4dw",
+    "name": "RTX CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "United Technologies Corporation",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "doj_press:2d452dc2-dccf-4991-a595-81c137467f6f",
   "stratum": "B:former_name"
  },
  {
@@ -24614,135 +24649,6 @@
   "case": {
    "agency": "EPA",
    "amount_kind": null,
-   "case_number": "05-2007-0832",
-   "enforcement_types": [
-    "Civil Judicial Action"
-   ],
-   "event_date": "2007-09-26",
-   "law_sections": [
-    "CERCLA 107A: Cost Recovery"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=05-2007-0832",
-   "penalty_usd": null,
-   "programs": [
-    "Cost Recovery/Financial"
-   ],
-   "resolved_date": "2008-08-21",
-   "source": "epa_echo_cases",
-   "status": "Final Order Entered",
-   "statutes": [
-    "CERCLA"
-   ],
-   "title": "I.W.I. INDUSTRIES WELLCO SECTION 107 LITIGATION (CERCLA)"
-  },
-  "co_defendants": [
-   "E.I. DU PONT DE NEMOURS AND COMPANY",
-   "EXXON MOBILE CORPORATION",
-   "H.B. FULLER COMPANY",
-   "HOOVER UNIVERSAL, INC.",
-   "INDOPCO INC.",
-   "OXY USA, INC.",
-   "V.J. DOLAN & CO. INC.",
-   "THE VALSPAR CORPORATION"
-  ],
-  "co_defendants_total": 23,
-  "entity": {
-   "entity_id": "de_6c0gnzm4dw",
-   "entity_kind": "company",
-   "hq_city": "WILMINGTON",
-   "hq_state": "DE",
-   "identifiers": {
-    "cik": [
-     "0000101829"
-    ],
-    "lei": [
-     "I07WOS4YJ0N7YRFE7309"
-    ],
-    "ticker": [
-     "RTX"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "RTX CORPORATION",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "RAYTHEON TECHNOLOGIES CORP",
-     "valid_from": "2020-04-07",
-     "valid_to": "2023-06-29"
-    },
-    {
-     "kind": "former",
-     "name": "RAYTHEON TECHNOLOGIES CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "UNITED TECHNOLOGIES CORP /DE/",
-     "valid_from": "1994-01-24",
-     "valid_to": "2020-04-06"
-    },
-    {
-     "kind": "former",
-     "name": "UNITED TECHNOLOGIES CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "RTX CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "RTX Corp",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 6,
-   "sic": "3724",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "SUMMIT",
-    "name": "I.W.I. INDUSTRIES WELLCO",
-    "state": "IL"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_6c0gnzm4dw",
-   "size": 177,
-   "slug": "rtx-corporation",
-   "top": "RTX CORPORATION",
-   "top_entity_id": "de_6c0gnzm4dw"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v6",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'UNITED TECHNOLOGIES CORP /DE/' (used 1994-01-24 to 2020-04-06; case dated 2007-09-26) of [de_6c0gnzm4dw] (merged duplicate [de_6tdq2yev2v]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_6c0gnzm4dw",
-    "name": "RTX CORPORATION"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "United Technologies Corporation",
-  "party_role": "defendant",
-  "party_seq": 20,
-  "record_id": "epa_echo_cases:600060363",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
    "case_number": "07-2004-0256",
    "enforcement_types": [
     "CERCLA 106 AO For Resp Action/Imm Haz",
@@ -25423,6 +25329,114 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "sec_enforcement:34-88395",
+  "stratum": "B:one_substantial"
+ },
+ {
+  "case": {
+   "agency": "DOJ",
+   "amount_kind": null,
+   "event_date": "2018-08-01",
+   "official_url": "https://www.justice.gov/usao-ndca/pr/wells-fargo-agrees-pay-209-billion-penalty-allegedly-misrepresenting-quality-loans-used",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "doj_press",
+   "status": null,
+   "title": "Wells Fargo Agrees To Pay $2.09 Billion Penalty For Allegedly Misrepresenting Quality Of Loans Used In Residential Mortgage-Backed Securities"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_94vhr7mhnc",
+   "entity_kind": "company",
+   "hq_city": "San Francisco",
+   "hq_state": "CA",
+   "identifiers": {
+    "cik": [
+     "0000072971"
+    ],
+    "lei": [
+     "PBLD0EJDB5FWOLXP3B76"
+    ],
+    "ticker": [
+     "WFC",
+     "WFC-PA",
+     "WFC-PC",
+     "WFC-PD",
+     "WFC-PL",
+     "WFC-PY",
+     "WFC-PZ",
+     "WFCNP"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "WELLS FARGO & COMPANY",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "NORWEST CORP",
+     "valid_from": "1994-09-12",
+     "valid_to": "1998-10-21"
+    },
+    {
+     "kind": "former",
+     "name": "Northwest Bancorporation",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "Norwest Corporation",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "WELLS FARGO & CO/MN",
+     "valid_from": "1998-11-30",
+     "valid_to": "2012-04-10"
+    },
+    {
+     "kind": "legal",
+     "name": "WELLS FARGO & COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "WELLS FARGO & COMPANY/MN",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 6,
+   "sic": "6021",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_94vhr7mhnc",
+   "size": 47,
+   "slug": "wells-fargo-and-company",
+   "top": "WELLS FARGO & COMPANY",
+   "top_entity_id": "de_94vhr7mhnc"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v6",
+   "evidence": "2 candidate families, one substantial (ticker WFC); 1 same-named single filings treated as duplicates (de_w0zh0ym2s8): legal name 'WELLS FARGO & COMPANY' of [de_94vhr7mhnc]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_94vhr7mhnc",
+    "name": "WELLS FARGO & COMPANY"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Wells Fargo",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "doj_press:70778415-2ff3-47d1-b325-a25099e530b7",
   "stratum": "B:one_substantial"
  },
  {
@@ -27346,6 +27360,114 @@
  },
  {
   "case": {
+   "agency": "DOJ",
+   "amount_kind": null,
+   "event_date": "2020-02-21",
+   "official_url": "https://www.justice.gov/usao-cdca/pr/wells-fargo-agrees-pay-3-billion-resolve-criminal-and-civil-investigations-sales",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "doj_press",
+   "status": null,
+   "title": "Wells Fargo Agrees to Pay $3 Billion to Resolve Criminal and Civil Investigations into Sales Practices Involving the Opening of Millions of Accounts Without Customer Authorization"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_94vhr7mhnc",
+   "entity_kind": "company",
+   "hq_city": "San Francisco",
+   "hq_state": "CA",
+   "identifiers": {
+    "cik": [
+     "0000072971"
+    ],
+    "lei": [
+     "PBLD0EJDB5FWOLXP3B76"
+    ],
+    "ticker": [
+     "WFC",
+     "WFC-PA",
+     "WFC-PC",
+     "WFC-PD",
+     "WFC-PL",
+     "WFC-PY",
+     "WFC-PZ",
+     "WFCNP"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "WELLS FARGO & COMPANY",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "NORWEST CORP",
+     "valid_from": "1994-09-12",
+     "valid_to": "1998-10-21"
+    },
+    {
+     "kind": "former",
+     "name": "Northwest Bancorporation",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "Norwest Corporation",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "WELLS FARGO & CO/MN",
+     "valid_from": "1998-11-30",
+     "valid_to": "2012-04-10"
+    },
+    {
+     "kind": "legal",
+     "name": "WELLS FARGO & COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "WELLS FARGO & COMPANY/MN",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 6,
+   "sic": "6021",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_94vhr7mhnc",
+   "size": 47,
+   "slug": "wells-fargo-and-company",
+   "top": "WELLS FARGO & COMPANY",
+   "top_entity_id": "de_94vhr7mhnc"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v6",
+   "evidence": "2 candidate families, one substantial (ticker WFC); 1 same-named single filings treated as duplicates (de_w0zh0ym2s8): legal name 'WELLS FARGO & COMPANY' of [de_94vhr7mhnc]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_94vhr7mhnc",
+    "name": "WELLS FARGO & COMPANY"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Wells Fargo",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "doj_press:01be13b6-c9bf-4453-8905-e6eb0f74e053",
+  "stratum": "B:one_substantial"
+ },
+ {
+  "case": {
    "agency": "EPA",
    "amount_kind": null,
    "case_number": "02-2009-2006",
@@ -28136,114 +28258,6 @@
   "case": {
    "agency": "SEC",
    "amount_kind": null,
-   "event_date": "2020-03-23",
-   "official_url": "https://www.sec.gov/files/litigation/admin/2020/34-88453.pdf",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "Wells Fargo & Company"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_94vhr7mhnc",
-   "entity_kind": "company",
-   "hq_city": "San Francisco",
-   "hq_state": "CA",
-   "identifiers": {
-    "cik": [
-     "0000072971"
-    ],
-    "lei": [
-     "PBLD0EJDB5FWOLXP3B76"
-    ],
-    "ticker": [
-     "WFC",
-     "WFC-PA",
-     "WFC-PC",
-     "WFC-PD",
-     "WFC-PL",
-     "WFC-PY",
-     "WFC-PZ",
-     "WFCNP"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "WELLS FARGO & COMPANY",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "NORWEST CORP",
-     "valid_from": "1994-09-12",
-     "valid_to": "1998-10-21"
-    },
-    {
-     "kind": "former",
-     "name": "Northwest Bancorporation",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "Norwest Corporation",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "WELLS FARGO & CO/MN",
-     "valid_from": "1998-11-30",
-     "valid_to": "2012-04-10"
-    },
-    {
-     "kind": "legal",
-     "name": "WELLS FARGO & COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "WELLS FARGO & COMPANY/MN",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 6,
-   "sic": "6021",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_94vhr7mhnc",
-   "size": 47,
-   "slug": "wells-fargo-and-company",
-   "top": "WELLS FARGO & COMPANY",
-   "top_entity_id": "de_94vhr7mhnc"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v6",
-   "evidence": "2 candidate families, one substantial (ticker WFC); 1 same-named single filings treated as duplicates (de_w0zh0ym2s8): legal name 'WELLS FARGO & COMPANY' of [de_94vhr7mhnc]; no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_94vhr7mhnc",
-    "name": "WELLS FARGO & COMPANY"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Wells Fargo & Company",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "sec_enforcement:34-88453",
-  "stratum": "B:one_substantial"
- },
- {
-  "case": {
-   "agency": "SEC",
-   "amount_kind": null,
    "event_date": "2026-08-03",
    "official_url": "https://www.sec.gov/files/litigation/admin/2026/34-106026.pdf",
    "penalty_usd": null,
@@ -28558,114 +28572,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "sec_enforcement:34-99215",
-  "stratum": "B:one_substantial"
- },
- {
-  "case": {
-   "agency": "SEC",
-   "amount_kind": null,
-   "event_date": "2024-09-16",
-   "official_url": "https://www.sec.gov/files/litigation/admin/2024/34-101033.pdf",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "Wells Fargo & Company"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_94vhr7mhnc",
-   "entity_kind": "company",
-   "hq_city": "San Francisco",
-   "hq_state": "CA",
-   "identifiers": {
-    "cik": [
-     "0000072971"
-    ],
-    "lei": [
-     "PBLD0EJDB5FWOLXP3B76"
-    ],
-    "ticker": [
-     "WFC",
-     "WFC-PA",
-     "WFC-PC",
-     "WFC-PD",
-     "WFC-PL",
-     "WFC-PY",
-     "WFC-PZ",
-     "WFCNP"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "WELLS FARGO & COMPANY",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "NORWEST CORP",
-     "valid_from": "1994-09-12",
-     "valid_to": "1998-10-21"
-    },
-    {
-     "kind": "former",
-     "name": "Northwest Bancorporation",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "Norwest Corporation",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "WELLS FARGO & CO/MN",
-     "valid_from": "1998-11-30",
-     "valid_to": "2012-04-10"
-    },
-    {
-     "kind": "legal",
-     "name": "WELLS FARGO & COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "WELLS FARGO & COMPANY/MN",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 6,
-   "sic": "6021",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_94vhr7mhnc",
-   "size": 47,
-   "slug": "wells-fargo-and-company",
-   "top": "WELLS FARGO & COMPANY",
-   "top_entity_id": "de_94vhr7mhnc"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v6",
-   "evidence": "2 candidate families, one substantial (ticker WFC); 1 same-named single filings treated as duplicates (de_w0zh0ym2s8): legal name 'WELLS FARGO & COMPANY' of [de_94vhr7mhnc]; no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_94vhr7mhnc",
-    "name": "WELLS FARGO & COMPANY"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Wells Fargo & Company",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "sec_enforcement:34-101033",
   "stratum": "B:one_substantial"
  },
  {
