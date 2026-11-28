@@ -176,6 +176,7 @@ DECIDED_BY = "rule:v6"
 # rule:v6: sources whose parties state their own address (one party per record): that address
 # corroborates like a facility of the record (leie: HHS-OIG LEIE; violations: FastDOL summaries).
 OWN_ADDRESS_SOURCES = ("hhs_oig_leie", "fastdol_cross_agency")
+NAME_ONLY_CAPPED_PREFIXES = ("fastdol_cross_agency:",)
 # evidence prefix on A/B rows whose event_date is before the date the chain to the top is
 # recorded from (families.Ownership.owned_since): the record counts on the current family
 # but the current owner may not have owned the entity at the time.
@@ -847,6 +848,13 @@ def run(con, own: families.Ownership | None = None) -> dict:
 
         for top, grade, conf, evidence in chosen:
             f = fams[top]
+            # A compiled employer list names many franchisees and local namesakes of famous
+            # brands (a "McDonald's" there is usually a franchise owner, not the corporation),
+            # so a name-only match from it is never better than a possible match.
+            if grade == "B" and record_id.startswith(NAME_ONLY_CAPPED_PREFIXES):
+                grade, conf = "C", min(conf, 0.50)
+                evidence = "[compiled employer list: name-only match held as possible] " + evidence
+                outcome["capped_C:compiled_list_name_only"] += 1
             entity_id = f["best"]
             method = f["method"]
             if grade in ("A", "B") and event_date:
