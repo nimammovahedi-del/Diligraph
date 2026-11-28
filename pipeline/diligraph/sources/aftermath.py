@@ -88,7 +88,8 @@ from ..normalize import _DBA, name_key
 from . import _records
 
 SOURCE_ID = "aftermath_ftc_orders"
-DEFAULT_BASE_URL = "https://aftermath.brick-value-rater.workers.dev"
+DEFAULT_BASE_URL = "https://aftermath-ledger.pages.dev"
+PLACEHOLDER_BASE = "https://aftermath.example"   # some exports carry this in page_url; read as the real base
 ENV_URL = "AFTERMATH_EXPORT_URL"
 MANIFEST_PATH = "exports/v1/manifest.json"
 DATA_FILE = "obligations.ndjson.gz"
@@ -367,6 +368,8 @@ class _Order:
         stats["agencies"][agency] = stats["agencies"].get(agency, 0) + 1
         title = _clean(f.get("order_title")) or self.order_id
         page = _clean(f.get("page_url"))
+        if page and (page == PLACEHOLDER_BASE or page.startswith(PLACEHOLDER_BASE + "/")):
+            page = DEFAULT_BASE_URL + page[len(PLACEHOLDER_BASE):]
         extra = {
             "aftermath_page_url": urldefrag(page)[0] if page else None,
             "source_url": _clean(f.get("source_url")) or None,

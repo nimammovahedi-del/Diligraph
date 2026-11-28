@@ -292,7 +292,7 @@ class IntegrityTests(AftermathTestCase):
     def test_default_url_and_override(self):
         with mock.patch.dict("os.environ", {aftermath.ENV_URL: ""}):
             self.assertEqual(aftermath.manifest_url(),
-                             "https://aftermath.brick-value-rater.workers.dev/exports/v1/manifest.json")
+                             "https://aftermath-ledger.pages.dev/exports/v1/manifest.json")
         with mock.patch.dict("os.environ", {aftermath.ENV_URL: "https://elsewhere.example/"}):
             self.assertEqual(aftermath.base_url(), "https://elsewhere.example")
 
