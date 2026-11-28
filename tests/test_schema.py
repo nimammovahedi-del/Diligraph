@@ -37,7 +37,7 @@ class SchemaTests(unittest.TestCase):
         con = sqlite3.connect(":memory:")
         con.executescript(db.RUNTIME_SCHEMA.read_text())
         tables = {r[0] for r in con.execute("select name from sqlite_master where type='table'")}
-        self.assertEqual(tables, {"api_key", "webhook_subscription"})
+        self.assertEqual(tables, {"api_key", "webhook_subscription", "usage_counter"})
 
     def test_stable_ids(self):
         first = db.stable_id("de", "cik", "0000072971")

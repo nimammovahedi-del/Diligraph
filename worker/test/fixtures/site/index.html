@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diligraph</title>
+</head>
+<body>
+<header><p><a href="/">Diligraph</a></p></header>
+<main>
+<h1>Diligraph</h1>
+<p>Diligraph is a free public record of the enforcement actions official US sources have published about each company family, every one linked to the official record.</p>
+<form role="search" action="/" onsubmit="return false">
+<label for="q">Search companies</label>
+<input id="q" type="search" autocomplete="off">
+</form>
+<ul id="results"></ul>
+<noscript><p>Search needs JavaScript. The list below and /api/v1/companies.json work without it.</p></noscript>
+<h2>Companies with the most records</h2>
+<ol>
+<li><a href="/c/big-parent-inc/">Big Parent Inc</a> (3 records)</li>
+<li><a href="/c/at-and-t-style-corp/">AT&amp;T-Style   Corp</a> (1 records)</li>
+</ol>
+</main>
+<script>
+var m, box = document.getElementById('q'), list = document.getElementById('results');
+function key(s) { return s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+function getJSON(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : []; }); }
+function find() {
+  var q = key(box.value);
+  list.textContent = '';
+  if (q.length < 2) return;
+  (m ? Promise.resolve(m) : getJSON('/search/manifest.json').then(function (j) { return m = j; }))
+  .then(function (man) {
+    for (var n = Math.min(q.length, man.max_prefix); n > 0; n--)
+      if (man.shards.indexOf(q.slice(0, n)) >= 0) return getJSON('/search/' + q.slice(0, n) + '.json');
+    return [];
+  }).then(function (rows) {
+    if (key(box.value) !== q) return;
+    rows.filter(function (e) { return key(e[0]).indexOf(q) === 0; }).slice(0, 50).forEach(function (e) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = e[2] === 'page' ? '/c/' + e[1] + '/' : '/t/?s=' + encodeURIComponent(e[1]);
+      a.textContent = e[0] + ' (' + e[3] + ' records)';
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  });
+}
+box.addEventListener('input', find);
+</script>
+</body>
+</html>
