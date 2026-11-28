@@ -3,6 +3,10 @@ name: Source samples
 # counts) on the `reports` branch. Run by hand when a collector is being written.
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Sources to sample (space separated: small echo gleif sec)"
+        default: "sec"
   push:
     branches: [main]
     paths:
@@ -26,7 +30,7 @@ jobs:
         env:
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
           PYTHONPATH: pipeline
-        run: python -m diligraph.sources.sample --out build/samples --tmp "$RUNNER_TEMP/dl"
+        run: python -m diligraph.sources.sample --out build/samples --tmp "$RUNNER_TEMP/dl" --only ${{ inputs.only || 'sec' }}
       - name: Store samples on the reports branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -41,8 +45,9 @@ jobs:
           else
             git checkout -q --orphan reports
           fi
-          rm -rf samples
-          cp -r "$GITHUB_WORKSPACE/build/samples" samples
+          mkdir -p samples
+          cp -r "$GITHUB_WORKSPACE/build/samples/." samples/
+          git pull -q --rebase origin reports 2>/dev/null || true
           git add -A
           git -c user.name="diligraph-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Source samples $(date -u +%Y-%m-%dT%H:%MZ)"
