@@ -25,8 +25,9 @@ import traceback
 from pathlib import Path
 
 from . import audit_export, db, export, families, http, match, normalize, resolve
-from .sources import (aftermath, cpsc_recalls, dol_osha, dol_whd, echo, edgar, fda_warning_letters, gleif, leie,
-                      msha_assessed, ofac_enforcement, sam_exclusions, violations)
+from .sources import (aftermath, cfpb_enforcement, cpsc_recalls, doj_press, dol_osha, dol_whd, echo, edgar,
+                      fda_warning_letters, frb_enforcement, gleif, leie, msha_assessed, ofac_enforcement,
+                      sam_exclusions, sec_enforcement, violations)
 
 COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar, "leie": leie, "violations": violations,
               "aftermath": aftermath}
@@ -34,7 +35,9 @@ COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar, "leie": leie, "viola
 # or refuse a runner, so a failure is reported and the job carries on without that source.
 AGENCY_COLLECTORS = {"msha_assessed": msha_assessed, "fda_warning_letters": fda_warning_letters,
                      "cpsc_recalls": cpsc_recalls, "ofac_enforcement": ofac_enforcement,
-                     "dol_osha": dol_osha, "dol_whd": dol_whd, "sam_exclusions": sam_exclusions}
+                     "dol_osha": dol_osha, "dol_whd": dol_whd, "sam_exclusions": sam_exclusions,
+                     "doj_press": doj_press, "sec_enforcement": sec_enforcement,
+                     "frb_enforcement": frb_enforcement, "cfpb_enforcement": cfpb_enforcement}
 COLLECTORS.update(AGENCY_COLLECTORS)
 OPTIONAL_COLLECTORS = frozenset(("aftermath", *AGENCY_COLLECTORS))   # a failure is reported, the job does not fail
 URL_CHECK_SOURCES = (leie.SOURCE_ID, violations.SOURCE_ID)   # one record each, after the ECHO three

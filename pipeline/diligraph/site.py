@@ -772,6 +772,29 @@ AGENCY_INFO = {
             "Orders and agreements. Each order's obligations are tracked by the sister project Aftermath."),
     "HHS-OIG": ("HHS-OIG", "Health and Human Services, Office of Inspector General",
                 "Companies excluded from taking part in federal health care programmes."),
+    "DOJ": ("DOJ", "Department of Justice",
+            "Recent press releases whose headline names a company as the subject of a case or settlement."),
+    "SEC": ("SEC", "Securities and Exchange Commission",
+            "Litigation releases and administrative proceedings that name a company."),
+    "FRB": ("Fed", "Federal Reserve Board",
+            "Enforcement actions against banking organisations, from the Board's published list."),
+    "CFPB": ("CFPB", "Consumer Financial Protection Bureau",
+             "Enforcement actions listed by the Bureau."),
+    "FDA": ("FDA", "Food and Drug Administration",
+            "Warning letters sent to companies. A warning letter states the agency's concerns and is not a final finding."),
+    "CPSC": ("CPSC", "Consumer Product Safety Commission",
+             "Product recalls since 2016, listed under the makers, importers, distributors and sellers named."),
+    "OFAC": ("OFAC", "Treasury, Office of Foreign Assets Control",
+             "Civil penalties and settlements under US sanctions rules."),
+    "MSHA": ("MSHA", "Mine Safety and Health Administration",
+             "Per-mine summaries of assessed violations. A summary row counts many violations together "
+             "and is not a single enforcement action."),
+    "OSHA": ("OSHA", "Occupational Safety and Health Administration",
+             "Workplace inspections from the last year with the largest penalties."),
+    "WHD": ("WHD", "Labor Department, Wage and Hour Division",
+            "Wage and hour compliance actions from the last two years."),
+    "GSA": ("SAM", "General Services Administration, SAM.gov exclusions",
+            "Firms currently excluded from federal contracts and assistance."),
 }
 
 
@@ -834,7 +857,7 @@ def agencies_html(ctx: dict) -> str:
             '<div class="span7"><h1 class="giant title-md" id="h-ag">Records by agency</h1></div>\n'
             '<div class="span5"><p class="lead lead-b">Pick an agency to see what it publishes and the companies it '
             "names most.</p></div>\n</div>\n</section>\n"
-            f'<nav class="ag-tabs n{min(len(tabs), 6)}" data-ag-tabs aria-label="Agencies">{"".join(tabs)}</nav>\n'
+            f'<nav class="ag-tabs n{min(len(tabs), 6)}{" many" if len(tabs) > 6 else ""}" data-ag-tabs aria-label="Agencies">{"".join(tabs)}</nav>\n'
             + "".join(panels))
     return page("Records by agency", body, current="agencies",
                 description=f"Public enforcement records on {config.PRODUCT}, grouped by the agency that published them.")

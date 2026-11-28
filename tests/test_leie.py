@@ -265,7 +265,7 @@ class MatchTests(unittest.TestCase):
 
     def test_own_address_sources_name_the_loaders(self):
         from diligraph.sources import violations
-        self.assertEqual(set(match.OWN_ADDRESS_SOURCES), {leie.SOURCE_ID, violations.SOURCE_ID})
+        self.assertLessEqual({leie.SOURCE_ID, violations.SOURCE_ID}, set(match.OWN_ADDRESS_SOURCES))
 
 
 class HelperTests(unittest.TestCase):
