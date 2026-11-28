@@ -150,10 +150,10 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(rec[r]["summary"], "OSHA: 3 violations.")
         self.assertEqual([s["source_id"] for s in c["sources"]], ["epa_echo_cases"])
         page = (out / "c" / self.slug("big") / "index.html").read_text()
-        row = next(x for x in page.split("<tr ") if "id=20\"" in x)
+        row = next(x for x in page.split("<tbody>", 1)[1].split("<tr ") if "id=20\"" in x)
         self.assertIn(">summary, undated</td>", row)
         self.assertIn("not a single enforcement action</strong><br><span class=\"small\">OSHA: 3 violations.", row)
-        self.assertNotIn("not a single enforcement action", next(x for x in page.split("<tr ") if "id=1\"" in x))
+        self.assertNotIn("not a single enforcement action", next(x for x in page.split("<tbody>", 1)[1].split("<tr ") if "id=1\"" in x))
         self.assertIn(">Sources</h2>", page)
 
     def test_c_records_only_under_possible_matches(self):
@@ -180,9 +180,9 @@ class ExportTests(unittest.TestCase):
     def test_predates_ownership_label_in_row(self):
         out, _ = self.export()
         page = (out / "c" / self.slug("big") / "index.html").read_text()
-        row = next(r for r in page.split("<tr ") if "id=3\"" in r)
+        row = next(r for r in page.split("<tbody>", 1)[1].split("<tr ") if "id=3\"" in r)
         self.assertIn("before recorded ownership by Big Parent Inc", row)
-        other = next(r for r in page.split("<tr ") if "id=1\"" in r)
+        other = next(r for r in page.split("<tbody>", 1)[1].split("<tr ") if "id=1\"" in r)
         self.assertNotIn("before recorded ownership", other)
 
     def test_hostile_names_are_escaped_and_slugs_are_safe(self):
@@ -246,7 +246,7 @@ class ExportTests(unittest.TestCase):
             self.assertEqual((a / rel).read_bytes(), (b / rel).read_bytes(), rel)
         c, _ = self.export("c", built_at="2027-01-01T00:00:00Z")
         diff = [rel for rel in files_a if (a / rel).read_bytes() != (c / rel).read_bytes()]
-        self.assertEqual(diff, ["api/v1/index.json"])
+        self.assertEqual(diff, ["api/v1/index.json", "index.html"])   # the two files that carry built_at
         self.export("a")   # re-export over a previous export
         self.assertEqual((a / files_a[0]).read_bytes(), (b / files_a[0]).read_bytes())
 

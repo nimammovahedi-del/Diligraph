@@ -349,6 +349,26 @@ def _site_stats(con, companies: dict, sources: dict, grades: dict) -> dict:
             "grades": grades, "families": len(companies)}
 
 
+def _highlights(companies: dict, order: list[str], built_at: str) -> dict:
+    """Largest single penalties and the newest dated records, each record once (under its best-ranked family)."""
+    seen: dict[str, dict] = {}
+    for fid in order:
+        c = companies[fid]
+        for r in c["records"]:
+            if r["record_id"] in seen or r.get("summary_label"):
+                continue
+            seen[r["record_id"]] = {
+                "title": r["title"] or r["record_id"], "event_date": r["event_date"], "agency": r["agency"],
+                "penalty_usd": r["penalty_usd"], "official_url": r["official_url"], "status": r["status"],
+                "company": c["display_name"], "slug": c["slug"], "tier": c["tier"]}
+    rows = [seen[k] for k in sorted(seen)]
+    today = built_at[:10]
+    biggest = sorted((r for r in rows if r["penalty_usd"]), key=lambda r: -r["penalty_usd"])[:8]
+    latest = sorted((r for r in rows if r["event_date"] and r["event_date"] <= today),
+                    key=lambda r: r["event_date"], reverse=True)[:8]
+    return {"top_penalties": biggest, "latest": latest}
+
+
 def _spotlight(companies: dict, ranked_pages: list[str]) -> dict | None:
     """The best-ranked family whose records are filed under at least two other company names."""
     for fid in ranked_pages[:50]:
@@ -460,7 +480,8 @@ def run(con, out_dir, *, page_families: int = 500, built_at: str | None = None, 
     site_ctx = {"stats": _site_stats(con, companies, sources, grades), "listing": listing,
                 "letters": {site.letter_of(f["name"]) for f in listing},
                 "spotlight": _spotlight(companies, ranked(pages)),
-                "sources": [sources[k] for k in sorted(sources)]}
+                "sources": [sources[k] for k in sorted(sources)], "built_at": built_at}
+    site_ctx.update(_highlights(companies, ranked(exported), built_at))
 
     planned = 2 * len(pages) + 256 + len(shards) + FIXED_FILES
     stats["files_planned"] = planned
