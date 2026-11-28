@@ -1,33 +1,61 @@
 {
- "generated_at": "2026-11-28T01:46:22Z",
+ "generated_at": "2026-11-28T01:57:56Z",
  "results": [
   {
    "id": "sec_company_tickers",
    "phase": 1,
    "url": "https://www.sec.gov/files/company_tickers.json",
-   "status": null,
-   "note": "skipped: SEC_CONTACT_EMAIL not set"
+   "status": 200,
+   "final_url": "https://www.sec.gov/files/company_tickers.json",
+   "content_type": "application/json",
+   "content_length": null,
+   "content_range": null,
+   "last_modified": "Mon, 23 Nov 2026 15:08:08 GMT",
+   "bytes_read": 200000,
+   "seconds": 0.32,
+   "head": "{\"0\":{\"cik_str\":320193,\"ticker\":\"AAPL\",\"title\":\"Apple Inc.\"},\"1\":{\"cik_str\":789019,\"ticker\":\"MSFT\",\"title\":\"MICROSOFT CORP\"},\"2\":{\"cik_str\":1652044,\"ticker\":\"GOOGL\",\"title\":\"Alphabet Inc.\"},\"3\":{\"cik_str\":1045810,\"ticker\":\"NVDA\",\"title\":\"NVIDIA CORP\"},\"4\":{\"cik_str\":1018724,\"ticker\":\"AMZN\",\"title\":\"AMAZON COM INC\"},\"5\":{\"cik_str\":1730168,\"ticker\":\"AVGO\",\"title\":\"Broadcom Inc.\"},\"6\":{\"cik_str\":1326"
   },
   {
    "id": "sec_submissions_one",
    "phase": 1,
    "url": "https://data.sec.gov/submissions/CIK0000072971.json",
-   "status": null,
-   "note": "skipped: SEC_CONTACT_EMAIL not set"
+   "status": 200,
+   "final_url": "https://data.sec.gov/submissions/CIK0000072971.json",
+   "content_type": "application/json",
+   "content_length": null,
+   "content_range": null,
+   "last_modified": null,
+   "bytes_read": 200000,
+   "seconds": 0.45,
+   "head": "{\"cik\":\"0000072971\",\"entityType\":\"operating\",\"sic\":\"6021\",\"sicDescription\":\"National Commercial Banks\",\"ownerOrg\":\"02 Finance\",\"insiderTransactionForOwnerExists\":1,\"insiderTransactionForIssuerExists\":1,\"name\":\"WELLS FARGO & COMPANY/MN\",\"tickers\":[\"WFC\",\"WFC-PY\",\"WFC-PL\",\"WFC-PC\",\"WFCNP\",\"WFC-PA\",\"WFC-PD\",\"WFC-PZ\"],\"exchanges\":[\"NYSE\",\"NYSE\",\"NYSE\",\"NYSE\",\"OTC\",\"NYSE\",\"NYSE\",\"NYSE\"],\"ein\":\"41044926"
   },
   {
    "id": "sec_bulk_submissions",
    "phase": 1,
    "url": "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip",
-   "status": null,
-   "note": "skipped: SEC_CONTACT_EMAIL not set"
+   "status": 206,
+   "final_url": "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip",
+   "content_type": "application/zip",
+   "content_length": "2048",
+   "content_range": "bytes 0-2047/1578311763",
+   "last_modified": "Fri, 27 Nov 2026 05:06:36 GMT",
+   "bytes_read": 2048,
+   "seconds": 0.3,
+   "head": "PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u00006\ufffdX](\u0003\ufffd\ufffd \u0002\u0000\u0000\ufffd\u0004\u0000\u0000\u0012\u0000 \u0000CIK0000004926.jsonUT \u0000\u0003\b\u0018\ufffdj\b\u0018\ufffdjux \u0000\u0001\u0004\ufffd\u0003\u0000\u0000\u0004\ufffd\u0003\u0000\u0000\ufffdT\ufffdn\ufffd0\u0010\ufffd\u0015Ag l\ufffd\bP\ufffdl\ufffdE\ufffd\u0696!\ufffdK\u0010\u0004\u0005M\ufffd\ufffdA$R\u0018\ufffdM\ufffd\ufffd\ufffd\u07a1\u0016oM\ufffd^\ufffd\u04fc\ufffd\ufffd\u031b\ufffdz \u0015>\ufffd\ufffd\ufffd_\u007f\ufffd? o\ufffd^\b\u06a1\u06e7\ufffd \ufffd\u0138-\u0010\ufffd\u0016\u0015\ufffd\u01b8\u0005\ufffd\b+\ufffdF7\ufffdy\ufffd@\u0011\ufffd\ufffdH\uf2a2\u0017\ufffd\ufffd\ufffd\u0001\ufffd$\ufffd\ufffd\ufffd\ufffd}4\u0014y'\ufffd\ufffd\ufffdp\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u0745\ufffd\ufffd\ufffd\ufffd1^\ufffdx6 /\u0003\ufffdLE\ufffd\ufffdg\ufffd\bn\ufffdW1\ufffdV \ufffd\ufffdi\u0014\ufffdX\ufffdC\ufffd\b\ufffd7\ufffd \ufffd\ufffdg\ufffd\ufffd:\ufffd\u000e\ufffd\ufffd\ufffd\u0015\ufffd\ufffd\ufffd]\ufffd\ufffd\u0004k\ufffd\u000e\u001a\ufffd\ufffd'Xg\ufffd\ufffd9\ufffd\ufffd\ufffd\ufffd\u043eA\u001b\ufffdJ\u0016w I\ufffd\u0337\ufffd\ufffd]\u07f7\u0271W\ufffd\ufffdie\ufffd2$O \ufffd:\ufffd\ufffd\ufffd2\ufffd\b\ufffd\ufffd\ufffd_\ufffdRb\ufffd:\ufffd\ufffdu\u0004\ufffd\u0006\ufffd4\ufffd\ufffd\ufffd\ufffd\ufffd?\ufffd\ufffd\ufffd \ufffd4\u0016\"\ufffd\ufffd\ufffd\ufffd!\ufffdO\ufffd$\ufffd\ufffd\ufffd`1N\ufffd\ufffd\ufffd\u04d7D\ufffdi\u0012\u0004\ufffd\ufffd`\ufffd\ufffd\ufffdx\ufffd]\u000f\u001aE45;\ufffd\ufffd\u023e`55\u0019\ufffd\ufffdt!\ufffd \ufffd\ufffd\ufffd\u0001\ufffdzn"
   },
   {
    "id": "sec_fulltext_search",
    "phase": 1,
    "url": "https://efts.sec.gov/LATEST/search-index?q=%22subsidiaries%20of%20the%20registrant%22&forms=10-K",
-   "status": null,
-   "note": "skipped: SEC_CONTACT_EMAIL not set"
+   "status": 200,
+   "final_url": "https://efts.sec.gov/LATEST/search-index?q=%22subsidiaries%20of%20the%20registrant%22&forms=10-K",
+   "content_type": "application/json",
+   "content_length": null,
+   "content_range": null,
+   "last_modified": null,
+   "bytes_read": 59609,
+   "seconds": 1.43,
+   "head": "{\"took\":922,\"timed_out\":false,\"_shards\":{\"total\":50,\"successful\":50,\"skipped\":0,\"failed\":0},\"hits\":{\"total\":{\"value\":10000,\"relation\":\"gte\"},\"max_score\":6.6562467,\"hits\":[{\"_index\":\"edgar_file\",\"_id\":\"0001193125-12-079871:d262451dex211.htm\",\"_score\":6.6562467,\"_source\":{\"ciks\":[\"0000792985\"],\"period_ending\":\"2011-12-31\",\"file_num\":[\"001-11141\"],\"display_names\":[\"HEALTH MANAGEMENT ASSOCIATES INC (C"
   },
   {
    "id": "gleif_api",
@@ -40,7 +68,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 2927,
-   "seconds": 0.66,
+   "seconds": 0.91,
    "head": "{\"meta\":{\"goldenCopy\":{\"publishDate\":\"2026-11-27T16:00:00Z\"},\"pagination\":{\"currentPage\":1,\"perPage\":1,\"from\":1,\"to\":1,\"total\":16,\"lastPage\":16}},\"links\":{\"first\":\"https:\\/\\/api.gleif.org\\/api\\/v1\\/lei-records?filter%5Bentity.legalName%5D=Boeing&page%5Bnumber%5D=1&page%5Bsize%5D=1\",\"next\":\"https:\\/\\/api.gleif.org\\/api\\/v1\\/lei-records?filter%5Bentity.legalName%5D=Boeing&page%5Bnumber%5D=2&page%5Bs"
   },
   {
@@ -54,7 +82,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 139948,
-   "seconds": 1.42,
+   "seconds": 1.33,
    "head": "{\"data\":[{\"publish_date\":\"2026-11-28 00:00:00\",\"lei2\":{\"type\":\"lei2\",\"publish_date\":\"2026-11-28 00:00:00\",\"full_file\":{\"csv\":{\"type\":\"lei2\",\"format\":\"csv\",\"record_count\":3510314,\"size\":512327610,\"size_human_readable\":\"488.59 MB\",\"delta_type\":\"GoldenCopy\",\"url\":\"https:\\/\\/goldencopy.gleif.org\\/storage\\/golden-copy-files\\/2026\\/11\\/28\\/1306457\\/20261128-0000-gleif-goldencopy-lei2-golden-copy.csv.zip"
   },
   {
@@ -68,7 +96,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 4672,
-   "seconds": 0.41,
+   "seconds": 0.47,
    "head": "{\"data\":{\"type\":\"lei2\",\"publish_date\":\"2026-11-28 00:00:00\",\"full_file\":{\"csv\":{\"type\":\"lei2\",\"format\":\"csv\",\"record_count\":3510314,\"size\":512327610,\"size_human_readable\":\"488.59 MB\",\"delta_type\":\"GoldenCopy\",\"url\":\"https:\\/\\/goldencopy.gleif.org\\/storage\\/golden-copy-files\\/2026\\/11\\/28\\/1306457\\/20261128-0000-gleif-goldencopy-lei2-golden-copy.csv.zip\",\"cdf_version\":\"LEI_3.1\"},\"json\":{\"type\":\"lei"
   },
   {
@@ -82,7 +110,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 4569,
-   "seconds": 0.47,
+   "seconds": 0.51,
    "head": "{\"data\":{\"type\":\"rr\",\"publish_date\":\"2026-11-28 00:00:00\",\"full_file\":{\"csv\":{\"type\":\"rr\",\"format\":\"csv\",\"record_count\":494296,\"size\":24570885,\"size_human_readable\":\"23.43 MB\",\"delta_type\":\"GoldenCopy\",\"url\":\"https:\\/\\/goldencopy.gleif.org\\/storage\\/golden-copy-files\\/2026\\/11\\/28\\/1306505\\/20261128-0000-gleif-goldencopy-rr-golden-copy.csv.zip\",\"cdf_version\":\"RR_2.1\"},\"json\":{\"type\":\"rr\",\"format\":"
   },
   {
@@ -96,7 +124,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 445,
-   "seconds": 0.31,
+   "seconds": 0.22,
    "head": "{\"page_metadata\":{\"page\":1,\"total\":162,\"limit\":2,\"next\":2,\"previous\":null,\"hasNext\":true,\"hasPrevious\":false},\"results\":[{\"id\":\"419ccd27-d6f4-d363-aeaf-b9e2c3ae6f5d-P\",\"duns\":\"009256819\",\"uei\":\"NU2UC8MX6NK1\",\"name\":\"THE BOEING COMPANY\",\"recipient_level\":\"P\",\"amount\":21216322538.26},{\"id\":\"22d282c6-4508-7d30-97f1-7401ea73b12a-C\",\"duns\":\"039267141\",\"uei\":\"WZWRLY4G3PL8\",\"name\":\"THE BOEING COMPANY\",\"r"
   },
   {
@@ -124,7 +152,7 @@
    "content_range": "bytes 0-2047/2131",
    "last_modified": "Fri, 18 Feb 2022 23:01:35 GMT",
    "bytes_read": 2000,
-   "seconds": 0.35,
+   "seconds": 0.24,
    "head": "<!doctype html> <html class=\"no-js\" lang=\"\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"x-ua-compatible\" content=\"ie=edge\"> <title>USAspending.gov</title> <meta name=\"description\" content=\"\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, shrink-to-fit=no\"> <link rel=\"manifest\" href=\"site.webmanifest\"> <link rel=\"apple-touch-icon\" href=\"icon.png\"> <link rel=\"shortcut icon"
   },
   {
@@ -138,7 +166,7 @@
    "content_range": "bytes 0-2047/81294734",
    "last_modified": "Sat, 21 Nov 2026 18:37:40 GMT",
    "bytes_read": 2048,
-   "seconds": 0.23,
+   "seconds": 0.39,
    "head": "PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000\ufffdku]s{\u0005i\ufffdcd\u0001g\u001a\ufffd\u0005\u0015\u0000 \u0000CASE_ENFORCEMENTS.csvUT \u0000\u0003\u000f\ufffd\u0001k\u000f\ufffd\u0001kux \u0000\u0001\u0004\u000e\u0012\u0000\u0000\u0004n\ufffd\u0000\u0000\ufffd<i\ufffd\ufffd\u0212\ufffd'b\ufffdCE\uf19f\ufffd\ufffd\ufffd\u001273\ufffd \ufffd\u0000\ufffdu0* \ufffd|\ufffdA\ufffd\ufffd\u001b\u001a\ufffdq\ufffd\ufffd\ufffd\ufffd73u \ufffd\u0016\ufffd7v\ufffd\ufffd\u01c6RUV\ufffdY\ufffdYY\ufffd\ufffdg o\ufffd`\ufffd7\ufffd7\ufffd/\ufffd[\u0002~K\ufffd{\ufffdAst\ufffd\u129e\ufffd\ufffd\u9bee!5n>\ufffd\u0005w\ufffd\u01a5x\ufffd}\ufffd#\ufffd\ufffdb\u0010\u0019Ho<\ufffd@\ufffd6\ufffdBj\ufffdF\ufffd\u0557\u0007}\ufffd\ufffd\u0013\ufffduX)4\ufffd\ufffd\ufffd\ufffd v\ufffd\ufffd\ufffd\ufffd\u0007\ufffd\ufffd\ufffd\ufffd`[ \\\ufffd\ufffd\ufffd\u000f\ufffd\ufffdi\ufffd\ufffd-,\u07d4L\ufffd9 \ufffd9\u001067a6.\ufffd\ufffd?\ufffd\u0003\ufffd\ufffd\ufffd\ufffdH\ufffd\ufffd\u0015\ufffd3\u0014\ufffdx\ufffd5x\ufffd\ufffd\u0002\ufffd\ufffd\ufffd\ufffd \u000f:,\\B \ufffd\ufffd\ufffd\ufffd\ufffd\ufffde\u863e\ufffdq\u0018.\ufffd\u0645.R3 \ufffd\ufffdk\ufffd t\ufffd|\ufffd3,\ufffd\u001b<m\ufffd\ufffdJ\u07f2p\ufffd'>y7\ufffd\ufffd\ufffd\u0014\ufffdB}]\ufffdy\u0006\ufffd [z\ufffdO\ufffd\ufffd2\ufffd\ufffdn\ufffd\ufffd\u00187onoo\u0014\uca36\ufffd\ufffd ~/\u1dd2Rm\ufffd \ufffd\ufffd]$ \ufffd>G\ufffdh\ufffd^\u0006\ufffd\ufffdk\ufffdJ\ufffd\ufffdX>\u0007"
   },
   {
@@ -152,7 +180,7 @@
    "content_range": "bytes 0-2047/375638728",
    "last_modified": "Sun, 22 Nov 2026 18:36:07 GMT",
    "bytes_read": 2048,
-   "seconds": 0.41,
+   "seconds": 0.4,
    "head": "PK\u0003\u0004\u0014\u0000\u0000\u0000\b\u0000\ufffdkv])R\ufffdEP|\ufffd\b\ufffd \u0000\u0018\u0012\u0000 \u0000FRS_FACILITIES.csvUT \u0000\u0003\ufffd4\u0003k\ufffd4\u0003kux \u0000\u0001\u0004\u000e\u0012\u0000\u0000\u0004n\ufffd\u0000\u0000\ufffd}\u06d2\ufffd8\ufffd\ufffd\ufffd<\ufffd\ufffd \u0473\ufffd\ufffd^n$@\ufffd\ufffd\u000ec\u02a6 \ufffd\ufffdCy\ufffdo\ufffd\ufffd\ufffdb\u007f\ufffd)\ufffd\ufffd\ufffd\ufffd^\ufffdg\"fV\ufffd)RJ\ufffd\ufffd\u02d3|x\ufffd\ufffd\ufffd\ufffd\u056d9\ufffdv\ufffd\u007fN\ufffd\ufffd4\ufffd\ufffd\ufffdn\ufffd\ufffd\ufffd\ufffdj\u000e\ufffd\ufffd\ufffd\ufffd\ud97f\udc79\ufffdx\ufffd\ufffd\ufffd\ufffd \ufffd~\ufffd\ufffd\ufffd^\ufffd\ufffd \u0019z\ufffd\ufffd\ufffd\ufffdv^\ufffd\ufffd\u007fnM5-#\ufffd\ufffd\u001b\ufffd\ufffd\ufffdw\ufffd\ufffd\u07dd\ufffdV\ufffdW\ufffd\ufffd\ufffd\ufffd>\ufffd\ufffd+\ufffd\ufffdLgZ\u076a\ufffd\ufffd6\ufffd\u070cj$\ufffdx\ufffd\ufffdU\u007f \u0003\ufffd}k\ufffd2I4\ufffd_\ufffd$IR\ufffd9\ufffd\ufffdO\ufffd%9=g\ufffd&+Jz\ufffd[\ufffd \ufffd,5\u0005\ufffdc\ufffd\ufffdi\ufffd\u01b3j{z\ufffdK\ufffd*\u7aea>h\ufffds\ufffd\ufffd&\ufffd\u0019\"\ufffd g\ufffd 9[\ufffd\ufffdv\ufffd\ufffdTv4V\ufffd,cZ\ufffd17.O5\ufffd]\ufffd\ufffd^\ufffdfR\ufffd\ufffd;\ufffd\ufffdE\ufffd\ufffd\ufffd\ufffd\u000f\ufffd\ufffd\\\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u001a\u01e6\ufffd\b'E\ufffd#\ufffd \ufffd\ufffd\ufffd\ufffd\ufffd)\ufffddf\ufffd\u0005O8I \u035b\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u0002\u0013\u06fe\u0187e\ufffd8uj\ufffd\ufffd\ufffdX"
   },
   {
@@ -166,7 +194,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 99966,
-   "seconds": 0.66,
+   "seconds": 0.73,
    "head": "<!DOCTYPE html> <html lang=\"en\" dir=\"ltr\" prefix=\"content: http://purl.org/rss/1.0/modules/content/ dc: http://purl.org/dc/terms/ foaf: http://xmlns.com/foaf/0.1/ og: http://ogp.me/ns# rdfs: http://www.w3.org/2000/01/rdf-schema# schema: http://schema.org/ sioc: http://rdfs.org/sioc/ns# sioct: http://rdfs.org/sioc/types# skos: http://www.w3.org/2004/02/skos/core# xsd: http://www.w3.org/2001/XMLSche"
   },
   {
@@ -180,7 +208,7 @@
    "content_range": "bytes 0-2047/9768",
    "last_modified": "Fri, 13 Nov 2026 15:26:13 GMT",
    "bytes_read": 2048,
-   "seconds": 0.22,
+   "seconds": 0.38,
    "head": "<!doctype html><html lang=\"en\" dir=\"ltr\" prefix=\"content: http://purl.org/rss/1.0/modules/content/ dc: http://purl.org/dc/terms/ foaf: http://xmlns.com/foaf/0.1/ og: http://ogp.me/ns# rdfs: http://www.w3.org/2000/01/rdf-schema# schema: http://schema.org/ sioc: http://rdfs.org/sioc/ns# sioct: http://rdfs.org/sioc/types# skos: http://www.w3.org/2004/02/skos/core# xsd: http://www.w3.org/2001/XMLSchem"
   },
   {
@@ -194,7 +222,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 188,
-   "seconds": 0.29,
+   "seconds": 0.4,
    "head": "The API key is either incorrect or missing from your query. If you are using the API Query Builder in the Open Data Portal, please Sign in and try again, otherwise please correct your key."
   },
   {
@@ -208,7 +236,7 @@
    "content_range": "bytes 0-2047/9768",
    "last_modified": "Fri, 13 Nov 2026 15:26:13 GMT",
    "bytes_read": 2048,
-   "seconds": 0.23,
+   "seconds": 0.41,
    "head": "<!doctype html><html lang=\"en\" dir=\"ltr\" prefix=\"content: http://purl.org/rss/1.0/modules/content/ dc: http://purl.org/dc/terms/ foaf: http://xmlns.com/foaf/0.1/ og: http://ogp.me/ns# rdfs: http://www.w3.org/2000/01/rdf-schema# schema: http://schema.org/ sioc: http://rdfs.org/sioc/ns# sioct: http://rdfs.org/sioc/types# skos: http://www.w3.org/2004/02/skos/core# xsd: http://www.w3.org/2001/XMLSchem"
   },
   {
@@ -222,8 +250,8 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 414,
-   "seconds": 0.12,
-   "head": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;dol&#46;gov&#47;newsroom&#47;releases&#47;oasam&#47;oasam20260218\" on this server.<P> Reference&#32;&#35;18&#46;f018d017&#46;1795830371&#46;2f65dfb3 <P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;f018d017&#46;1795830371&#46;2f65dfb3</P> </BO"
+   "seconds": 0.23,
+   "head": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;dol&#46;gov&#47;newsroom&#47;releases&#47;oasam&#47;oasam20260218\" on this server.<P> Reference&#32;&#35;18&#46;b9c1c917&#46;1795831064&#46;3781ce08 <P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;b9c1c917&#46;1795831064&#46;3781ce08</P> </BO"
   },
   {
    "id": "osha_establishment_search",
@@ -236,7 +264,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 919,
-   "seconds": 0.22,
+   "seconds": 0.23,
    "head": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <HTML><HEAD><META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=iso-8859-1\"> <TITLE>ERROR: The request could not be satisfied</TITLE> </HEAD><BODY> <H1>403 ERROR</H1> <H2>The request could not be satisfied.</H2> <HR noshade size=\"1px\"> Request blocked. We can't connect to the server for t"
   },
   {
@@ -250,8 +278,8 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 78,
-   "seconds": 0.21,
-   "head": "Payment required DEPLOYMENT_DISABLED cle1::pkw4x-1795830371725-4eae42e456d3"
+   "seconds": 0.15,
+   "head": "Payment required DEPLOYMENT_DISABLED pdx1::rf7hn-1795831064474-6453eb7651ae"
   },
   {
    "id": "fastdol_zenodo_search",
@@ -264,7 +292,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 18561,
-   "seconds": 1.35,
+   "seconds": 0.68,
    "head": "{\"hits\": {\"hits\": [{\"created\": \"2026-06-08T21:16:20.822275+00:00\", \"modified\": \"2026-06-09T02:27:19.699241+00:00\", \"id\": 20600812, \"conceptrecid\": \"20600811\", \"doi\": \"10.5281/zenodo.20600812\", \"conceptdoi\": \"10.5281/zenodo.20600811\", \"doi_url\": \"https://doi.org/10.5281/zenodo.20600812\", \"metadata\": {\"title\": \"The FastDOL Monthly, Issue 2 (June 2026)\", \"doi\": \"10.5281/zenodo.20600812\", \"publication"
   },
   {
@@ -278,7 +306,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 6457,
-   "seconds": 0.1,
+   "seconds": 0.18,
    "head": "[{\"_id\":\"69f39836902906d3f572819b\",\"id\":\"FastDOLz/cross-agency-federal-violations\",\"author\":\"FastDOLz\",\"disabled\":false,\"gated\":false,\"lastModified\":\"2026-05-12T17:21:49.000Z\",\"likes\":0,\"trendingScore\":0,\"private\":false,\"sha\":\"06185d19cc41bcc6ec29aa0233593498d2534b03\",\"description\":\"\\n\\t\\n\\t\\t\\n\\t\\n\\t\\n\\t\\tCross-Agency Federal Violations\\n\\t\\n\\nThis is a mirror. Canonical home: https://www.fastdol"
   },
   {
@@ -292,7 +320,7 @@
    "content_range": null,
    "last_modified": "Wed, 20 May 2026 18:53:59 GMT",
    "bytes_read": 73144,
-   "seconds": 0.42,
+   "seconds": 0.18,
    "head": "<!doctype html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <title>SAM.gov Exclusions API | GSA Open Technology</title> <meta name=\"description\" content=\"OverviewThe Exclusions API will allow users to request Public Exclusion Information based on various optional request pa"
   },
   {
@@ -306,7 +334,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 0,
-   "seconds": 0.25,
+   "seconds": 0.35,
    "head": ""
   },
   {
@@ -320,7 +348,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 200000,
-   "seconds": 2.2,
+   "seconds": 2.4,
    "head": "<!DOCTYPE html> <html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\"> <head> <meta charset=\"utf-8\" /> <style>body #backtotop {background: #162e51;color: #FFFFFF;}body #backtotop:hover { background: #005ea2; border-color: #005ea2; }</style> <link rel=\"canonical\" href=\"https://www.nlrb.gov/reports/graphs-data/recent-filings\" /> <meta name=\"MobileOptimized\" content=\"width\" /> <meta name=\"Handhel"
   },
   {
@@ -334,57 +362,64 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 200000,
-   "seconds": 1.75,
+   "seconds": 2.08,
    "head": "<!DOCTYPE html> <html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\" translate=\"no\"> <head> <meta charset=\"utf-8\" /> <style>body #backtotop {background: #162e51;color: #FFFFFF;}body #backtotop:hover { background: #005ea2; border-color: #005ea2; }</style> <link rel=\"canonical\" href=\"https://www.nlrb.gov/search/case\" /> <meta name=\"MobileOptimized\" content=\"width\" /> <meta name=\"HandheldFriendl"
   },
   {
    "id": "cfpb_enforcement_actions",
    "phase": 2,
    "url": "https://www.consumerfinance.gov/enforcement/actions/",
-   "status": 403,
+   "status": 200,
    "final_url": "https://www.consumerfinance.gov/enforcement/actions/",
-   "content_type": "text/html",
-   "content_length": "403",
+   "content_type": "text/html; charset=utf-8",
+   "content_length": null,
    "content_range": null,
    "last_modified": null,
-   "bytes_read": 403,
-   "seconds": 0.16,
-   "head": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;consumerfinance&#46;gov&#47;enforcement&#47;actions&#47;\" on this server.<P> Reference&#32;&#35;18&#46;453d117&#46;1795830377&#46;d0e44905 <P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;453d117&#46;1795830377&#46;d0e44905</P> </BODY> </HTML>"
+   "bytes_read": 180255,
+   "seconds": 0.41,
+   "head": "<!DOCTYPE html> <html lang=\"en\" class=\"no-js\"> <head prefix=\"og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# \"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta charset=\"utf-8\"><script type=\"text/javascript\">window.NREUM||(NREUM={});NREUM.info={\"beacon\":\"gov-bam.nr-data.net\",\"errorBeacon\":\"gov-bam.nr-data.net\",\"licenseKey\":\"c656a7b008\",\"applicationID\":\"706871860\",\"transactionName\":\"ZlEAY"
   },
   {
    "id": "ftc_cases",
    "phase": 2,
    "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings",
-   "status": 404,
+   "status": 206,
    "final_url": "https://www.ftc.gov/legal-library/browse/cases-proceedings",
-   "content_type": "text/html",
-   "content_length": "1301",
-   "content_range": null,
-   "last_modified": null,
-   "bytes_read": 1301,
-   "seconds": 0.16,
-   "head": "<html> <head> <!-- Latest compiled and minified CSS --> <link rel=\"stylesheet\" href=\"https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css\" integrity=\"sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u\" crossorigin=\"anonymous\"> <!-- Optional theme --> <link rel=\"stylesheet\" href=\"https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css\" integ"
+   "content_type": "text/html; charset=UTF-8",
+   "content_length": "2048",
+   "content_range": "bytes 0-2047/1079469",
+   "last_modified": "Sat, 28 Nov 2026 01:56:09 GMT",
+   "bytes_read": 2048,
+   "seconds": 0.29,
+   "head": "<!DOCTYPE html> <html lang=\"en\" dir=\"ltr\" prefix=\"content: http://purl.org/rss/1.0/modules/content/ dc: http://purl.org/dc/terms/ foaf: http://xmlns.com/foaf/0.1/ og: http://ogp.me/ns# rdfs: http://www.w3.org/2000/01/rdf-schema# schema: http://schema.org/ sioc: http://rdfs.org/sioc/ns# sioct: http://rdfs.org/sioc/types# skos: http://www.w3.org/2004/02/skos/core# xsd: http://www.w3.org/2001/XMLSche"
   },
   {
    "id": "sec_litigation_releases",
    "phase": 2,
    "url": "https://www.sec.gov/enforcement-litigation/litigation-releases",
-   "status": null,
-   "note": "skipped: SEC_CONTACT_EMAIL not set"
+   "status": 200,
+   "final_url": "https://www.sec.gov/enforcement-litigation/litigation-releases",
+   "content_type": "text/html; charset=utf-8",
+   "content_length": null,
+   "content_range": null,
+   "last_modified": "Fri, 27 Nov 2026 23:08:57 GMT",
+   "bytes_read": 200000,
+   "seconds": 0.28,
+   "head": "<!DOCTYPE html> <html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\" class=\"no-js\"> <head> <meta charset=\"utf-8\" /> <meta name=\"MobileOptimized\" content=\"width\" /> <meta name=\"HandheldFriendly\" content=\"true\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <link rel=\"icon\" href=\"/themes/custom/uswds_sec/assets/img/favicons/favicon.ico\" type=\"image/vnd.microsoft.ico"
   },
   {
    "id": "doj_corporate_crime_db",
    "phase": 2,
    "url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database",
-   "status": 200,
+   "status": 400,
    "final_url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database",
-   "content_type": "text/html; charset=UTF-8",
+   "content_type": "text/html",
    "content_length": null,
    "content_range": null,
-   "last_modified": "Thu, 26 Nov 2026 02:01:59 GMT",
-   "bytes_read": 141732,
-   "seconds": 0.21,
-   "head": "<!DOCTYPE html> <html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\"> <head> <meta charset=\"utf-8\" /> <link rel=\"canonical\" href=\"https://www.justice.gov/corporate-crime/corporate-crime-case-database\" /> <link rel=\"image_src\" href=\"https://www.justice.gov/themes/custom/usdoj_uswds/images/metatag-image--default.png\" /> <meta property=\"og:type\" content=\"article\" /> <meta property=\"og:title\" con"
+   "last_modified": null,
+   "bytes_read": 2000,
+   "seconds": 0.26,
+   "head": "<!DOCTYPE html> <html lang=\"en\" dir=\"ltr\" prefix=\"og: https://ogp.me/ns#\" class=\"js\" data-once=\"portMenuLinks usdojMMSlider primaryMenuAsAuxiliary nestedPrimaryMenu usdojDesktopNavOverlay usdojLeftSidebar injectDOJHomeLink getHeaderHeight setActiveParentClass newsSideMenu_activeState_monitor portSidebarFirstContent dojGetFileSize imageGalleryInit loadMoreItems moveSiteWideAlert featuredGroupExpand"
   },
   {
    "id": "doj_press_api",
@@ -395,10 +430,10 @@
    "content_type": "application/json",
    "content_length": "1521",
    "content_range": null,
-   "last_modified": "Fri, 27 Nov 2026 03:04:33 GMT",
+   "last_modified": "Fri, 27 Nov 2026 17:27:47 GMT",
    "bytes_read": 1521,
-   "seconds": 0.36,
-   "head": "{\"metadata\":{\"responseInfo\":{\"status\":200},\"resultset\":{\"count\":\"276726\",\"pagesize\":\"1\",\"page\":0},\"executionTime\":0.66609001159667969},\"results\":[{\"attachment\":\"\",\"body\":\"\\u003Cp\\u003E \\u0022Judge Bell\\u2019s long record of public service, especially his efforts to enact FISA and champion civil rights, exemplified his dedication, integrity, and fearless pursuit of justice. He was not only an outst"
+   "seconds": 0.57,
+   "head": "{\"metadata\":{\"responseInfo\":{\"status\":200},\"resultset\":{\"count\":\"276732\",\"pagesize\":\"1\",\"page\":0},\"executionTime\":0.71133899688720703},\"results\":[{\"attachment\":\"\",\"body\":\"\\u003Cp\\u003E \\u0022Judge Bell\\u2019s long record of public service, especially his efforts to enact FISA and champion civil rights, exemplified his dedication, integrity, and fearless pursuit of justice. He was not only an outst"
   },
   {
    "id": "hhs_leie_csv",
@@ -411,7 +446,7 @@
    "content_range": null,
    "last_modified": "Tue, 10 Nov 2026 10:18:38 GMT",
    "bytes_read": 200000,
-   "seconds": 0.5,
+   "seconds": 0.57,
    "head": "LASTNAME,FIRSTNAME,MIDNAME,BUSNAME,GENERAL,SPECIALTY,UPIN,NPI,DOB,ADDRESS,CITY,STATE,ZIP,EXCLTYPE,EXCLDATE,REINDATE,WAIVERDATE,WVRSTATE ,,,\"#1 MARKETING SERVICE, INC\",OTHER BUSINESS,SOBER HOME,,0,,239 BRIGHTON BEACH AVENUE,BROOKLYN,NY,11235,1128a1,20200319,0,0, ,,,\"1 BEST CARE, INC\",OTHER BUSINESS,HOME HEALTH AGENCY,,0,,\"2161 UNIVERSITY AVENUE W, STE\",SAINT PAUL,MN,55114,1128b5,20230518,0,0, ,,,10"
   },
   {
@@ -425,7 +460,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 30589,
-   "seconds": 0.33,
+   "seconds": 0.79,
    "head": "<!DOCTYPE html> <html> <head> <meta content=\"text/html; charset=utf-8\" http-equiv=\"content-type\"></meta> <title> Corporate Prosecution Registry &#124; Browse </title> <link rel=\"stylesheet\" type=\"text/css\" href=\"https://fonts.googleapis.com/css?family=Open+Sans\"> <link rel=\"stylesheet\" href=\"//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css\"> <link rel=\"stylesheet\" href=\"/static/css/"
   },
   {
@@ -439,7 +474,7 @@
    "content_range": null,
    "last_modified": "Fri, 26 Jun 2026 18:31:59 GMT",
    "bytes_read": 2000,
-   "seconds": 2.43,
+   "seconds": 2.68,
    "head": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <!--[if lt IE 7]> <html class=\"ie6 oldie\"> <![endif]--> <!--[if IE 7]> <html class=\"ie7 oldie\"> <![endif]--> <!--[if IE 8]> <html class=\"ie8 oldie\"> <![endif]--> <!--[if gt IE 8]><!--> <html class=\"\"> <!--<![endif]--> <head> <meta charset=\"UTF-8\"> <meta name=\"viewport\" content="
   },
   {
@@ -453,7 +488,7 @@
    "content_range": null,
    "last_modified": null,
    "bytes_read": 611,
-   "seconds": 0.29,
+   "seconds": 0.52,
    "head": "{\"count\":17585,\"next\":\"https://lda.gov/api/v1/registrants/?page=2&page_size=1\",\"previous\":null,\"results\":[{\"id\":11,\"url\":\"https://lda.gov/api/v1/registrants/11/\",\"house_registrant_id\":32323,\"name\":\"A-K ASSOC\",\"description\":\"12/30/05\",\"address_1\":\"925 L ST #1404\",\"address_2\":null,\"address_3\":null,\"address_4\":null,\"city\":\"SACRAMENTO\",\"state\":\"CA\",\"state_display\":\"California\",\"zip\":\"95814\",\"country\":"
   }
  ]
