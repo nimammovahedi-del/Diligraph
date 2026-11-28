@@ -1,8 +1,8 @@
 {
- "started_at": "2026-11-28T09:11:37Z",
+ "started_at": "2026-11-28T09:35:58Z",
  "collectors": {
   "echo": {
-   "fetch_seconds": 2.5,
+   "fetch_seconds": 4.7,
    "files": {
     "cases": 81294734
    },
@@ -56,23 +56,23 @@
     "matches_cleared": 0,
     "capture_id": 1
    },
-   "load_seconds": 42.6,
-   "peak_rss_mb": 478
+   "load_seconds": 49.0,
+   "peak_rss_mb": 477
   },
   "gleif": {
-   "fetch_seconds": 22.5,
+   "fetch_seconds": 19.8,
    "files": {
-    "lei2": 512327610,
-    "rr": 24570885
+    "lei2": 512426407,
+    "rr": 24570463
    },
    "stats": {
     "scope": "us_related",
-    "lei2_rows_read": 3510314,
-    "lei2_member": "20261128-0000-gleif-goldencopy-lei2-golden-copy.csv",
+    "lei2_rows_read": 3510541,
+    "lei2_member": "20261128-0800-gleif-goldencopy-lei2-golden-copy.csv",
     "lei_us_direct": 389972,
     "lei_kept_by_relationship": 39509,
     "merged_into_set": 3382,
-    "rr_rows_read": 494296,
+    "rr_rows_read": 494289,
     "entities": 429481,
     "identifiers": 429481,
     "names": 492914,
@@ -89,26 +89,26 @@
     },
     "skipped": {
      "lei_annulled": 1805,
-     "lei_out_of_scope": 3079028,
+     "lei_out_of_scope": 3079255,
      "name_empty_key": 7265,
-     "rr_end_not_loaded": 157168,
+     "rr_end_not_loaded": 157176,
      "rr_self_link": 9,
      "rr_type_not_mapped:IS_FEEDER_TO": 1410,
-     "rr_type_not_mapped:IS_FUND-MANAGED_BY": 153707,
+     "rr_type_not_mapped:IS_FUND-MANAGED_BY": 153692,
      "rr_type_not_mapped:IS_SUBFUND_OF": 75317,
      "successor_not_loaded": 81
     },
     "fallbacks": {
      "inactive_link_end_from_last_update": 55,
-     "rr_lapsed_open": 3493,
+     "rr_lapsed_open": 3504,
      "rr_lapsed_stale_open": 28980
     }
    },
-   "load_seconds": 78.0,
-   "peak_rss_mb": 478
+   "load_seconds": 87.1,
+   "peak_rss_mb": 477
   },
   "edgar": {
-   "fetch_seconds": 5.5,
+   "fetch_seconds": 9.3,
    "files": {
     "submissions": 1578485771
    },
@@ -421,11 +421,11 @@
     },
     "entities_not_in_this_file": 0
    },
-   "load_seconds": 213.7,
-   "peak_rss_mb": 478
+   "load_seconds": 223.6,
+   "peak_rss_mb": 477
   },
   "leie": {
-   "fetch_seconds": 0.8,
+   "fetch_seconds": 0.4,
    "files": {
     "leie": 10820754
    },
@@ -510,10 +510,10 @@
     "capture_id": 3
    },
    "load_seconds": 0.5,
-   "peak_rss_mb": 478
+   "peak_rss_mb": 477
   },
   "violations": {
-   "fetch_seconds": 0.3,
+   "fetch_seconds": 0.2,
    "files": {
     "violations": 9671034
    },
@@ -606,8 +606,8 @@
     "amount_basis": "none (no total column)",
     "capture_id": 4
    },
-   "load_seconds": 7.6,
-   "peak_rss_mb": 478
+   "load_seconds": 8.5,
+   "peak_rss_mb": 477
   }
  },
  "steps": {
@@ -695,8 +695,8 @@
     "merged_total": 37000,
     "survivors": 35750
    },
-   "seconds": 14.8,
-   "peak_rss_mb": 478
+   "seconds": 16.2,
+   "peak_rss_mb": 477
   },
   "match": {
    "stats": {
@@ -779,8 +779,8 @@
      "inserted": 83522
     }
    },
-   "seconds": 14.5,
-   "peak_rss_mb": 478
+   "seconds": 15.8,
+   "peak_rss_mb": 477
   },
   "families": {
    "stats": {
@@ -855,8 +855,8 @@
      }
     ]
    },
-   "seconds": 1.0,
-   "peak_rss_mb": 478
+   "seconds": 1.1,
+   "peak_rss_mb": 477
   },
   "export": {
    "stats": {
@@ -880,8 +880,8 @@
      "bytes": 478160
     }
    },
-   "seconds": 3.9,
-   "peak_rss_mb": 478
+   "seconds": 4.6,
+   "peak_rss_mb": 477
   },
   "audit": {
    "stats": {
@@ -897,8 +897,8 @@
     "families": 183,
     "bytes": 745895
    },
-   "seconds": 21.9,
-   "peak_rss_mb": 478
+   "seconds": 23.1,
+   "peak_rss_mb": 477
   }
  },
  "summary": {
@@ -8358,6 +8358,6 @@
    "mentions_id": false
   }
  ],
- "db_bytes": 1388134400,
- "finished_at": "2026-11-28T09:19:13Z"
+ "db_bytes": 1388228608,
+ "finished_at": "2026-11-28T09:44:10Z"
 }
