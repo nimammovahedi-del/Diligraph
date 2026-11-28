@@ -32,9 +32,11 @@ PROBE_NAMES = (           # natural spellings; the keys come from normalize.name
     "United Parcel Service, Inc.", "BASF Corporation", "Chevron U.S.A. Inc.", "E.I. DuPont de Nemours & Co.",
     "E. I. du Pont de Nemours and Company",
     "Exxon Mobil Corporation", "Shell Oil Company", "The Dow Chemical Company", "Monsanto Company", "3M Company",
-    "Tyson Foods, Inc.", "The Boeing Company", "Wells Fargo & Company",
+    "Tyson Foods, Inc.", "The Boeing Company", "Wells Fargo & Company", "PPG Industries, Inc.",
+    "Koch Industries, Inc.", "ConocoPhillips", "International Paper Company", "Georgia-Pacific LLC",
+    "Union Pacific Railroad Company", "CSX Transportation, Inc.", "Atlantic Richfield Company", "DuPont",
 )
-PROBE_ENTITIES = 10
+PROBE_ENTITIES = 8
 
 
 def _rows(con, sql: str, args: tuple = ()) -> list[dict]:
@@ -188,8 +190,9 @@ def probes(con) -> dict:
                               "where m.entity_id = ?", (canon,)).fetchone()
             res = None
             if has_outcome:
-                r = con.execute("select outcome from temp.resolve_outcome where entity_id = ?", (eid,)).fetchone()
-                res = r[0] if r else None
+                r = con.execute("select outcome, gleif_id from temp.resolve_outcome where entity_id = ?",
+                                (eid,)).fetchone()
+                res = (r[0] + (f" (gleif {r[1]})" if r[1] and r[0].startswith("refused") else "")) if r else None
             if losers.get(eid):
                 res = f"survivor of {','.join(losers[eid][:3])}"
             merged = f"merged->{e['merged_into']}" if e["status"] == "merged" else \

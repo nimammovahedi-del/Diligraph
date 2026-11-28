@@ -79,7 +79,7 @@ class BuildSummaryTests(unittest.TestCase):
         self.assertEqual(probe["entities_total"], 3)
         self.assertEqual(probe["parties"], 0)                         # WAL-MART keys to "WAL MART"
         line = next(x for x in probe["entities"] if x.startswith(s))
-        self.assertIn("resolve:refused:rule2=jurisdiction_differs,rule3=key_on_several_sec", line)
+        self.assertIn(f"resolve:refused:key_on_several_sec (gleif {g})", line)
         self.assertIn("cik:0000104169", line)
         self.assertTrue(any(x.startswith(g) for x in probe["entities"]))
         self.assertIn("GENERAL ELECTRIC", rep["probes"])
