@@ -1,8 +1,8 @@
 {
- "started_at": "2026-11-28T08:55:48Z",
+ "started_at": "2026-11-28T09:11:37Z",
  "collectors": {
   "echo": {
-   "fetch_seconds": 8.9,
+   "fetch_seconds": 2.5,
    "files": {
     "cases": 81294734
    },
@@ -56,11 +56,11 @@
     "matches_cleared": 0,
     "capture_id": 1
    },
-   "load_seconds": 47.3,
-   "peak_rss_mb": 477
+   "load_seconds": 42.6,
+   "peak_rss_mb": 478
   },
   "gleif": {
-   "fetch_seconds": 20.4,
+   "fetch_seconds": 22.5,
    "files": {
     "lei2": 512327610,
     "rr": 24570885
@@ -104,11 +104,11 @@
      "rr_lapsed_stale_open": 28980
     }
    },
-   "load_seconds": 88.3,
-   "peak_rss_mb": 477
+   "load_seconds": 78.0,
+   "peak_rss_mb": 478
   },
   "edgar": {
-   "fetch_seconds": 9.9,
+   "fetch_seconds": 5.5,
    "files": {
     "submissions": 1578485771
    },
@@ -421,11 +421,11 @@
     },
     "entities_not_in_this_file": 0
    },
-   "load_seconds": 221.8,
-   "peak_rss_mb": 477
+   "load_seconds": 213.7,
+   "peak_rss_mb": 478
   },
   "leie": {
-   "fetch_seconds": 0.7,
+   "fetch_seconds": 0.8,
    "files": {
     "leie": 10820754
    },
@@ -510,7 +510,7 @@
     "capture_id": 3
    },
    "load_seconds": 0.5,
-   "peak_rss_mb": 477
+   "peak_rss_mb": 478
   },
   "violations": {
    "fetch_seconds": 0.3,
@@ -606,8 +606,8 @@
     "amount_basis": "none (no total column)",
     "capture_id": 4
    },
-   "load_seconds": 8.4,
-   "peak_rss_mb": 477
+   "load_seconds": 7.6,
+   "peak_rss_mb": 478
   }
  },
  "steps": {
@@ -695,8 +695,8 @@
     "merged_total": 37000,
     "survivors": 35750
    },
-   "seconds": 16.6,
-   "peak_rss_mb": 477
+   "seconds": 14.8,
+   "peak_rss_mb": 478
   },
   "match": {
    "stats": {
@@ -779,8 +779,8 @@
      "inserted": 83522
     }
    },
-   "seconds": 16.2,
-   "peak_rss_mb": 477
+   "seconds": 14.5,
+   "peak_rss_mb": 478
   },
   "families": {
    "stats": {
@@ -855,8 +855,8 @@
      }
     ]
    },
-   "seconds": 1.4,
-   "peak_rss_mb": 477
+   "seconds": 1.0,
+   "peak_rss_mb": 478
   },
   "export": {
    "stats": {
@@ -874,14 +874,14 @@
     "possible_matches": 64174,
     "search_shards": 582,
     "files_written": 1853,
-    "bytes_written": 110640320,
+    "bytes_written": 110639553,
     "largest_file": {
      "path": "api/v1/tail/78.json",
      "bytes": 478160
     }
    },
-   "seconds": 4.4,
-   "peak_rss_mb": 477
+   "seconds": 3.9,
+   "peak_rss_mb": 478
   },
   "audit": {
    "stats": {
@@ -897,8 +897,8 @@
     "families": 183,
     "bytes": 745895
    },
-   "seconds": 23.6,
-   "peak_rss_mb": 477
+   "seconds": 21.9,
+   "peak_rss_mb": 478
   }
  },
  "summary": {
@@ -8359,5 +8359,5 @@
   }
  ],
  "db_bytes": 1388134400,
- "finished_at": "2026-11-28T09:04:06Z"
+ "finished_at": "2026-11-28T09:19:13Z"
 }
