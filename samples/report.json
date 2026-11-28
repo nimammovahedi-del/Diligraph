@@ -10,14 +10,14 @@
   "doj_press_p1.json": {
    "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&page=1&sort=date&direction=DESC",
    "status": 200,
-   "bytes": 257857,
+   "bytes": 269193,
    "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&page=1&sort=date&direction=DESC",
    "content_type": "application/json"
   },
   "doj_press_fields.json": {
    "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC&fields=title,date,url,uuid,component,topic,number",
    "status": 200,
-   "bytes": 27712,
+   "bytes": 27713,
    "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC&fields=title,date,url,uuid,component,topic,number",
    "content_type": "application/json"
   },
@@ -80,7 +80,7 @@
   "cfpb_enforcement_actions.html": {
    "url": "https://www.consumerfinance.gov/enforcement/actions/",
    "status": 200,
-   "bytes": 180255,
+   "bytes": 180257,
    "final_url": "https://www.consumerfinance.gov/enforcement/actions/",
    "content_type": "text/html; charset=utf-8"
   },
@@ -91,38 +91,122 @@
    "final_url": "https://www.consumerfinance.gov/enforcement/actions/?page=2",
    "content_type": "text/html; charset=utf-8"
   },
+  "doj_ccdb_p0.html": {
+   "url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database",
+   "status": 400,
+   "bytes": 2000,
+   "final_url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database",
+   "content_type": "text/html"
+  },
+  "doj_ccdb_p1.html": {
+   "url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database?page=1",
+   "status": 403,
+   "bytes": 439,
+   "final_url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database?page=1",
+   "content_type": "text/html"
+  },
+  "doj_atr_filings.html": {
+   "url": "https://www.justice.gov/atr/antitrust-case-filings",
+   "status": 404,
+   "bytes": 205,
+   "final_url": "https://www.justice.gov/atr/antitrust-case-filings",
+   "content_type": "text/html"
+  },
+  "doj_atr_filings_alpha.html": {
+   "url": "https://www.justice.gov/atr/antitrust-case-filings-alpha",
+   "status": 200,
+   "bytes": 2301,
+   "final_url": "https://www.justice.gov/atr/antitrust-case-filings-alpha",
+   "content_type": "text/html"
+  },
+  "doj_fcpa_actions.html": {
+   "url": "https://www.justice.gov/criminal/criminal-fraud/related-enforcement-actions",
+   "status": 404,
+   "bytes": 2000,
+   "final_url": "https://www.justice.gov/criminal/criminal-fraud/related-enforcement-actions",
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "doj_fcpa_2024.html": {
+   "url": "https://www.justice.gov/criminal/criminal-fraud/case/related-enforcement-actions/2024",
+   "status": 200,
+   "bytes": 98462,
+   "final_url": "https://www.justice.gov/criminal/criminal-fraud/case/related-enforcement-actions/2024",
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "doj_civil_fraud.html": {
+   "url": "https://www.justice.gov/civil/fraud-section-press-releases",
+   "status": 400,
+   "bytes": 2000,
+   "final_url": "https://www.justice.gov/civil/fraud-section-press-releases",
+   "content_type": "text/html"
+  },
+  "doj_press_body_p0.json": {
+   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&fields=title,date,url,uuid,component,topic,teaser,body",
+   "status": 200,
+   "bytes": 92496,
+   "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&fields=title,date,url,uuid,component,topic,teaser,body",
+   "content_type": "application/json"
+  },
+  "doj_press_topic_fca.json": {
+   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&parameters[topic]=False%20Claims%20Act&fields=title,date,url,uuid,topic",
+   "status": 200,
+   "bytes": 7832,
+   "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&parameters[topic]=False%20Claims%20Act&fields=title,date,url,uuid,topic",
+   "content_type": "application/json"
+  },
+  "doj_press_title_inc.json": {
+   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&parameters[title]=Inc.&fields=title,date,url,uuid,topic",
+   "status": 200,
+   "bytes": 8711,
+   "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&parameters[title]=Inc.&fields=title,date,url,uuid,topic",
+   "content_type": "application/json"
+  },
+  "doj_press_title_agrees.json": {
+   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC&parameters[title]=agrees%20to%20pay&fields=title,date,url,uuid,topic,component",
+   "status": 200,
+   "bytes": 27114,
+   "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC&parameters[title]=agrees%20to%20pay&fields=title,date,url,uuid,topic,component",
+   "content_type": "application/json"
+  },
+  "doj_press_comp_atr.json": {
+   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&parameters[component]=Antitrust%20Division&fields=title,date,url,uuid,component",
+   "status": 200,
+   "bytes": 8993,
+   "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&parameters[component]=Antitrust%20Division&fields=title,date,url,uuid,component",
+   "content_type": "application/json"
+  },
   "ofac_enforcement.html": {
    "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information",
    "status": 200,
-   "bytes": 63432,
+   "bytes": 63434,
    "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information",
    "content_type": "text/html; charset=UTF-8"
   },
   "ofac_enforcement_2025.html": {
    "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2025-enforcement-information",
    "status": 200,
-   "bytes": 46977,
+   "bytes": 46979,
    "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2025-enforcement-information",
    "content_type": "text/html; charset=UTF-8"
   },
   "ofac_enforcement_2008.html": {
    "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2008-enforcement-information",
    "status": 200,
-   "bytes": 82650,
+   "bytes": 82652,
    "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2008-enforcement-information",
    "content_type": "text/html; charset=UTF-8"
   },
   "ofac_enforcement_2016.html": {
    "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2016-enforcement-information",
    "status": 200,
-   "bytes": 47070,
+   "bytes": 47074,
    "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2016-enforcement-information",
    "content_type": "text/html; charset=UTF-8"
   },
   "ofac_enforcement_2020.html": {
    "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2020-enforcement-information",
    "status": 200,
-   "bytes": 48905,
+   "bytes": 48910,
    "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2020-enforcement-information",
    "content_type": "text/html; charset=UTF-8"
   },
@@ -164,7 +248,7 @@
   "fda_warning_letters_page.html": {
    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
    "status": 200,
-   "bytes": 77567,
+   "bytes": 77597,
    "final_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
    "content_type": "text/html; charset=UTF-8"
   },
@@ -205,10 +289,10 @@
   },
   "federal_register_cfpb.json": {
    "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=5&conditions%5Bagencies%5D%5B%5D=consumer-financial-protection-bureau",
-   "status": 403,
-   "bytes": 110,
+   "status": 200,
+   "bytes": 9966,
    "final_url": "https://www.federalregister.gov/api/v1/documents.json?per_page=5&conditions%5Bagencies%5D%5B%5D=consumer-financial-protection-bureau",
-   "content_type": "text/plain"
+   "content_type": "application/json; charset=utf-8"
   },
   "dol_enfxfr_catalog.html": {
    "url": "https://enfxfr.dol.gov/data_catalog/",
