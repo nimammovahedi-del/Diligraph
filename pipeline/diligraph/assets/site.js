@@ -165,6 +165,39 @@
     });
   }
 
+  /* ---- states: find a state, and a short list that expands ---- */
+  var stTable = $('[data-st-table]');
+  if (stTable) {
+    var stBox = $('[data-st-search]'), stIn = $('input', stBox), stMore = $('[data-st-more]'), stBtn = $('button', stMore),
+      stNote = $('[data-st-note]'), stRows = $$('tbody tr', stTable), SHORT = 10, open = false;
+    var drawStates = function () {
+      var q = stIn.value.trim().toLowerCase(), hits = {}, n = 0;
+      stRows.forEach(function (tr, i) {
+        var k = tr.getAttribute('data-k'), ok = !q || k.indexOf(q) !== -1;
+        if (ok && q) hits[k.split(' ').pop()] = 1;
+        tr.hidden = q ? !ok : (!open && i >= SHORT);
+        if (ok) n++;
+      });
+      $$('.usmap [data-st]').forEach(function (g) {
+        if (q && !hits[g.getAttribute('data-st')]) g.setAttribute('class', 'dim'); else g.removeAttribute('class');
+      });
+      stMore.hidden = !!q || stRows.length <= SHORT;
+      stBtn.textContent = open ? 'Show the top ' + SHORT + ' only' : 'Show all ' + stRows.length + ' states';
+      stBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      stNote.hidden = !q;
+      stNote.textContent = n ? n + (n === 1 ? ' state matches.' : ' states match.') : 'No state with records matches that.';
+    };
+    stBox.hidden = false;
+    stIn.addEventListener('input', drawStates);
+    stIn.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter') return;
+      var first = stRows.filter(function (tr) { return !tr.hidden; })[0];
+      if (first && stIn.value.trim()) location.href = $('a', first).getAttribute('href');
+    });
+    stBtn.addEventListener('click', function () { open = !open; drawStates(); });
+    drawStates();
+  }
+
   /* ---- compare ---- */
   function loadCompany(slug) {
     return fetch('/api/v1/company/' + slug + '.json').then(function (r) {

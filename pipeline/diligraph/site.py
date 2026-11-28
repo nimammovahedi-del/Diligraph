@@ -678,7 +678,8 @@ def map_svg(by_state: dict, *, link: bool = True) -> str:
                  f'<text class="mt{k} m-st" x="{x + 8}" y="{y + 22}">{st}</text>'
                  f'<text class="mt{k} m-n" x="{x + 8}" y="{y + size - 9}">{compact(n) if n else ""}</text>'
                  f'<title>{e(STATES[st])}: {n:,} confirmed records</title>')
-        out.append(f'<a href="/states/{st.lower()}/">{inner}</a>' if link and n else f"<g>{inner}</g>")
+        out.append(f'<a href="/states/{st.lower()}/" data-st="{st.lower()}">{inner}</a>' if link and n
+                   else f'<g data-st="{st.lower()}">{inner}</g>')
     out.append("</svg>")
     return "".join(out)
 
@@ -694,7 +695,8 @@ def states_html(ctx: dict) -> str:
     rows = []
     top = max((v["records"] for v in by_state.values()), default=0)
     for i, (st, v) in enumerate(sorted(by_state.items(), key=lambda kv: (-kv[1]["records"], kv[0])), 1):
-        rows.append(f'<tr><td class="r n">{i}</td><td><a href="/states/{st.lower()}/">{e(STATES[st])}</a></td>'
+        rows.append(f'<tr data-k="{e(STATES[st].lower())} {st.lower()}"><td class="r n">{i}</td>'
+                    f'<td><a href="/states/{st.lower()}/">{e(STATES[st])}</a></td>'
                     f'<td class="r">{v["families"]:,}</td><td class="r">{v["records"]:,}</td>'
                     f'<td class="barcol">{share_svg(v["records"], top)}</td>'
                     f'<td class="r">{e(money(v["penalty_usd"]) or "none")}</td></tr>\n')
@@ -704,11 +706,20 @@ def states_html(ctx: dict) -> str:
             "headquarters. A record can concern a site in another state.</p></div>\n</div>\n</section>\n"
             '<section class="wrap rule sec tight"><div class="grid stack">\n'
             f'<div class="span7">{map_svg(by_state)}{_map_legend()}</div>\n'
-            '<div class="span5"><div class="scroll"><table class="dir">\n<thead><tr><th scope="col" class="r">#</th>'
+            '<div class="span5">'
+            '<div class="search st-search" role="search" data-st-search hidden>'
+            '<label class="vh" for="st-q">Find a state</label>'
+            '<input id="st-q" type="search" autocomplete="off" spellcheck="false" placeholder="Find a state" '
+            'aria-controls="st-table"></div>\n'
+            '<p class="small muted st-note" data-st-note role="status" aria-live="polite" hidden></p>\n'
+            '<div class="scroll"><table class="dir" id="st-table" data-st-table>\n<thead><tr><th scope="col" class="r">#</th>'
             '<th scope="col">State</th><th scope="col" class="r">Companies</th><th scope="col" class="r">Records</th>'
             '<th scope="col" class="barcol"><span class="vh">Share of the largest</span></th>'
             '<th scope="col" class="r">Penalties</th></tr></thead>\n<tbody>\n' + "".join(rows)
-            + "</tbody>\n</table></div></div>\n</div></section>\n")
+            + "</tbody>\n</table></div>\n"
+            '<p class="more" data-st-more hidden><button type="button" class="box" aria-expanded="false" '
+            'aria-controls="st-table"></button></p>'
+            "</div>\n</div></section>\n")
     return page("Records by state", body, current="states",
                 description=f"Public enforcement records on {config.PRODUCT}, by the headquarters state of each company.")
 
