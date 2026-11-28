@@ -110,6 +110,7 @@ def main(argv: list[str] | None = None) -> int:
     con.close()
     report["db_bytes"] = db_path.stat().st_size
     report["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    Path(args.report).parent.mkdir(parents=True, exist_ok=True)
     Path(args.report).write_text(json.dumps(report, indent=1, default=str))
     return 1 if failed else 0
 
