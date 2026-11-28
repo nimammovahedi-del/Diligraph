@@ -309,7 +309,7 @@ class RuleV2Tests(unittest.TestCase):
         self.assertEqual(matches(con, r2)[0][2:4], (herman, "C"))
         self.assertIn("entity form ltd, party form inc", matches(con, r2)[0][6])
         self.assertEqual(matches(con, r3)[0][2:4], (kranz, "B"))
-        self.assertEqual(matches(con, r4)[0][2:4], (toyo, "B"))
+        self.assertEqual(matches(con, r4)[0][2:4], (toyo, "C"))
 
     def test_gleif_other_name_of_a_non_us_entity_caps_at_c(self):
         con = new_db()
@@ -357,7 +357,7 @@ class RuleV2Tests(unittest.TestCase):
         run(con)
         self.assertEqual([tuple(x) for x in con.execute("SELECT decided_by, grade FROM record_match")],
                          [(match.DECIDED_BY, "B")])
-        self.assertEqual(match.DECIDED_BY, "rule:v4")
+        self.assertEqual(match.DECIDED_BY, "rule:v5")
 
 
 class RuleV3Tests(unittest.TestCase):
