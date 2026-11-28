@@ -165,6 +165,12 @@ def _cell_text(cell: dict) -> str:
     return _SPACES.sub(" ", "".join(cell["text"]).replace("\xa0", " ")).strip()
 
 
+def _older_header(header: tuple) -> bool:
+    """Year pages before 2021 word the same four columns differently."""
+    return (len(header) == 4 and header[0].startswith("Detailed Penalties") and header[1] == "Name"
+            and header[2].startswith("Aggregate Number") and header[3].endswith("Total in USD"))
+
+
 def chart_rows(html_text: str) -> list[list[dict]] | None:
     """Body rows (lists of cells with "text" and "links") of the penalties chart, or None when
     the page has no chart whose header is ``EXPECTED_HEADER``."""
@@ -176,7 +182,7 @@ def chart_rows(html_text: str) -> list[list[dict]] | None:
         if not rows:
             continue
         header = tuple(_cell_text(c) for c in rows[0])
-        if header == EXPECTED_HEADER:
+        if header == EXPECTED_HEADER or _older_header(header):
             for r in rows:
                 for c in r:
                     c["text"] = _cell_text(c)
@@ -351,6 +357,10 @@ def load(con, paths: dict, *, limit: int | None = None) -> dict:
                 if built is None:
                     continue
                 record, parties = built
+                if record["native_id"] in seen:
+                    # Older pages link one monthly document from several rows: key each by its name.
+                    record["native_id"] += "-" + _records.native_id(record["title"])[:10]
+                    record["record_id"] = f"{SOURCE_ID}:{record['native_id']}"
                 if record["native_id"] in seen:
                     stats["duplicate_ids"] += 1
                     continue
