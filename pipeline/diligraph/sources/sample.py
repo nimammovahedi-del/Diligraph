@@ -127,16 +127,77 @@ def small_json(out: Path, tmp: Path) -> dict:
     return report
 
 
+def sec(out: Path, tmp: Path) -> dict:
+    """A few whole filer records, the ticker list, and the member listing of the bulk file."""
+    import os
+
+    if not os.environ.get("SEC_CONTACT_EMAIL", "").strip():
+        return {"error": "SEC_CONTACT_EMAIL not set"}
+    report = {}
+    (out / "sec").mkdir(parents=True, exist_ok=True)
+    calls = {
+        "company_tickers.json": "https://www.sec.gov/files/company_tickers.json",
+        "company_tickers_exchange.json": "https://www.sec.gov/files/company_tickers_exchange.json",
+        "submissions_wells_fargo.json": "https://data.sec.gov/submissions/CIK0000072971.json",
+        "submissions_boeing.json": "https://data.sec.gov/submissions/CIK0000012927.json",
+        "submissions_tyson.json": "https://data.sec.gov/submissions/CIK0000100493.json",
+    }
+    for name, url in calls.items():
+        resp = http.fetch(url, retries=1)
+        body = resp.body
+        if name.startswith("submissions_") and resp.status == 200:
+            # Keep everything except the long filing arrays, which are trimmed to 5 entries.
+            data = json.loads(body)
+            recent = data.get("filings", {}).get("recent", {})
+            for key, value in list(recent.items()):
+                if isinstance(value, list):
+                    recent[key] = value[:5]
+            body = json.dumps(data, indent=1).encode()
+        elif name.startswith("company_tickers") and resp.status == 200:
+            data = json.loads(body)
+            if isinstance(data, dict) and "data" in data:
+                data["data"] = data["data"][:40]
+            elif isinstance(data, dict):
+                data = {k: data[k] for k in list(data)[:40]}
+            body = json.dumps(data, indent=1).encode()
+        (out / "sec" / name).write_bytes(body)
+        report[name] = {"url": url, "status": resp.status, "bytes": len(resp.body)}
+    meta = http.download("https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip", tmp / "sec_submissions.zip")
+    with zipfile.ZipFile(tmp / "sec_submissions.zip") as archive:
+        infos = archive.infolist()
+        main_files = [i for i in infos if "-submissions-" not in i.filename]
+        report["bulk"] = {"bytes": meta["bytes"], "members": len(infos), "filer_files": len(main_files),
+                          "unzipped_bytes": sum(i.file_size for i in infos),
+                          "first_names": [i.filename for i in infos[:8]]}
+        kinds: dict[str, int] = {}
+        states: dict[str, int] = {}
+        with_ein = with_former = with_ticker = 0
+        for n, info in enumerate(main_files):
+            if n >= 20000:
+                break
+            data = json.loads(archive.read(info))
+            kinds[data.get("entityType") or ""] = kinds.get(data.get("entityType") or "", 0) + 1
+            st = (data.get("addresses", {}).get("business", {}) or {}).get("stateOrCountry") or ""
+            states[st] = states.get(st, 0) + 1
+            with_ein += bool(data.get("ein"))
+            with_former += bool(data.get("formerNames"))
+            with_ticker += bool(data.get("tickers"))
+        report["bulk"]["first_20000"] = {"entity_types": kinds, "with_ein": with_ein, "with_former_names": with_former,
+                                         "with_ticker": with_ticker,
+                                         "top_states": sorted(states.items(), key=lambda kv: -kv[1])[:15]}
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="build/samples")
     parser.add_argument("--tmp", default="build/tmp")
-    parser.add_argument("--only", nargs="*", default=["small", "echo", "gleif"])
+    parser.add_argument("--only", nargs="*", default=["small", "echo", "gleif", "sec"])
     args = parser.parse_args(argv)
     out, tmp = Path(args.out), Path(args.tmp)
     out.mkdir(parents=True, exist_ok=True)
     report = {}
-    for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif)):
+    for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec)):
         if name not in args.only:
             continue
         try:
