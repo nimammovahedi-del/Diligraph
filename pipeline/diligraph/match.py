@@ -524,7 +524,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
 
         def name_text(f) -> str:
             c = f["cands"][f["best"]]
-            _r, kind, nm, vf, vt, via, raw = min(c["names"])
+            _r, kind, nm, vf, vt, via, raw = min(c["names"], key=lambda t: tuple("" if x is None else str(x) for x in t[1:]) if False else (t[0],) + tuple("" if x is None else str(x) for x in t[1:]))
             label = "former name" if kind == "former" else f"{kind} name"
             text = f"{label} '{_short(nm, 60)}'"
             if kind == "former":
