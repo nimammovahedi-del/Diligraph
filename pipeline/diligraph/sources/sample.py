@@ -188,6 +188,71 @@ def sec(out: Path, tmp: Path) -> dict:
     return report
 
 
+AGENCY_PAGES = [
+    ("doj_press_p0.json", "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC", 900_000),
+    ("doj_press_p1.json", "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&page=1&sort=date&direction=DESC", 900_000),
+    ("doj_press_fields.json", "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC&fields=title,date,url,uuid,component,topic,number", 400_000),
+    ("sec_litigation_releases.html", "https://www.sec.gov/enforcement-litigation/litigation-releases", 600_000),
+    ("sec_litigation_releases_p1.html", "https://www.sec.gov/enforcement-litigation/litigation-releases?page=1", 600_000),
+    ("sec_litigation_rss.xml", "https://www.sec.gov/enforcement-litigation/litigation-releases/rss", 400_000),
+    ("sec_admin_proceedings.html", "https://www.sec.gov/enforcement-litigation/administrative-proceedings", 600_000),
+    ("sec_admin_proceedings_rss.xml", "https://www.sec.gov/enforcement-litigation/administrative-proceedings/rss", 400_000),
+    ("fed_enforcementactions.csv", "https://www.federalreserve.gov/supervisionreg/files/enforcementactions.csv", 600_000),
+    ("occ_easearch.html", "https://apps.occ.gov/EASearch/", 300_000),
+    ("occ_easearch_results.html", "https://apps.occ.gov/EASearch/?Search=bank&Category=&ItemsPerPage=50&Sort=&AutoCompleteSelection=", 600_000),
+    ("cfpb_enforcement_actions.html", "https://www.consumerfinance.gov/enforcement/actions/", 600_000),
+    ("cfpb_enforcement_actions_p2.html", "https://www.consumerfinance.gov/enforcement/actions/?page=2", 600_000),
+    ("ofac_enforcement.html", "https://ofac.treasury.gov/civil-penalties-and-enforcement-information", 600_000),
+    ("ofac_enforcement_2025.html", "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2025-enforcement-information", 600_000),
+    ("cpsc_recalls_2026.json", "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-09-01", 900_000),
+    ("openfda_drug_enforcement.json", "https://api.fda.gov/drug/enforcement.json?limit=20&sort=report_date:desc", 300_000),
+    ("openfda_device_enforcement.json", "https://api.fda.gov/device/enforcement.json?limit=20&sort=report_date:desc", 300_000),
+    ("openfda_food_enforcement.json", "https://api.fda.gov/food/enforcement.json?limit=20&sort=report_date:desc", 300_000),
+    ("fda_warning_letters.json", "https://www.fda.gov/files/api/datatables/static/warning-letters.json", 700_000),
+    ("fda_warning_letters_page.html", "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters", 400_000),
+    ("cftc_enforcement.html", "https://www.cftc.gov/LawRegulation/EnforcementActions/index.htm", 600_000),
+    ("fincen_enforcement.html", "https://www.fincen.gov/news/enforcement-actions/", 600_000),
+    ("bis_penalties.html", "https://www.bis.gov/enforcement/penalties", 600_000),
+    ("eeoc_newsroom.html", "https://www.eeoc.gov/newsroom/search", 400_000),
+    ("phmsa_enforcement.html", "https://primis.phmsa.dot.gov/comm/reports/enforce/Enforcement.html", 300_000),
+    ("federal_register_cfpb.json", "https://www.federalregister.gov/api/v1/documents.json?per_page=5&conditions%5Bagencies%5D%5B%5D=consumer-financial-protection-bureau", 200_000),
+    ("dol_enfxfr_catalog.html", "https://enfxfr.dol.gov/data_catalog/", 100_000),
+]
+
+
+def agencies(out: Path, tmp: Path) -> dict:
+    """Raw first bytes of each candidate agency source, plus the head of each MSHA open-data file."""
+    dest = out / "agencies"
+    dest.mkdir(parents=True, exist_ok=True)
+    report = {}
+    for name, url, cap in AGENCY_PAGES:
+        try:
+            resp = http.fetch(url, timeout=60, retries=1, max_bytes=cap)
+            (dest / name).write_bytes(resp.body)
+            report[name] = {"url": url, "status": resp.status, "bytes": len(resp.body), "final_url": resp.url,
+                            "content_type": resp.headers.get("Content-Type")}
+        except Exception as err:  # noqa: BLE001
+            report[name] = {"url": url, "error": str(err)[:300]}
+    for member in ("Mines", "AssessedViolations", "Violations", "Controllers", "ControllerOperatorHistory"):
+        url = f"https://arlweb.msha.gov/OpenGovernmentData/DataSets/{member}.zip"
+        try:
+            meta = http.download(url, tmp / f"msha_{member}.zip")
+            with zipfile.ZipFile(tmp / f"msha_{member}.zip") as archive:
+                for info in archive.infolist():
+                    with archive.open(info) as handle:
+                        lines, total = [], 0
+                        for raw in handle:
+                            total += 1
+                            if total <= 80:
+                                lines.append(raw)
+                    (dest / f"msha_{Path(info.filename).name}").write_bytes(b"".join(lines))
+                    report[f"msha_{info.filename}"] = {"url": url, "zip_bytes": meta["bytes"],
+                                                       "bytes": info.file_size, "lines_total": total}
+        except Exception as err:  # noqa: BLE001
+            report[f"msha_{member}"] = {"url": url, "error": str(err)[:300]}
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="build/samples")
@@ -197,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
     out, tmp = Path(args.out), Path(args.tmp)
     out.mkdir(parents=True, exist_ok=True)
     report = {}
-    for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec)):
+    for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec), ("agencies", agencies)):
         if name not in args.only:
             continue
         try:
