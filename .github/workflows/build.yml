@@ -44,6 +44,8 @@ jobs:
         continue-on-error: true
         env:
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
+          DOL_API_KEY: ${{ secrets.DOL_API_KEY }}
+          SAM_API_KEY: ${{ secrets.SAM_API_KEY }}
           PYTHONPATH: pipeline
         run: python -m diligraph.build --db "$RUNNER_TEMP/diligraph.sqlite" --report build/build-report.json --tmp "$RUNNER_TEMP/dl" --site build/site --audit build/audit/sample.json
       - name: Upload the static site
