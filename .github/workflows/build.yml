@@ -14,7 +14,7 @@ on:
       - pipeline/diligraph/site.py
       - pipeline/diligraph/assets/**
       - worker/src/**
-      - worker/wrangler.jsonc
+      - pages/**
       - pipeline/diligraph/audit_export.py
       - pipeline/diligraph/sources/echo.py
       - pipeline/diligraph/sources/edgar.py
@@ -84,20 +84,27 @@ jobs:
         if: steps.collect.outcome == 'success' && github.ref == 'refs/heads/main'
         with:
           node-version: "22"
-      - name: Deploy to Cloudflare (workers.dev)
+      - name: Deploy to Cloudflare Pages (pages.dev)
         if: steps.collect.outcome == 'success' && github.ref == 'refs/heads/main'
-        working-directory: worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 605419df56f382e24ff5b0e9f69da85f
         run: |
           set -euo pipefail
-          test -f ../build/site/index.html
-          npm ci
-          npx wrangler deploy
+          test -f build/site/index.html
+          (cd worker && npm ci)
+          wrangler="$PWD/worker/node_modules/.bin/wrangler"
+          # The runtime Worker rides along as _worker.js; _routes.json limits it to the API paths.
+          worker/node_modules/.bin/esbuild worker/src/index.ts --bundle --format=esm --target=es2022 --outfile=build/site/_worker.js
+          cp pages/_routes.json build/site/_routes.json
+          sed -i "s/\"BUILD_ID\": \"dev\"/\"BUILD_ID\": \"${GITHUB_SHA::12}-${GITHUB_RUN_ID}\"/" pages/wrangler.jsonc
+          cd pages
+          "$wrangler" pages project create diligentic --production-branch main || echo "project already exists"
+          "$wrangler" pages deploy --branch main --commit-dirty=true
           # Webhook sign-up needs a signing key; create one once, never printed.
-          if ! npx wrangler secret list 2>/dev/null | grep -q WEBHOOK_SIGNING_KEY; then
-            openssl rand -hex 32 | npx wrangler secret put WEBHOOK_SIGNING_KEY || echo "could not set WEBHOOK_SIGNING_KEY"
+          if ! "$wrangler" pages secret list --project-name diligentic 2>/dev/null | grep -q WEBHOOK_SIGNING_KEY; then
+            openssl rand -hex 32 | "$wrangler" pages secret put WEBHOOK_SIGNING_KEY --project-name diligentic || echo "could not set WEBHOOK_SIGNING_KEY"
+            "$wrangler" pages deploy --branch main --commit-dirty=true   # a new secret applies from the next deployment
           fi
       - name: Fail if a collector failed
         if: steps.collect.outcome == 'failure'

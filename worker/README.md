@@ -1,5 +1,7 @@
 # Diligentic runtime Worker
 
+**Hosting, 2026-11-28:** the site is deployed as a Cloudflare Pages project (`pages/wrangler.jsonc`, address `diligentic.pages.dev`). The data build bundles `worker/src` into `build/site/_worker.js` and copies `pages/_routes.json`, which limits the Worker to the API paths; everything else is a free static asset. `worker/wrangler.jsonc` remains for local tests (`npm run test:routing`) and describes the earlier workers.dev deployment.
+
 One Cloudflare Worker (free plan, account "unvault") in front of the static site that
 `pipeline/diligraph/export.py` writes to `build/site`. Static files are served by Cloudflare's
 asset router without running the Worker. The Worker runs only for:

@@ -48,6 +48,7 @@ export interface Env {
   ASSETS: AssetFetcher;
   DB: D1Like;
   CF_VERSION_METADATA?: { id: string; tag?: string };
+  BUILD_ID?: string; // set by the Pages deploy, which has no version metadata binding
   /** Optional Workers Rate Limiting binding for key creation; not configured by default. */
   KEY_CREATE_LIMITER?: RateLimiterLike;
   /** Secret (wrangler secret put): derives webhook signing secrets; the delivery job holds it too. */

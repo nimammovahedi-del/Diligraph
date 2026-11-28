@@ -1,0 +1,30 @@
+// Diligentic on Cloudflare Pages (free plan, account "unvault"): https://diligentic.pages.dev
+// The static site is ../build/site. The data build adds two files to it before deploying:
+//   _worker.js    the runtime Worker (worker/src bundled into one module, "advanced mode")
+//   _routes.json  the only paths that run it; every other request is a free static asset
+// account_id is deliberately absent: set CLOUDFLARE_ACCOUNT_ID in the environment.
+{
+  "name": "diligentic",
+  "pages_build_output_dir": "../build/site",
+  "compatibility_date": "2026-11-28",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "diligentic-runtime",
+      "database_id": "9bd15931-868a-4afd-abb0-9b553e9a2428"
+    }
+  ],
+  "vars": {
+    "BUILD_ID": "dev",
+    "DAILY_CALL_BUDGET": "50000",
+    "KEY_DAILY_CAP": "500",
+    "ANON_PER_MINUTE": "60",
+    "KEY_CREATES_PER_IP_PER_HOUR": "3",
+    "KEY_CREATES_PER_DAY": "500",
+    "DAILY_WRITE_BUDGET": "50000",
+    "FLUSH_EVERY_CALLS": "100",
+    "FLUSH_INTERVAL_SECONDS": "60",
+    "ALLOWED_ORIGINS": ""
+  }
+  // Secret, not a var: `wrangler pages secret put WEBHOOK_SIGNING_KEY --project-name diligentic`.
+}
