@@ -11,13 +11,23 @@ an open-ended (``end_date IS NULL``) ``ultimate_parent`` link if there is one, e
 open-ended ``direct_parent`` link, else an open-ended ``branch_of`` link (a branch is
 part of its head office's legal entity; GLEIF branches rarely report a consolidation
 parent). Among several open links of the same kind the one with the latest start_date
-wins, then the smallest parent id. ``successor_of`` is not ownership and is ignored.
+wins, then the smallest parent id. ``successor_of`` is not ownership and is ignored. Links with ``confidence`` below
+``FOLLOW_MIN_CONFIDENCE`` (0.5: GLEIF records whose registration lapsed more than a year
+ago, see ``sources.gleif``) are never followed, for the current top or ``top_at``; they
+stay visible in ``chain`` output as ``ignored_links`` and are counted in
+``stats["stale_links_ignored"]`` (``stats["detached_by_stale"]``: entities that had only
+stale parents and are now their own top).
 Steps are repeated until an entity with no next step is reached: that is the top.
 * cycle: the top is the smallest entity id on the cycle (the same for every entity that
   reaches the cycle, so the family is well defined); counted in ``stats["cycles"]``.
 * more than ``MAX_DEPTH`` (12) steps without reaching a top: the entity is its own top
   (standalone) and counted in ``stats["depth_exceeded"]``.
 ``depth`` in family_member is the number of steps from the entity to the top.
+``Ownership.chain(e)`` lists the hops of that walk (kind, child, parent, start, end,
+confidence, source); ``Ownership.owned_since(e)`` is the latest start_date on it (the date
+from which the whole chain to the top is recorded; None when no hop has a start).
+``stats["ultimate_direct_disagree"]``: entities whose open ultimate parent and open direct
+parent lead to different tops (the ultimate link wins; counted for review).
 
 Owner at the time of a record (``Ownership.top_at``)
 ---------------------------------------------------
@@ -56,14 +66,19 @@ from . import resolve
 
 MAX_DEPTH = 12
 KIND_ORDER = {"ultimate_parent": 0, "direct_parent": 1, "branch_of": 2}
+FOLLOW_MIN_CONFIDENCE = 0.5
+
+
+def _pick_link(links: list[tuple]) -> tuple | None:
+    """links: (parent, kind, start, end, ...). Preferred kind, latest start, smallest parent."""
+    if not links:
+        return None
+    return min(links, key=lambda l: (KIND_ORDER[l[1]], _neg(l[2]), l[0]))
 
 
 def _pick(links: list[tuple]) -> str | None:
-    """links: (parent, kind, start, end). Preferred kind, latest start, smallest parent."""
-    if not links:
-        return None
-    best = min(links, key=lambda l: (KIND_ORDER[l[1]], _neg(l[2]), l[0]))
-    return best[0]
+    best = _pick_link(links)
+    return best[0] if best else None
 
 
 def _neg(date: str | None) -> tuple:
@@ -77,31 +92,48 @@ class Ownership:
     """Ownership graph over canonical entities. Build after ``resolve.canon_table(con)``."""
 
     def __init__(self, con):
+        # links / ignored: child -> [(parent, kind, start, end, confidence, source_id)]
         self.links: dict[str, list[tuple]] = defaultdict(list)
+        self.ignored: dict[str, list[tuple]] = defaultdict(list)
         rows = con.execute("""
             SELECT coalesce(cc.canon_id, l.child_id), coalesce(cp.canon_id, l.parent_id),
-                   l.link_kind, l.start_date, l.end_date
+                   l.link_kind, l.start_date, l.end_date, l.confidence, l.source_id
             FROM ownership_link l
             LEFT JOIN temp.canon cc ON cc.entity_id = l.child_id
             LEFT JOIN temp.canon cp ON cp.entity_id = l.parent_id
             WHERE l.link_kind IN ('ultimate_parent', 'direct_parent', 'branch_of')""")
         self.stats = Counter()
         nodes = set()
-        for child, parent, kind, start, end in rows:
+        for child, parent, kind, start, end, conf, src in rows:
             if child == parent:
                 self.stats["self_links_after_canon"] += 1
                 continue
-            self.links[child].append((parent, kind, start, end))
+            link = (parent, kind, start, end, conf, src)
+            if conf is not None and conf < FOLLOW_MIN_CONFIDENCE:
+                self.ignored[child].append(link)
+                if end is None:
+                    self.stats["stale_links_ignored"] += 1
+                continue
+            self.links[child].append(link)
             nodes.add(child)
             nodes.add(parent)
         self.next = {}
+        self.next_link: dict[str, tuple] = {}
         for child, links in self.links.items():
-            nxt = _pick([l for l in links if l[3] is None])
-            if nxt is not None:
-                self.next[child] = nxt
+            best = _pick_link([l for l in links if l[3] is None])
+            if best is not None:
+                self.next[child] = best[0]
+                self.next_link[child] = best
+        self.stats["detached_by_stale"] = sum(
+            1 for c, ls in self.ignored.items() if c not in self.next and any(l[3] is None for l in ls))
         self.tops: dict[str, tuple[str, int]] = {}
         for node in sorted(nodes):
             self.tops[node] = self._walk(node)
+        for child, links in self.links.items():
+            ult = _pick([l for l in links if l[3] is None and l[1] == "ultimate_parent"])
+            direct = _pick([l for l in links if l[3] is None and l[1] == "direct_parent"])
+            if ult and direct and self.top(ult) != self.top(direct):
+                self.stats["ultimate_direct_disagree"] += 1
 
     def _walk(self, start: str) -> tuple[str, int]:
         path = [start]
@@ -126,6 +158,24 @@ class Ownership:
 
     def top(self, entity_id: str) -> str:
         return self.tops.get(entity_id, (entity_id, 0))[0]
+
+    def chain(self, entity_id: str) -> list[dict]:
+        """Hops of the current walk from entity_id to its top (empty when it is its own top)."""
+        top = self.top(entity_id)
+        hops, cur, seen = [], entity_id, {entity_id}
+        while cur != top and cur in self.next_link and len(hops) <= MAX_DEPTH:
+            parent, kind, start, end, conf, src = self.next_link[cur]
+            hops.append({"kind": kind, "child": cur, "parent": parent, "valid_from": start,
+                         "valid_to": end, "confidence": conf, "source": src})
+            if parent in seen:
+                break
+            seen.add(parent)
+            cur = parent
+        return hops
+
+    def owned_since(self, entity_id: str) -> str | None:
+        starts = [h["valid_from"] for h in self.chain(entity_id) if h["valid_from"]]
+        return max(starts) if starts else None
 
     def top_at(self, entity_id: str, date: str | None) -> str:
         current = self.top(entity_id)

@@ -98,7 +98,9 @@ def _clip(value, n: int):
 
 
 def match_report(con) -> dict:
-    """Match counts, the top families and a fixed pseudo-random audit sample per grade."""
+    """Match counts, the top families, a fixed pseudo-random audit sample per grade
+    (flags: non_us_entity, legal_form_differs, event_predates_recorded_ownership),
+    family_checks (chains of the top families' biggest members) and probes."""
     out: dict = {}
     out["matches_by_grade"] = _rows(con, "select grade, method, count(*) n, count(distinct record_id) records "
                                          "from record_match group by 1, 2 order by 1, 2")
@@ -147,7 +149,9 @@ def match_report(con) -> dict:
             fac = [f"{f[0] or '?'}, {f[1] or '?'} {f[2] or ''}".rstrip() for f in con.execute(
                 "select addr_city, addr_state, addr_postal from record_party where record_id = ? and role = 'facility' "
                 "order by party_seq limit 4", (record_id,))]
-            item["flags"] = flags.get((record_id, seq, entity_id), [])
+            item["flags"] = list(flags.get((record_id, seq, entity_id), []))
+            if (item["evidence"] or "").startswith(match.PREDATES_TAG):
+                item["flags"].append("event_predates_recorded_ownership")
             item.update(record_id=record_id, party_seq=seq, entity_sources=sources, entity_identifiers=idents,
                         case_facilities=fac,
                         case_title=_clip(item["case_title"], 120), party=_clip(item["party"], 120),
@@ -158,15 +162,87 @@ def match_report(con) -> dict:
             rows.append(item)
         sample[grade] = rows
     out["audit_sample"] = sample
-    out["probes"] = probes(con)
+    own = families.Ownership(con)
+    names = _Names(con)
+    out["family_checks"] = family_checks(con, own, names)
+    out["probes"] = probes(con, own, names)
     return out
 
 
-def probes(con) -> dict:
+class _Names:
+    """entity_id -> legal name, cached."""
+
+    def __init__(self, con):
+        self.con, self.cache = con, {}
+
+    def __call__(self, eid: str) -> str:
+        if eid not in self.cache:
+            r = self.con.execute("select legal_name from entity where entity_id = ?", (eid,)).fetchone()
+            self.cache[eid] = _clip(r[0], 50) if r else eid
+        return self.cache[eid]
+
+
+def _hop(link: dict, names) -> str:
+    """'kind: child -> parent [from..to] conf source' for a families.Ownership.chain hop."""
+    return (f"{link['kind']}: {names(link['child'])} [{link['child']}] -> {names(link['parent'])} [{link['parent']}] "
+            f"{link['valid_from'] or '?'}..{link['valid_to'] or 'open'} conf {link['confidence']} {link['source']}")
+
+
+def _chain_text(own, eid: str, names) -> dict:
+    out = {"chain": [_hop(h, names) for h in own.chain(eid)]}
+    ignored = [_hop({"kind": l[1], "child": eid, "parent": l[0], "valid_from": l[2], "valid_to": l[3],
+                     "confidence": l[4], "source": l[5]}, names) for l in own.ignored.get(eid, ()) if l[3] is None]
+    if ignored:
+        out["ignored_stale_links"] = ignored
+    since = own.owned_since(eid)
+    if since:
+        out["owned_since"] = since
+    return out
+
+
+FAMILY_CHECKS = 30
+FAMILY_CHECK_MEMBERS = 3
+
+
+def family_checks(con, own, names) -> list[dict]:
+    """For the top FAMILY_CHECKS families by A/B records: the top entity and the
+    FAMILY_CHECK_MEMBERS member entities with the most A/B records, each with its chain of
+    links to the top (families.Ownership.chain) and how many of its A/B records predate the
+    chain (event_date < owned_since). Needs temp.canon."""
+    out = []
+    for fid, top, display, records, penalty in con.execute("""
+            select family_id, top_entity_id, display_name, record_count, round(penalty_total_usd)
+            from family where record_count > 0
+            order by record_count desc, penalty_total_usd desc, family_id limit ?""", (FAMILY_CHECKS,)).fetchall():
+        rows = con.execute("""
+            select x.eid, count(distinct x.record_id) n, round(sum(r.amount_usd)) usd,
+                   group_concat(r.event_date, ',') dates
+            from (select distinct coalesce(c.canon_id, m.entity_id) eid, m.record_id
+                  from record_match m left join temp.canon c on c.entity_id = m.entity_id
+                  where m.grade in ('A', 'B')) x
+            join family_member fm on fm.entity_id = x.eid and fm.family_id = ?
+            join record r on r.record_id = x.record_id
+            group by x.eid order by n desc, x.eid limit ?""", (fid, FAMILY_CHECK_MEMBERS)).fetchall()
+        members = []
+        for eid, n, usd, dates in rows:
+            item = {"entity": f"{names(eid)} [{eid}]", "ab_records": n, "penalty_usd": usd}
+            item.update(_chain_text(own, eid, names))
+            since = item.get("owned_since")
+            if since:
+                item["ab_records_before_owned_since"] = sum(1 for d in (dates or "").split(",") if d and d < since)
+            members.append(item)
+        out.append({"family_id": fid, "display_name": display, "top": f"{names(top)} [{top}]",
+                    "record_count": records, "penalty_total_usd": penalty, "top_members": members})
+    return out
+
+
+def probes(con, own=None, names=None) -> dict:
     """For each probe name key: every entity carrying it (one line each, at most
     PROBE_ENTITIES), and the defendant/respondent rows carrying it by best grade.
     Needs temp.canon (match_report builds it); uses temp.resolve_outcome when resolve ran on
     this connection."""
+    own = own or families.Ownership(con)
+    names = names or _Names(con)
     has_outcome = con.execute("select 1 from sqlite_temp_master where name = 'resolve_outcome'").fetchone()
     losers: dict[str, list[str]] = {}
     for loser, survivor in con.execute("select entity_id, canon_id from temp.canon order by entity_id"):
@@ -201,7 +277,10 @@ def probes(con) -> dict:
                 eid, _clip(e["legal_name"], 60), src or "?", merged, e["jurisdiction"] or "-",
                 f"{e['hq_city'] or '-'}, {e['hq_state'] or '-'}", ids or "-", f"names:{kinds}",
                 f"family {fam[0]} top {fam[1]} size {fam[2]}" if fam else "no family row (standalone)",
-                f"resolve:{res or '-'}"]))
+                f"resolve:{res or '-'}"]
+                + ([f"chain: {' ; '.join(c['chain']) or '-'}"
+                    + (f" ; ignored stale: {' ; '.join(c['ignored_stale_links'])}" if "ignored_stale_links" in c else "")]
+                   if (c := _chain_text(own, canon, names))["chain"] or "ignored_stale_links" in c else [])))
         grades: dict = {}
         for (g,) in con.execute("""
                 select coalesce(min(m.grade), 'none') from record_party p

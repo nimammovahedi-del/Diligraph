@@ -141,8 +141,13 @@ Row values
 ----------
 entity_id = the canonical entity; role 'respondent' (the subject of the record; the schema
 has no 'defendant' role); method 'identifier' / 'name_address' when corroborated that way
-(identifier wins), else 'name_only'; decided_by 'rule:v3'; evidence = one readable line;
+(identifier wins), else 'name_only'; decided_by 'rule:v4'; evidence = one readable line;
 owner_at_event = ``Ownership.top_at(entity, record.event_date)``.
+Event predates recorded ownership (rule:v4): an A/B row whose event_date is before
+``Ownership.owned_since(entity)`` (the latest valid_from on the chain to the top) gets the
+evidence prefix ``PREDATES_TAG`` and is counted in
+``stats["ab_event_predates_recorded_ownership"]``. The record still counts on the current
+family (OxyChem cases from before Berkshire's 2026 purchase stay on Berkshire, flagged).
 confidence: A identifier 0.97, A address 0.90; B 0.80 (0.70 through a former name or one
 substantial family among several, 0.75 established name);
 C one family 0.40 (+0.10 corroborated); C several strict families 0.60/n (+0.10
@@ -164,7 +169,11 @@ from datetime import datetime, timezone
 
 from . import families, normalize, resolve
 
-DECIDED_BY = "rule:v3"
+DECIDED_BY = "rule:v4"
+# evidence prefix on A/B rows whose event_date is before the date the chain to the top is
+# recorded from (families.Ownership.owned_since): the record counts on the current family
+# but the current owner may not have owned the entity at the time.
+PREDATES_TAG = "[event predates recorded ownership: chain to top since"
 MAX_CANDIDATES = 5
 ESTABLISHED_FAMILY_SIZE = 5
 ROLE = "respondent"
@@ -648,6 +657,8 @@ def run(con, own: families.Ownership | None = None) -> dict:
     new_rows: list[tuple] = []
     written = 0
     by_grade: Counter = Counter()
+    predates: Counter = Counter()
+    owned_since: dict = {}
     by_method: Counter = Counter()
     former: Counter = Counter()
     contra_stats: Counter = Counter()
@@ -820,6 +831,13 @@ def run(con, own: families.Ownership | None = None) -> dict:
             f = fams[top]
             entity_id = f["best"]
             method = f["method"]
+            if grade in ("A", "B") and event_date:
+                if entity_id not in owned_since:
+                    owned_since[entity_id] = own.owned_since(entity_id)
+                since = owned_since[entity_id]
+                if since and event_date < since:
+                    predates[grade] += 1
+                    evidence = f"{PREDATES_TAG} {since}] {evidence}"
             new_rows.append((record_id, seq, entity_id, ROLE, method, grade, conf,
                              own.top_at(entity_id, event_date), DECIDED_BY, now, _short(evidence, 400)))
             by_grade[grade] += 1
@@ -856,6 +874,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
     stats["skipped_detail"] = dict(sorted(skip_detail.items()))
     stats["party_outcomes"] = dict(sorted(outcome.items()))
     stats["matches_by_grade"] = dict(sorted(by_grade.items()))
+    stats["ab_event_predates_recorded_ownership"] = dict(sorted(predates.items()))
     stats["matches_by_grade_method"] = dict(sorted(by_method.items()))
     stats["former_name_only"] = dict(sorted(former.items()))
     stats["contradictions"] = dict(sorted(contra_stats.items()))

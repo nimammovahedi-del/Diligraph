@@ -61,9 +61,10 @@ def sec(con, cik, legal, *, lei=None, formers=(), **kw):
     return eid
 
 
-def link(con, child, parent, kind="direct_parent", start=None, end=None):
+def link(con, child, parent, kind="direct_parent", start=None, end=None, confidence=0.95):
     con.execute("INSERT INTO ownership_link (child_id, parent_id, link_kind, start_date, end_date, date_precision,"
-                " source_id, confidence) VALUES (?,?,?,?,?,'day','gleif_rr',0.95)", (child, parent, kind, start, end))
+                " source_id, confidence) VALUES (?,?,?,?,?,'day','gleif_rr',?)",
+                (child, parent, kind, start, end, confidence))
 
 
 def case(con, aid, defendants, facilities=(), *, event_date="2015-06-01", amount=None, withdrawn=None,

@@ -88,6 +88,40 @@ class BuildSummaryTests(unittest.TestCase):
         self.assertEqual([r["flags"] for r in b[:20]], [["non_us_entity"]] * 20)
         self.assertEqual(rep["audit_flagged_counts"]["B"], 25)
 
+    def test_family_checks_and_probe_chains(self):
+        from entity_fixture import case, gleif as add_gleif, link, new_db
+        con = new_db()
+        # Union Carbide pattern: only stale links to an unrelated group -> standalone, link shown
+        uc = add_gleif(con, "QE84C8O80MNLK8IFRL44", "Union Carbide Corporation", hq_state="TX", hq_city="Houston")
+        pru = add_gleif(con, "5PRBRS5FEH7NREC8OR45", "Prudential Financial, Inc.", hq_state="NJ")
+        link(con, uc, pru, "ultimate_parent", start="2018-06-27", confidence=0.3)
+        # OxyChem pattern: current owner since 2026, records from before
+        oxy = add_gleif(con, "254900BJCLE4N8FQ1991", "Occidental Chemical Corporation", hq_state="TX", hq_city="Dallas")
+        brk = add_gleif(con, "5493000C01ZX7D35SD85", "Berkshire Hathaway Inc.", hq_state="NE")
+        link(con, oxy, brk, "ultimate_parent", start="2026-01-02")
+        for i in range(3):
+            case(con, 400 + i, ["UNION CARBIDE CORPORATION"], [("PLANT", "HOUSTON", "TX", None)])
+            case(con, 410 + i, ["OCCIDENTAL CHEMICAL CORPORATION"], [("PLANT", "DALLAS", "TX", None)])
+        build.run_steps(con, {})
+        rep = build.match_report(con)
+        checks = {c["family_id"]: c for c in rep["family_checks"]}
+        self.assertNotIn("df_" + pru[3:], checks)
+        uc_check = checks["df_" + uc[3:]]["top_members"][0]
+        self.assertEqual(uc_check["chain"], [])
+        self.assertIn("Prudential Financial", uc_check["ignored_stale_links"][0])
+        oxy_check = checks["df_" + brk[3:]]["top_members"][0]
+        self.assertEqual(oxy_check["owned_since"], "2026-01-02")
+        self.assertEqual(oxy_check["ab_records_before_owned_since"], 3)
+        self.assertTrue(oxy_check["chain"][0].startswith("ultimate_parent: Occidental Chemical Corporation"))
+        self.assertIn("2026-01-02..open conf 0.95 gleif_rr", oxy_check["chain"][0])
+        line = next(x for x in rep["probes"]["OCCIDENTAL CHEMICAL"]["entities"] if x.startswith(oxy))
+        self.assertIn("chain: ultimate_parent: Occidental Chemical Corporation", line)
+        uc_line = next(x for x in rep["probes"]["UNION CARBIDE"]["entities"] if x.startswith(uc))
+        self.assertIn("ignored stale: ultimate_parent", uc_line)
+        flagged = [r for g in rep["audit_sample"].values() for r in g
+                   if "event_predates_recorded_ownership" in r["flags"]]
+        self.assertEqual(len(flagged), 3)
+
 
 if __name__ == "__main__":
     unittest.main()

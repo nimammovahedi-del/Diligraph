@@ -23,7 +23,7 @@ LEIs that resolve to different GLEIF entities (``sec_states_several_leis``). An 
 does not hold is counted (``lei_not_in_gleif``) and blocks the name rules for that SEC
 entity (``sec_states_lei``).
 
-Name rules (rule:v3)
+Name rules (rule:v4)
 --------------------
 For every SEC entity whose legal-name key (``entity.name_norm``) is carried by a GLEIF
 entity in any name row, one GLEIF candidate is selected (``_select``), in order:
@@ -52,7 +52,11 @@ Then, against the selected GLEIF entity g:
   * SEC side unique: rule ``name`` needs exactly one SEC entity with the key and the same
     jurisdiction (``several_sec_candidates``); rule ``unique_name`` exactly one SEC entity
     with the key nationwide (``key_on_several_sec``);
-  * one-to-one: g selected and passing for exactly one SEC entity (``gleif_paired_twice``).
+  * one-to-one: g selected and passing for exactly one SEC entity; when several pass, one
+    is kept if it alone carries g's current legal-name key (the others reach g through a
+    GLEIF former/other name), else if it alone (among those tied) has a ticker; otherwise
+    all are refused (``gleif_paired_twice``). 10-K presence is not stored, so it is not a
+    tier. ``stats["paired_twice_tiebreak"]`` counts contested GLEIF entities by outcome.
 Rule 4, ``same_filer_duplicate``: for a key K and a GLEIF entity g, the SEC carriers of K
 that selected g are a group. Anchors are the group members merged into g by rules 1-3 or
 that passed every check above except the SEC-side uniqueness / one-to-one tests. When all
@@ -221,6 +225,46 @@ def _select(sec: dict, carriers: dict, own, m) -> tuple[str | None, str]:
     return None, "several_gleif_candidates_one_family"
 
 
+def _break_pair_ties(con, result: dict, secs: dict, carriers: dict, stats: dict) -> None:
+    """One-to-one: when several SEC entities passed for the same GLEIF entity g, keep one
+    if it is better on the first tier that separates them, else refuse all
+    (``gleif_paired_twice``): 1. its key is g's current legal name (the others reach g
+    through a former/other GLEIF name); 2. it has a ticker. A loser is refused
+    (``gleif_paired_twice``) and may still be taken by rule 4."""
+    by_g: dict[str, list[str]] = {}
+    for sid, r in result.items():
+        if r["reason"] == "merge":
+            by_g.setdefault(r["g"], []).append(sid)
+    contested = {g: sids for g, sids in by_g.items() if len(sids) > 1}
+    tie = Counter()
+    if contested:
+        ids = sorted({s for sids in contested.values() for s in sids})
+        ticker = set()
+        for i in range(0, len(ids), 500):
+            chunk = ids[i:i + 500]
+            ticker.update(r[0] for r in con.execute(
+                f"SELECT DISTINCT entity_id FROM entity_identifier WHERE scheme = 'ticker' "
+                f"AND entity_id IN ({','.join('?' * len(chunk))})", chunk))
+        tiers = (("legal_name", lambda s, g: carriers[secs[s]["k"]][g]["primary"]),
+                 ("ticker", lambda s, g: s in ticker))
+        for g, sids in contested.items():
+            left, won = sids, None
+            for label, test in tiers:
+                best = [s for s in left if test(s, g)]
+                if len(best) == 1:
+                    won = (best[0], label)
+                    break
+                if best:
+                    left = best
+            for s in sids:
+                if won and s == won[0]:
+                    result[s]["tiebreak"] = won[1]
+                else:
+                    result[s]["reason"] = "gleif_paired_twice"
+            tie[f"won_by_{won[1]}" if won else "refused"] += 1
+    stats["paired_twice_tiebreak"] = dict(sorted(tie.items()))
+
+
 def _name_rules(con, stats: dict) -> None:
     from . import families, match as m   # match/families import resolve; import here
 
@@ -293,10 +337,7 @@ def _name_rules(con, stats: dict) -> None:
             r["reason"] = "key_on_several_sec"
         else:
             r["reason"] = "merge"
-    pairs = Counter(r["g"] for r in result.values() if r["reason"] == "merge")
-    for r in result.values():
-        if r["reason"] == "merge" and pairs[r["g"]] > 1:
-            r["reason"] = "gleif_paired_twice"
+    _break_pair_ties(con, result, secs, carriers, stats)
     merges = [(sid, r["g"], r["rule"]) for sid, r in result.items() if r["reason"] == "merge"]
     for sid, g, rule in merges:
         result[sid]["reason"] = f"merged:{rule}"

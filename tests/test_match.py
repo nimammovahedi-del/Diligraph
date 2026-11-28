@@ -196,6 +196,23 @@ class MatchTests(unittest.TestCase):
         self.assertEqual(matches(con, r_old)[0][5], old)
         self.assertEqual(matches(con, r_new)[0][5], new)
 
+    def test_event_before_recorded_ownership_is_flagged_but_stays_on_current_family(self):
+        # OxyChem pattern: the chain to today's top (Berkshire) is recorded from 2026-01-02.
+        con = new_db()
+        kid = gleif(con, lei(45), "Quarrendon Chemical Corp", hq_state="TX", hq_city="Dallas")
+        top = gleif(con, lei(46), "Quarrendon Holdings Inc")
+        link(con, kid, top, "ultimate_parent", start="2026-01-02")
+        r_old = case(con, 27, ["QUARRENDON CHEMICAL CORP"], [("PLANT", "DALLAS", "TX", None)], event_date="2015-06-01")
+        r_new = case(con, 28, ["QUARRENDON CHEMICAL CORP"], [("PLANT", "DALLAS", "TX", None)], event_date="2026-03-01")
+        stats = run(con)
+        old, new = matches(con, r_old)[0], matches(con, r_new)[0]
+        self.assertIn(old[3], ("A", "B"))
+        evid = dict(con.execute("SELECT record_id, evidence FROM record_match"))
+        self.assertTrue(evid[r_old].startswith(match.PREDATES_TAG + " 2026-01-02]"))
+        self.assertFalse(evid[r_new].startswith("[event predates"))
+        self.assertEqual(sum(stats["ab_event_predates_recorded_ownership"].values()), 1)
+        self.assertEqual(old[5], top)        # owner_at_event falls back to the current top
+
     def test_facilities_withdrawn_records_and_et_al(self):
         con = new_db()
         g = gleif(con, lei(42), "Ostrander Foundry Corp")
@@ -340,7 +357,7 @@ class RuleV2Tests(unittest.TestCase):
         run(con)
         self.assertEqual([tuple(x) for x in con.execute("SELECT decided_by, grade FROM record_match")],
                          [(match.DECIDED_BY, "B")])
-        self.assertEqual(match.DECIDED_BY, "rule:v3")
+        self.assertEqual(match.DECIDED_BY, "rule:v4")
 
 
 class RuleV3Tests(unittest.TestCase):
