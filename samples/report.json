@@ -10,14 +10,14 @@
   "doj_press_p1.json": {
    "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&page=1&sort=date&direction=DESC",
    "status": 200,
-   "bytes": 269193,
+   "bytes": 257857,
    "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&page=1&sort=date&direction=DESC",
    "content_type": "application/json"
   },
   "doj_press_fields.json": {
    "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC&fields=title,date,url,uuid,component,topic,number",
    "status": 200,
-   "bytes": 27713,
+   "bytes": 27712,
    "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC&fields=title,date,url,uuid,component,topic,number",
    "content_type": "application/json"
   },
@@ -80,7 +80,7 @@
   "cfpb_enforcement_actions.html": {
    "url": "https://www.consumerfinance.gov/enforcement/actions/",
    "status": 200,
-   "bytes": 180257,
+   "bytes": 180255,
    "final_url": "https://www.consumerfinance.gov/enforcement/actions/",
    "content_type": "text/html; charset=utf-8"
   },
@@ -94,15 +94,36 @@
   "ofac_enforcement.html": {
    "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information",
    "status": 200,
-   "bytes": 63434,
+   "bytes": 63432,
    "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information",
    "content_type": "text/html; charset=UTF-8"
   },
   "ofac_enforcement_2025.html": {
    "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2025-enforcement-information",
    "status": 200,
-   "bytes": 46979,
+   "bytes": 46977,
    "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2025-enforcement-information",
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "ofac_enforcement_2008.html": {
+   "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2008-enforcement-information",
+   "status": 200,
+   "bytes": 82650,
+   "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2008-enforcement-information",
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "ofac_enforcement_2016.html": {
+   "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2016-enforcement-information",
+   "status": 200,
+   "bytes": 47070,
+   "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2016-enforcement-information",
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "ofac_enforcement_2020.html": {
+   "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2020-enforcement-information",
+   "status": 200,
+   "bytes": 48905,
+   "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2020-enforcement-information",
    "content_type": "text/html; charset=UTF-8"
   },
   "cpsc_recalls_2026.json": {
@@ -143,7 +164,7 @@
   "fda_warning_letters_page.html": {
    "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
    "status": 200,
-   "bytes": 77597,
+   "bytes": 77567,
    "final_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
    "content_type": "text/html; charset=UTF-8"
   },
@@ -184,10 +205,10 @@
   },
   "federal_register_cfpb.json": {
    "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=5&conditions%5Bagencies%5D%5B%5D=consumer-financial-protection-bureau",
-   "status": 200,
-   "bytes": 9966,
+   "status": 403,
+   "bytes": 110,
    "final_url": "https://www.federalregister.gov/api/v1/documents.json?per_page=5&conditions%5Bagencies%5D%5B%5D=consumer-financial-protection-bureau",
-   "content_type": "application/json; charset=utf-8"
+   "content_type": "text/plain"
   },
   "dol_enfxfr_catalog.html": {
    "url": "https://enfxfr.dol.gov/data_catalog/",
@@ -242,8 +263,8 @@
    "content_type": "\"application/json\""
   },
   "dol_osha_violation.json": {
-   "status": 200,
-   "bytes": 16630,
+   "status": 502,
+   "bytes": 36,
    "content_type": "application/json"
   },
   "dol_osha_violation_meta.json": {
@@ -252,8 +273,8 @@
    "content_type": "\"application/json\""
   },
   "dol_whd_enforcement.json": {
-   "status": 200,
-   "bytes": 69889,
+   "status": 502,
+   "bytes": 36,
    "content_type": "application/json"
   },
   "dol_whd_enforcement_meta.json": {
@@ -267,8 +288,8 @@
    "content_type": "application/json"
   },
   "dol_osha_inspection_offset.json": {
-   "status": 200,
-   "bytes": 4456,
+   "status": 502,
+   "bytes": 36,
    "content_type": "application/json"
   },
   "sam_exclusions.json": {
