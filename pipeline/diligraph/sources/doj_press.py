@@ -76,8 +76,8 @@ SOURCE_ID = "doj_press"
 API_URL = "https://www.justice.gov/api/v1/press_releases.json"
 FIELDS = "title,date,url,uuid,component,topic,number"
 PAGE_SIZE = 50
-MAX_PAGES = 100
-TIME_BUDGET_SECONDS = 330
+MAX_PAGES = 260
+TIME_BUDGET_SECONDS = 720
 COMMIT_EVERY = 500
 
 SOURCE = {
@@ -237,7 +237,7 @@ def title_orgs(title: str, stats: dict | None = None) -> list[dict]:
     found, seen = [], set()
     for j, i in spans:
         name = title[toks[j][1]:toks[i][2]]
-        name = re.sub(r"['’]s$", "", name).strip()
+        name = trim_name(re.sub(r"['’]s$", "", name).strip())
         reason = _reject(toks, j, i, name)
         if reason:
             if stats is not None:
@@ -252,8 +252,68 @@ def title_orgs(title: str, stats: dict | None = None) -> list[dict]:
             continue
         seen.add(key)
         role, why = _role(toks, j, i)
+        if title.lower().startswith(("statement ", "readout ")):
+            role, why = "mentioned", "statement_headline"      # a closing statement is not a case
         found.append({"name": name, "role": role, "why": why})
     return found
+
+
+# A headline subject with no legal form ("Walmart Agrees to Pay ...") is kept only when it is,
+# word for word, the name of a listed company already in the database, and the verb is one a
+# settlement headline uses. Nothing else about the release is stored for other subjects.
+_SUBJECT = re.compile(r"^(.{2,80}?)\s+(?:agrees?\s+to|to\s+pay|pays|will\s+pay|settles?|to\s+settle|resolves?|to\s+resolve)\b",
+                      re.IGNORECASE)
+KIND_WORDS = frozenset("""
+supplier provider company manufacturer distributor contractor maker firm chain operator organization retailer
+insurer giant producer developer seller dealer wholesaler subcontractor conglomerate
+""".split())
+_LEADS = re.compile(r"^(?:(?:proposed\s+)?(?:acquisition|merger|purchase|sale|investigation)\s+of|subsidiary\s+of)\s+",
+                    re.IGNORECASE)
+
+
+def trim_name(name: str) -> str:
+    """Drop a lead-in that is not part of the name: "HVAC Supplier Johnson Controls Inc."
+    -> "Johnson Controls Inc."; "Merger of Seismic Software Inc." -> "Seismic Software Inc."."""
+    name = _LEADS.sub("", name).strip()
+    words = name.split()
+    for k in range(len(words) - 2, -1, -1):
+        if words[k].lower().strip(",.") in KIND_WORDS:
+            rest = " ".join(words[k + 1:])
+            if len(name_key(rest).split()) >= 1 and _strictnames.org_reason(rest) is None:
+                return rest
+            break
+    return name
+
+
+def known_subject(title: str, known: set | frozenset) -> str | None:
+    """The headline's subject when it is a listed company's name, else None."""
+    m = _SUBJECT.match(title)
+    if not m or not known:
+        return None
+    words = m.group(1).strip(" ,").split()
+    if not words or len(words) > 8:
+        return None
+    options = [words]
+    for k, w in enumerate(words[:-1]):
+        if w.lower().strip(",.") in KIND_WORDS:
+            options.append(words[k + 1:])
+    for opt in options:
+        name = " ".join(opt)
+        key = name_key(name)
+        if key in known and (len(key) >= 3) and all(_is_cap(t) or t == "&" for t in opt):
+            return name
+    return None
+
+
+def known_company_keys(con) -> frozenset:
+    """Name keys of entities that carry a stock ticker (legal and former names)."""
+    try:
+        rows = con.execute("""SELECT DISTINCT n.name_norm FROM entity_name n
+                              JOIN entity_identifier i ON i.entity_id = n.entity_id AND i.scheme = 'ticker'
+                              WHERE n.name_kind IN ('legal', 'former')""").fetchall()
+    except Exception:
+        return frozenset()
+    return frozenset(r[0] for r in rows if r[0])
 
 
 def _reject(toks, j, i, name) -> str | None:
@@ -291,12 +351,35 @@ def _role(toks, j, i) -> tuple[str, str]:
 
 # ---------------------------------------------------------------- fetch
 
-def page_url(page: int) -> str:
+# The feed is mostly cases against individuals, so the newest pages alone hold few company
+# names. The API can filter on words in the headline (``parameters[title]``), which reaches
+# company releases across the whole archive. Each query is paged newest first.
+LATEST_PAGES = 10
+TITLE_QUERIES = ("Inc.", "Inc", "LLC", "Corporation", "Corp.", "Corp", "Company", "Co.", "Ltd.", "LLP", "L.P.",
+                 "Holdings", "Bank", "agrees to pay", "agree to pay", "to pay", "settle", "settles")
+PAGES_PER_QUERY = 40
+
+
+def page_url(page: int, title: str | None = None) -> str:
     params = {"pagesize": PAGE_SIZE}
     if page:
         params["page"] = page
-    params.update({"sort": "date", "direction": "DESC", "fields": FIELDS})
-    return f"{API_URL}?{urlencode(params, safe=',')}"
+    params.update({"sort": "date", "direction": "DESC"})
+    if title:
+        params["parameters[title]"] = title
+    params["fields"] = FIELDS
+    return f"{API_URL}?{urlencode(params, safe=',[]')}"
+
+
+def _get_page(url: str) -> tuple[bytes | None, int, str | None]:
+    resp = http.fetch(url, timeout=60, headers={"Accept": "application/json"})
+    if resp.status != 200:
+        return None, 0, f"HTTP {resp.status or 'no answer'}"
+    try:
+        n = len(json.loads(resp.body.decode("utf-8")).get("results") or [])
+    except (UnicodeDecodeError, ValueError, AttributeError) as err:
+        return None, 0, f"not JSON: {err}"[:200]
+    return resp.body, n, None
 
 
 def fetch(tmp_dir) -> dict[str, Path]:
@@ -304,34 +387,41 @@ def fetch(tmp_dir) -> dict[str, Path]:
     out.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     paths: dict[str, Path] = {}
-    log = {"max_pages": MAX_PAGES, "page_size": PAGE_SIZE, "pages": [], "stop_reason": "page_cap"}
-    for page in range(MAX_PAGES):
-        if page and time.monotonic() - started > TIME_BUDGET_SECONDS:
-            log["stop_reason"] = "time_budget"
+    log = {"max_pages": MAX_PAGES, "page_size": PAGE_SIZE, "pages": [], "queries": {}, "stop_reason": "done"}
+    seq = 0
+    plans = [(None, LATEST_PAGES)] + [(q, PAGES_PER_QUERY) for q in TITLE_QUERIES]
+    for title, cap in plans:
+        label = title or "(newest)"
+        why = "page_cap"
+        got = 0
+        for page in range(cap):
+            if seq >= MAX_PAGES:
+                why = log["stop_reason"] = "page_cap"
+                break
+            if seq and time.monotonic() - started > TIME_BUDGET_SECONDS:
+                why = log["stop_reason"] = "time_budget"
+                break
+            url = page_url(page, title)
+            body, n, problem = _get_page(url)
+            if problem:
+                if seq == 0:
+                    raise RuntimeError(f"DOJ press release API page 0: {problem}")
+                why = f"page {page}: {problem}"
+                break
+            path = out / f"page_{seq:04d}.json"
+            path.write_bytes(body)
+            paths[f"page_{seq:04d}"] = path
+            log["pages"].append({"page": page, "title": title, "url": url, "results": n})
+            seq += 1
+            got += 1
+            if n < PAGE_SIZE:
+                why = "short_page"
+                break
+        log["queries"][label] = {"pages": got, "stop": why}
+        if log["stop_reason"] != "done":
             break
-        url = page_url(page)
-        resp = http.fetch(url, timeout=60, headers={"Accept": "application/json"})
-        problem = None
-        n = 0
-        if resp.status != 200:
-            problem = f"HTTP {resp.status or 'no answer'}"
-        else:
-            try:
-                n = len(json.loads(resp.body.decode("utf-8")).get("results") or [])
-            except (UnicodeDecodeError, ValueError, AttributeError) as err:
-                problem = f"not JSON: {err}"[:200]
-        if problem:
-            if page == 0:
-                raise RuntimeError(f"DOJ press release API page 0: {problem}")
-            log["stop_reason"] = f"page {page}: {problem}"
-            break
-        path = out / f"page_{page:04d}.json"
-        path.write_bytes(resp.body)
-        paths[f"page_{page:04d}"] = path
-        log["pages"].append({"page": page, "url": url, "results": n})
-        if n < PAGE_SIZE:
-            log["stop_reason"] = "short_page"
-            break
+        if title is None and not TITLE_QUERIES:
+            log["stop_reason"] = why
     log["seconds"] = round(time.monotonic() - started, 1)
     log_path = out / "fetch_log.json"
     log_path.write_text(json.dumps(log, indent=1))
@@ -361,7 +451,7 @@ def _names(items) -> list[str]:
     return [clean_title(x.get("name")) for x in items if isinstance(x, dict) and x.get("name")]
 
 
-def build(item: dict, stats: dict) -> tuple[dict, list[dict]] | None:
+def build(item: dict, stats: dict, known=frozenset()) -> tuple[dict, list[dict]] | None:
     uuid = (item.get("uuid") or "").strip()
     url = (item.get("url") or "").strip()
     title = clean_title(item.get("title"))
@@ -372,6 +462,11 @@ def build(item: dict, stats: dict) -> tuple[dict, list[dict]] | None:
         stats["skipped"]["no_url"] = stats["skipped"].get("no_url", 0) + 1
         return None
     orgs = title_orgs(title, stats)
+    if not any(o["role"] == "defendant" for o in orgs):
+        subject = known_subject(title, known)
+        if subject and name_key(subject) not in {name_key(o["name"]) for o in orgs}:
+            orgs.insert(0, {"name": subject, "role": "defendant", "why": "listed_company_subject"})
+            stats["listed_company_subjects"] += 1
     if not orgs:
         stats["releases_without_org"] += 1
         return None
@@ -396,7 +491,8 @@ def _new_stats() -> dict:
     stats.update({"pages_read": 0, "pages_bad": 0, "releases_read": 0, "records_loaded": 0,
                   "releases_without_org": 0, "duplicates": 0, "skipped": {}, "parties_stored": 0,
                   "parties_by_role": {}, "persons_skipped": 0, "government_skipped": 0,
-                  "candidates_rejected": {}, "bad_dates": 0, "date_range": None, "api_count": None,
+                  "candidates_rejected": {}, "bad_dates": 0, "listed_company_subjects": 0,
+                  "same_matter_duplicates": 0, "known_company_keys": 0, "date_range": None, "api_count": None,
                   "fetch_log": None})
     return stats
 
@@ -411,8 +507,15 @@ def load(con, paths: dict, *, limit: int | None = None) -> dict:
         log = json.loads(Path(paths["fetch_log"]).read_text())
         stats["fetch_log"] = {k: log.get(k) for k in ("stop_reason", "seconds", "max_pages")}
         stats["fetch_log"]["pages_fetched"] = len(log.get("pages") or [])
+        stats["fetch_log"]["queries"] = log.get("queries")
+        urls = [pg.get("url") for pg in log.get("pages") or []]
+    else:
+        urls = []
     seen: set[str] = set()
     dates: list[str] = []
+    known = known_company_keys(con)
+    stats["known_company_keys"] = len(known)
+    matters: set[tuple] = set()
     try:
         _records.upsert_source(con, SOURCE)
         for key, path in pages:
@@ -428,7 +531,8 @@ def load(con, paths: dict, *, limit: int | None = None) -> dict:
             if stats["api_count"] is None:
                 stats["api_count"] = ((data.get("metadata") or {}).get("resultset") or {}).get("count")
             page_no = int(key.split("_")[1])
-            capture_id = _records.capture(con, SOURCE_ID, page_url(page_no), path, when)
+            capture_id = _records.capture(con, SOURCE_ID, urls[page_no] if page_no < len(urls) and urls[page_no]
+                                           else page_url(page_no), path, when)
             for item in results:
                 if limit is not None and stats["releases_read"] >= limit:
                     break
@@ -438,7 +542,7 @@ def load(con, paths: dict, *, limit: int | None = None) -> dict:
                 d = event_date(item.get("date"))
                 if d:
                     dates.append(d)
-                built = build(item, stats)
+                built = build(item, stats, known)
                 if built is None:
                     continue
                 record, parties = built
@@ -446,6 +550,13 @@ def load(con, paths: dict, *, limit: int | None = None) -> dict:
                     stats["duplicates"] += 1
                     continue
                 seen.add(record["native_id"])
+                # Main Justice and a US Attorney's office often publish the same matter twice.
+                matter = (record["event_date"], tuple(sorted(p["norm"] for p in parties if p["role"] == "defendant")))
+                if matter[0] and matter[1]:
+                    if matter in matters:
+                        stats["same_matter_duplicates"] += 1
+                        continue
+                    matters.add(matter)
                 _records.write(con, SOURCE_ID, record, parties, capture_id, when, stats)
                 stats["records_loaded"] += 1
                 stats["parties_stored"] += len(parties)

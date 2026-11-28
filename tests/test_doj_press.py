@@ -126,6 +126,26 @@ class FetchTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp, True)
+        patcher = mock.patch.object(doj_press, "TITLE_QUERIES", ())   # newest-first paging only
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_title_queries(self):
+        calls = []
+
+        def fake(url, **kw):
+            calls.append(url)
+            return http.Response(url, 200, {}, self.page(3))
+
+        with mock.patch.object(doj_press, "TITLE_QUERIES", ("Inc.", "agrees to pay")), \
+                mock.patch.object(http, "fetch", side_effect=fake):
+            paths = doj_press.fetch(self.tmp)
+        self.assertEqual(len(calls), 3)
+        self.assertNotIn("parameters", calls[0])
+        self.assertIn("parameters[title]=Inc.", calls[1])
+        self.assertIn("parameters[title]=agrees+to+pay", calls[2])
+        log = json.loads(paths["fetch_log"].read_text())
+        self.assertEqual(log["queries"]["Inc."], {"pages": 1, "stop": "short_page"})
 
     def page(self, n):
         return json.dumps({"metadata": {"resultset": {"count": "9"}},
