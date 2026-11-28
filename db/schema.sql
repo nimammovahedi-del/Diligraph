@@ -120,7 +120,8 @@ CREATE TABLE record (
   source_id      TEXT NOT NULL REFERENCES source(source_id),
   native_id      TEXT NOT NULL,
   record_type    TEXT NOT NULL,              -- enforcement, exclusion, contract, subsidy, lobbying,
-                                             -- obligation (lane 1), inquiry (lane 2), prosecution_agreement
+                                             -- obligation (lane 1), inquiry (lane 2), prosecution_agreement,
+                                             -- violation_summary (one employer row aggregating many records)
   agency         TEXT,
   title          TEXT,
   summary        TEXT,                       -- factual, from source fields only

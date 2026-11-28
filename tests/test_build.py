@@ -152,5 +152,32 @@ class BuildSummaryTests(unittest.TestCase):
         self.assertIn("stats", report["steps"]["audit"])
 
 
+class NewSourcesTests(unittest.TestCase):
+    def test_collectors_url_checks_and_summary(self):
+        from unittest import mock
+
+        from diligraph.sources import leie, violations
+        self.assertIs(build.COLLECTORS["leie"], leie)
+        self.assertIs(build.COLLECTORS["violations"], violations)
+        con = db.create()
+        echo.load(con, {"cases": FIX / "echo" / "case_downloads.zip"})
+        leie.load(con, {"leie": FIX / "leie" / "UPDATED.csv"})
+        violations.load(con, {"violations": FIX / "violations" / "multi_agency_violators.csv"})
+        summary = build.summarise(con)
+        by_source = {(r["source_id"], r["record_type"]): r["n"] for r in summary["records_by_source"]}
+        self.assertEqual(by_source[("hhs_oig_leie", "exclusion")], 13)
+        self.assertEqual(by_source[("fastdol_cross_agency", "violation_summary")], 7)
+        seen = []
+
+        def fake_fetch(url, **kw):
+            seen.append(url)
+            return build.http.Response(url, 200, {}, b"<title>t</title>")
+        with mock.patch.object(build.http, "fetch", side_effect=fake_fetch):
+            checks = build.check_urls(con)
+        self.assertEqual([c["record_id"].split(":")[0] for c in checks],
+                         ["epa_echo_cases"] * 3 + ["hhs_oig_leie", "fastdol_cross_agency"])
+        self.assertEqual(seen[3:], [leie.SEARCH_URL, violations.DATASET_URL])
+
+
 if __name__ == "__main__":
     unittest.main()

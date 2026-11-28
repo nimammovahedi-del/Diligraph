@@ -1,11 +1,12 @@
-"""Record matching: link ECHO defendants and respondents to canonical entities, graded.
+"""Record matching: link record defendants and respondents to canonical entities, graded.
 
     stats = match.run(con)          # after resolve; families.run afterwards
 
 Who is matched
 --------------
-record_party rows with role 'defendant' or 'respondent' (facilities are corroborating
-evidence only). Skipped and counted by reason, in this order:
+record_party rows with role 'defendant' or 'respondent' of any source (facilities are
+corroborating evidence only): ECHO defendants/respondents, and the one 'respondent' party of
+each HHS-OIG LEIE exclusion and FastDOL violation-summary record. Skipped and counted by reason, in this order:
 ``record_withdrawn`` (the source removed the record), ``manual_decision`` (a record_match
 row for the party exists whose decided_by does not start with 'rule:'; it is left alone),
 ``empty_key``, ``placeholder`` (UNKNOWN, N/A, OWNER/OPERATOR ...), ``government``
@@ -59,7 +60,9 @@ Corroboration (per candidate family)
 ------------------------------------
 * address: a facility party of the same record has the same state and city as the HQ of
   any entity of the family (merged duplicates included), or the same 5-digit zip as such
-  an HQ. Only US HQs (hq_state a two-letter code) take part. City words are compared in
+  an HQ. (rule:v6) For sources in ``OWN_ADDRESS_SOURCES`` (LEIE, FastDOL), whose party states
+  its own address, the party's own city/state/zip is tested the same way (after facilities;
+  ECHO parties carry no address, so ECHO is unchanged). Only US HQs (hq_state a two-letter code) take part. City words are compared in
   upper case with ST/MT/FT read as SAINT/MOUNT/FORT.
 * identifier: an identifier in identifiers_json of any party of the record (other than the
   named_in_* flags) equals an entity_identifier (same scheme and value) of the family.
@@ -141,7 +144,7 @@ Row values
 ----------
 entity_id = the canonical entity; role 'respondent' (the subject of the record; the schema
 has no 'defendant' role); method 'identifier' / 'name_address' when corroborated that way
-(identifier wins), else 'name_only'; decided_by 'rule:v5'; evidence = one readable line;
+(identifier wins), else 'name_only'; decided_by 'rule:v6'; evidence = one readable line;
 owner_at_event = ``Ownership.top_at(entity, record.event_date)``.
 Event predates recorded ownership (rule:v4): an A/B row whose event_date is before
 ``Ownership.owned_since(entity)`` (the latest valid_from on the chain to the top) gets the
@@ -169,7 +172,10 @@ from datetime import datetime, timezone
 
 from . import families, normalize, resolve
 
-DECIDED_BY = "rule:v5"
+DECIDED_BY = "rule:v6"
+# rule:v6: sources whose parties state their own address (one party per record): that address
+# corroborates like a facility of the record (leie: HHS-OIG LEIE; violations: FastDOL summaries).
+OWN_ADDRESS_SOURCES = ("hhs_oig_leie", "fastdol_cross_agency")
 # evidence prefix on A/B rows whose event_date is before the date the chain to the top is
 # recorded from (families.Ownership.owned_since): the record counts on the current family
 # but the current owner may not have owned the entity at the time.
@@ -641,6 +647,15 @@ def run(con, own: families.Ownership | None = None) -> dict:
             ORDER BY p.record_id, p.party_seq"""):
         for lk in _loc_keys(state, city, postal):
             fac_loc[rid].append((lk, f"facility '{_short(fname, 50)}' at {city or ''}, {state} {postal or ''}".rstrip()))
+    # rule:v6: sources whose parties carry their own address corroborate with it (after any facility)
+    for rid, city, state, postal in con.execute(f"""
+            SELECT p.record_id, p.addr_city, p.addr_state, p.addr_postal
+            FROM record_party p JOIN temp.mr USING (record_id) JOIN record r ON r.record_id = p.record_id
+            WHERE p.role IN ('defendant', 'respondent')
+              AND r.source_id IN ({','.join('?' * len(OWN_ADDRESS_SOURCES))})
+            ORDER BY p.record_id, p.party_seq""", OWN_ADDRESS_SOURCES):
+        for lk in _loc_keys(state, city, postal):
+            fac_loc[rid].append((lk, f"party's own address {city or ''}, {state} {postal or ''}".rstrip()))
     ident_top: dict[str, dict] = defaultdict(dict)   # record -> top -> text
     for rid, scheme, value, canon in con.execute(f"""
             SELECT p.record_id, j.key, j.value, coalesce(c.canon_id, i.entity_id)

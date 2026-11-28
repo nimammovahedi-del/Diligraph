@@ -15,6 +15,9 @@ on:
       - pipeline/diligraph/sources/echo.py
       - pipeline/diligraph/sources/edgar.py
       - pipeline/diligraph/sources/gleif.py
+      - pipeline/diligraph/sources/leie.py
+      - pipeline/diligraph/sources/violations.py
+      - pipeline/diligraph/sources/_records.py
       - .github/workflows/build.yml
 permissions:
   contents: write
