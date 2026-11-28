@@ -593,7 +593,7 @@ def _write_all(out, stats, companies, fams, pages, tails, shards, max_prefix, li
         write(f"states/{st.lower()}/index.html", site.state_html(st, site_ctx["by_state"].get(st) or {
             "families": 0, "records": 0, "penalty_usd": 0.0, "list": []}))
     write("agencies/index.html", site.agencies_html(site_ctx))
-    write("compare/index.html", site.compare_html())
+    write("compare/index.html", site.compare_html(site_ctx))
     write("404.html", site.notfound_html())
     write("t/index.html", tail_html())
     write("favicon.svg", site.FAVICON)

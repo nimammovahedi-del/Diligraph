@@ -358,3 +358,7 @@ details.poss[open] summary{margin-bottom:14px}
 .st-note{margin-bottom:8px}
 .usmap .dim{opacity:.22}
 [data-st-more]{margin-top:14px}
+.pick{margin-top:28px;max-width:720px}.pick label{display:block;margin-bottom:8px}
+.pick-row{display:flex;gap:8px;flex-wrap:wrap}
+.pick select{flex:1 1 260px;min-width:0;border:1px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);padding:13px 12px;font:inherit;font-size:16px}
+.pick button{border:0;cursor:pointer;font:inherit;font-size:15px}.pick button:disabled{background:var(--grey);cursor:default}

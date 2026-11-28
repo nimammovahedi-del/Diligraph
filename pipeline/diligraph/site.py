@@ -793,17 +793,25 @@ def agencies_html(ctx: dict) -> str:
                 description=f"Public enforcement records on {config.PRODUCT}, grouped by the agency that published them.")
 
 
-def compare_html() -> str:
+def compare_html(ctx: dict | None = None) -> str:
+    listing = sorted((ctx or {}).get("listing") or [], key=lambda f: search_key(nice_name(f["name"])))
+    options = "".join(f'<option value="{e(f["slug"])}">{e(nice_name(f["name"]))} ({f["record_count"]:,})</option>'
+                      for f in listing)
+    picker = ('<div class="pick" data-pick hidden>\n<label class="small label" for="pick">Pick from the '
+              f'{len(listing):,} companies with the most records</label>\n'
+              '<div class="pick-row"><select id="pick"><option value="">Choose a company</option>'
+              f'{options}</select><button type="button" class="box blue">Add to comparison</button></div>\n</div>\n'
+              if listing else "")
     body = ('<section class="wrap page-head" aria-labelledby="h-cmp">\n<div class="grid stack head-row">\n'
             '<div class="span7"><h1 class="giant title-md" id="h-cmp">Compare companies</h1></div>\n'
             '<div class="span5"><p class="lead lead-b">Put up to three company families side by side. Search for a '
-            "company and pick it to add a column.</p>\n" + _search_form("q", "Add a company")
+            "company to add a column, or pick one from the list below.</p>\n" + _search_form("q", "Add a company")
             + "</div>\n</div>\n</section>\n"
             '<section class="wrap rule sec tight" aria-live="polite">\n<div class="cmp" data-compare>'
             '<p class="lead muted">No companies picked yet.</p></div>\n'
             '<noscript><p class="lead">Comparing needs JavaScript.</p></noscript>\n'
             '<p class="small muted after-note">Totals count confirmed records only (grades A and B). A larger company '
-            "with more sites will usually have more records, so compare with care.</p>\n</section>\n")
+            "with more sites will usually have more records, so compare with care.</p>\n" + picker + "</section>\n")
     return page("Compare companies", body, current="compare",
                 description=f"Compare the public enforcement records of up to three companies on {config.PRODUCT}.")
 
