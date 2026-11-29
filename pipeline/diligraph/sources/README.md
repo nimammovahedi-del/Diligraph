@@ -28,9 +28,9 @@ that withdraws nothing when a full run saw under half of the live records). Thei
 publish no page per row, so `official_url` is the source's search page (LEIE) or dataset page
 (FastDOL); each record's `extra_json["official_url_kind"]` says which.
 
-## Aftermath FTC orders (`aftermath.py`, source `aftermath_ftc_orders`)
+## Decretal FTC orders (`aftermath.py`, source `aftermath_ftc_orders`)
 
-Reads the static export of the sister project Aftermath (contract v1:
+Reads the static export of the sister project Decretal (contract v1:
 `<base>/exports/v1/manifest.json` and `obligations.ndjson.gz`, one line per obligation).
 The base URL is `DEFAULT_BASE_URL` unless the env var `AFTERMATH_EXPORT_URL` is set.
 `fetch` and `load` both refuse an export whose `schema_version` is not "1" or whose file
@@ -41,7 +41,7 @@ sha256 differs from the manifest (`ExportError`).
   when the case page is missing), `amount_usd` NULL.
 - `status` is built only from the export's status words: "Proposed order", or
   "41 obligations: 2 not_yet_due, 30 in_force, ..." in the export's vocabulary order; a null
-  status (proposed order) is counted as "proposed". `extra_json` carries the Aftermath page
+  status (proposed order) is counted as "proposed". `extra_json` carries the Decretal page
   URL, the counts by status and category, `min_confidence` and the manifest's `generated_at`.
 - Parties: one per distinct respondent (name + role) that is an organisation. Natural
   persons are never stored: `individual_defendant` roles, names "individually / as an officer

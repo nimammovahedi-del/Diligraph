@@ -1,11 +1,11 @@
-"""FTC orders and the obligations in them, from the Aftermath static export (contract v1).
+"""FTC orders and the obligations in them, from the Decretal static export (contract v1).
 
 One `record` per FTC order (``order_id``), with the order's respondents that are
 organisations as its `record_party` rows. The obligations themselves are not stored one by
-one: each record says how many obligations Aftermath tracks for the order and by which
-status, and links to Aftermath's page for the details.
+one: each record says how many obligations Decretal tracks for the order and by which
+status, and links to Decretal's page for the details.
 
-The export (sister project "Aftermath", contract ``docs/export-contract.md`` there, v1)
+The export (sister project "Decretal", contract ``docs/export-contract.md`` there, v1)
     ``<base>/exports/v1/manifest.json``: ``schema_version`` (the string "1"), ``generated_at``,
     ``files[]`` with ``path`` (relative to the manifest), ``count`` and ``sha256``.
     ``<base>/exports/v1/obligations.ndjson.gz``: a full snapshot each build, one JSON object
@@ -14,7 +14,7 @@ The export (sister project "Aftermath", contract ``docs/export-contract.md`` the
     ``order_title``, ``order_date``, ``order_date_source``, ``order_url`` (the FTC case page),
     ``respondents[]`` {name_as_written, role, state, address, identifiers {cik, lei, uei, ...}},
     ``obligation`` {category, clause, proposed, due_date, status}, ``source_url`` (the order
-    document), ``confidence``, ``page_url`` (the Aftermath page plus ``#<anchor>``).
+    document), ``confidence``, ``page_url`` (the Decretal page plus ``#<anchor>``).
     The base URL is ``DEFAULT_BASE_URL`` unless ``AFTERMATH_EXPORT_URL`` is set.
 
 Checks (each failure raises, so the build reports this collector as failed)
@@ -38,7 +38,7 @@ Field rules (per order; the obligation lines of one order are folded together)
                    status written "proposed", words not in the vocabulary last, alphabetically.
     summary        Obligations tracked, how many are from a proposed order, the earliest due
                    date among ``not_yet_due`` obligations (a date the export computed as today
-                   or later on its build date), and a pointer to the Aftermath page.
+                   or later on its build date), and a pointer to the Decretal page.
     amount_usd     NULL (amounts are inside the obligations, not summed here).
     extra_json     aftermath_page_url (``page_url`` without its fragment), source_url,
                    order_date_source, obligation_counts (by status, "proposed" for null),
@@ -88,7 +88,7 @@ from ..normalize import _DBA, name_key
 from . import _records
 
 SOURCE_ID = "aftermath_ftc_orders"
-DEFAULT_BASE_URL = "https://aftermath-ledger.pages.dev"
+DEFAULT_BASE_URL = "https://decretal.pages.dev"
 PLACEHOLDER_BASE = "https://aftermath.example"   # some exports carry this in page_url; read as the real base
 ENV_URL = "AFTERMATH_EXPORT_URL"
 MANIFEST_PATH = "exports/v1/manifest.json"
@@ -102,18 +102,18 @@ PROPOSED = "proposed"
 
 SOURCE = {
     "source_id": SOURCE_ID,
-    "name": "FTC orders and their obligations (Aftermath export)",
-    "publisher": "Federal Trade Commission, compiled by Aftermath",
+    "name": "FTC orders and their obligations (Decretal export)",
+    "publisher": "Federal Trade Commission, compiled by Decretal",
     "home_url": DEFAULT_BASE_URL,
     "licence": ("The orders are US government works (public domain). The extraction of obligations, their "
-                "statuses and the Aftermath pages are by the sister project Aftermath, from the official order "
+                "statuses and the Decretal pages are by the sister project Decretal, from the official order "
                 "documents."),
     "access": "lane_export",
     "refresh_cadence": "daily",
     "coverage_note": ("FTC orders (administrative and federal court) and the obligations in them, one row per "
                       "order, with the organisations each order binds. Obligation counts by status are as "
-                      "Aftermath computes them; each obligation is on the Aftermath page."),
-    "known_gaps": ("Only orders Aftermath has read. Court orders may bind only some defendants; only the parties "
+                      "Decretal computes them; each obligation is on the Decretal page."),
+    "known_gaps": ("Only orders Decretal has read. Court orders may bind only some defendants; only the parties "
                    "an order binds are listed. Individuals named in an order are not loaded. A status of "
                    "no_public_evidence means no public record of completion was found, not a breach. Proposed "
                    "orders carry no status."),
@@ -149,7 +149,7 @@ def data_entry(manifest: dict) -> dict:
     schema version is not "1" or the file is not listed."""
     version = manifest.get("schema_version") if isinstance(manifest, dict) else None
     if version != SCHEMA_VERSION:
-        raise ExportError(f"Aftermath export schema_version is {version!r}; this collector reads {SCHEMA_VERSION!r}")
+        raise ExportError(f"Decretal export schema_version is {version!r}; this collector reads {SCHEMA_VERSION!r}")
     for f in manifest.get("files") or []:
         if isinstance(f, dict) and str(f.get("path", "")).rsplit("/", 1)[-1] == DATA_FILE:
             if not f.get("sha256"):
@@ -239,7 +239,7 @@ def status_phrase(counts: Counter, total: int) -> str:
 
 def summary_text(total: int, proposed: int, next_due: str | None) -> str:
     noun = "obligation" if total == 1 else "obligations"
-    first = f"Aftermath tracks {total} {noun} in this order"
+    first = f"Decretal tracks {total} {noun} in this order"
     if proposed and proposed == total:
         first += ", all from a proposed order that carries no status yet"
     elif proposed:
@@ -247,7 +247,7 @@ def summary_text(total: int, proposed: int, next_due: str | None) -> str:
     parts = [first + "."]
     if next_due:
         parts.append(f"The earliest upcoming due date is {next_due}.")
-    parts.append("Each obligation, with its clause and status, is on the Aftermath page.")
+    parts.append("Each obligation, with its clause and status, is on the Decretal page.")
     return " ".join(parts)
 
 

@@ -158,7 +158,7 @@ class GroupingTests(AftermathTestCase):
             "categories": {"notice": 1, "payment": 1, "prohibition": 1, "reporting": 2, "term": 1},
             "min_confidence": 0.7, "generated_at": GENERATED})
         src = self.con.execute("SELECT * FROM source WHERE source_id = 'aftermath_ftc_orders'").fetchone()
-        self.assertEqual(src["publisher"], "Federal Trade Commission, compiled by Aftermath")
+        self.assertEqual(src["publisher"], "Federal Trade Commission, compiled by Decretal")
         self.assertEqual(src["home_url"], BASE)
         self.assertIn("government works", src["licence"])
 
@@ -167,8 +167,8 @@ class GroupingTests(AftermathTestCase):
         r = self.rec("ftc-alpha")
         self.assertEqual(r["status"], "6 obligations: 2 not_yet_due, 2 in_force, 1 no_public_evidence, 1 expired")
         self.assertEqual(r["summary"], (
-            "Aftermath tracks 6 obligations in this order. The earliest upcoming due date is 2027-02-01. "
-            "Each obligation, with its clause and status, is on the Aftermath page."))
+            "Decretal tracks 6 obligations in this order. The earliest upcoming due date is 2027-02-01. "
+            "Each obligation, with its clause and status, is on the Decretal page."))
         self.assertEqual(self.rec("ftc-beta")["status"], "2 obligations: 1 due_date_unknown, 1 in_force")
         self.assertEqual(aftermath.status_phrase(aftermath.Counter({"in_force": 1}), 1), "1 obligation: 1 in_force")
         self.assertEqual(aftermath.status_phrase(aftermath.Counter({"zz_new": 1, "proposed": 1, "expired": 2}), 4),
@@ -292,7 +292,7 @@ class IntegrityTests(AftermathTestCase):
     def test_default_url_and_override(self):
         with mock.patch.dict("os.environ", {aftermath.ENV_URL: ""}):
             self.assertEqual(aftermath.manifest_url(),
-                             "https://aftermath-ledger.pages.dev/exports/v1/manifest.json")
+                             "https://decretal.pages.dev/exports/v1/manifest.json")
         with mock.patch.dict("os.environ", {aftermath.ENV_URL: "https://elsewhere.example/"}):
             self.assertEqual(aftermath.base_url(), "https://elsewhere.example")
 

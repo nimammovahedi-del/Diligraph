@@ -101,7 +101,7 @@ SAFE_SLUG = re.compile(r"^[a-z0-9][a-z0-9_-]{0,119}$")
 # Record types that summarise many records (one row per employer, not one action): shown with
 # this label and the record's summary text, never as a single enforcement action.
 TRACKED_SOURCE = "aftermath_ftc_orders"
-TRACKED_LABEL = "FTC order. Its obligations are tracked by Aftermath."
+TRACKED_LABEL = "FTC order. Its obligations are tracked by Decretal."
 SUMMARY_TYPES = {"violation_summary": "Summary across agencies, not a single enforcement action",
                  "assessed_violation_summary": "Summary of MSHA assessed violations at one mine, not a single enforcement action"}
 

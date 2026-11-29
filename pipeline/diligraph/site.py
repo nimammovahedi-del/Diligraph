@@ -588,7 +588,7 @@ def rows_html(rows: list[dict], top: str, table_id: str) -> str:
             if r.get("summary"):
                 title += f'<br><span class="small">{e(r["summary"])}</span>'
             if r.get("more_url"):
-                title += f'<br><a class="small" href="{e(r["more_url"])}" rel="noopener">Obligations on Aftermath</a>'
+                title += f'<br><a class="small" href="{e(r["more_url"])}" rel="noopener">Obligations on Decretal</a>'
         undated = "summary, undated" if r.get("summary_label") else "undated"
         pen = r["penalty_usd"]
         grade = e(r["grade"])
@@ -769,7 +769,7 @@ AGENCY_INFO = {
         "Per-employer summaries of labour, safety and other federal violations. A summary row counts many "
         "actions together and is not a single enforcement action."),
     "FTC": ("FTC", "Federal Trade Commission",
-            "Orders and agreements, and cases the FTC filed in federal court against a company. Each order's obligations are tracked by the sister project Aftermath."),
+            "Orders and agreements, and cases the FTC filed in federal court against a company. Each order's obligations are tracked by the sister project Decretal."),
     "HHS-OIG": ("HHS-OIG", "Health and Human Services, Office of Inspector General",
                 "Exclusions from federal health care programmes, civil money penalties and corporate integrity agreements."),
     "DOJ": ("DOJ", "Department of Justice",

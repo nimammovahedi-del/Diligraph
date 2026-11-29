@@ -60,9 +60,9 @@ Parties (``title_parties``)
     (``persons_skipped`` by reason), never stored; a case with no name kept is not stored.
 
 Overlap with ``aftermath_ftc_orders``
-    FTC orders from 2021 on also appear under the Aftermath source. The Aftermath export
+    FTC orders from 2021 on also appear under the Decretal source. The Decretal export
     carries no docket or matter numbers, so no case is skipped; ``stats["same_case_page_as_aftermath"]``
-    counts the cases whose case page is also an Aftermath order's official_url.
+    counts the cases whose case page is also an Decretal order's official_url.
 
 Idempotency: upserts through ``_records``; nothing is withdrawn (the list is read over
 several builds).
@@ -101,7 +101,7 @@ SOURCE = {
     "coverage_note": ("Cases and proceedings in the FTC's legal library (administrative matters and cases in "
                       "federal court), one row per case, with the companies named in the case title. The list "
                       "is read newest first and filled in over several builds. FTC orders from 2021 on also "
-                      "appear under the Aftermath source, so a case can be listed twice."),
+                      "appear under the Decretal source, so a case can be listed twice."),
     "known_gaps": ("The date shown is the case's 'Last Updated' date on the FTC list, not the date the case "
                    "was filed or the order issued. Names come from the case title only: a company named "
                    "only in the case documents, or written like a person's name without a business word, is "
