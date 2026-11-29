@@ -1,9 +1,9 @@
+import contextlib
 import json
 import shutil
 import sys
 import tempfile
 import unittest
-from datetime import date
 from pathlib import Path
 from unittest import mock
 from urllib.parse import parse_qs, urlparse
@@ -96,41 +96,142 @@ class LoadTests(WhdTestCase):
         self.assertEqual(stats["records_inserted"] + stats["records_updated"], 0)
 
 
-class FetchTests(WhdTestCase):
-    def test_fetch_filtered_and_tolerates_502(self):
-        calls = []
+class FakeClock:
+    def __init__(self):
+        self.t = 5000.0
 
-        def fake(url, **kw):
-            calls.append(url)
+    def clock(self):
+        return self.t
+
+    def sleep(self, s):
+        self.t += s
+
+
+class FetchTests(WhdTestCase):
+    def setUp(self):
+        super().setUp()
+        self.clock = FakeClock()
+        _dolapi.reset_pacing()
+        self.addCleanup(_dolapi.reset_pacing)
+        self.cache = self.tmp / "cache"
+        self.calls, self.times = [], []
+
+    def fake(self, script=(), rows=None):
+        script = list(script)
+        rows_all = ROWS if rows is None else rows
+
+        def answer(url, **kw):
+            self.calls.append(url)
+            self.times.append(self.clock.t)
+            self.clock.t += 5
             q = {k: v[0] for k, v in parse_qs(urlparse(url).query).items()}
             self.assertEqual(q["X-API-KEY"], KEY)
-            if q["offset"] == "4":
-                return http.Response(url, 502, {}, b'{"message": "Internal server error"}')
+            if script:
+                status = script.pop(0)
+                if status != 200:
+                    return http.Response(url, status, {}, b'{"message": "error"}')
             f = json.loads(q["filter_object"])
-            rows = [r for r in ROWS if r[f["field"]][:10] > f["value"]]
+            rows = [r for r in rows_all if (r.get(f["field"]) or 0) > f["value"]]
+            rows.sort(key=lambda r: r.get(q["sort_by"]) or "9999", reverse=True)
             off, lim = int(q["offset"]), int(q["limit"])
             return http.Response(url, 200, {}, json.dumps({"data": rows[off:off + lim]}).encode())
+        return answer
 
-        with mock.patch.dict("os.environ", {"DOL_API_KEY": KEY}), mock.patch.object(http, "fetch", side_effect=fake), \
-                mock.patch.object(dol_whd, "_today", return_value=date(2014, 1, 1)), \
-                mock.patch.object(dol_whd, "PAGE_SIZE", 4):
-            paths = dol_whd.fetch(self.tmp / "out")
-        manifest = json.loads(paths["manifest"].read_text())
-        self.assertEqual(manifest["mode"], "filtered")
-        self.assertEqual(manifest["floor"], "2012-01-02")
-        self.assertEqual([p["status"] for p in manifest["pages"]], [200, 502, 200])
-        for f in (self.tmp / "out").iterdir():
-            self.assertNotIn(KEY, f.read_text())
+    def fetch(self, fake, budget=None, key=KEY):
+        with contextlib.ExitStack() as stack:
+            stack.enter_context(mock.patch.dict("os.environ", {"DOL_API_KEY": key, "DILIGRAPH_CACHE": str(self.cache)}))
+            stack.enter_context(mock.patch.object(http, "fetch", side_effect=fake))
+            stack.enter_context(mock.patch.object(_dolapi, "_clock", self.clock.clock))
+            stack.enter_context(mock.patch.object(_dolapi, "_sleep", self.clock.sleep))
+            stack.enter_context(mock.patch.dict(dol_whd.QUERIES["cmp"], {"limit": 2}))
+            stack.enter_context(mock.patch.dict(dol_whd.QUERIES["bw"], {"limit": 2, "value": 10000}))
+            if budget is not None:
+                stack.enter_context(mock.patch.object(_dolapi, "CALL_BUDGET", budget))
+            return dol_whd.fetch(self.tmp / "out")
+
+    def stored(self):
+        return [json.loads(line) for line in (self.cache / "dol_whd" / "cases.jsonl").read_text().splitlines()]
+
+    def test_both_queries_fill_store_and_load(self):
+        paths = self.fetch(self.fake())
+        m = json.loads(paths["manifest"].read_text())
+        self.assertEqual(m["stop_reason"], "nothing_left")
+        self.assertTrue(all(c["done"] for c in m["cursors"].values()))
+        ids = sorted(c["case_id"] for c in self.stored())
+        self.assertEqual(ids, [1442957, 1460300, 1475069])      # persons (and "Sweetness Sweets") left out
+        self.assertEqual(m["skipped_at_fetch"]["persons"], 4)
+        self.assertTrue(all('"bw_atp_amt": 0.0' not in line for line in
+                            (self.cache / "dol_whd" / "cases.jsonl").read_text().splitlines()))
+        self.assertTrue(any("cmp_assd" in c and "sort_by=findings_end_date" in c and "sort=desc" in c
+                            for c in self.calls))
+        gaps = [b - a for a, b in zip(self.times, self.times[1:])]
+        self.assertTrue(all(g >= 35 for g in gaps), gaps)
         stats = self.load(paths)
-        self.assertEqual(stats["pages_failed"], 1)
-        self.assertNotIn(KEY, everything(self.con))
+        self.assertEqual(stats["rows_loaded"], 3)
+        self.assertEqual(stats["fetch"]["store"], {"cases": 3})
+        self.assertEqual(stats["fetch"]["oldest_date_reached"], {"cmp": "2006-06-30", "bw": "2006-11-18"})
+        r = self.con.execute("SELECT * FROM record WHERE native_id = '1442957'").fetchone()
+        self.assertEqual((r["record_id"], r["amount_usd"], r["title"]), ("dol_whd:1442957", 990.0, "Weaver Market"))
+        text = everything(self.con).upper() + (self.cache / "dol_whd" / "cases.jsonl").read_text().upper()
+        self.assertNotIn("ZZTEST", text)
+        self.assertNotIn("CBC CO", text)
+        for f in list(self.cache.rglob("*")) + list((self.tmp / "out").rglob("*")):
+            if f.is_file():
+                self.assertNotIn(KEY, f.read_text())
+        self.assertNotIn(KEY, json.dumps(stats))
+
+    def test_duplicates_across_queries(self):
+        both = [dict(ROWS[13], bw_atp_amt=99999.0)]      # Weaver: penalty and large back wages
+        self.fetch(self.fake(rows=both))
+        self.assertEqual([c["case_id"] for c in self.stored()], [1442957])
+
+    def test_cursor_resumes_across_runs(self):
+        companies = [dict(r, cmp_assd=100.0, bw_atp_amt=20000.0) for r in ROWS
+                     if not any(_dolapi.person_reason(r[c] or "") for c in ("legal_name", "trade_nm") if r[c])]
+        paths = self.fetch(self.fake(rows=companies), budget=2)
+        m = json.loads(paths["manifest"].read_text())
+        self.assertEqual((m["stop_reason"], m["cursors"]["cmp"]["offset"], m["cursors"]["bw"]["offset"]),
+                         ("call_budget", 2, 2))
+        self.calls.clear()
+        paths = self.fetch(self.fake(rows=companies), budget=4)
+        offsets = [(json.loads(parse_qs(urlparse(c).query)["filter_object"][0])["field"],
+                    parse_qs(urlparse(c).query)["offset"][0]) for c in self.calls]
+        self.assertEqual(offsets, [("cmp_assd", "0"), ("bw_atp_amt", "0"), ("cmp_assd", "2"), ("bw_atp_amt", "2")])
+        m = json.loads(paths["manifest"].read_text())
+        self.assertEqual(m["head"]["cmp"]["stop"], "reached_known_rows")
+        self.assertEqual(m["cursors"]["cmp"]["offset"], 4)
+
+    def test_429_twice_stops_and_store_loads(self):
+        self.fetch(self.fake())
+        self.calls.clear()
+        self.times.clear()
+        paths = self.fetch(self.fake(script=[429, 429, 200]))
+        self.assertEqual(len(self.calls), 2)
+        self.assertGreaterEqual(self.times[1] - self.times[0] - 5, 60)
+        m = json.loads(paths["manifest"].read_text())
+        self.assertTrue(m["stop_reason"].startswith("rate_limited"))
+        self.assertEqual(self.load(paths)["rows_loaded"], 3)
+
+    def test_502_retried_once_then_query_stops(self):
+        paths = self.fetch(self.fake(script=[502, 502]))
+        m = json.loads(paths["manifest"].read_text())
+        self.assertEqual(m["session"]["statuses"][:2], [502, 502])
+        self.assertEqual(m["backfill"]["cmp"]["stop"], "http_502")
+        self.assertTrue(m["cursors"]["bw"]["done"])     # the other query went on
+
+    def test_store_loads_without_fetch(self):
+        self.fetch(self.fake())
+        self.calls.clear()
+        paths = self.fetch(self.fake(), key="")
+        self.assertEqual(self.calls, [])
+        self.assertEqual(self.load(paths)["rows_loaded"], 3)
 
     def test_key_in_body_is_scrubbed(self):
         def fake(url, **kw):
-            return http.Response(url, 200, {}, json.dumps({"data": [], "echo": KEY}).encode())
-        with mock.patch.dict("os.environ", {"DOL_API_KEY": KEY}), mock.patch.object(http, "fetch", side_effect=fake):
-            paths = dol_whd.fetch(self.tmp / "out")
-        self.assertNotIn(KEY, paths["enforcement_0000.json"].read_text())
+            return http.Response(url, 200, {}, json.dumps({"data": [dict(ROWS[13], trade_nm="Weaver " + KEY)]}).encode())
+        paths = self.fetch(fake)
+        self.assertNotIn(KEY, (self.cache / "dol_whd" / "cases.jsonl").read_text())
+        self.assertNotIn(KEY, paths["manifest"].read_text())
 
     def test_missing_key(self):
         with mock.patch.dict("os.environ", {}, clear=True):
