@@ -357,7 +357,7 @@ class RuleV2Tests(unittest.TestCase):
         run(con)
         self.assertEqual([tuple(x) for x in con.execute("SELECT decided_by, grade FROM record_match")],
                          [(match.DECIDED_BY, "B")])
-        self.assertEqual(match.DECIDED_BY, "rule:v9")
+        self.assertEqual(match.DECIDED_BY, "rule:v10")
 
 
 class RuleV3Tests(unittest.TestCase):
@@ -406,14 +406,19 @@ class RuleV3Tests(unittest.TestCase):
         link(con, gleif(con, lei(102), "GENERAL MOTORS LLC", jurisdiction="US-DE", hq_state="MI"), gm)
         sec_gm = sec(con, 1467858, "General Motors Co", jurisdiction="US-NV", hq_state="MI")   # stays apart
         self.ticker(con, sec_gm, "GM")
-        sec(con, 40730, "Motors Liquidation Co", jurisdiction="US-DE", hq_state="MI",
-            formers=[("GENERAL MOTORS CORP", "1994-01-01", "2009-07-10")])
-        r = case(con, 102, ["GENERAL MOTORS CORPORATION"], event_date="2005-01-01")
+        old = sec(con, 40730, "Motors Liquidation Co", jurisdiction="US-DE", hq_state="MI",
+                  formers=[("GENERAL MOTORS CORP", "1994-01-01", "2009-07-10")])
+        r = case(con, 102, ["GENERAL MOTORS CORPORATION"], event_date=None)
+        r_2005 = case(con, 103, ["GENERAL MOTORS CORPORATION"], event_date="2005-01-01")
         stats = run(con)
         rows = matches(con, r)
-        self.assertEqual({m[3] for m in rows}, {"C"})
+        self.assertEqual({m[3] for m in rows}, {"C"})       # undated: two substantial families
         self.assertEqual(len(rows), 3)
         self.assertNotIn("B:several_families_one_substantial", stats["party_outcomes"])
+        # (rule:v10) dated: the former-name holder at the case date; the others share its state
+        # of incorporation (US-DE) or differ in legal form (CO vs the party's CORP)
+        self.assertEqual([(m[2], m[3]) for m in matches(con, r_2005)], [(old, "B")])
+        self.assertEqual(stats["party_outcomes"]["B:several_families_former_holder"], 1)
 
 
 if __name__ == "__main__":

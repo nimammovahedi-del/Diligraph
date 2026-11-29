@@ -41,6 +41,9 @@ SERVICES, BANK, ...; ``ORG_MARKERS``) can be persons. Then the first that hits:
   ``spouse_or_estate`` ET UX, ET VIR, ESTATE OF, TRUSTEE
   ``last_comma_first`` "SMITH, JOHN" or "SMITH, JOHN A." (at most 4 words)
   ``initial``          2-4 words, one of them a single letter, another of 3+ letters
+  (rule:v10) A name ending in the national-bank form "N.A." (``_NA_FORM``: ", N.A.", " NA") with a
+  word containing BANK, or the word TRUST, is never a person ("CITIBANK, N.A." was skipped as
+  ``initial`` before; "JONES, N.A." still is).
   ``first_name``       2-3 words and the first is a common US first name (``FIRST_NAMES``)
 A company named like a person without a legal-form word ("A O SMITH") is skipped too:
 that loses a match, never makes a wrong one.
@@ -55,6 +58,15 @@ Weak pass, only when the strict pass found nothing: (a) loose key: ``normalize.l
 of the match key equals ``loose_key`` of an entity name key, the loose key having 2+
 words; (b) trading names: a key from ``normalize.trading_names`` of the name as written
 (the part after d/b/a, a/k/a, f/k/a), 2+ words, equals an entity name key exactly.
+National banks (rule:v10, ``national_association_key``): the key drops a trailing form N.A./NA
+but keeps the words NATIONAL ASSOCIATION, so "CITIBANK, N.A." (key CITIBANK) and "Citibank,
+National Association" (key CITIBANK NATIONAL ASSOCIATION) never met. For a party whose name ends
+in the form N.A./NA after a comma or space, the strict pass also takes the rows of key + "
+NATIONAL ASSOCIATION"; for a key ending in NATIONAL ASSOCIATION, the rows of the key without
+those two words; in both cases only when the remaining key has a significant word. The rows
+are added to the party key (so they serve every party with that key), carry "via N.A. =
+National Association" and are graded like any strict row; brand aliases take no part.
+``stats["national_association_rows"]`` counts them.
 Spacing pass (rule:v9, ``_spacing_candidates``), only for parties for which the strict and the
 weak pass found nothing: the match key with all spaces removed, when it has 8+ characters
 (``SPACING_MIN_CHARS``), equals the space-free name key of name rows (any source and kind but
@@ -64,7 +76,8 @@ the one-family rules below with the least distinctive reading (fewest significan
 fewest words) of the party key and of the matched entity keys, so the grade is never better
 than either spelling would get; evidence starts "matched ignoring spacing" and names the
 variant ("via spacing variant '...'"); outcomes ``<grade>:spacing_one_family``,
-``stats["spacing_variants"]`` (parties by one_family / several_families). Only the squashed
+``stats["spacing_variants"]`` (parties by one_family / several_families, rule:v10 with up to
+``SPACING_EXAMPLES`` ``several_families_examples`` naming the colliding rows). Only the squashed
 keys these parties need are looked up (one pass over entity_name; memory grows with the hits).
 
 Corroboration (per candidate family)
@@ -92,7 +105,15 @@ Former names
 A candidate family is matched "through a former name only" when every matching name row
 of the family is name_kind 'former'. Such a match qualifies (at most B) when the record
 has an event_date, the name row has at least one date, and the event date is not before
-the name's valid_from (within or after the period the name was used); otherwise at most C.
+the name's valid_from (within or after the period the name was used: a renamed company is
+the same legal entity); otherwise at most C. (rule:v10) One family: a qualifying former name
+gives B only when the key would reach B through a current name too (2+ significant words; or
+2+ words and an established family; or one significant word with ``_single_word_ok`` and an
+event date not after the name's valid_to), else C ("the name is not distinctive": a brand
+such as CHRYSLER passes to other companies); an undated former name (no valid_from, no
+valid_to) gives B (0.70) when the key has 2+ significant words and the family is established
+(``_substance``), since no other family carries the key (EIDP's "E. I. du Pont de Nemours
+and Company"; ``former_name_only["former_only_undated_established"]``).
 
 Contradictions (rule:v2)
 ------------------------
@@ -125,25 +146,43 @@ One strict candidate family (best entity and its best row as below):
   A  corroborated (address or identifier) and 2+ tokens in the key
   B  not corroborated, current name, distinctive
   B  ``established``: 2+ tokens (all or all-but-one GENERIC), matched through a legal name
-     row, and the entity is substantial: its canonical group has a ticker, or its family
-     has 5+ entities (``ESTABLISHED_FAMILY_SIZE``). Uniqueness is given: only one family
-     carries the key in any name row at all. SEC filing types are not stored, so "annual
-     report filer" cannot be tested.
+     row, and the entity is substantial: its canonical group has a ticker, (rule:v10) any
+     entity of its family has a ticker (a listed parent), or its family has 5+ entities
+     (``ESTABLISHED_FAMILY_SIZE``). Uniqueness is given: only one family carries the key in
+     any name row at all. SEC filing types are not stored, so "annual report filer" cannot
+     be tested. An entity with no recorded parent and no ticker (Chevron U.S.A. Inc., CSX
+     Transportation Inc, Atlantic Richfield Co: their GLEIF/SEC records state no parent) is
+     not established and stays C with one significant word.
   B  (rule:v3) established single-word name: one token of 2+ characters not on GENERIC
-     (3M, BASF), matched through a legal name row, and a ticker in the entity's merged group
+     (3M, BASF), matched through a legal name row, and ``_single_word_ok``: a ticker in the
+     entity's merged group, (rule:v10) a ticker anywhere in its family, or a family of
+     ``SINGLE_WORD_FAMILY_SIZE`` (25)+ entities
   D  the key is a single GENERIC word (``generic_single_word``)
   C  everything else (single-token or generic name)
-2-5 strict candidate families: A for the one corroborated family (``_one_corroborated``,
-"Company registers" below); else B (0.70) for one family only, and no row for the others
-(rule:v3, ``_one_substantial``), when exactly one family is substantial (a ticker in a
-candidate's merged group, or 5+ entities; a family contradicted as ``non_us_affiliate`` or
-``gleif_other_name_non_us`` does not count), it is not contradicted and matched through a
-current name (a single-word key also needs a significant word and a ticker there), and every
-other family is set aside for one of these reasons:
+2-5 strict candidate families (rule:v10: families set aside as contradicted under
+``SET_ASIDE_CONTRA`` do not count toward the 5 for the one-substantial rule): A for the one
+corroborated family (``_one_corroborated``, "Company registers" below); else (rule:v10,
+``_former_holder``) B (0.70) for the family that held the key through a dated former name at
+the case date, no row for the others, when: valid_from <= event date <= valid_to (both
+known); it is a single entity, not contradicted, incorporated in one US state J; the key has
+2+ words; every other family is uncorroborated, matched through a current name (or set aside
+as contradicted) and either has an entity incorporated in J (a state registry holds one name
+once at a time, so it took the name later) or ends in a legal form other than the party's
+while the former name ends in the party's form ("GENERAL MOTORS CORPORATION" in 2005 ->
+Motors Liquidation, former GENERAL MOTORS CORP 1994-2009, US-DE; GENERAL MOTORS COMPANY and
+GENERAL MOTORS LLC are US-DE too). Evidence "this one held the name at the case date";
+outcome ``B:several_families_former_holder``. Else B (0.70) for one family only, and no row
+for the others (rule:v3, ``_one_substantial``), when exactly one family is substantial
+(``_substance``: a ticker in a candidate's merged group, rule:v10 a ticker held by any entity
+of the family, or 5+ entities; a family contradicted under ``SET_ASIDE_CONTRA`` does not
+count), it is not contradicted and matched through a current name (a single-word key also
+needs a significant word and ``_single_word_ok``), and every other family is set aside for one
+of these reasons:
   ``duplicate``  a single entity with no ticker, matched through its primary legal name, with no
                  HQ-state conflict with the substantial one (``resolve.hq_compatible``,
-                 registered-agent tolerance included), not register-only, and stating no EIN
-                 that differs from every EIN of the substantial family;
+                 registered-agent tolerance included; rule:v10: or all its HQ states are HQ
+                 states of entities of the substantial family), not register-only, and stating
+                 no EIN that differs from every EIN of the substantial family;
   ``register``   (rule:v9) a register-only single entity (family of one, no ticker), wherever it
                  is located and through any name row, when the substantial family is not itself
                  register-only, the key has 2+ words with a significant one, or is one
@@ -162,6 +201,14 @@ other family is set aside for one of these reasons:
   ``foreign``    (rule:v9) a family contradicted as a non-US affiliate or through a GLEIF other
                  name of a non-US entity (it can never be better than C), when the substantial
                  family has a US entity;
+  ``qualifier``  (rule:v10) a family contradicted as ``parenthetical`` (its name carries a
+                 qualifier the party lacks: "Citibank (Arizona)" for "CITIBANK, N.A.");
+  ``stale_affiliate`` (rule:v10) an uncorroborated family every candidate of which has an
+                 open-ended GLEIF parent link too weak to follow (``families.FOLLOW_MIN_CONFIDENCE``,
+                 a lapsed registration) whose parent is in the substantial family (KOCH
+                 RESOURCES, LLC, formerly Koch Industries, LLC, under Koch Industries);
+  ``adr``        (rule:v10) a single SEC entity, not register-only, whose matched name ends in
+                 "/ADR": a depositary-receipt filing for a foreign issuer is never the party;
   ``retired``    (rule:v9) a single entity, no ticker, matched only through former names that
                  all have a valid_to before the record's event date (the name had passed to the
                  other company by then: Pharmacia's former name MONSANTO CO, Motors Liquidation's
@@ -169,6 +216,8 @@ other family is set aside for one of these reasons:
 Evidence: "N candidate families, one substantial (why); " then, for each reason used, "N
 same-named single filings treated as duplicates (ids)", "N same-named register entities
 elsewhere not taken as the party (ids)", "N non-US namesake families set aside (ids)", "N
+families whose name carries a qualifier the party lacks (ids)", "N families with a lapsed
+GLEIF parent link into this one (ids)", "N depositary-receipt filings set aside (ids)", "N
 families matched only through a former name retired before the case date (ids)";
 ``stats["one_substantial_set_aside"]`` counts the set-aside families by reason. Otherwise C
 for each (best entity per family); D when the key is a single GENERIC word. More than 5: C
@@ -200,6 +249,15 @@ turning existing A/B matches into C:
   evidence ends "N same-named register entries at the same HQ treated as duplicates (ids)"
   (``party_outcomes["register_namesakes_folded"]``). Grading then goes on with the families
   left (one left: the one-family rules).
+  (rule:v10) Same-state namesakes: such a register entity not folded at its city, with one
+  known HQ state that is the HQ state of an entity of exactly one remaining SEC/GLEIF family,
+  whose legal-form group equals that family's best row's (both stated) and which states no
+  differing EIN, is folded into it too; evidence "N same-named register entries in the same
+  state, same legal form, treated as duplicates (ids)"
+  (``party_outcomes["register_namesakes_folded_same_state"]``). A state registry does not hold
+  the same name twice, so an identical name and form in the state is the family's own
+  registration far more often than another firm (FMCSA UNION CARBIDE CORPORATION, Houston TX,
+  beside Union Carbide's Seadrift TX filer).
 * One corroborated family (``_one_corroborated``, 2-5 families): A (0.85) for the only
   corroborated family when it is not contradicted, matched through a current name, its key
   has 2+ words with a significant one, and every other family is register-only,
@@ -241,7 +299,7 @@ Row values
 ----------
 entity_id = the canonical entity; role 'respondent' (the subject of the record; the schema
 has no 'defendant' role); method 'identifier' / 'name_address' when corroborated that way
-(identifier wins), else 'name_only'; decided_by 'rule:v9'; evidence = one readable line;
+(identifier wins), else 'name_only'; decided_by 'rule:v10'; evidence = one readable line;
 owner_at_event = ``Ownership.top_at(entity, record.event_date)``.
 Event predates recorded ownership (rule:v4): an A/B row whose event_date is before
 ``Ownership.owned_since(entity)`` (the latest valid_from on the chain to the top) gets the
@@ -269,10 +327,12 @@ from datetime import datetime, timezone
 
 from . import families, normalize, resolve
 
-DECIDED_BY = "rule:v9"
+DECIDED_BY = "rule:v10"
 # rule:v7: company registers (Form 5500 sponsors, exempt organisations, FDIC institutions).
 # rule:v8: CMS hospitals and nursing homes, FMCSA motor carriers; Wikidata brand aliases.
 # rule:v9: register namesakes elsewhere no longer hide one substantial family; spacing variants.
+# rule:v10: substance at family level, more set-asides, same-state register namesakes, N.A.,
+# dated former-name holders.
 REGISTER_SOURCES = frozenset(("dol_form5500", "irs_eo_bmf", "fdic_institutions", "cms_providers", "fmcsa_census"))
 # Keep order when same-place register namesakes are folded into another family: FDIC, IRS, 5500,
 # CMS, FMCSA.
@@ -297,6 +357,7 @@ NAME_ONLY_CAPPED_PREFIXES = ("fastdol_cross_agency:",)
 PREDATES_TAG = "[event predates recorded ownership: chain to top since"
 MAX_CANDIDATES = 5
 ESTABLISHED_FAMILY_SIZE = 5
+SINGLE_WORD_FAMILY_SIZE = 25    # rule:v10: a single significant word may reach B in a family this big
 ROLE = "respondent"
 US_STATES = frozenset(
     "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM "
@@ -414,6 +475,8 @@ def person_reason(name: str) -> str | None:
     words = _WORD.findall(upper.replace("'", ""))
     if not words or any(w in ORG_MARKERS for w in words) or "&" in upper:
         return None
+    if _NA_FORM.search(upper) and any("BANK" in w or w == "TRUST" for w in words):
+        return None                 # rule:v10: "CITIBANK, N.A." is a national bank, not "Smith, N. A."
     if any(w in _PERSON_TITLES for w in words):
         return "title_or_suffix"
     if _SPOUSE.search(" ".join(words)):
@@ -513,16 +576,34 @@ def _ticker_in(f: dict, tickers: dict) -> str | None:
     return next((tickers[e] for e in sorted(f["cands"]) if e in tickers), None)
 
 
-def _substance(f: dict, top: str, tickers: dict, family_size) -> str | None:
+def _substance(f: dict, top: str, tickers: dict, family_size, fam_tickers=None) -> str | None:
+    """Why a candidate family is substantial: a ticker in a candidate's merged group, (rule:v10) a
+    ticker held by any entity of the family, or ESTABLISHED_FAMILY_SIZE+ entities; else None."""
     t = _ticker_in(f, tickers)
     if t:
         return f"ticker {t}"
+    if fam_tickers and fam_tickers.get(top):
+        return f"ticker {fam_tickers[top]} in the family"
     if family_size.get(top, 1) >= ESTABLISHED_FAMILY_SIZE:
         return f"family of {family_size[top]} entities"
     return None
 
 
+def _single_word_ok(f: dict, top: str, tickers: dict, family_size, fam_tickers=None) -> bool:
+    """(rule:v10) A single significant word may reach B through a family that has a ticker (in a
+    candidate's group or anywhere in the family) or SINGLE_WORD_FAMILY_SIZE+ entities."""
+    return bool(_ticker_in(f, tickers) or (fam_tickers or {}).get(top)
+                or family_size.get(top, 1) >= SINGLE_WORD_FAMILY_SIZE)
+
+
 FOREIGN_CONTRA = ("non_us_affiliate", "gleif_other_name_non_us")
+# (rule:v10) contradiction codes that set a family aside beside one substantial family
+SET_ASIDE_CONTRA = FOREIGN_CONTRA + ("parenthetical",)
+_ADR = re.compile(r"/\s*ADR\s*/?\s*$", re.I)
+
+
+def _set_aside_contra(f: dict) -> bool:
+    return bool(f["contra"]) and f["contra"][0] in SET_ASIDE_CONTRA
 
 
 def _family_states(fam_loc: dict, top: str) -> set:
@@ -531,43 +612,47 @@ def _family_states(fam_loc: dict, top: str) -> set:
 
 
 def _one_substantial(fams, tokens, significant, tickers, family_size, group_hq, eins=None, register_only=None,
-                     fam_loc=None, event_date=None, party_state=None, group_us=None):
-    """(substantial top, {other top: why}) when exactly one candidate family is substantial (a
-    ticker in a candidate's merged group, or 5+ entities) and every other family is set aside
-    for one of these reasons (see the module doc, "Several families, one substantial"):
+                     fam_loc=None, event_date=None, party_state=None, group_us=None, fam_tickers=None,
+                     stale_tops=None):
+    """(substantial top, {other top: why}) when exactly one candidate family is substantial
+    (``_substance``) and every other family is set aside for one of these reasons (see the
+    module doc, "Several families, one substantial"):
     ``duplicate``  a same-named single filing of it: a single-entity family, no ticker, matched
                    through its primary legal name, no HQ-state conflict with the substantial one
-                   (registered-agent tolerance allowed), not register-only, and no EIN that
-                   differs from every EIN of the substantial family;
+                   (registered-agent tolerance allowed; rule:v10: or an HQ state that some entity
+                   of the substantial family has), not register-only, and no EIN that differs from
+                   every EIN of the substantial family;
     ``register``   (rule:v9) a register-only single entity (no SEC/GLEIF entity), wherever it is
                    located, unless it is corroborated, or it states an EIN none of the
                    substantial family's EINs equals while its HQ state is unknown or not an HQ
                    state of the substantial family, or the party's own address is in its HQ
-                   state and in no HQ state of the substantial family; the key must have 2+
-                   words with a significant one, or be a single significant word with a ticker,
-                   or (2+ GENERIC words only) have a ticker in the substantial family and be
-                   matched there through a legal name row;
-    ``foreign``    (rule:v9) a family contradicted as a non-US affiliate or through a GLEIF other
-                   name of a non-US entity, when the substantial family is US;
+                   state and in no HQ state of the substantial family; the key must have 2+ words with a significant one, or be a single
+                   significant word (``_single_word_ok``), or (2+ GENERIC words only) have a
+                   ticker in the substantial family and be matched there through a legal name;
+    ``foreign``    (rule:v9) contradicted as a non-US affiliate or through a GLEIF other name of a
+                   non-US entity, when the substantial family is US;
+    ``qualifier``  (rule:v10) contradicted by a parenthetical qualifier the party lacks;
+    ``stale_affiliate`` (rule:v10) every candidate of the family has an open-ended stale GLEIF
+                   parent link (not followed, ``families.FOLLOW_MIN_CONFIDENCE``) into the
+                   substantial family;
+    ``adr``        (rule:v10) a single SEC depositary-receipt filing (legal name ending "/ADR");
     ``retired``    (rule:v9) a single entity, no ticker, matched only through former names that
                    all ended (valid_to) before the record's event date.
-    Contradicted families of the ``foreign`` kind are not counted as substantial."""
+    Families of the ``foreign``/``qualifier`` kinds are not counted as substantial."""
     eins = eins or {}
     fam_loc = fam_loc or {}
     group_us = group_us or {}
+    stale_tops = stale_tops or (lambda c: set())
 
-    def foreign(t):
-        c = fams[t]["contra"]
-        return bool(c) and c[0] in FOREIGN_CONTRA
-
-    subs = [t for t, f in fams.items() if _substance(f, t, tickers, family_size) and not foreign(t)]
+    subs = [t for t, f in fams.items() if _substance(f, t, tickers, family_size, fam_tickers)
+            and not _set_aside_contra(f)]
     if len(subs) != 1:
         return None
     top = subs[0]
     f = fams[top]
     if f["contra"] or f["basis"] != "current":
         return None
-    if len(tokens) == 1 and not (significant and _ticker_in(f, tickers)):
+    if len(tokens) == 1 and not (significant and _single_word_ok(f, top, tickers, family_size, fam_tickers)):
         return None
     is_reg = register_only or (lambda c: False)
     dom_register = all(is_reg(c) for c in f["cands"])
@@ -575,16 +660,26 @@ def _one_substantial(fams, tokens, significant, tickers, family_size, group_hq, 
     dom_eins = set().union(*(eins.get(c, set()) for c in f["cands"]))
     dom_states = _family_states(fam_loc, top)
     dom_row = f["cands"][f["best"]]["row"]
+    family_ticker = _ticker_in(f, tickers) or (fam_tickers or {}).get(top)
     key_ok = (len(tokens) >= 2 and bool(significant)) or (len(tokens) == 1 and bool(significant)) or (
-        len(tokens) >= 2 and _ticker_in(f, tickers) is not None and dom_row[2] == "legal")
+        len(tokens) >= 2 and family_ticker is not None and dom_row[2] == "legal")
     out: dict[str, str] = {}
     for t in sorted(x for x in fams if x != top):
         o = fams[t]
         best = o["best"]
         row = o["cands"][best]["row"]
         single = family_size.get(t, 1) == 1 and len(o["cands"]) == 1 and not _ticker_in(o, tickers)
-        if foreign(t) and dom_us:
+        if o["contra"] and o["contra"][0] in FOREIGN_CONTRA and dom_us:
             out[t] = "foreign"
+            continue
+        if o["contra"] and o["contra"][0] == "parenthetical":
+            out[t] = "qualifier"
+            continue
+        if not o["corroborated"] and all(top in stale_tops(c) for c in o["cands"]):
+            out[t] = "stale_affiliate"
+            continue
+        if single and not is_reg(best) and _ADR.search(row[3] or ""):
+            out[t] = "adr"
             continue
         if single and all(is_reg(c) for c in o["cands"]):
             if dom_register or not key_ok or o["corroborated"]:
@@ -602,8 +697,10 @@ def _one_substantial(fams, tokens, significant, tickers, family_size, group_hq, 
             continue
         if not single or not row[10]:
             return None
-        if not any(resolve.hq_compatible(a[0], b[0], a[1], b[1])
-                   for a in group_hq.get(best, [(None, None)]) for b in group_hq.get(f["best"], [(None, None)])):
+        o_states = {a[0] for a in group_hq.get(best, ()) if a[0]}
+        if not (any(resolve.hq_compatible(a[0], b[0], a[1], b[1])
+                    for a in group_hq.get(best, [(None, None)]) for b in group_hq.get(f["best"], [(None, None)]))
+                or (o_states and o_states <= dom_states)):
             return None
         if _ein_conflict(eins.get(best, set()), dom_eins):
             return None
@@ -611,6 +708,48 @@ def _one_substantial(fams, tokens, significant, tickers, family_size, group_hq, 
             return None
         out[t] = "duplicate"
     return top, out
+
+
+def _former_holder(fams, tokens, party_form, event_date, group_hq) -> str | None:
+    """(rule:v10) The top of the one family that holds the key through a dated former name in use
+    at the record's event date (valid_from <= event date <= valid_to, both known), when it is a
+    single entity, not contradicted and incorporated in a US state J, the key has 2+ words, and
+    every other family is uncorroborated, matched through a current name (or set aside as
+    contradicted, ``SET_ASIDE_CONTRA``), and either has an entity incorporated in J (one state
+    registry does not hold one name twice at a time, so then the other holder took the name
+    later) or ends in a legal form other than the party's while the former name ends in the
+    party's form. "GENERAL MOTORS CORPORATION" in 2005 -> Motors Liquidation (former GENERAL
+    MOTORS CORP 1994-2009, US-DE), not the GENERAL MOTORS COMPANY of 2009 (US-DE)."""
+    if not event_date or len(tokens) < 2:
+        return None
+    held = []
+    for t, f in fams.items():
+        if f["basis"] == "current" or f["contra"] or len(f["cands"]) != 1:
+            continue
+        c = f["cands"][f["best"]]
+        rows = [r for r in c["rows"] if r[2] == "former" and r[4] and r[5] and r[4] <= event_date <= r[5]]
+        if rows:
+            held.append((t, rows[0]))
+    if len(held) != 1:
+        return None
+    top, frow = held[0]
+    jurs = {j for _h, j in group_hq.get(fams[top]["best"], ()) if j and len(j) == 5 and j.startswith("US-")}
+    if len(jurs) != 1:
+        return None
+    jur = jurs.pop()
+    f_form = legal_form(frow[3])
+    for t, o in fams.items():
+        if t == top or _set_aside_contra(o):
+            continue
+        if o["corroborated"] or o["basis"] != "current":
+            return None
+        same_state = any(j == jur for c in o["cands"] for _h, j in group_hq.get(c, ()))
+        o_form = legal_form(o["cands"][o["best"]]["row"][3])
+        other_form = bool(party_form and f_form and o_form and f_form[1] == party_form[1]
+                          and o_form[1] != party_form[1])
+        if not (same_state or other_form):
+            return None
+    return top
 
 
 def _ein_conflict(a: set, b: set) -> bool:
@@ -645,7 +784,8 @@ def _one_corroborated(fams, tokens, significant, fam_loc, register_only) -> str 
     return top
 
 
-def _register_duplicates(fams, register_only, group_src, tickers, eins, ent_loc, fam_loc, ent) -> dict:
+def _register_duplicates(fams, register_only, group_src, tickers, eins, ent_loc, fam_loc, ent,
+                         same_state: set | None = None) -> dict:
     """(rule:v7) Same-place register namesakes. A family is folded into another candidate family
     (no row of its own; returned as {top: entity id}) when it is one register-only entity (Form
     5500, IRS or FDIC, nothing from SEC/GLEIF), without a ticker, matched through its primary
@@ -661,6 +801,7 @@ def _register_duplicates(fams, register_only, group_src, tickers, eins, ent_loc,
         return (reg, src if reg else 0, ent.get(f["best"], {}).get("status") != "active", t)
 
     order = sorted(fams, key=rank)
+    same_state = same_state if same_state is not None else set()
     dropped: dict[str, str] = {}
     for t in reversed(order):
         f = fams[t]
@@ -689,6 +830,36 @@ def _register_duplicates(fams, register_only, group_src, tickers, eins, ent_loc,
             break
     if len(dropped) == len(fams):
         dropped.pop(order[0], None)
+    # rule:v10: same-state namesakes. A register entity as above, not folded at its HQ city, whose
+    # HQ state is the HQ state of an entity of exactly one remaining SEC/GLEIF family, with the
+    # same legal-form group on both sides (both stated) and no differing EIN, is folded into it.
+    states_of = {t: {k[2:4] for k in fam_loc.get(t, {}) if k.startswith("c:")} for t in fams}
+    for t in reversed(order):
+        f = fams[t]
+        if t in dropped or len(f["cands"]) != 1 or f["contra"] or not all(register_only(c) for c in f["cands"]):
+            continue
+        canon = f["best"]
+        row = f["cands"][canon]["row"]
+        if canon in tickers or not row[10]:
+            continue
+        st = {k[2:4] for k in ent_loc.get(canon, ()) if k.startswith("c:")}
+        mine = legal_form(row[3])
+        if len(st) != 1 or not mine:
+            continue
+        targets = []
+        for x in order:
+            g = fams[x]
+            if x == t or x in dropped or all(register_only(c) for c in g["cands"]) or not st & states_of[x]:
+                continue
+            theirs = legal_form(g["cands"][g["best"]]["row"][3])
+            if not theirs or theirs[1] != mine[1]:
+                continue
+            if _ein_conflict(eins.get(canon, set()), set().union(*(eins.get(c, set()) for c in g["cands"]))):
+                continue
+            targets.append(x)
+        if len(targets) == 1:
+            dropped[t] = canon
+            same_state.add(t)
     return dropped
 
 
@@ -741,6 +912,7 @@ def _restrict_aliases(con, strict: dict) -> dict:
 
 
 SPACING_MIN_CHARS = 8
+SPACING_EXAMPLES = 12
 
 
 def _spacing_candidates(con, own, parties) -> tuple[dict, dict]:
@@ -773,14 +945,42 @@ def _spacing_candidates(con, own, parties) -> tuple[dict, dict]:
             continue
         found[ck].append((canon, raw, kind, vf, vt, nm, f"spacing variant '{norm}'", src, bool(primary)))
     con.execute("DROP TABLE temp.msq")
-    for ck, rows in found.items():
-        if len({own.top(r[0]) for r in rows}) != 1:
+    examples: list[str] = []
+    for ck, rows in sorted(found.items(), key=lambda kv: (-len(need[kv[0]]), kv[0])):
+        tops = {own.top(r[0]) for r in rows}
+        if len(tops) != 1:
             counts["several_families"] += len(need[ck])
+            if len(examples) < SPACING_EXAMPLES:     # rule:v10: say which families collide
+                names = sorted({f"{_short(r[5], 40)} [{r[1]} {r[7]} {r[2]}]" for r in rows})[:4]
+                examples.append(f"{' / '.join(sorted(need[ck]))}: {len(tops)} families: {'; '.join(names)}")
             continue
         for key in need[ck]:
             out[key] = rows
             counts["one_family"] += 1
-    return out, dict(sorted(counts.items()))
+    out_counts: dict = dict(sorted(counts.items()))
+    if examples:
+        out_counts["several_families_examples"] = examples
+    return out, out_counts
+
+
+NA_VIA = "N.A. = National Association"
+_NA_FORM = re.compile(r"(?:,|\s)\s*N\.?\s?A\.?\s*$", re.I)
+
+
+def national_association_key(name: str, key: str) -> str | None:
+    """(rule:v10) The other spelling of a national bank's name key: "CITIBANK, N.A." (key CITIBANK)
+    -> "CITIBANK NATIONAL ASSOCIATION"; "X BANK NATIONAL ASSOCIATION" -> "X BANK". Only for a
+    name that ends in the form N.A./NA (after a comma or space) or in the words NATIONAL
+    ASSOCIATION, and whose remaining key has a significant word; NA anywhere else is a word and
+    is left alone."""
+    tokens = key.split()
+    if len(tokens) >= 3 and tokens[-2:] == ["NATIONAL", "ASSOCIATION"]:
+        stem = " ".join(tokens[:-2])
+        return stem if name_profile(stem)[1] else None
+    plain = normalize._DBA.sub("", _upper(name or "")).strip()
+    if _NA_FORM.search(plain) and name_profile(key)[1] and not key.endswith(" NA"):
+        return f"{key} NATIONAL ASSOCIATION"
+    return None
 
 
 def match_key(name: str) -> str:
@@ -906,6 +1106,26 @@ def run(con, own: families.Ownership | None = None) -> dict:
             LEFT JOIN temp.canon c ON c.entity_id = n.entity_id"""):
         strict[key].append((canon, raw, kind, vf, vt, nm, ALIAS_VIA if src in ALIAS_SOURCES else "strict", src,
                             bool(primary)))
+    # rule:v10: a national bank's form "N.A." (dropped from the key) = "NATIONAL ASSOCIATION" (kept)
+    alt: dict[str, set] = defaultdict(set)
+    for _rid, _seq, pname, pkey, _ev in parties:
+        a_key = national_association_key(pname, pkey)
+        if a_key:
+            alt[a_key].add(pkey)
+    na_keys = 0
+    if alt:
+        con.execute("DELETE FROM temp.mk")
+        con.executemany("INSERT OR IGNORE INTO temp.mk VALUES (?)", ((k,) for k in alt))
+        for akey, canon, raw, kind, vf, vt, nm, src, primary in con.execute("""
+                SELECT k.key, coalesce(c.canon_id, n.entity_id), n.entity_id, n.name_kind, n.valid_from, n.valid_to,
+                       n.name, n.source_id, n.name_norm = e.name_norm
+                FROM temp.mk k JOIN entity_name n ON n.name_norm = k.key JOIN entity e ON e.entity_id = n.entity_id
+                LEFT JOIN temp.canon c ON c.entity_id = n.entity_id"""):
+            if src in ALIAS_SOURCES:
+                continue
+            for pkey in alt[akey]:
+                strict[pkey].append((canon, raw, kind, vf, vt, nm, NA_VIA, src, bool(primary)))
+                na_keys += 1
     alias_stats = _restrict_aliases(con, strict)
 
     # ---- weak candidates, per party name, only when the strict pass found nothing
@@ -975,6 +1195,19 @@ def run(con, own: families.Ownership | None = None) -> dict:
             GROUP BY 1"""):
         tickers[canon] = value
     family_size = Counter(t for t, _ in own.tops.values())
+    # rule:v10: a ticker held by any entity of a candidate family (its top, a parent, a sibling)
+    fam_tickers: dict[str, str] = {}
+    for canon, value in con.execute("""
+            SELECT coalesce(c.canon_id, i.entity_id), min(i.value) FROM entity_identifier i
+            LEFT JOIN temp.canon c ON c.entity_id = i.entity_id WHERE i.scheme = 'ticker' GROUP BY 1
+            ORDER BY 1"""):
+        t = own.top(canon)
+        if t in cand_tops and t not in fam_tickers:
+            fam_tickers[t] = value
+
+    def stale_tops(canon: str) -> set:
+        """Tops of the parents of open-ended links not followed (stale GLEIF records)."""
+        return {own.top(l[0]) for l in own.ignored.get(canon, ()) if l[3] is None}
     # rule:v7: EINs and identifier sources of each candidate's canonical group
     eins: dict[str, set] = defaultdict(set)
     group_src: dict[str, set] = defaultdict(set)
@@ -1161,13 +1394,22 @@ def run(con, own: families.Ownership | None = None) -> dict:
         chosen: list[tuple[str, str, float, str]] = []   # (top, grade, confidence, evidence)
         dup_note = ""
         if pass_name == "strict" and len(fams) > 1:
-            dropped = _register_duplicates(fams, register_only, group_src, tickers, eins, ent_loc, fam_loc, ent)
+            in_state: set = set()
+            dropped = _register_duplicates(fams, register_only, group_src, tickers, eins, ent_loc, fam_loc, ent,
+                                           in_state)
             if dropped:
                 for t in dropped:
                     del fams[t]
                 outcome["register_namesakes_folded"] += 1
-                dup_note = (f"; {len(dropped)} same-named register entr{'y' if len(dropped) == 1 else 'ies'} "
-                            f"at the same HQ treated as duplicates ({', '.join(sorted(dropped.values()))})")
+                place = sorted(c for t, c in dropped.items() if t not in in_state)
+                state = sorted(c for t, c in dropped.items() if t in in_state)
+                if place:
+                    dup_note += (f"; {len(place)} same-named register entr{'y' if len(place) == 1 else 'ies'} "
+                                 f"at the same HQ treated as duplicates ({', '.join(place)})")
+                if state:
+                    outcome["register_namesakes_folded_same_state"] += 1
+                    dup_note += (f"; {len(state)} same-named register entr{'y' if len(state) == 1 else 'ies'} "
+                                 f"in the same state, same legal form, treated as duplicates ({', '.join(state)})")
         n = len(fams)
         if pass_name == "weak":
             if n > MAX_CANDIDATES:
@@ -1191,14 +1433,29 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 continue
             canon = f["best"]
             row_kind = f["cands"][canon]["row"][2]
-            established = tickers.get(canon) and f"ticker {tickers[canon]}" or (
-                family_size.get(top, 1) >= ESTABLISHED_FAMILY_SIZE and f"family of {family_size[top]} entities")
+            # rule:v10: a ticker anywhere in the family establishes it too
+            established = _substance(f, top, {canon: tickers[canon]} if canon in tickers else {}, family_size,
+                                     fam_tickers)
+            single_ok = bool(significant) and _single_word_ok(f, top, tickers, family_size, fam_tickers)
+            frow = f["cands"][canon]["row"]
             if f["contra"]:
                 grade, conf = "C", 0.40 + (0.10 if f["corroborated"] else 0)
                 why = f"one candidate family, but {f['contra'][1]}"
                 contra_stats[f"capped_C:{f['contra'][0]}"] += 1
-            elif basis == "former_ok":
+            elif basis == "former_ok" and (
+                    len(significant) >= 2 or (len(tokens) >= 2 and established) or
+                    (len(tokens) == 1 and single_ok and (not frow[5] or not event_date or event_date <= frow[5]))):
                 grade, conf, why = "B", 0.70, "one candidate family, matched through a former name in use or retired by the case date"
+            elif basis == "former_ok":
+                # rule:v10: a name that is not distinctive may since have passed to another company
+                grade, conf, why = "C", 0.40 + (0.10 if f["corroborated"] else 0), \
+                    "one candidate family, former name, but the name is not distinctive"
+            elif basis == "former_bad" and not frow[4] and not frow[5] and len(significant) >= 2 and established:
+                # rule:v10: an undated former name of the same legal entity, established family,
+                # distinctive name, and no other family carries the key
+                grade, conf = "B", 0.70
+                why = f"one candidate family, undated former name of an established family ({established})"
+                former["former_only_undated_established"] += 1
             elif basis == "former_bad":
                 grade, conf, why = "C", 0.40 + (0.10 if f["corroborated"] else 0), \
                     "one candidate family, former name not in use at the case date (or undated)"
@@ -1208,10 +1465,10 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 why = "one candidate family, corroborated"
             elif len(significant) >= 2:
                 grade, conf, why = "B", 0.80, f"one candidate family, distinctive name ({' '.join(significant)})"
-            elif len(tokens) == 1 and significant and row_kind == "legal" and tickers.get(canon):
+            elif len(tokens) == 1 and row_kind == "legal" and single_ok:
                 grade, conf = "B", 0.75
                 why = (f"one candidate family, established single-word name: no other family carries the key "
-                       f"'{key}', and ticker {tickers[canon]}")
+                       f"'{key}', and {_substance(f, top, tickers, family_size, fam_tickers)}")
                 contra_stats["B:established_single_word"] += 1
             elif len(tokens) >= 2 and row_kind == "legal" and established:
                 grade, conf = "B", 0.75
@@ -1233,10 +1490,15 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 outcome["D:generic_single_word"] += 1
                 continue
             tops = sorted(fams)
+            # rule:v10: families set aside as contradicted do not count toward MAX_CANDIDATES here
+            n_eff = sum(1 for f in fams.values() if not _set_aside_contra(f))
             winner = _one_corroborated(fams, tokens, significant, fam_loc, register_only) if n <= MAX_CANDIDATES else None
-            dominant = None if winner else _one_substantial(
+            holder = None if winner or n_eff > MAX_CANDIDATES else _former_holder(
+                fams, tokens, party_form, event_date, group_hq)
+            dominant = None if winner or holder else _one_substantial(
                 fams, tokens, significant, tickers, family_size, group_hq, eins, register_only, fam_loc=fam_loc,
-                event_date=event_date, party_state=own_state.get(record_id), group_us=group_us)
+                event_date=event_date, party_state=own_state.get(record_id), group_us=group_us,
+                fam_tickers=fam_tickers, stale_tops=stale_tops)
             if winner:
                 f = fams[winner]
                 others = [t for t in tops if t != winner]
@@ -1245,7 +1507,16 @@ def run(con, own: families.Ownership | None = None) -> dict:
                     f"{n} candidate families, only this one corroborated; the other {len(others)} located "
                     f"elsewhere ({', '.join(fams[o]['best'] for o in others)}): {name_text(f)}; {corr_text(f)}")))
                 tops = []
-            elif dominant and n <= MAX_CANDIDATES:
+            elif holder:
+                f = fams[holder]
+                others = [t for t in tops if t != holder]
+                outcome["B:several_families_former_holder"] += 1
+                chosen.append((holder, "B", 0.70, (
+                    f"{n} candidate families, this one held the name at the case date; the other {len(others)} "
+                    f"share its state of incorporation or differ in legal form "
+                    f"({', '.join(fams[o]['best'] for o in others)}): {name_text(f)}; {corr_text(f)}")))
+                tops = []
+            elif dominant and n_eff <= MAX_CANDIDATES:
                 top, others = dominant
                 f = fams[top]
                 outcome["B:several_families_one_substantial"] += 1
@@ -1253,6 +1524,9 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 for why, label in (("duplicate", "same-named single filings treated as duplicates"),
                                    ("register", "same-named register entities elsewhere not taken as the party"),
                                    ("foreign", "non-US namesake families set aside"),
+                                   ("qualifier", "families whose name carries a qualifier the party lacks"),
+                                   ("stale_affiliate", "families with a lapsed GLEIF parent link into this one"),
+                                   ("adr", "depositary-receipt filings set aside"),
                                    ("retired", "families matched only through a former name retired before the "
                                                "case date")):
                     ids = sorted(fams[o]["best"] for o, w in others.items() if w == why)
@@ -1260,7 +1534,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
                         parts.append(f"{len(ids)} {label} ({', '.join(ids)})")
                         substantial_set_aside[why] += len(ids)
                 chosen.append((top, "B", 0.70, (
-                    f"{n} candidate families, one substantial ({_substance(f, top, tickers, family_size)}); "
+                    f"{n} candidate families, one substantial ({_substance(f, top, tickers, family_size, fam_tickers)}); "
                     f"{'; '.join(parts)}: {name_text(f)}; {corr_text(f)}")))
                 tops = []
             elif n > MAX_CANDIDATES:
@@ -1339,6 +1613,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
     stats["brand_aliases"] = alias_stats
     stats["one_substantial_set_aside"] = dict(sorted(substantial_set_aside.items()))
     stats["spacing_variants"] = spacing_stats
+    stats["national_association_rows"] = na_keys
     stats["strict_keys_with_candidates"] = len(strict)
     stats["weak_names_with_candidates"] = len(weak)
     stats["rows_written"] = written
