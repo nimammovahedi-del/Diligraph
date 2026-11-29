@@ -30,6 +30,7 @@ from . import audit_export, db, export, families, http, match, normalize, resolv
 from .sources import cftc_enforcement, fedreg_consent_decrees, nlrb_cases, nydfs_enforcement, uk_fca_fines
 from .sources import court_cases
 from .sources import eeoc_press, ftc_cases
+from .sources import doj_corporate_crime, fincen_enforcement, ofccp_conciliation, sec_fcpa_cases
 from .sources import cms_nursing_penalties, hhs_oig_enforcement, nhtsa_recalls, openfda_enforcement
 from .sources import (aftermath, cfpb_enforcement, cms_providers, cpsc_recalls, doj_press, dol_osha, dol_whd, echo,
                       edgar, fdic, fda_warning_letters, fmcsa_census, form5500, frb_enforcement, gleif, irs_eo, leie,
@@ -63,6 +64,10 @@ AGENCY_COLLECTORS["court_cases"] = court_cases
 # settlements (HTML lists read newest first; each keeps its own store in DILIGRAPH_CACHE and
 # fills in the older pages over several builds).
 AGENCY_COLLECTORS.update({"ftc_cases": ftc_cases, "eeoc_press": eeoc_press})
+# Added 2026-11-29: agency list pages (FinCEN actions, OFCCP conciliation agreements, SEC FCPA
+# cases) and the DOJ Corporate Crime Case Database (paged, up to 40 pages).
+AGENCY_COLLECTORS.update({"fincen_enforcement": fincen_enforcement, "ofccp_conciliation": ofccp_conciliation,
+                          "sec_fcpa_cases": sec_fcpa_cases, "doj_corporate_crime": doj_corporate_crime})
 COLLECTORS.update(AGENCY_COLLECTORS)
 OPTIONAL_COLLECTORS = frozenset(("aftermath", *REGISTER_COLLECTORS, *AGENCY_COLLECTORS))   # a failure is reported, the job does not fail
 URL_CHECK_SOURCES = (leie.SOURCE_ID, violations.SOURCE_ID)   # one record each, after the ECHO three
