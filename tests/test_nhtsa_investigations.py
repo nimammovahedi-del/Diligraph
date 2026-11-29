@@ -1,6 +1,7 @@
-"""NHTSA defect investigations. Fixture: a zip built in the GUESSED 11-field INV layout (the
-route check did not decode the real file), names "Zztest"."""
+"""NHTSA defect investigations. Fixture: 5 real rows of FLAT_INV.txt (second-round sample,
+summaries cut at 300 characters) and one built row with a person-like name ("John Zztest")."""
 import io
+import json
 import sys
 import tempfile
 import unittest
@@ -27,15 +28,22 @@ class InvTest(unittest.TestCase):
 
     def test_load(self):
         stats = self.load(FIX)
-        self.assertEqual((stats["rows_read"], stats["investigations"], stats["records_loaded"]), (4, 3, 2))
+        self.assertEqual((stats["rows_read"], stats["investigations"], stats["records_loaded"]), (6, 4, 3))
         self.assertEqual(stats["persons_skipped"], 1)
-        rec = self.con.execute("SELECT * FROM record WHERE native_id='PE24001'").fetchone()
-        self.assertEqual(rec["title"], "Preliminary evaluation PE24001: Zztest Motor Company, Air bag inflator rupture")
+        rec = self.con.execute("SELECT * FROM record WHERE native_id='AQ25002'").fetchone()
+        self.assertEqual(rec["title"], "Audit query AQ25002: Tesla, Inc., Compliance with Standing General Order "
+                                       "2021-01 Reporting Requirements")
         self.assertEqual((rec["event_date"], rec["resolved_date"], rec["record_type"]),
-                         ("2024-01-05", "2024-09-01", "defect_investigation"))
-        self.assertIn("MODEL B", rec["extra_json"])
-        party = self.con.execute("SELECT role FROM record_party WHERE record_id=?", (rec["record_id"],)).fetchone()
-        self.assertEqual(party[0], "manufacturer")
+                         ("2025-08-20", None, "defect_investigation"))
+        self.assertIn("\u201cODI\u201d", rec["summary"])               # UTF-8 read as UTF-8
+        old = self.con.execute("SELECT * FROM record WHERE native_id='C85007'").fetchone()
+        self.assertEqual((old["event_date"], old["resolved_date"]), ("1985-06-19", "1989-05-18"))
+        self.assertEqual(json.loads(old["extra_json"])["recall_campaigns"], ["66V003000", "66V178000"])
+        pace = self.con.execute("SELECT extra_json FROM record WHERE native_id='AQ08001'").fetchone()[0]
+        self.assertEqual(json.loads(pace)["model_years"], ["2003", "2004"])
+        party = self.con.execute("SELECT role, name_as_written FROM record_party WHERE record_id=?",
+                                 (rec["record_id"],)).fetchone()
+        self.assertEqual(tuple(party), ("manufacturer", "Tesla, Inc."))
 
     def test_wrong_layout_fails(self):
         buf = Path(tempfile.mkdtemp()) / "FLAT_INV.zip"
