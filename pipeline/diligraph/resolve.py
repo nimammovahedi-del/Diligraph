@@ -38,8 +38,24 @@ entity in any name row, one GLEIF candidate is selected (``_select``), in order:
   5. one left: selected. Several, all in one ownership family (GLEIF links; families'
      top-parent walk, computed before any merge because GLEIF links never touch SEC
      entities): the one whose legal-form group equals the SEC entity's if exactly one,
-     else the family top if it is among them, else refused. Several families:
-     ``several_gleif_candidates``.
+     else the family top if it is among them, else refused. Several families: the
+     equal-legal-name tie-break below, else ``several_gleif_candidates``.
+Equal-legal-name tie-break (``legal_fold``): two full legal names are equal when they are
+the same after folding case and accents, deleting dots ("L.L.C." = "LLC"), reading any other
+punctuation as a space, "&" as AND, and CO = COMPANY, CORP = CORPORATION, INC = INCORPORATED,
+LTD = LIMITED. Nothing else is dropped: an EDGAR tail such as "/NEW/" or "/OLD/" stays part of
+the name. It is used for two refusals only, and only when exactly one candidate on each side
+is equal: ``several_gleif_candidates`` (the remaining GLEIF carriers span several families;
+the one carrier whose legal name is equal to the SEC entity's is selected, provided exactly
+one SEC entity with the key has a legal name equal to that carrier's: SEC "General Motors Co"
+-> GLEIF "GENERAL MOTORS COMPANY", not "GENERAL MOTORS LLC") and ``several_sec_candidates``
+(the SEC entity merges when it is the only SEC entity with the key whose legal name equals
+the selected carrier's, and that carrier is the only GLEIF carrier of the key whose legal name
+equals the SEC entity's: SEC "CONOCOPHILLIPS" -> GLEIF "CONOCOPHILLIPS" while SEC
+"CONOCOPHILLIPS CO" goes to GLEIF "CONOCOPHILLIPS COMPANY"). The jurisdiction, HQ-state, LEI
+and one-to-one checks apply unchanged. ``key_on_several_sec`` (rule ``unique_name``, no equal
+US-state jurisdiction) is not tie-broken. ``stats["equal_legal_name_tiebreak"]`` counts the
+merges made through it, by the refusal they replaced.
 Then, against the selected GLEIF entity g:
   * ``gleif_has_lei_duplicate``: g already absorbed an SEC entity by LEI (see rule 4);
   * jurisdiction: equal ``US-XX`` -> rule ``name``; otherwise compatible (NULL or bare
@@ -140,6 +156,8 @@ non-identity rows of that view into ``temp.canon`` (indexed) so joins stay fast;
 """
 from __future__ import annotations
 
+import re
+import unicodedata
 from collections import Counter
 
 CANON_VIEW_SQL = """
@@ -243,8 +261,23 @@ def hq_compatible(a_hq, b_hq, a_jur, b_jur) -> bool:
     return False
 
 
-def _select(sec: dict, carriers: dict, own, m) -> tuple[str | None, str]:
-    """Pick one GLEIF carrier of the SEC entity's key (see module doc). (gleif_id, reason)."""
+_FOLD_FORMS = {"CO": "COMPANY", "CORP": "CORPORATION", "INC": "INCORPORATED", "LTD": "LIMITED"}
+
+
+def legal_fold(name: str | None) -> str:
+    """A full legal name with only case, accents, punctuation and the standard legal-form
+    abbreviations folded (CO = COMPANY, CORP = CORPORATION, INC = INCORPORATED, LTD = LIMITED).
+    Dots are deleted ("L.L.C." = "LLC"), other punctuation is a space, "&" is AND."""
+    text = unicodedata.normalize("NFKD", name or "")
+    text = "".join(ch for ch in text if not unicodedata.combining(ch)).upper()
+    text = text.replace(".", "").replace("'", "").replace("&", " AND ")
+    return " ".join(_FOLD_FORMS.get(w, w) for w in re.findall(r"[A-Z0-9]+", text))
+
+
+def _select(sec: dict, carriers: dict, own, m, sec_unique=None) -> tuple[str | None, str]:
+    """Pick one GLEIF carrier of the SEC entity's key (see module doc). (gleif_id, reason).
+    ``sec_unique(g)``: True when the SEC entity is the only SEC entity with the key whose legal
+    name is equal (``legal_fold``) to g's; enables the equal-legal-name tie-break."""
     cands = dict(carriers)
     if m.is_us(sec["hq"], sec["jur"]):
         cands = {g: c for g, c in cands.items() if m.is_us(c["hq"], c["jur"])}
@@ -263,6 +296,11 @@ def _select(sec: dict, carriers: dict, own, m) -> tuple[str | None, str]:
         return next(iter(cands)), "selected"
     tops = {own.top(g) for g in cands}
     if len(tops) > 1:
+        if sec_unique is not None:
+            mine = legal_fold(sec["legal"])
+            equal = [g for g, c in cands.items() if legal_fold(c["legal"]) == mine]
+            if len(equal) == 1 and sec_unique(equal[0]):
+                return equal[0], "selected_equal_legal_name"
         return None, "several_gleif_candidates"
     same_form = [g for g, c in cands.items() if form and m.legal_form(c["legal"]) and
                  m.legal_form(c["legal"])[1] == form[1]]
@@ -358,7 +396,10 @@ def _name_rules(con, stats: dict) -> None:
         if sec["lei"]:
             r["reason"] = "sec_states_lei"
             continue
-        g, why = _select(sec, carriers[sec["k"]], own, m)
+        k = sec["k"]
+        g, why = _select(sec, carriers[k], own, m,
+                         sec_unique=lambda g, k=k: sum(1 for x in by_key[k] if legal_fold(secs[x]["legal"]) ==
+                                                       legal_fold(carriers[k][g]["legal"])) == 1)
         r["select"] = why
         if g is None:
             r["reason"] = why
@@ -379,9 +420,18 @@ def _name_rules(con, stats: dict) -> None:
             r["reason"] = "hq_state_conflict"
             continue
         r["passed"], r["rule"] = True, rule
+        if why == "selected_equal_legal_name":
+            r["equal_name"] = "several_gleif_candidates"
         peers = by_key[sec["k"]]
         if rule == "name" and sum(1 for x in peers if secs[x]["jur"] == sec["jur"]) > 1:
             r["reason"] = "several_sec_candidates"
+            # equal-legal-name tie-break: exactly one SEC peer and exactly one GLEIF carrier agree
+            gl, mine = legal_fold(c["legal"]), legal_fold(sec["legal"])
+            sec_side = [x for x in peers if legal_fold(secs[x]["legal"]) == gl]
+            gl_side = [x for x, cx in carriers[sec["k"]].items() if legal_fold(cx["legal"]) == mine]
+            if sec_side == [sid] and gl_side == [g]:
+                r["reason"] = "merge"
+                r["equal_name"] = "several_sec_candidates"
         elif rule == "unique_name" and len(peers) > 1:
             r["reason"] = "key_on_several_sec"
         else:
@@ -441,6 +491,8 @@ def _name_rules(con, stats: dict) -> None:
         rows.append((sid, "merged:lei", want[sid]))
     con.executemany("INSERT INTO temp.resolve_outcome VALUES (?,?,?)", rows)
     stats["refusal_breakdown"] = _breakdown(secs, result, carriers, m)
+    stats["equal_legal_name_tiebreak"] = dict(sorted(Counter(
+        r["equal_name"] for r in result.values() if r.get("equal_name") and r["reason"].startswith("merged:")).items()))
 
 
 

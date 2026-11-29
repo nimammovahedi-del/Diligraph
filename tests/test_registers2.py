@@ -290,7 +290,12 @@ class BrandAliasMatchTests(unittest.TestCase):
         self.assertEqual(grades(con, r_short), [(self.lowes, "C")])         # single word: never better than C
         self.assertEqual(grades(con, r_unlisted), [])                       # no ticker: alias ignored
         self.assertEqual(grades(con, r_eid), [(self.eid, "B")])             # the other filer keeps its match
-        self.assertEqual(grades(con, r_eid2), [])                           # alias collides once spaces go: dropped
+        # the alias collides once spaces go and is dropped; (rule:v9) the spacing fallback then finds
+        # the one family whose name is the party's once spaces are removed
+        self.assertEqual(grades(con, r_eid2), [(self.eid, "B")])
+        ev = con.execute("SELECT evidence FROM record_match WHERE record_id = ?", (r_eid2,)).fetchone()[0]
+        self.assertTrue(ev.startswith("matched ignoring spacing; "), ev)
+        self.assertNotIn("Wikidata", ev)
         # the alias key equals another entity's legal key: the alias is dropped, the other
         # entity's match is as it would be without the alias
         self.assertEqual(grades(con, r_shared), [(self.acme_small, "B")])
@@ -300,7 +305,7 @@ class BrandAliasMatchTests(unittest.TestCase):
         self.assertEqual(ba["kept"], 2)
         self.assertEqual(ba["dropped:no_ticker"], 1)
         self.assertEqual(ba["dropped:key_on_another_entity"], 2)
-        self.assertEqual(match.DECIDED_BY, "rule:v8")
+        self.assertEqual(match.DECIDED_BY, "rule:v9")
 
     def test_alias_never_in_weak_pass(self):
         con = self.con
