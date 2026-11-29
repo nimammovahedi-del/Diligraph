@@ -12,13 +12,19 @@ What the table is (from the API's metadata and data samples, 2026-11-28)
     ``flsa_repeat_violator`` (R/W/RW, "N/A"). Numbers are JSON numbers (0.0 when none).
     There is no case-closing date column and no status column.
 
-Scope (module constants)
-    Cases whose ``findings_end_date`` is after today minus ``WINDOW_DAYS`` (730), with
-    ``filter_object`` (GUESS, see ``_dolapi``), pages of ``PAGE_SIZE`` up to ``MAX_PAGES``;
-    kept when ``bw_atp_amt`` or ``cmp_assd`` is above 0. When the filter is refused or not
-    applied, plain paging from offset 0 for ``PLAIN_PAGES`` pages is used instead (an
-    arbitrary slice of the table, roughly the oldest-loaded rows; the manifest's ``mode`` says
-    which ran). Failed pages are listed in the manifest and skipped.
+Scope (module constants), filled in over builds through a store (``_dolapi``)
+    Two queries sorted ``findings_end_date desc``, ``PAGE_SIZE`` rows a page: cases with
+    ``cmp_assd gt 0`` (civil money penalties) and cases with ``bw_atp_amt gt BACK_WAGE_FLOOR``
+    ($50,000 of back wages, penalty or not). Each build reads the newest pages of each until
+    one holds a case already stored (head, at most ``HEAD_PAGES``), then the next pages from
+    each stored offset in turn (backfill) until the end, within ``_dolapi.CALL_BUDGET`` paced
+    calls. Cases are kept by ``case_id`` (one row per case, so the two queries de-duplicate),
+    without their null and zero columns; cases whose legal or trade name looks like a natural
+    person are never written to the store. A repeated 429, a failed page or the budget stop
+    the fetch cleanly and ``load`` reads whatever the store holds. The manifest reports calls,
+    statuses, stop reason, store size and the oldest findings end date reached. Cases with
+    back wages up to $50,000 and no penalty are not fetched (the old date window loaded
+    them). Pages saved by the earlier fetch (``enforcement_NNNN`` keys) still load.
 
 Record (record_type 'compliance_action', agency 'WHD')
     native_id ``case_id``; title the trade name (the legal name when there is none);
@@ -41,8 +47,7 @@ from __future__ import annotations
 
 import json
 import re
-import time
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 from ..normalize import name_key
@@ -52,12 +57,10 @@ SOURCE_ID = "dol_whd"
 AGENCY = "WHD"
 ENV_KEY = _dolapi.ENV_DOL
 OFFICIAL_URL = "https://www.dol.gov/agencies/whd/data"
-WINDOW_DAYS = 730
-PAGE_SIZE = 2000                 # rows are about 2.8 KB of JSON each
-MAX_PAGES = 40
-PLAIN_PAGES = 20
-MAX_CONSECUTIVE_FAILURES = 3
-FETCH_BUDGET_SECONDS = 300
+PAGE_SIZE = 1500                 # rows are about 2.8 KB of JSON each; a response above 6 MB is refused
+BACK_WAGE_FLOOR = 50000          # second query: back wages above this, whatever the penalty
+HEAD_PAGES = 2                   # newest pages read each build at most, per query
+FETCH_BUDGET_SECONDS = 900       # safety stop; CALL_BUDGET with 30 s gaps takes about 5 minutes
 COMMIT_EVERY = 2000
 _ACT_AMOUNT = re.compile(r"^(?P<act>[a-z0-9_]+?)_(?:bw_atp_amt|bw_amt|cmp_assd_amt)$")
 
@@ -69,41 +72,123 @@ SOURCE = {
     "licence": "Public domain (U.S. government work)",
     "access": "api",
     "refresh_cadence": "daily",
-    "coverage_note": (f"Concluded WHD cases whose findings period ended in the last {WINDOW_DAYS} days and that "
-                      "list back wages agreed to or civil money penalties assessed."),
-    "known_gaps": ("A moving window, not WHD's full history. The date shown is the end of the findings period; "
+    "coverage_note": ("Concluded WHD cases with civil money penalties assessed, or with more than "
+                      f"${BACK_WAGE_FLOOR:,} of back wages agreed to, newest findings period first, filled in over "
+                      "successive builds."),
+    "known_gaps": ("Cases with smaller back wages and no penalty are not included; the older history arrives over "
+                   "several builds (rate limited API). The date shown is the end of the findings period; "
                    "the data has no date of the action. WHD publishes no page per case, so every record links to "
                    "WHD's data page. Cases of employers named like a natural person (including sole proprietors) "
-                   "are not loaded. Records that leave the window are not marked withdrawn."),
+                   "are not loaded."),
 }
 
 
 # ---------------------------------------------------------------- fetch
 
+QUERIES = {   # name -> cursor query; both sorted findings_end_date desc (null dates come first)
+    "cmp": {"sort_by": "findings_end_date", "field": "cmp_assd", "operator": "gt", "value": 0, "limit": PAGE_SIZE},
+    "bw": {"sort_by": "findings_end_date", "field": "bw_atp_amt", "operator": "gt", "value": BACK_WAGE_FLOOR,
+           "limit": PAGE_SIZE},
+}
+STORE_CASES = "cases.jsonl"
+
+
 def _today() -> date:
     return date.today()
 
 
+def _check(name: str):
+    spec = QUERIES[name]
+    return lambda row: (_dolapi.number(row.get(spec["field"])) or 0) > spec["value"]
+
+
+def _case_id(row) -> str | None:
+    n = _dolapi.number(row.get("case_id"))
+    return str(int(n)) if n is not None and n == int(n) else None
+
+
+def _read_store(store: Path):
+    state = _dolapi.read_json(store / "state.json", {})
+    saved = state.get("cursors") if isinstance(state.get("cursors"), dict) else {}
+    cursors = {}
+    for name, spec in QUERIES.items():
+        c = saved.get(name)
+        cursors[name] = c if isinstance(c, dict) and {"offset", "done", "limit"} <= set(c) else _dolapi.new_cursor(spec)
+    return cursors, _dolapi.read_jsonl(store / STORE_CASES, "case_id")
+
+
 def fetch(tmp_dir) -> dict[str, Path]:
-    key = _dolapi.api_key(ENV_KEY)
+    """Each build: the newest pages of both queries until known cases (head), then older pages
+    from the stored cursors in turn (backfill), within ``CALL_BUDGET`` calls. Cases go to the
+    store, which is what ``load`` reads."""
     tmp_dir = Path(tmp_dir)
     tmp_dir.mkdir(parents=True, exist_ok=True)
-    floor = (_today() - timedelta(days=WINDOW_DAYS)).isoformat()
-    manifest = {"source_id": SOURCE_ID, "floor": floor, "page_size": PAGE_SIZE, "pages": [], "notes": []}
-    paths: dict[str, Path] = {}
+    store = _dolapi.store_dir(SOURCE_ID, tmp_dir)
+    cursors, cases = _read_store(store)
+    manifest = {"source_id": SOURCE_ID, "mode": "store", "back_wage_floor": BACK_WAGE_FLOOR, "notes": [],
+                "store_before": {"cases": len(cases)}}
+    try:
+        key = _dolapi.api_key(ENV_KEY)
+    except _dolapi.MissingKeyError:
+        if not cases:
+            raise
+        key = None
+        manifest["stop_reason"] = "missing_key"
+    session = _dolapi.Session(key) if key else None
+    start = _dolapi._clock()
+    skipped = {"persons": 0, "no_case_id": 0}
 
-    def in_window(row):
-        d = _dolapi.iso_date(row.get("findings_end_date"))
-        return d is not None and d > floor
+    def keep(rows):
+        for row in rows:
+            cid = _case_id(row)
+            if cid is None:
+                skipped["no_case_id"] += 1
+                continue
+            names = [_dolapi.clean(row.get(c)) for c in ("legal_name", "trade_nm")]
+            if any(_dolapi.person_reason(n) for n in names if n):   # a natural person is never stored
+                skipped["persons"] += 1
+                continue
+            cases[cid] = _dolapi.compact(row)
 
-    mode = _dolapi.page_table(tmp_dir, "WHD", "enforcement", key, manifest, paths, page_size=PAGE_SIZE,
-                              filt=_dolapi.filter_param("findings_end_date", "gt", floor), check=in_window,
-                              max_pages=MAX_PAGES, plain_pages=PLAIN_PAGES, prefix="enforcement",
-                              max_failures=MAX_CONSECUTIVE_FAILURES,
-                              deadline=time.monotonic() + FETCH_BUDGET_SECONDS)
-    manifest["mode"] = mode
-    paths["manifest"] = _dolapi.write_manifest(tmp_dir, manifest)
-    return paths
+    def known(row):
+        return _case_id(row) in cases and _dolapi.iso_date(row.get("findings_end_date")) is not None
+
+    heads, backs = {}, {name: {"pages": 0, "rows": 0} for name in QUERIES}
+    try:
+        if session:
+            for name, spec in QUERIES.items():
+                heads[name] = _dolapi.head_pass(session, AGENCY, "enforcement", spec, cursors[name],
+                                                check=_check(name), known=known, keep=keep, max_pages=HEAD_PAGES)
+            blocked: set[str] = set()
+            stop = None
+            turn = 0
+            while session.left() > 0:
+                if _dolapi._clock() - start > FETCH_BUDGET_SECONDS:
+                    stop = "time_budget"
+                    break
+                open_ = [n for n in QUERIES if not cursors[n]["done"] and n not in blocked]
+                if not open_:
+                    stop = "errors" if blocked else "nothing_left"
+                    break
+                name = open_[turn % len(open_)]
+                turn += 1
+                if not _dolapi.backfill_step(session, AGENCY, "enforcement", QUERIES[name], cursors[name],
+                                             check=_check(name), keep=keep, log=backs[name]):
+                    blocked.add(name)
+            manifest["stop_reason"] = session.stopped or stop or "call_budget"
+    finally:
+        _dolapi.write_atomic(store / STORE_CASES, (cases[c] for c in sorted(cases, key=int)))
+        _dolapi.write_atomic(store / "state.json", json.dumps({"version": 1, "cursors": cursors}, sort_keys=True))
+    oldest = [c.get("oldest") for c in cursors.values() if c.get("oldest")]
+    manifest.update({
+        "session": session.report() if session else None, "head": heads, "backfill": backs, "cursors": cursors,
+        "skipped_at_fetch": skipped, "oldest_findings_end_date_reached": {n: c.get("oldest") for n, c in cursors.items()},
+        "store": {"cases": len(cases)}, "seconds": round(_dolapi._clock() - start, 1),
+    })
+    manifest["oldest_date_reached"] = max(oldest) if len(oldest) == len(cursors) else None
+    if session and 200 not in session.statuses and not cases:
+        raise _dolapi.SourceError(f"WHD: no page came back (HTTP statuses {session.statuses}) and the store is empty")
+    return {"manifest": _dolapi.write_manifest(tmp_dir, manifest), "store_cases": store / STORE_CASES}
 
 
 # ---------------------------------------------------------------- one row
@@ -201,27 +286,42 @@ def _new_stats() -> dict:
     stats = _records.new_stats()
     stats.update({"mode": None, "rows_read": 0, "rows_loaded": 0, "rows_skipped": {}, "persons_skipped": {},
                   "bad_dates": 0, "parties_stored": 0, "pages_failed": 0, "with_penalty": 0, "with_back_wages": 0,
-                  "withdrawal": "not run: the scope is a moving window"})
+                  "withdrawal": "not run: records stay once read", "fetch": None})
     return stats
 
 
 def load(con, paths: dict, *, limit: int | None = None) -> dict:
-    """Load cases from the pages ``fetch`` saved. ``limit`` caps rows read."""
+    """Load cases from the store ``fetch`` keeps (key ``store_cases``) and from any saved pages
+    (``enforcement_*``). ``limit`` caps rows read."""
     manifest = json.loads(Path(paths["manifest"]).read_text(encoding="utf-8"))
     when = _now()
     stats = _new_stats()
     stats["mode"] = manifest.get("mode")
     stats["pages_failed"] = sum(1 for p in manifest.get("pages", []) if p.get("failed"))
+    if manifest.get("mode") == "store":
+        session = manifest.get("session") or {}
+        stats["fetch"] = {"calls": session.get("calls"), "statuses": session.get("statuses"),
+                          "stop_reason": manifest.get("stop_reason"), "store": manifest.get("store"),
+                          "store_before": manifest.get("store_before"),
+                          "oldest_date_reached": manifest.get("oldest_findings_end_date_reached"),
+                          "backfill_done": {n: c.get("done") for n, c in (manifest.get("cursors") or {}).items()},
+                          "head": manifest.get("head"), "backfill": manifest.get("backfill"),
+                          "skipped_at_fetch": manifest.get("skipped_at_fetch"), "seconds": manifest.get("seconds")}
     floor = manifest.get("floor") if manifest.get("mode") == "filtered" else None
     urls = {p.get("file"): p.get("url") for p in manifest.get("pages", []) if p.get("file")}
-    pages = [Path(paths[k]) for k in sorted(paths) if k.startswith("enforcement")]
+    pages = [(Path(paths[k]), urls.get(Path(paths[k]).name) or Path(paths[k]).name, "page")
+             for k in sorted(paths) if k.startswith("enforcement")]
+    if paths.get("store_cases") and Path(paths["store_cases"]).is_file():
+        pages.insert(0, (Path(paths["store_cases"]), f"{SOURCE_ID} store: {STORE_CASES}", "jsonl"))
     seen: set[str] = set()
     try:
         _records.upsert_source(con, SOURCE)
         done = False
-        for path in pages:
-            capture_id = _records.capture(con, SOURCE_ID, urls.get(path.name) or path.name, path, when)
-            for row in _dolapi.rows_of(path.read_bytes()) or []:
+        for path, url, kind in pages:
+            capture_id = _records.capture(con, SOURCE_ID, url, path, when)
+            rows = (_dolapi.read_jsonl(path, "case_id").values() if kind == "jsonl"
+                    else _dolapi.rows_of(path.read_bytes()) or [])
+            for row in rows:
                 if limit is not None and stats["rows_read"] >= limit:
                     done = True
                     break
