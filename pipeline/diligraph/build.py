@@ -243,7 +243,27 @@ def match_report(con) -> dict:
     names = _Names(con)
     out["family_checks"] = family_checks(con, own, names)
     out["probes"] = probes(con, own, names)
+    try:
+        out["_hidden_names"] = hidden_names(con, own, names)
+    except Exception:  # noqa: BLE001 - a diagnostic; never fails the report
+        out["_hidden_names"] = {"error": traceback.format_exc()[-1500:]}
     return out
+
+
+HIDDEN_NAMES = 220   # most frequent party names with no confirmed match, written beside the report
+
+
+def hidden_names(con, own=None, names=None, top: int = HIDDEN_NAMES) -> dict:
+    """The party name keys with the most defendant/respondent rows that have no A or B match,
+    each with the probe detail (candidate entities, grades, reasons). Shows where recall is lost."""
+    rows = con.execute("""
+        select p.name_norm, count(*) n, max(p.name_as_written) from record_party p
+        where p.role in ('defendant', 'respondent') and p.name_norm is not null and p.name_norm != ''
+          and not exists (select 1 from record_match m where m.record_id = p.record_id
+                          and m.party_seq = p.party_seq and m.grade in ('A', 'B'))
+        group by p.name_norm order by n desc, p.name_norm limit ?""", (top,)).fetchall()
+    detail = probes(con, own, names, keys=[r[0] for r in rows])
+    return {"names": [{"key": r[0], "hidden_rows": r[1], "as_written": r[2], **detail.get(r[0], {})} for r in rows]}
 
 
 class _Names:
@@ -313,7 +333,7 @@ def family_checks(con, own, names) -> list[dict]:
     return out
 
 
-def probes(con, own=None, names=None) -> dict:
+def probes(con, own=None, names=None, keys=None) -> dict:
     """For each probe name key: every entity carrying it (one line each, at most
     PROBE_ENTITIES), the defendant/respondent rows carrying it by best grade, and the
     PROBE_C_PREFIXES most frequent evidence prefixes (first PROBE_C_PREFIX_CHARS characters,
@@ -327,7 +347,7 @@ def probes(con, own=None, names=None) -> dict:
     for loser, survivor in con.execute("select entity_id, canon_id from temp.canon order by entity_id"):
         losers.setdefault(survivor, []).append(loser)
     out: dict = {}
-    for key in dict.fromkeys(normalize.name_key(n) for n in PROBE_NAMES):
+    for key in (keys if keys is not None else dict.fromkeys(normalize.name_key(n) for n in PROBE_NAMES)):
         ents = con.execute("select entity_id, group_concat(distinct name_kind) from entity_name where name_norm = ? "
                            "group by entity_id order by entity_id", (key,)).fetchall()
         lines = []
@@ -566,6 +586,9 @@ def main(argv: list[str] | None = None) -> int:
     report["db_bytes"] = db_path.stat().st_size
     report["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     Path(args.report).parent.mkdir(parents=True, exist_ok=True)
+    hidden = (report.get("matching") or {}).pop("_hidden_names", None)
+    if hidden is not None:
+        Path(args.report).with_name("hidden-names.json").write_text(json.dumps(hidden, indent=1))
     Path(args.report).write_text(fit_report(report))
     return 1 if failed else 0
 

@@ -119,11 +119,11 @@ def filter_param(field: str, operator: str, value) -> str:
 
 # ---------------------------------------------------------------- paced calls
 
-MIN_GAP_SECONDS = 30        # between the end of one DOL call and the start of the next, both collectors
-RATE_LIMIT_WAIT = 60        # after a 429, before the single retry
+MIN_GAP_SECONDS = 60        # between the end of one DOL call and the start of the next, both collectors
+RATE_LIMIT_WAIT = 150       # after a 429, before the single retry
 CALL_BUDGET = 9             # HTTP calls per collector per build, retries included
 MIN_LIMIT = 100             # 413 halves the page size down to this
-MAX_URL_CHARS = 6000        # whole request URL, key included
+MAX_URL_CHARS = 1900        # whole request URL, key included
 _clock = time.monotonic     # patched by tests
 _sleep = time.sleep
 _last_call: list = [None]   # end time of the last DOL call in this process (shared by both collectors)

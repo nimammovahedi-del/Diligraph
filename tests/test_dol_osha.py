@@ -317,7 +317,7 @@ class FetchTests(OshaTestCase):
 
     def test_inspection_batch_url_under_limit(self):
         batch = dol_osha._batch(list(range(300000000, 300002000)), KEY)
-        self.assertGreater(len(batch), 300)
+        self.assertGreater(len(batch), 100)
         url = _dolapi.public_url("OSHA", "inspection", dol_osha._inspection_params(batch))
         self.assertLessEqual(len(url) + len("&X-API-KEY=") + len(KEY) + 4, _dolapi.MAX_URL_CHARS)
 

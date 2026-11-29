@@ -86,7 +86,7 @@ SOURCE = {
 # ---------------------------------------------------------------- fetch
 
 QUERIES = {   # name -> cursor query; both sorted findings_end_date desc (null dates come first)
-    "cmp": {"sort_by": "findings_end_date", "field": "cmp_assd", "operator": "gt", "value": 0, "limit": PAGE_SIZE},
+    "cmp": {"sort_by": "findings_end_date", "field": "cmp_assd", "operator": "gt", "value": 0, "limit": 1000},
     "bw": {"sort_by": "findings_end_date", "field": "bw_atp_amt", "operator": "gt", "value": BACK_WAGE_FLOOR,
            "limit": PAGE_SIZE},
 }

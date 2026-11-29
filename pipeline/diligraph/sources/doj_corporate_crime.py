@@ -53,7 +53,7 @@ BASE_URL = "https://www.justice.gov/"
 LIST_URL = "https://www.justice.gov/corporate-crime/corporate-crime-case-database"
 MAX_PAGES = 40
 PAGE_PAUSE = 1.0
-RETRIES = 2
+RETRIES = 4
 
 SOURCE = {
     "source_id": SOURCE_ID,
@@ -141,7 +141,7 @@ def _get(url: str) -> bytes:
             return resp.body
         status = resp.status
         if attempt < RETRIES:
-            time.sleep(PAGE_PAUSE * (attempt + 2))
+            time.sleep(15 * (attempt + 1))
     raise FetchError(f"DOJ corporate crime case database: HTTP {status or 'no answer'} for {url} "
                      f"after {RETRIES + 1} tries")
 
