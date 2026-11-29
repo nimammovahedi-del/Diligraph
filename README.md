@@ -1,10 +1,15 @@
-# Diligentic
+# Diligently
 
-One public record per company family: enforcement actions, exclusions, contracts and
-disclosed investigations from official US sources, each row linked to its official record,
-with dated ownership so a record can be read against who owned the business at the time.
+Look up any company and see its whole corporate family in one place: who owns whom, plus
+every public record tied to any member (recalls, inspections, regulator actions, court cases
+and more) from official sources, each row linked to its official record, with dated ownership
+so a record can be read against who owned the business at the time. A record is not proof of
+wrongdoing.
 
-Diligentic has three surfaces over the same data:
+The visible name lives in `pipeline/diligraph/config.py` (`PRODUCT`); the package, repository,
+host names and other identifiers keep the earlier name `diligentic` / `diligraph` on purpose.
+
+Diligently has three surfaces over the same data:
 
 - **Company pages** (free): one page per corporate family.
 - **Dossier**: a full cited report per family, written ahead of time in batches.
@@ -48,4 +53,4 @@ PYTHONPATH=pipeline python -m diligraph.sources.probe --out build/probe.json
 
 Requests to SEC EDGAR need a declared contact. Set `SEC_CONTACT_EMAIL` in the environment.
 
-Diligentic reports what official records say. It is information, not legal advice.
+Diligently reports what official records say. It is information, not legal advice.

@@ -15,6 +15,33 @@
   function key(s) { return String(s).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function num(n) { return Number(n).toLocaleString('en-US'); }
   function money(v) { return v == null ? '' : '$' + Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+  /* Soften an ALL-CAPS registry name for display, as site.nice_name does for the pages. */
+  var KEEP_LOWER = 'and of the for de du la le von van plc'.split(' '), KEEP_UPPER = 'llc lp llp usa us na ii iii iv lllp pllc'.split(' '),
+    SHORT_WORDS = ('inc co the and of for new oil gas air sun dow big red one two sea bay ltd van von del los las san old all tri pet tea ' +
+      'ice sky car bus box can pan pro eco bio tex mid tin day son st mt ft de la le el du plc at on in by to up').split(' ');
+  function capWord(p) {
+    var l = p.toLowerCase();
+    if (l.indexOf('mc') === 0 && p.length > 3) return 'Mc' + p.charAt(2).toUpperCase() + p.slice(3).toLowerCase();
+    return p.charAt(0).toUpperCase() + p.slice(1).toLowerCase();
+  }
+  function niceTok(tok, first) {
+    var core = tok.replace(/^[.,()"]+|[.,()"]+$/g, ''), low = core.toLowerCase();
+    if (!core || /[\d&.]/.test(core) || KEEP_UPPER.indexOf(low) >= 0) return tok;
+    if (KEEP_LOWER.indexOf(low) >= 0 && !first) return tok.toLowerCase();
+    if (core.length <= 3 && SHORT_WORDS.indexOf(low) < 0) return tok;
+    var pieces = tok.split(/([-\/'])/), out = '';
+    pieces.forEach(function (p, i) {
+      if (p === '-' || p === '/' || p === "'") out += p;
+      else if (i >= 2 && pieces[i - 1] === "'" && p.replace(/^[.,()]+|[.,()]+$/g, '').length === 1) out += p.toLowerCase();
+      else out += capWord(p);
+    });
+    return out;
+  }
+  function niceName(n) {
+    n = n || '';
+    if (n !== n.toUpperCase() || !/[A-Z]{2}/.test(n)) return n;
+    return n.split(' ').map(function (t, i) { return niceTok(t, i === 0); }).join(' ');
+  }
   function getJSON(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }); }
 
   /* ---- search ---- */
@@ -57,7 +84,7 @@
         hits.slice(0, 30).forEach(function (e) {
           var a = el('a', null, el('li', null, list));
           a.href = companyUrl(e);
-          el('span', e[0], a);
+          el('span', niceName(e[0]), a);
           el('span', num(e[3]) + (e[3] === 1 ? ' record' : ' records'), a, 'v');
         });
         if (!hits.length) el('li', 'No company name starts with that. Try the first word of the legal name.', list, 'none');
@@ -334,23 +361,30 @@
     var table = function (rows, top, id, parent) {
       var wrap = el('div', null, parent, 'scroll'), t = el('table', null, wrap, 'recs'), h = el('tr', null, el('thead', null, t)), b = el('tbody', null, t);
       t.id = id;
-      ['Date', 'Agency', 'Record', 'Status', 'Penalty', 'Named party', 'Match'].forEach(function (c) { el('th', c, h, c === 'Penalty' ? 'r' : '').scope = 'col'; });
+      ['Date', 'Record', 'Amount', 'Name in the record', 'Attached to, and why'].forEach(function (c) { el('th', c, h, c === 'Amount' ? 'r' : '').scope = 'col'; });
+      var members = {};
+      (top.members || []).forEach(function (m) { members[m.entity_id] = m; });
       rows.forEach(function (r) {
         var tr = el('tr', null, b), td;
         function cell(label, text, cls) { var c = el('td', text, tr, cls || ''); c.setAttribute('data-h', label); return c; }
         cell('Date', r.event_date || (r.summary_label ? 'summary, undated' : 'undated'), 'nw');
-        cell('Agency', r.agency || '');
         td = cell('Record', null);
+        el('span', r.agency || 'Agency not given', td, 'small kind'); el('br', null, td);
         if (/^https?:\/\//.test(r.official_url)) { var a = el('a', r.title || r.record_id, td); a.href = r.official_url; a.rel = 'noopener'; }
         else td.textContent = r.title || r.record_id;
         if (r.summary_label) { el('br', null, td); el('strong', r.summary_label, td, 'flag'); if (r.summary) { el('br', null, td); el('span', r.summary, td, 'small'); } }
-        cell('Status', r.status || '');
-        cell('Penalty', money(r.penalty_usd), 'r');
-        td = cell('Named party', r.party_name);
-        if (r.matched_entity && key(r.matched_entity) !== key(r.party_name)) { el('br', null, td); el('span', 'matched to ' + r.matched_entity, td, 'small muted'); }
-        if (r.predates_recorded_ownership) { el('br', null, td); el('strong', 'before recorded ownership by ' + top, td, 'flag'); }
-        td = cell('Match', null);
+        if (r.status) { el('br', null, td); el('span', 'Status: ' + r.status, td, 'small muted'); }
+        cell('Amount', money(r.penalty_usd), 'r');
+        cell('Named as', r.party_name);
+        td = cell('Attached to', null);
+        var m = members[r.matched_entity_id], chain = (m && m.chain_to_top) || [];
+        el('span', niceName(r.matched_entity || ''), td); el('br', null, td);
+        var rel = !m ? 'in this family' : m.is_top ? 'this company' : chain.length === 1 ? 'subsidiary' : chain.length ? 'subsidiary of ' + niceName(chain[0].parent_name) : 'in this family';
+        if ((r.evidence || '').indexOf("former name '") >= 0) rel += ', under a former name';
+        el('span', rel, td, 'small rel'); el('br', null, td);
+        if (r.match_why) { el('span', r.match_why, td, 'small muted'); td.appendChild(document.createTextNode(' ')); }
         el('span', r.grade, td, 'pill g-' + String(r.grade).toLowerCase());
+        if (r.predates_recorded_ownership) { el('br', null, td); el('strong', 'before recorded ownership by ' + top.display_name, td, 'flag'); }
       });
     };
     var block = function (title, noteText) {
@@ -360,14 +394,14 @@
       return el('div', null, g, 'span9');
     };
     var show = function (c) {
-      var raw = c.display_name; c = Object.assign({}, c, { display_name: c.label || c.display_name });
+      c = Object.assign({}, c, { display_name: c.label || c.display_name });
       document.title = c.display_name + ' - ' + document.title.split(' - ').pop();
       host.textContent = '';
       var head = el('section', null, host, 'wrap page-head'), crumbs = el('nav', null, head, 'crumbs small');
       crumbs.setAttribute('aria-label', 'Breadcrumb');
       el('a', 'Companies', crumbs).href = '/companies/';
       crumbs.appendChild(document.createTextNode(' / ' + c.display_name));
-      el('p', 'Company record', head, 'small muted eyebrow');
+      el('p', 'Company family and its public records', head, 'small muted eyebrow');
       el('h1', c.display_name, head, 'giant ' + (c.display_name.length <= 34 ? 'title-lg' : c.display_name.length <= 60 ? 'title-md' : 'title-sm'));
       var chips = el('ul', null, head, 'chips static tail-chips'), ids = c.top_entity.identifiers || {};
       
@@ -382,11 +416,11 @@
         var cap = el('p', n[1], d, 'small cap'); el('br', null, cap); cap.appendChild(document.createTextNode(n[2]));
       });
       var body = block('Records', "Newest first. Each title links to the official record. Status is the source's own word.");
-      if (c.records.length) table(c.records, raw, 'recs', body); else el('p', 'No confirmed records.', body, 'lead');
+      if (c.records.length) table(c.records, c, 'recs', body); else el('p', 'No confirmed records.', body, 'lead');
       if (c.records_not_shown) el('p', num(c.records_not_shown) + ' more records are not listed.', body, 'small muted');
       body = block('Possible matches (not confirmed)');
       el('p', 'These records name a party with the same name as a company in this family but could not be confirmed. They may concern a different business and are not counted above.', body, 'lead poss-lead');
-      if (c.possible_matches.length) table(c.possible_matches, raw, 'poss', body); else el('p', 'None.', body, 'small muted');
+      if (c.possible_matches.length) table(c.possible_matches, c, 'poss', body); else el('p', 'None.', body, 'small muted');
       if (c.possible_matches_not_shown) el('p', num(c.possible_matches_not_shown) + ' more possible matches are not listed.', body, 'small muted');
       if (c.sources && c.sources.length) {
         body = block('Sources');

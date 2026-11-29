@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Method - Diligentic</title>
-<meta name="description" content="How Diligentic collects public records, matches them to companies and grades each match.">
+<title>Method - Diligently</title>
+<meta name="description" content="How Diligently collects public records, ties them to company families, grades each match, and what it does not cover.">
 <meta name="theme-color" content="#5b10c9">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=29fcd6acb8">
-<script src="/assets/site.js?v=29fcd6acb8" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=781d468bf4">
+<script src="/assets/site.js?v=781d468bf4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <nav class="nav" aria-label="Site">
-<a class="brand" href="/"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="mk-f" d="M1 1h6v6H1zM9 9h6v6H9zM17 17h6v6h-6z"/><path class="mk-s" d="M7 4h5v5M15 12h5v5"/></svg><span>Diligentic</span></a>
-<p class="nav-tag">The public record, by company</p>
+<a class="brand" href="/"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="mk-f" d="M1 1h6v6H1zM17 17h6v6h-6z"/><rect class="mk-h" x="10" y="10" width="4" height="4"/><path class="mk-s" d="M7 4h5v5M15 12h5v5"/></svg><span>Diligently</span></a>
+<p class="nav-tag">Company families and their public records</p>
 <div class="nav-links"><a href="/companies/">Companies</a><a href="/states/">States</a><a href="/agencies/">Agencies</a><a href="/compare/">Compare</a><a href="/method/" aria-current="page">Method</a><a href="/docs/">API and alerts</a></div>
 <a class="box blue nav-cta" href="/#search">Search</a>
 </nav>
@@ -25,7 +25,7 @@
 <section class="wrap page-head" aria-labelledby="h-m">
 <div class="grid stack head-row">
 <div class="span7"><h1 class="giant title-md" id="h-m">Method</h1></div>
-<div class="span5"><p class="lead lead-b">How records are collected, matched to companies and graded, and what the pages do not tell you.</p></div>
+<div class="span5"><p class="lead lead-b">Look up any company to see its whole corporate family in one place, who owns whom, plus every public record tied to any member, explained in plain words. This page explains how records are collected, tied to companies and graded, and what the pages do not tell you.</p></div>
 </div>
 <ol class="flow n5" aria-label="The pipeline in five steps">
 <li><svg class="ico" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path class="i-s" d="M7 3h9l5 5v17H7z"/><path class="i-s" d="M16 3v5h5"/><path class="i-s" d="M10 13h8M10 17h8M10 21h5"/></svg><h3 class="flow-t">Collect</h3><p class="small muted">Bulk public files, read whole on every build</p><p class="flow-n">26 records</p></li>
@@ -45,6 +45,24 @@
 <div class="grid stack mrow"><figure class="tile span6"><figcaption><h3>Matches by grade</h3></figcaption><svg class="chart" viewBox="0 0 420 180" role="img" aria-label="Matches by grade"><line class="c-axis" x1="0" x2="420" y1="158" y2="158"/><rect class="c-bar" x="0.0" y="92.0" width="133.3" height="66.0"/><text class="c-val" x="66.7" y="86.0" text-anchor="middle">8</text><text class="c-lab" x="66.7" y="174" text-anchor="middle">Grade A</text><rect class="c-bar hi" x="143.3" y="26.0" width="133.3" height="132.0"/><text class="c-val" x="210.0" y="20.0" text-anchor="middle">16</text><text class="c-lab" x="210.0" y="174" text-anchor="middle">Grade B</text><rect class="c-bar" x="286.7" y="141.5" width="133.3" height="16.5"/><text class="c-val" x="353.3" y="135.5" text-anchor="middle">2</text><text class="c-lab" x="353.3" y="174" text-anchor="middle">Possible (C)</text></svg></figure>
 <div class="span6 between"><p class="numeral">92%</p><p class="small">of all matches are strong enough to count. The rest are shown as possible matches, and weaker candidates are not shown at all.</p></div></div>
 </div>
+</div></section>
+<section class="wrap rule sec tight"><div class="grid stack">
+<div class="span3"><h2 class="mid" id="why">Why a record is attached</h2><p class="small muted side-note">Every row on a company page names the family member the record is attached to, its relation to the page's company (this company, a subsidiary, or a former name), and one of these reasons.</p></div>
+<div class="span9"><div class="scroll"><table><thead><tr><th scope="col">Grade</th><th scope="col">Reason shown</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><td><span class="pill g-a">A</span></td><td>Same name and address</td><td class="muted">The record gives an address that matches the company&#x27;s own.</td></tr>
+<tr><td><span class="pill g-a">A</span></td><td>Same name, and the record carries the company&#x27;s own identifier</td><td class="muted">Such as an SEC or LEI number.</td></tr>
+<tr><td><span class="pill g-a">A</span></td><td>Same name and address; other companies with this name are located elsewhere</td><td class="muted">Namesakes exist but sit in other places.</td></tr>
+<tr><td><span class="pill g-b">B</span></td><td>Same distinctive name; no other company family has it</td><td class="muted">No address to check, but the name is unique in the registries.</td></tr>
+<tr><td><span class="pill g-b">B</span></td><td>Same name; the only large company with this name</td><td class="muted">Other holders of the name are small single filings or set aside.</td></tr>
+<tr><td><span class="pill g-b">B</span></td><td>A former name of this company, in use on the date of the record</td><td class="muted">The company was called this at the time.</td></tr>
+<tr><td><span class="pill g-b">B</span></td><td>Reviewed name link</td><td class="muted">A name checked by hand against the company.</td></tr>
+<tr><td><span class="pill g-c">C</span></td><td>Same name only; not confirmed</td><td class="muted">Listed apart as a possible match and never counted.</td></tr>
+</tbody></table></div></div>
+</div></section>
+<section class="wrap rule sec tight"><div class="grid stack">
+<div class="span3"><h2 class="mid" id="kinds">Kinds of records</h2><p class="small muted side-note">What each kind of record is, in one line. Company pages show the same line for each kind they list.</p></div>
+<div class="span9"><div class="kinds"><div class="kinds-g"><div class="kg"><p class="small kg-h">Safety and recalls</p><dl><dt>Product recall</dt><dd>A consumer product recall announced with the Consumer Product Safety Commission, naming the makers and sellers involved.</dd><dt>Vehicle recall</dt><dd>A vehicle or equipment safety recall filed with the National Highway Traffic Safety Administration.</dd><dt>FDA recall</dt><dd>A recall of a food, drug or medical device, as reported to the Food and Drug Administration.</dd><dt>FDA warning letter</dt><dd>A letter in which the FDA sets out problems it found, often after an inspection. It is not a final finding.</dd><dt>Nuclear safety action</dt><dd>A Nuclear Regulatory Commission action against a reactor licensee, such as a notice of violation or a fine.</dd><dt>Nursing home penalty</dt><dd>A fine or payment denial Medicare and Medicaid imposed on a nursing home after an inspection.</dd><dt>Mine safety summary</dt><dd>A total of the safety violations assessed at one mine. It counts many items together and is not a single action.</dd></dl></div><div class="kg"><p class="small kg-h">Workplace and pay</p><dl><dt>OSHA inspection</dt><dd>A visit by federal workplace safety inspectors, with any violations cited and penalties proposed.</dd><dt>Wage and hour case</dt><dd>A Labor Department review of whether workers were paid the minimum wage and overtime they were owed.</dd><dt>Cross-agency summary</dt><dd>One line per employer adding up many federal labour and safety records, compiled by FastDOL. It is not a single action.</dd><dt>Labor board charge</dt><dd>A charge filed with the National Labor Relations Board that an employer broke labour law. A charge is an allegation, not a finding.</dd><dt>Discrimination case</dt><dd>A job discrimination lawsuit or settlement announced by the Equal Employment Opportunity Commission.</dd><dt>Contractor agreement</dt><dd>An agreement in which a federal contractor commits to fix findings from an equal opportunity review.</dd></dl></div><div class="kg"><p class="small kg-h">Environment</p><dl><dt>EPA case</dt><dd>A civil case under federal environmental law, such as the Clean Air or Clean Water Act, from the EPA&#x27;s ECHO database.</dd></dl></div><div class="kg"><p class="small kg-h">Money and markets</p><dl><dt>SEC action</dt><dd>A Securities and Exchange Commission lawsuit or proceeding under the securities laws.</dd><dt>SEC bribery case</dt><dd>An SEC case under the Foreign Corrupt Practices Act, the law against bribing foreign officials.</dd><dt>CFTC action</dt><dd>An action by the Commodity Futures Trading Commission, which oversees futures, options and swaps.</dd><dt>Federal Reserve action</dt><dd>A Federal Reserve order or agreement with a bank or banking group, often requiring changes to how it is run.</dd><dt>Bank regulator action</dt><dd>An action by the Comptroller of the Currency against a national bank or one of its service providers.</dd><dt>Money laundering penalty</dt><dd>A penalty or order under the anti-money-laundering rules, from the Financial Crimes Enforcement Network.</dd><dt>Sanctions penalty</dt><dd>A civil penalty or settlement for breaking US sanctions rules, from the Treasury&#x27;s OFAC.</dd><dt>New York finance action</dt><dd>An action by New York State&#x27;s financial regulator against a bank, insurer or other firm it licenses.</dd><dt>UK financial fine</dt><dd>A fine from the United Kingdom&#x27;s Financial Conduct Authority. Amounts are in pounds.</dd><dt>Federal contract exclusion</dt><dd>A current listing on SAM.gov that bars a firm from federal contracts and grants.</dd></dl></div><div class="kg"><p class="small kg-h">Consumer protection</p><dl><dt>FTC case</dt><dd>A Federal Trade Commission case or order about deceptive or unfair practices or about competition.</dd><dt>FTC order</dt><dd>An FTC order and the obligations it places on the company, as tracked by the sister project Decretal.</dd><dt>CFPB action</dt><dd>An action by the Consumer Financial Protection Bureau about how a firm treats people who use financial products.</dd><dt>Health care fraud action</dt><dd>A civil penalty, exclusion or integrity agreement from the Inspector General of Health and Human Services.</dd><dt>Health program exclusion</dt><dd>A listing that bars a business from billing Medicare, Medicaid and other federal health programmes.</dd></dl></div><div class="kg"><p class="small kg-h">Courts</p><dl><dt>Justice Department release</dt><dd>A Justice Department press release that names the company in a case or settlement.</dd><dt>Corporate criminal case</dt><dd>A case listed in the Justice Department&#x27;s Corporate Crime Case Database.</dd><dt>DOJ bribery case</dt><dd>A Justice Department case under the Foreign Corrupt Practices Act.</dd><dt>Federal court case</dt><dd>A criminal or civil case the United States brought in federal court. A filed case is an allegation, not a finding.</dd><dt>Consent decree notice</dt><dd>Notice of a proposed consent decree: a court-approved settlement in which a company agrees to take or stop certain actions.</dd></dl></div></div></div></div>
 </div></section>
 <section class="wrap rule sec tight"><div class="grid stack">
 <div class="span3"><h2 class="mid" id="families">Company families</h2><p class="small muted side-note">Subsidiaries are grouped under their ultimate owner using the ownership links companies report to the global legal entity registry, together with SEC filer data. Lapsed and stale links are not followed.</p></div>
@@ -80,12 +98,12 @@
 </div></section>
 </main>
 <footer class="wrap foot">
-<p class="mid foot-tag">The public record, by company</p>
+<p class="mid foot-tag">Company families and their public records</p>
 <div class="grid stack">
-<div class="span4"><p class="small label">Records</p><ol class="list links"><li><span class="n">1</span><a href="/companies/">Companies</a></li><li><span class="n">2</span><a href="/states/">By state</a></li><li><span class="n">3</span><a href="/agencies/">By agency</a></li><li><span class="n">4</span><a href="/compare/">Compare companies</a></li><li><span class="n">5</span><a href="/method/">Method and grades</a></li></ol></div><div class="span4"><p class="small label">For builders</p><ol class="list links"><li><span class="n">1</span><a href="/docs/">API</a></li><li><span class="n">2</span><a href="/docs/#alerts">Alerts</a></li><li><span class="n">3</span><a href="/docs/#mcp">MCP</a></li></ol></div><div class="span4"><a class="tile ink card-link" href="/method/#corrections"><span>Spot a wrong match?</span><span class="box blue">How corrections work</span></a></div>
+<div class="span4"><p class="small label">Look up</p><ol class="list links"><li><span class="n">1</span><a href="/companies/">Companies</a></li><li><span class="n">2</span><a href="/states/">By state</a></li><li><span class="n">3</span><a href="/agencies/">By agency</a></li><li><span class="n">4</span><a href="/compare/">Compare companies</a></li><li><span class="n">5</span><a href="/method/">Method and limits</a></li></ol></div><div class="span4"><p class="small label">For builders</p><ol class="list links"><li><span class="n">1</span><a href="/docs/">API</a></li><li><span class="n">2</span><a href="/docs/#alerts">Alerts</a></li><li><span class="n">3</span><a href="/docs/#mcp">MCP</a></li></ol></div><div class="span4"><a class="tile ink card-link" href="/method/#corrections"><span>Spot a wrong match?</span><span class="box blue">How corrections work</span></a></div>
 </div>
-<p class="small muted foot-note">Built from public records. Each line links to its official source, which is the authority. Nothing here is legal advice.</p>
-<p class="wordmark" aria-hidden="true"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="mk-f" d="M1 1h6v6H1zM9 9h6v6H9zM17 17h6v6h-6z"/><path class="mk-s" d="M7 4h5v5M15 12h5v5"/></svg><span>Diligentic</span></p>
+<p class="small muted foot-note">Built from public records. These are public records, not judgments of character. A record is not proof of wrongdoing, and the linked official record is the authority. Nothing here is legal, financial or investment advice. Each record links to its official source.</p>
+<p class="wordmark" aria-hidden="true"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="mk-f" d="M1 1h6v6H1zM17 17h6v6h-6z"/><rect class="mk-h" x="10" y="10" width="4" height="4"/><path class="mk-s" d="M7 4h5v5M15 12h5v5"/></svg><span>Diligently</span></p>
 </footer>
 </body>
 </html>

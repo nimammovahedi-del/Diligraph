@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import os
 
-PRODUCT = "Diligentic"
+PRODUCT = "Diligently"           # the visible product name; change it here only
 CLIENT_NAME = "Diligentic-pipeline/0.1"
 
 # Hard limits the build checks before it publishes.
