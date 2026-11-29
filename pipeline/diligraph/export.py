@@ -37,7 +37,8 @@ Company object
 family_id, slug, display_name, tier, top_entity (name, identifiers, hq, jurisdiction),
 members (member entities named in a published record: identifiers, hq, ownership chain to
 the top, owned_since, counts), totals (A/B only: record_count, penalty_total_usd, by_decade,
-by_agency, by_source; possible_match_count), records (grade A/B), possible_matches
+by_agency, by_source; possible_match_count), records (grade A/B; each with match_why, the reason
+it is attached in plain words, from ``site.match_why``), possible_matches
 (grade C, ``POSSIBLE_CAP`` on a page, labelled unconfirmed), records_not_shown,
 possible_matches_not_shown, sources (name, publisher, licence, home_url of each source with a
 row shown; a CC BY source's attribution is its licence text). Identifiers are lei, cik and
@@ -195,7 +196,8 @@ def _load(con, own, stats) -> tuple[dict, dict]:
                 "amount_kind": r["amount_kind"], "official_url": r["official_url"].strip(),
                 "party_name": r["party"], "matched_entity_id": eid, "grade": r["grade"], "method": r["method"],
                 "evidence": r["evidence"], "predates_recorded_ownership": predates,
-                "record_type": r["record_type"]}
+                "record_type": r["record_type"],
+                "match_why": site.match_why(r["grade"], r["method"], r["evidence"])}
         if r["record_type"] in SUMMARY_TYPES:
             item["summary_label"] = SUMMARY_TYPES[r["record_type"]]
             item["summary"] = r["summary"]
@@ -578,9 +580,14 @@ def _write_all(out, stats, companies, fams, pages, tails, shards, max_prefix, li
         if written["files"] > max_files:
             raise ExportError(f"static export wrote more than {max_files} files")
 
+    # "recent" on company pages is read against the newest record date in the build, never after the
+    # build date, so a page does not change just because the clock moved
+    today = built_at[:10]
+    ref_date = max((r["event_date"] for c in companies.values() for r in c["records"]
+                    if r["event_date"] and r["event_date"][:4].isdigit() and r["event_date"] <= today), default=None)
     for fid in pages:
         c = companies[fid]
-        write(f"c/{c['slug']}/index.html", company_html(c))
+        write(f"c/{c['slug']}/index.html", company_html(c, ref_date))
         write(f"api/v1/company/{c['slug']}.json", _json(c))
         write(f"api/v1/company/{c['slug']}.csv", site.company_csv(c))
     bundles: dict[str, dict] = {f"{i:02x}": {} for i in range(256)}

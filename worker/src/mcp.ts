@@ -17,10 +17,10 @@ export const MODERN_VERSIONS = ["2026-07-28"];
 export const LEGACY_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 export const SUPPORTED_VERSIONS = [...MODERN_VERSIONS, ...LEGACY_VERSIONS];
 const META_VERSION = "io.modelcontextprotocol/protocolVersion";
-const SERVER_INFO = { name: "diligentic", title: "Diligentic", version: "1.0.0" };
+const SERVER_INFO = { name: "diligentic", title: "Diligently", version: "1.0.0" };
 
 export const NOTICE =
-  "Diligentic matches public enforcement records to companies by the name and location written in each record. " +
+  "Diligently shows company families and the public records tied to any member. It matches records to companies by the name and location written in each record. " +
   "Grade A and B matches are shown as records; grade C matches are possible matches only, not confirmed, and may concern a different business. " +
   "Every record links to its official source, which is the authority. This is information, not legal advice.";
 
@@ -32,7 +32,7 @@ export const GRADE_TEXT: Record<string, string> = {
 };
 
 const INSTRUCTIONS =
-  "Use search_companies to find a company's slug, then get_company_record for its public enforcement records. " +
+  "Use search_companies to find a company's slug, then get_company_record for the public records of its company family. " +
   "Always cite each record's official_source_url, keep possible matches (grade C) separate and call them unconfirmed. " + NOTICE;
 
 export const MAX_RECORDS = 50;
@@ -43,9 +43,9 @@ export const MAX_PARSE_BYTES = 3 * 1024 * 1024;
 const TOOLS = [
   {
     name: "get_company_record",
-    title: "Get a company's public enforcement record",
+    title: "Get the public records of a company family",
     description:
-      "Public enforcement records for one company family, each with its official source URL and match grade. " +
+      "Public records (recalls, inspections, regulator actions, court cases and more) for one company family, each with its official source URL and match grade. " +
       "Confirmed matches (grades A and B) are listed under records; possible matches (grade C) are listed separately and are unconfirmed.",
     inputSchema: {
       type: "object",

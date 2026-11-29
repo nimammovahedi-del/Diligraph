@@ -33,7 +33,170 @@ HOW_MADE = (
     "A row marked \"before recorded ownership\" is dated before the date from which our sources "
     "record the named company as owned by its current parent; the parent may not have owned it then."
 )
-TAGLINE = "The public record, by company"
+# ---- the words the site uses to describe itself, in one place (the product name is config.PRODUCT)
+TAGLINE = "Company families and their public records"
+HEADLINE = "See who owns a company and what the public record says"
+PITCH = ("Look up any company to see its whole corporate family in one place, who owns whom, plus every public "
+         "record tied to any member, explained in plain words.")
+ABOUT = ("A free lookup of company families: who owns whom, and the public records from government sources tied "
+         "to any member, each linked to the official record.")
+NOT_A_VERDICT = ("These are public records, not judgments of character. A record is not proof of wrongdoing, and "
+                 "the linked official record is the authority.")
+FOOT_NOTE = ("Built from public records. " + NOT_A_VERDICT + " Nothing here is legal, financial or investment "
+             "advice.")
+
+# ---- what each kind of record is, in plain words: source_id -> (short label, group, one-line explanation)
+GROUPS = ("Safety and recalls", "Workplace and pay", "Environment", "Money and markets", "Consumer protection",
+          "Courts", "Ownership")
+KINDS = {
+    "cpsc_recalls": ("Product recall", "Safety and recalls",
+                     "A consumer product recall announced with the Consumer Product Safety Commission, naming the "
+                     "makers and sellers involved."),
+    "nhtsa_recalls": ("Vehicle recall", "Safety and recalls",
+                      "A vehicle or equipment safety recall filed with the National Highway Traffic Safety "
+                      "Administration."),
+    "openfda_enforcement": ("FDA recall", "Safety and recalls",
+                            "A recall of a food, drug or medical device, as reported to the Food and Drug "
+                            "Administration."),
+    "fda_warning_letters": ("FDA warning letter", "Safety and recalls",
+                            "A letter in which the FDA sets out problems it found, often after an inspection. It "
+                            "is not a final finding."),
+    "nrc_enforcement": ("Nuclear safety action", "Safety and recalls",
+                        "A Nuclear Regulatory Commission action against a reactor licensee, such as a notice of "
+                        "violation or a fine."),
+    "cms_nursing_penalties": ("Nursing home penalty", "Safety and recalls",
+                              "A fine or payment denial Medicare and Medicaid imposed on a nursing home after an "
+                              "inspection."),
+    "msha_assessed": ("Mine safety summary", "Safety and recalls",
+                      "A total of the safety violations assessed at one mine. It counts many items together and "
+                      "is not a single action."),
+    "dol_osha": ("OSHA inspection", "Workplace and pay",
+                 "A visit by federal workplace safety inspectors, with any violations cited and penalties "
+                 "proposed."),
+    "dol_whd": ("Wage and hour case", "Workplace and pay",
+                "A Labor Department review of whether workers were paid the minimum wage and overtime they were "
+                "owed."),
+    "fastdol_cross_agency": ("Cross-agency summary", "Workplace and pay",
+                             "One line per employer adding up many federal labour and safety records, compiled "
+                             "by FastDOL. It is not a single action."),
+    "nlrb_cases": ("Labor board charge", "Workplace and pay",
+                   "A charge filed with the National Labor Relations Board that an employer broke labour law. A "
+                   "charge is an allegation, not a finding."),
+    "eeoc_press": ("Discrimination case", "Workplace and pay",
+                   "A job discrimination lawsuit or settlement announced by the Equal Employment Opportunity "
+                   "Commission."),
+    "ofccp_conciliation": ("Contractor agreement", "Workplace and pay",
+                           "An agreement in which a federal contractor commits to fix findings from an equal "
+                           "opportunity review."),
+    "epa_echo_cases": ("EPA case", "Environment",
+                       "A civil case under federal environmental law, such as the Clean Air or Clean Water Act, "
+                       "from the EPA's ECHO database."),
+    "sec_enforcement": ("SEC action", "Money and markets",
+                        "A Securities and Exchange Commission lawsuit or proceeding under the securities laws."),
+    "sec_fcpa_cases": ("SEC bribery case", "Money and markets",
+                       "An SEC case under the Foreign Corrupt Practices Act, the law against bribing foreign "
+                       "officials."),
+    "cftc_enforcement": ("CFTC action", "Money and markets",
+                         "An action by the Commodity Futures Trading Commission, which oversees futures, options "
+                         "and swaps."),
+    "frb_enforcement": ("Federal Reserve action", "Money and markets",
+                        "A Federal Reserve order or agreement with a bank or banking group, often requiring changes "
+                        "to how it is run."),
+    "occ_enforcement": ("Bank regulator action", "Money and markets",
+                        "An action by the Comptroller of the Currency against a national bank or one of its "
+                        "service providers."),
+    "fincen_enforcement": ("Money laundering penalty", "Money and markets",
+                           "A penalty or order under the anti-money-laundering rules, from the Financial Crimes "
+                           "Enforcement Network."),
+    "ofac_enforcement": ("Sanctions penalty", "Money and markets",
+                         "A civil penalty or settlement for breaking US sanctions rules, from the Treasury's OFAC."),
+    "nydfs_enforcement": ("New York finance action", "Money and markets",
+                          "An action by New York State's financial regulator against a bank, insurer or other firm "
+                          "it licenses."),
+    "uk_fca_fines": ("UK financial fine", "Money and markets",
+                     "A fine from the United Kingdom's Financial Conduct Authority. Amounts are in pounds."),
+    "sam_exclusions": ("Federal contract exclusion", "Money and markets",
+                       "A current listing on SAM.gov that bars a firm from federal contracts and grants."),
+    "ftc_cases": ("FTC case", "Consumer protection",
+                  "A Federal Trade Commission case or order about deceptive or unfair practices or about "
+                  "competition."),
+    "aftermath_ftc_orders": ("FTC order", "Consumer protection",
+                             "An FTC order and the obligations it places on the company, as tracked by the sister "
+                             "project Decretal."),
+    "cfpb_enforcement": ("CFPB action", "Consumer protection",
+                         "An action by the Consumer Financial Protection Bureau about how a firm treats people who "
+                         "use financial products."),
+    "hhs_oig_enforcement": ("Health care fraud action", "Consumer protection",
+                            "A civil penalty, exclusion or integrity agreement from the Inspector General of Health "
+                            "and Human Services."),
+    "hhs_oig_leie": ("Health program exclusion", "Consumer protection",
+                     "A listing that bars a business from billing Medicare, Medicaid and other federal health "
+                     "programmes."),
+    "doj_press": ("Justice Department release", "Courts",
+                  "A Justice Department press release that names the company in a case or settlement."),
+    "doj_corporate_crime": ("Corporate criminal case", "Courts",
+                            "A case listed in the Justice Department's Corporate Crime Case Database."),
+    "doj_fcpa_actions": ("DOJ bribery case", "Courts",
+                         "A Justice Department case under the Foreign Corrupt Practices Act."),
+    "court_cases": ("Federal court case", "Courts",
+                    "A criminal or civil case the United States brought in federal court. A filed case is an "
+                    "allegation, not a finding."),
+    "fedreg_consent_decrees": ("Consent decree notice", "Courts",
+                               "Notice of a proposed consent decree: a court-approved settlement in which a company "
+                               "agrees to take or stop certain actions."),
+}
+GROUP_LINES = {
+    "Safety and recalls": "Product, vehicle, food and drug recalls, FDA letters, nursing home and mine safety",
+    "Workplace and pay": "Safety inspections, unpaid wages, labour charges, discrimination cases",
+    "Environment": "Civil cases under federal air, water and waste laws",
+    "Money and markets": "Securities, banking, sanctions, money laundering, federal contract bars",
+    "Consumer protection": "FTC and CFPB cases and orders, health care fraud and exclusions",
+    "Courts": "Federal court cases, consent decrees, Justice Department releases",
+    "Ownership": "Who owns whom, from SEC filings and the global legal entity registry",
+}
+
+
+def kind_of(r: dict) -> tuple[str, str, str]:
+    """(label, group, explanation) of a record, by its source."""
+    return KINDS.get(r.get("source") or "", (r.get("agency") or "Public record", "Other", ""))
+
+
+def match_why(grade: str | None, method: str | None, evidence: str | None) -> str:
+    """Why a record is attached to a company, in plain words, from the grade, method and evidence of the match."""
+    ev = (evidence or "").strip()
+    while ev.startswith("[") and "]" in ev:          # drop bracketed tags (ownership date, compiled list)
+        ev = ev[ev.index("]") + 1:].lstrip()
+    low = ev.lower()
+    if low.startswith("curated name pin"):
+        why = "reviewed name link: this name was checked by hand against the company"
+    elif grade == "C":
+        why = ("same name only, and other companies share it; not confirmed" if re.match(r"\d+ candidate families", low)
+               else "same name only; not confirmed by an address or identifier")
+    elif method == "identifier":
+        why = "same name, and the record carries the company's own identifier"
+    elif "only this one corroborated" in low:
+        why = "same name and address; other companies with this name are located elsewhere"
+    elif method == "name_address" or "corroborated" in low.split(":")[0] and grade == "A":
+        why = "same name and address"
+    elif "one substantial" in low:
+        why = "same name; the only large company with this name"
+    elif "held the name at the case date" in low:
+        why = "same name, which this company held on the date of the record"
+    elif "matched through a former name" in low:
+        why = "a former name of this company, in use on the date of the record"
+    elif "distinctive name" in low:
+        why = "same distinctive name; no other company family has it"
+    else:
+        why = "same name; no other company family has it"
+    if low.startswith("matched ignoring spacing"):
+        why += " (spacing aside)"
+    return why[0].upper() + why[1:]
+
+
+def via_former_name(evidence: str | None) -> bool:
+    return "former name '" in (evidence or "")
+
+
 ROWS_STEP = 25
 
 
@@ -135,11 +298,16 @@ def ids_text(ids: dict) -> str:
 
 # ---------------------------------------------------------------- charts (inline SVG, class-coloured)
 
+# The mark, "chain of three": three squares stepping down, joined by elbow lines. The first and last
+# squares are solid; the middle one is hollow (paper inside, an outline as heavy as the lines).
 MARK = ('<svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-        '<path class="mk-f" d="M1 1h6v6H1zM9 9h6v6H9zM17 17h6v6h-6z"/>'
+        '<path class="mk-f" d="M1 1h6v6H1zM17 17h6v6h-6z"/>'
+        '<rect class="mk-h" x="10" y="10" width="4" height="4"/>'
         '<path class="mk-s" d="M7 4h5v5M15 12h5v5"/></svg>')
+# On the purple tile the ink is white, so the hollow square shows the tile's purple inside a white outline.
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" fill="#5b10c9"/>'
-           '<path d="M3 3h5v5H3zM9.500 9.500h5v5h-5zM16 16h5v5h-5z" fill="#fff"/>'
+           '<path d="M3 3h5v5H3zM16 16h5v5h-5z" fill="#fff"/>'
+           '<rect x="10.250" y="10.250" width="3.500" height="3.500" fill="#5b10c9" stroke="#fff" stroke-width="1.5"/>'
            '<path d="M8 5.500h4v4M14.500 12h4v4" fill="none" stroke="#fff" stroke-width="1.5"/></svg>\n')
 
 
@@ -217,14 +385,13 @@ def _footer() -> str:
         return f'<div class="span4"><p class="small label">{title}</p><ol class="list links">{items}</ol></div>'
     return ('<footer class="wrap foot">\n'
             f'<p class="mid foot-tag">{e(TAGLINE)}</p>\n<div class="grid stack">\n'
-            + col("Records", [("/companies/", "Companies"), ("/states/", "By state"), ("/agencies/", "By agency"),
-                              ("/compare/", "Compare companies"), ("/method/", "Method and grades")])
+            + col("Look up", [("/companies/", "Companies"), ("/states/", "By state"), ("/agencies/", "By agency"),
+                              ("/compare/", "Compare companies"), ("/method/", "Method and limits")])
             + col("For builders", [("/docs/", "API"), ("/docs/#alerts", "Alerts"), ("/docs/#mcp", "MCP")])
             + '<div class="span4"><a class="tile ink card-link" href="/method/#corrections">'
               '<span>Spot a wrong match?</span><span class="box blue">How corrections work</span></a></div>\n'
             "</div>\n"
-            '<p class="small muted foot-note">Built from public records. Each line links to its official source, '
-            "which is the authority. Nothing here is legal advice.</p>\n"
+            f'<p class="small muted foot-note">{e(FOOT_NOTE)} Each record links to its official source.</p>\n'
             f'<p class="wordmark" aria-hidden="true">{MARK}<span>{e(config.PRODUCT)}</span></p>\n</footer>\n')
 
 
@@ -377,49 +544,32 @@ def _highlights_html(ctx: dict) -> str:
         return ""
     cols = []
     if big:
-        cols.append('<div class="span6"><h3 class="mid list-h">Largest penalties on record</h3>'
-                    '<p class="small muted list-note">Single records, as stated by the source.</p>'
+        cols.append('<div class="span6"><h3 class="mid list-h">Largest stated amounts</h3>'
+                    '<p class="small muted list-note">Single records, with the amount the source states.</p>'
                     + _record_list(big, amount=True) + "</div>\n")
     if latest:
         cols.append('<div class="span6"><h3 class="mid list-h">Most recent records</h3>'
-                    '<p class="small muted list-note">The newest dated records matched to a company.</p>'
+                    '<p class="small muted list-note">The newest dated records tied to a company family.</p>'
                     + _record_list(latest, amount=False) + "</div>\n")
     return ('<section class="wrap rule sec" aria-labelledby="h-file">\n'
-            '<h2 class="big" id="h-file">On file right now</h2>\n<div class="grid stack file-grid">\n'
+            '<h2 class="big" id="h-file">Recent and notable records</h2>\n<div class="grid stack file-grid">\n'
             + "".join(cols) + "</div>\n</section>\n")
 
 
-def _sources_html(ctx: dict) -> str:
-    s = ctx["stats"]
-    cells = []
-    for src in sorted(ctx.get("sources") or [], key=lambda x: -s["by_source"].get(x["source_id"], 0)):
-        n = s["by_source"].get(src["source_id"], 0)
-        if not n:
-            continue
-        cells.append(f'<li><p class="numeral sm">{compact(n)}</p><p class="src-name">{e(src["name"])}</p>'
-                     f'<p class="small muted">{e(src["publisher"])}</p></li>\n')
-    cells.append(f'<li><p class="numeral sm">{compact(s["entities"])}</p><p class="src-name">Legal entities and '
-                 'ownership links</p><p class="small muted">SEC EDGAR and the Global Legal Entity Identifier '
-                 "Foundation</p></li>\n")
-    as_of = (ctx.get("built_at") or "")[:10]
-    return ('<section class="wrap rule sec" aria-labelledby="h-src">\n<div class="grid stack dir-head">\n'
-            '<div class="span7"><h2 class="big" id="h-src">Where the records come from</h2></div>\n'
-            '<div class="span5"><p class="lead">Only public sources, read in bulk and rebuilt from scratch on every '
-            f'build.{" Data as of " + e(as_of) + "." if as_of else ""} <a href="/method/#sources">Sources and '
-            "licences</a></p></div>\n</div>\n"
-            f'<ul class="cells">\n{"".join(cells)}</ul>\n</section>\n')
-
-
 FAQ = [
-    ("Does a record mean the company did something wrong?",
-     "No. A record shows that an agency opened a case, issued an order or listed the company. Many cases close "
-     "without a penalty or are settled without any admission. The linked official record is the authority."),
+    ("What is a company family?",
+     "A parent company together with the companies it owns, directly or through other subsidiaries. Ownership "
+     "comes from what companies report to the SEC and to the global legal entity registry (GLEIF)."),
     ("Why does a parent company show records filed under other names?",
-     "Agencies name the legal entity they acted against, which is often a subsidiary. Each company page groups the "
-     "subsidiaries that registries report under one ultimate owner and shows which entity each record names."),
+     "Agencies name the legal entity they dealt with, which is often a subsidiary, a plant or a brand company. "
+     "Each company page shows which member of the family every record names, and why it is attached."),
+    ("Does a record mean the company did something wrong?",
+     "No. A record shows that an agency inspected, recalled, filed, settled, listed or ordered something. Many "
+     "cases close without a penalty or are settled without any admission. The linked official record is the "
+     "authority."),
     ("How do you know a record belongs to this company?",
-     "By the name and location written in the record. Each match is graded. Grades A and B count toward totals. "
-     "Possible matches are listed apart and never counted."),
+     "By the name and location written in the record, compared with the registries. Every match is graded. "
+     "Grades A and B count toward totals. Possible matches are listed apart and never counted."),
     ("What does it cost?",
      "Nothing. Pages, data files, search and the API are free, with no account needed to read."),
 ]
@@ -454,6 +604,77 @@ def flow_html(steps: list[tuple[str, str, str, str]], label: str) -> str:
     return f'<ol class="flow n{len(steps)}" aria-label="{e(label)}">\n{items}</ol>\n'
 
 
+def group_counts(stats: dict) -> dict[str, int]:
+    """Records loaded per plain-words group, from the build's per-source counts; Ownership counts entities."""
+    out = {g: 0 for g in GROUPS}
+    for sid, n in (stats.get("by_source") or {}).items():
+        g = KINDS.get(sid, ("", "", ""))[1]
+        if g in out:
+            out[g] += n
+    out["Ownership"] = stats.get("entities") or 0
+    return out
+
+
+USES = [
+    ("buy", "Before you buy from a company", "See recalls, safety letters and consumer cases across the whole family behind a brand."),
+    ("work", "Before you work for one", "Check workplace safety inspections, unpaid wage cases and labour charges."),
+    ("invest", "Before you invest in one", "Find market regulator actions and court cases tied to the parent and its subsidiaries."),
+    ("deal", "Before you do business with one", "Check exclusions from federal contracts and health programmes, and past settlements."),
+    ("write", "Before you write about one", "Start from official records, each linked to its source, with how each match was made."),
+]
+
+PAGE_PARTS = [
+    ("At a glance", "The key facts counted from the records: how many, which years, the largest stated amounts, the newest."),
+    ("Family tree", "The parent company and the members named in records, with who owns whom."),
+    ("Records", "Every public record, newest first, each linked to the official source and explained in a line."),
+    ("Which member", "The company in the family that the record names, and how it relates to the page's company."),
+    ("Why it is attached", "The evidence that ties the record to that company, such as the same name and address."),
+]
+
+
+def page_diagram_svg() -> str:
+    """A labelled wireframe of a company page; numbers match PAGE_PARTS."""
+    def num(n, x, y):
+        return (f'<rect class="pd-n" x="{x}" y="{y}" width="24" height="24"/>'
+                f'<text class="pd-nt" x="{x + 12}" y="{y + 17}" text-anchor="middle">{n}</text>')
+    out = ['<svg class="chart pdiag" viewBox="0 0 520 430" role="img" aria-label="Sketch of a company page: '
+           '1 at a glance, 2 family tree, 3 records, 4 which member each record names, 5 why it is attached">',
+           '<rect class="pd-page" x="0.5" y="0.5" width="519" height="429"/>',
+           '<rect class="pd-ink" x="20" y="20" width="210" height="22"/>',
+           '<rect class="pd-soft" x="20" y="50" width="70" height="9"/><rect class="pd-soft" x="96" y="50" width="54" height="9"/>']
+    for i, x in enumerate((20, 182, 344)):                 # at a glance tiles
+        out.append(f'<rect class="pd-soft" x="{x}" y="78" width="156" height="66"/>')
+        out.append(f'<rect class="pd-grey" x="{x + 12}" y="92" width="{48 + 14 * i}" height="20"/>')
+        out.append(f'<rect class="pd-line" x="{x + 12}" y="122" width="110" height="6"/>')
+    out.append(num(1, 490, 70))
+    # family tree
+    out += ['<rect class="pd-ink" x="20" y="166" width="150" height="22"/>',
+            '<path class="pd-l" d="M34 188V246M34 206H62M34 226H62M34 246H62"/>',
+            '<rect class="pd-box" x="62" y="198" width="132" height="16"/>',
+            '<rect class="pd-box" x="62" y="218" width="132" height="16"/>',
+            '<rect class="pd-box" x="62" y="238" width="132" height="16"/>',
+            '<rect class="pd-line" x="230" y="172" width="250" height="6"/><rect class="pd-line" x="230" y="190" width="210" height="6"/>',
+            '<rect class="pd-line" x="230" y="208" width="234" height="6"/><rect class="pd-line" x="230" y="226" width="180" height="6"/>']
+    out.append(num(2, 200, 162))
+    # records table
+    out += ['<path class="pd-l" d="M20 290H500"/>',
+            '<rect class="pd-hi" x="316" y="276" width="86" height="140"/>',
+            '<rect class="pd-hi2" x="408" y="276" width="92" height="140"/>']
+    for j in range(5):
+        y = 300 + j * 23
+        out.append(f'<path class="pd-l2" d="M20 {y + 16}H500"/>')
+        out.append(f'<rect class="pd-line" x="20" y="{y}" width="34" height="6"/>')
+        out.append(f'<rect class="pd-dark" x="64" y="{y}" width="{150 - 13 * (j % 3)}" height="6"/>')
+        out.append(f'<rect class="pd-line" x="250" y="{y}" width="52" height="6"/>')
+        out.append(f'<rect class="pd-blue" x="322" y="{y}" width="{62 - 8 * (j % 2)}" height="6"/>')
+        out.append(f'<rect class="pd-line" x="414" y="{y}" width="{74 - 10 * (j % 3)}" height="6"/>')
+    out.append(num(3, 20, 256))
+    out.append(num(4, 316, 248))
+    out.append(num(5, 408, 248))
+    out.append("</svg>")
+    return "".join(out)
+
+
 def home_html(ctx: dict) -> str:
     """ctx: stats (see export._site_stats), listing (ranked page families), spotlight, letters."""
     s, listing, spot = ctx["stats"], ctx["listing"], ctx.get("spotlight")
@@ -464,64 +685,88 @@ def home_html(ctx: dict) -> str:
                  + bars_svg(_decade_bars(s["by_decade"]), "Dated records by decade") + "\n")
     hero = ('<section class="blueblock" aria-labelledby="h-hero">\n<div class="wrap">\n<div class="grid stack hero">\n'
             '<div class="span7 between">\n'
-            '<h1 class="giant hero-title" id="h-hero">The record behind the name</h1>\n'
-            '<div id="search">\n<p class="lead hero-lead">See which legal entity an agency acted against, who owns it, '
-            "and what else is on file for the same corporate family.</p>\n"
-            + _search_form("q") + "</div>\n</div>\n"
+            f'<h1 class="giant hero-title" id="h-hero">{e(HEADLINE)}</h1>\n'
+            f'<div id="search">\n<p class="lead hero-lead">{e(PITCH)}</p>\n'
+            + _search_form("q", "Type a company name, such as a brand or its parent") + "</div>\n</div>\n"
             f'<div class="span5 hero-aside">\n{aside}</div>\n'
             "</div>\n</div>\n</section>\n")
-    nums = ('<section class="wrap sec" aria-label="What is on file">\n<div class="grid stack">\n'
-            f'<div class="span4"><p class="numeral" title="{s["records"]:,}">{compact(s["records"])}</p>'
-            f'<p class="small cap">Public records loaded<br>{e(s["records_note"])}</p></div>\n'
-            f'<div class="span4"><p class="numeral" title="{s["entities"]:,}">{compact(s["entities"])}</p>'
-            '<p class="small cap">Legal entities checked<br>from SEC and global entity registries</p></div>\n'
-            f'<div class="span4"><p class="numeral" title="{e(money(s["penalties"]))}">{compact(s["penalties"], "$")}</p>'
-            '<p class="small cap">Penalties on record<br>as stated in the source records</p></div>\n'
+
+    counts = group_counts(s)
+    cells = "".join(
+        f'<li><p class="numeral sm" title="{n:,}">{compact(n)}</p><p class="src-name">{e(g)}</p>'
+        f'<p class="small muted">{e(GROUP_LINES[g])}</p>'
+        f'<p class="small cell-u">{"legal entities" if g == "Ownership" else "records"}</p></li>\n'
+        for g, n in counts.items() if n or g == "Ownership")
+    get = ('<section class="wrap sec" aria-labelledby="h-get">\n<div class="grid stack dir-head">\n'
+           '<div class="span7"><h2 class="big" id="h-get">What you get</h2></div>\n'
+           '<div class="span5"><p class="lead">One page per company family. The family shows who owns whom; the '
+           "records are everything public that names any member, sorted into plain groups.</p></div>\n</div>\n"
+           '<div class="grid stack get-row">\n'
+           '<div class="span4"><figure class="tile get-fam"><figcaption><h3>One family, many names</h3></figcaption>'
+           + tree_svg("Parent Holdings Inc.", [("Parent Chemicals LLC", "12 records"), ("Parent Foods Inc.", "4 records"),
+                                               ("Old Parent Corp (former name)", "1 record")],
+                      "An example family: a parent, two subsidiaries and a former name, each with its records")
+           + f'<p class="capt">Agencies name the legal entity they dealt with, often a subsidiary. Here they are '
+             f'grouped: {s["families"]:,} families, {compact(s["entities"])} legal entities checked.</p></figure></div>\n'
+           f'<div class="span8"><ul class="cells groups">\n{cells}</ul>'
+           f'<p class="small muted after-note">Counts are records loaded from each group\'s sources in this build. '
+           "</p></div>\n</div>\n</section>\n")
+
+    uses = "".join(f'<li><p class="numeral sm use-n">{i:02d}</p><p class="src-name">{e(t)}</p>'
+                   f'<p class="small muted">{e(line)}</p></li>\n' for i, (_k, t, line) in enumerate(USES, 1))
+    when = ('<section class="wrap rule sec" aria-labelledby="h-when">\n<div class="grid stack dir-head">\n'
+            '<div class="span7"><h2 class="big" id="h-when">When to use it</h2></div>\n'
+            '<div class="span5"><p class="lead">Everyday due diligence: a quick look at the public record before '
+            "you commit to a company.</p></div>\n</div>\n"
+            f'<ol class="cells uses">\n{uses}</ol>\n</section>\n')
+
+    legend = "".join(f'<li><span class="n pd-key">{i}</span><span><strong class="strong">{e(t)}</strong><br>'
+                     f'<span class="small muted">{e(line)}</span></span></li>\n'
+                     for i, (t, line) in enumerate(PAGE_PARTS, 1))
+    example = (f'<p class="after-steps"><a class="box blue read-ex" href="/c/{e(spot["slug"])}/">See a real one: '
+               f'{e(nice_name(spot["name"]))}</a></p>' if spot else "")
+    read = ('<section class="wrap rule sec" aria-labelledby="h-read">\n<div class="grid stack">\n'
+            '<div class="span5 between"><div><h2 class="big" id="h-read">How to read a company page</h2>'
+            '<p class="lead muted lead-gap">Five parts, top to bottom. Start with the facts at a glance, then check '
+            "which member each record names and why.</p></div>"
+            f'<ol class="list pd-legend">\n{legend}</ol>{example}</div>\n'
+            f'<div class="start7"><figure class="pd-fig">{page_diagram_svg()}</figure></div>\n'
             "</div>\n</section>\n")
+
+    n_sources = sum(1 for k, v in (s.get("by_source") or {}).items() if v and k in KINDS)
+    as_of = (ctx.get("built_at") or "")[:10]
+    limits = ('<section class="wrap rule sec" aria-labelledby="h-lim">\n<div class="grid stack dir-head">\n'
+              '<div class="span7"><h2 class="big" id="h-lim">Where it comes from, and its limits</h2></div>\n'
+              '<div class="span5"><p class="lead">Only official public sources. Read <a href="/method/">the method</a> '
+              "for each source, its time window and licence.</p></div>\n</div>\n"
+              '<ul class="cells lim">\n'
+              f'<li><p class="numeral sm">{n_sources:,}</p><p class="src-name">Official public sources</p>'
+              '<p class="small muted">US federal agencies and courts, New York State and the UK financial regulator, '
+              "read in bulk. Ownership from SEC filings and GLEIF.</p></li>\n"
+              '<li><p class="numeral sm">Daily</p><p class="src-name">Rebuilt from the sources</p>'
+              f'<p class="small muted">Every page is rebuilt from scratch.{" Data as of " + e(as_of) + "." if as_of else ""}'
+              "</p></li>\n"
+              '<li><p class="numeral sm">Gaps</p><p class="src-name">What is not covered</p>'
+              '<p class="small muted">People (no individuals are shown), most state and local agencies, private '
+              "lawsuits, credit or financial health, and anything outside each source's time window.</p></li>\n"
+              '<li><p class="numeral sm">A&nbsp;B&nbsp;C</p><p class="src-name">Every match is graded</p>'
+              '<p class="small muted">Matches use the name and place written in the record. Possible matches (C) '
+              "are shown apart and never counted. " + e(NOT_A_VERDICT) + "</p></li>\n"
+              "</ul>\n"
+              '<p class="after-steps"><a class="box ink lim-link" href="/method/">Method, sources and limits</a></p>\n'
+              "</section>\n")
+
     directory = ('<section class="wrap rule sec" aria-labelledby="h-dir">\n<div class="grid stack dir-head">\n'
-                 '<div class="span7"><h2 class="big" id="h-dir">Company records</h2></div>\n'
-                 f'<div class="span5"><p class="lead">{s["families"]:,} company families have public records on '
-                 "file. These are the ones with the most.</p></div>\n</div>\n"
+                 '<div class="span7"><h2 class="big" id="h-dir">Companies with the most public records</h2></div>\n'
+                 f'<div class="span5"><p class="lead">{s["families"]:,} company families have public records. '
+                 f"The {min(10, len(listing)):,} below have the most; large companies with many sites usually do.</p></div>\n</div>\n"
                  + _az(ctx["letters"], "/companies/")
                  + _dir_table(listing[:10])
                  + '<div class="after-table"><p class="small muted">Confirmed records only (grades A and B). '
                    "Possible matches are listed apart on each company page and are never counted.</p>"
                    f'<a class="box blue" href="/companies/">Browse all {len(listing):,} listed companies</a></div>\n'
                  "</section>\n")
-    steps = ('<section class="wrap rule sec tight" aria-labelledby="h-how">\n<div class="grid stack">\n'
-             '<div class="span3"><h2 class="mid" id="h-how">How a record gets here</h2>'
-             '<p class="small muted side-note"><a href="/method/">Read the full method</a></p></div>\n'
-             '<div class="span9">'
-             + flow_html([("file", "Collect", "Bulk public files from agencies and registries", compact(s["records"]) + " records"),
-                          ("match", "Match", "Named party tied to a legal entity, with a grade",
-                           f"{s['grades']['A'] + s['grades']['B']:,} confirmed"),
-                          ("tree", "Roll up", "Subsidiaries grouped under their current owner",
-                           f"{s['families']:,} families"),
-                          ("cite", "Cite", "Every line links to the official record", "")],
-                         "How a record gets here, in four steps")
-             + "</div>\n</div>\n</section>\n")
-    g = s["grades"]
-    charts = ('<section class="wrap rule sec" aria-labelledby="h-sure">\n<div class="grid stack">\n'
-              '<div class="span6"><h2 class="big" id="h-sure">How sure is each match</h2>'
-              '<p class="lead muted lead-gap">A name in a government file is not a company ID. Every match carries a '
-              "grade, and only the strong ones count toward a company's totals.</p></div>\n"
-              '<div class="span6"><figure class="tile"><figcaption><h3>Matches by grade</h3></figcaption>'
-              + bars_svg([("Grade A", g["A"], f"{g['A']:,}"), ("Grade B", g["B"], f"{g['B']:,}"),
-                          ("Possible (C)", g["C"], f"{g['C']:,}")],
-                         f"Matches by grade: {g['A']:,} grade A, {g['B']:,} grade B, {g['C']:,} possible", height=190)
-              + '<p class="capt">A: name and location agree. B: the name fits one company family only. '
-                "C: possible, shown apart and never counted.</p></figure></div>\n"
-              '<div class="span6"><figure class="tile"><figcaption><h3>Records by decade</h3></figcaption>'
-              + bars_svg(_decade_bars(s["by_decade"]), "Dated records by decade")
-              + f'<p class="capt">{s["dated"]:,} dated records.</p></figure></div>\n'
-              '<div class="span6"><figure class="tile blue"><figcaption><h3>Penalties on record by decade</h3>'
-              "</figcaption>"
-              + bars_svg(_decade_bars(s["by_decade"], "penalty_usd", True), "Penalties on record by decade, in dollars")
-              + f'<p class="capt">{e(compact(s["penalties"], "$"))} in total, as stated in the source records.</p>'
-                "</figure></div>\n"
-              "</div>\n</section>\n")
-    desc = (f"{config.PRODUCT} is a free public record of what US agencies have published about each company "
-            "family, every line linked to the official source.")
+    desc = f"{config.PRODUCT}: {ABOUT}"
     geo = ""
     if ctx.get("by_state"):
         geo = ('<section class="wrap rule sec" aria-labelledby="h-geo">\n<div class="grid stack">\n'
@@ -531,7 +776,7 @@ def home_html(ctx: dict) -> str:
                '<div class="pair"><a class="box blue" href="/states/">Browse by state</a>'
                '<a class="box ink" href="/agencies/">Browse by agency</a></div></div>\n'
                f'<div class="start7">{map_svg(ctx["by_state"])}{_map_legend()}</div>\n</div>\n</section>\n')
-    return page(config.PRODUCT, hero + nums + directory + _highlights_html(ctx) + geo + steps + charts + _sources_html(ctx)
+    return page(config.PRODUCT, hero + get + when + read + limits + directory + _highlights_html(ctx) + geo
                 + _faq_html() + _builders(), description=desc, current="home")
 
 
@@ -540,9 +785,9 @@ def home_html(ctx: dict) -> str:
 def directory_html(ctx: dict) -> str:
     s, listing = ctx["stats"], ctx["listing"]
     body = ('<section class="wrap page-head" aria-labelledby="h-dir">\n<div class="grid stack head-row">\n'
-            '<div class="span7"><h1 class="giant title-md" id="h-dir">Company records</h1></div>\n'
-            f'<div class="span5"><p class="lead lead-b">The {len(listing):,} company families with the most public '
-            f"records are listed here. Search covers all {s['families']:,}.</p>\n"
+            '<div class="span7"><h1 class="giant title-md" id="h-dir">Companies</h1></div>\n'
+            f'<div class="span5"><p class="lead lead-b">Each company family is a parent and the companies it owns. The '
+            f"{len(listing):,} with the most public records are listed here; search covers all {s['families']:,}.</p>\n"
             + _search_form("q") + "</div>\n</div>\n"
             + _az(ctx["letters"], "")
             + '<div class="chips sorts" data-sorts hidden><span class="small muted">Sort by</span>'
@@ -556,8 +801,8 @@ def directory_html(ctx: dict) -> str:
             + '<p class="small muted after-note">Ranked by confirmed records (grades A and B). Penalties are the '
               "amounts stated in the source records. Entities is the number of legal entities in the family.</p>\n"
             "</section>\n" + _builders())
-    return page("Company records", body, current="companies",
-                description=f"Browse the company families with the most public enforcement records on {config.PRODUCT}.")
+    return page("Companies", body, current="companies",
+                description=f"Company families with the most public records, ranked. {config.PRODUCT}: {ABOUT}")
 
 
 # ---------------------------------------------------------------- company page
@@ -567,18 +812,35 @@ def _title_class(name: str) -> str:
     return "title-xl" if n <= 18 else "title-lg" if n <= 34 else "title-md" if n <= 60 else "title-sm"
 
 
-def rows_html(rows: list[dict], top: str, table_id: str) -> str:
+def member_anchor(entity_id: str) -> str:
+    return "m-" + (re.sub(r"[^a-z0-9]+", "-", (entity_id or "").lower()).strip("-") or "x")
+
+
+def relation(m: dict | None) -> str:
+    """A member's place relative to the page's company, which is the top of the family."""
+    if not m:
+        return "in this family"
+    if m.get("is_top"):
+        return "this company"
+    chain = m.get("chain_to_top") or []
+    if len(chain) == 1:
+        return "subsidiary"
+    if chain:
+        return f"subsidiary of {nice_name(chain[0]['parent_name'])}"
+    return "in this family"
+
+
+def rows_html(rows: list[dict], top: str, table_id: str, members: dict | None = None) -> str:
+    """members: entity_id -> member, to link each row to the family member it attaches to."""
+    members = members or {}
     out = [f'<div class="scroll"><table class="recs" id="{table_id}">\n<thead><tr><th scope="col">Date</th>'
-           '<th scope="col">Agency</th><th scope="col">Record</th><th scope="col">Status</th>'
-           '<th scope="col" class="r">Amount</th><th scope="col">Named party</th>'
-           '<th scope="col">Match</th></tr></thead>\n<tbody>\n']
+           '<th scope="col">Record</th><th scope="col" class="r">Amount</th>'
+           '<th scope="col">Name in the record</th><th scope="col">Attached to, and why</th></tr></thead>\n<tbody>\n']
     for r in rows:
-        party = e(r["party_name"])
-        if r["matched_entity"] and search_key(r["matched_entity"]) != search_key(r["party_name"]):
-            party += f'<br><span class="small muted">matched to {e(r["matched_entity"])}</span>'
-        if r["predates_recorded_ownership"]:
-            party += f'<br><strong class="flag">before recorded ownership by {e(top)}</strong>'
-        title = f'<a href="{e(r["official_url"])}" rel="noopener">{e(r["title"] or r["record_id"])}</a>'
+        label, _group, _ex = kind_of(r)
+        meta = label if label == r["agency"] else f'{label} · {r["agency"] or "agency not given"}'
+        title = (f'<span class="small kind">{e(meta)}</span><br>'
+                 f'<a href="{e(r["official_url"])}" rel="noopener">{e(r["title"] or r["record_id"])}</a>')
         if r.get("summary_label"):
             title += f'<br><strong class="flag">{e(r["summary_label"])}</strong>'
             if r.get("summary"):
@@ -589,19 +851,48 @@ def rows_html(rows: list[dict], top: str, table_id: str) -> str:
                 title += f'<br><span class="small">{e(r["summary"])}</span>'
             if r.get("more_url"):
                 title += f'<br><a class="small" href="{e(r["more_url"])}" rel="noopener">Obligations on Decretal</a>'
+        if r["status"] and not r.get("note_label"):
+            title += f'<br><span class="small muted">Status: {e(r["status"])}</span>'
+        m = members.get(r["matched_entity_id"])
+        who = nice_name(r["matched_entity"] or (m or {}).get("name") or "")
+        link = f'<a href="#{member_anchor(r["matched_entity_id"])}">{e(who)}</a>' if m else e(who)
+        rel = relation(m) + (", under a former name" if via_former_name(r.get("evidence")) else "")
+        why = r.get("match_why") or match_why(r["grade"], r.get("method"), r.get("evidence"))
+        grade = e(r["grade"])
+        att = (f'{link}<br><span class="small rel">{e(rel)}</span><br>'
+               f'<span class="small muted">{e(why)}</span> '
+               f'<span class="pill g-{grade.lower()}" title="{e(GRADE_TEXT.get(r["grade"], ""))}">{grade}</span>')
+        if r["predates_recorded_ownership"]:
+            att += f'<br><strong class="flag">before recorded ownership by {e(top)}</strong>'
         undated = "summary, undated" if r.get("summary_label") else "undated"
         pen = r["penalty_usd"]
-        grade = e(r["grade"])
         out.append(f'<tr data-p="{1 if pen else 0}" data-a="{e(r["agency"])}">'
                    f'<td data-h="Date" class="nw">{e(r["event_date"] or undated)}</td>'
-                   f'<td data-h="Agency">{e(r["agency"])}</td>'
                    f'<td data-h="Record">{title}</td>'
-                   f'<td data-h="Status">{e(r["status"])}</td>'
                    f'<td data-h="Amount" class="r">{e(money(pen)) if pen is not None else ""}</td>'
-                   f'<td data-h="Named party">{party}</td>'
-                   f'<td data-h="Match"><span class="pill g-{grade.lower()}" title="{e(GRADE_TEXT.get(r["grade"], ""))}">'
-                   f"{grade}</span></td></tr>\n")
+                   f'<td data-h="Named as">{e(r["party_name"])}</td>'
+                   f'<td data-h="Attached to">{att}</td></tr>\n')
     out.append("</tbody>\n</table></div>\n")
+    return "".join(out)
+
+
+def kinds_html(records: list[dict]) -> str:
+    """'What these records are': one plain line per kind of record on the page, grouped."""
+    groups: dict[str, dict[str, list]] = {}
+    for r in records:
+        label, group, ex = kind_of(r)
+        groups.setdefault(group, {}).setdefault(label, [0, ex])[0] += 1
+    if not groups:
+        return ""
+    out = ['<div class="kinds"><h3 class="tile-h">What these records are</h3><div class="kinds-g">']
+    for g in [*GROUPS, "Other"]:
+        if g not in groups:
+            continue
+        items = "".join(f'<dt>{e(label)} <span class="v">{n:,}</span></dt>'
+                        + (f"<dd>{e(ex)}</dd>" if ex else "")
+                        for label, (n, ex) in sorted(groups[g].items(), key=lambda kv: (-kv[1][0], kv[0])))
+        out.append(f'<div class="kg"><p class="small kg-h">{e(g)}</p><dl>{items}</dl></div>')
+    out.append("</div></div>\n")
     return "".join(out)
 
 
@@ -721,7 +1012,7 @@ def states_html(ctx: dict) -> str:
             'aria-controls="st-table"></button></p>'
             "</div>\n</div></section>\n")
     return page("Records by state", body, current="states",
-                description=f"Public enforcement records on {config.PRODUCT}, by the headquarters state of each company.")
+                description=f"Company families and their public records, by the headquarters state of the parent. {config.PRODUCT}: {ABOUT}")
 
 
 def state_html(st: str, info: dict) -> str:
@@ -757,7 +1048,7 @@ def state_html(st: str, info: dict) -> str:
             '<th scope="col" class="r">Penalties</th></tr></thead>\n<tbody>\n' + "".join(rows)
             + f"</tbody>\n</table></div>\n{more}</section>\n")
     return page(f"{name} company records", body, current="states",
-                description=f"Company families headquartered in {name} and the public enforcement records on file for them.")
+                description=f"Company families headquartered in {name} and the public records tied to them. {config.PRODUCT}: {ABOUT}")
 
 
 AGENCY_LIST_CAP = 100
@@ -877,12 +1168,12 @@ def agencies_html(ctx: dict) -> str:
             "</div>\n</div>\n</section>\n")
     body = ('<section class="wrap page-head" aria-labelledby="h-ag">\n<div class="grid stack head-row">\n'
             '<div class="span7"><h1 class="giant title-md" id="h-ag">Records by agency</h1></div>\n'
-            '<div class="span5"><p class="lead lead-b">Pick an agency to see what it publishes and the companies it '
-            "names most.</p></div>\n</div>\n</section>\n"
+            '<div class="span5"><p class="lead lead-b">Pick an agency to see what it publishes, in plain words, and the '
+            "company families it names most.</p></div>\n</div>\n</section>\n"
             f'<nav class="ag-tabs n{min(len(tabs), 6)}{" many" if len(tabs) > 6 else ""}" data-ag-tabs aria-label="Agencies">{"".join(tabs)}</nav>\n'
             + "".join(panels))
     return page("Records by agency", body, current="agencies",
-                description=f"Public enforcement records on {config.PRODUCT}, grouped by the agency that published them.")
+                description=f"Public records grouped by the agency that published them. {config.PRODUCT}: {ABOUT}")
 
 
 def compare_html(ctx: dict | None = None) -> str:
@@ -905,7 +1196,7 @@ def compare_html(ctx: dict | None = None) -> str:
             '<p class="small muted after-note">Totals count confirmed records only (grades A and B). A larger company '
             "with more sites will usually have more records, so compare with care.</p>\n" + picker + "</section>\n")
     return page("Compare companies", body, current="compare",
-                description=f"Compare the public enforcement records of up to three companies on {config.PRODUCT}.")
+                description=f"Compare the families and public records of up to three companies. {config.PRODUCT}: {ABOUT}")
 
 
 def years_svg(records: list[dict], label: str) -> str:
@@ -960,38 +1251,144 @@ def company_csv(c: dict) -> str:
     return buf.getvalue()
 
 
-def _glance_html(c: dict) -> str:
-    recs = [r for r in c["records"] if not r.get("summary_label")]
-    by_agency: dict[str, int] = {}
-    for r in c["records"]:
-        by_agency[r["agency"] or "Unknown"] = by_agency.get(r["agency"] or "Unknown", 0) + 1
-    by_status: dict[str, int] = {}
+def _year(d) -> int | None:
+    return int(d[:4]) if d and len(d) >= 4 and d[:4].isdigit() and 1960 <= int(d[:4]) <= 2099 else None
+
+
+def _open_obligations(status: str | None) -> int:
+    """Obligations in force or not yet due, from a Decretal status line ('5 obligations: 2 not_yet_due, ...')."""
+    n = 0
+    for k, word in re.findall(r"(\d+) ([a-z_]+)", status or ""):
+        if word in ("not_yet_due", "in_force", "due_date_unknown"):
+            n += int(k)
+    return n
+
+
+def glance_facts(c: dict, ref_date: str | None = None) -> dict:
+    """The facts at the top of a company page, all counted from the page's own data."""
+    recs = c["records"]
+    total = c["totals"]["record_count"]
+    own = sum(m["record_count"] for m in c["members"] if m["is_top"])
+    years = sorted(y for y in (_year(r["event_date"]) for r in recs) if y)
+    dated = [r for r in recs if _year(r["event_date"]) and (not ref_date or r["event_date"] <= ref_date)]
+    ref = ref_date or (dated[0]["event_date"] if dated else None)
+    big = sorted((r for r in recs if r["penalty_usd"] and not r.get("summary_label")),
+                 key=lambda r: (-r["penalty_usd"], r["record_id"]))[:3]
+    agencies = sorted(((a, v["records"]) for a, v in c["totals"]["by_agency"].items()), key=lambda kv: (-kv[1], kv[0]))
+    ftc = [r for r in recs if r.get("note_label")]
+    return {"total": total, "own": own, "years": (years[0], years[-1]) if years else None,
+            "members_with": sum(1 for m in c["members"] if m["record_count"]),
+            "kids_with": sum(1 for m in c["members"] if m["record_count"] and not m["is_top"]),
+            "size": c.get("family_size") or len(c["members"]) or 1, "big": big,
+            "latest": dated[0] if dated else None, "ref": ref, "agencies": agencies[:3],
+            "ftc": len(ftc), "ftc_open": sum(1 for r in ftc if _open_obligations(r["status"])),
+            "ftc_url": next((r["more_url"] for r in ftc if r.get("more_url")), None),
+            "possible": c["totals"]["possible_match_count"],
+            "predates": sum(1 for r in recs if r["predates_recorded_ownership"])}
+
+
+def plain_reading(f: dict, name: str) -> str:
+    if not f["total"]:
+        return "No confirmed records. Only possible matches are on file, and they may concern a different business."
+    if f["own"] == f["total"]:
+        return f"Every record here names {name} itself."
+    if f["own"] == 0:
+        return f"All records here belong to subsidiaries, not to {name} itself."
+    if f["total"] - f["own"] > f["own"]:
+        return f"Most records here belong to subsidiaries, not to {name} itself."
+    return f"Most records here name {name} itself; the rest belong to subsidiaries."
+
+
+def _yr(r) -> str:
+    return (r["event_date"] or "")[:4] or "undated"
+
+
+def _glance_html(c: dict, f: dict, name: str) -> str:
+    cells = []
+    if f["size"] > 1:
+        cells.append(("Place in the family", '<p class="gl-big">Ultimate parent</p>',
+                      f"Top of a family of {f['size']:,} legal entities, as reported to the registries."))
+    else:
+        cells.append(("Place in the family", '<p class="gl-big">Single company</p>',
+                      "No subsidiaries are on file in the registries."))
+    cells.append(("Members with records", f'<p class="numeral sm">{f["members_with"]:,}<span class="of"> of {f["size"]:,}</span></p>',
+                  "family members are named in at least one confirmed record."))
+    span = (f"from {f['years'][0]} to {f['years'][1]}" if f["years"] and f["years"][0] != f["years"][1]
+            else f"all in {f['years'][0]}" if f["years"] else "none dated")
+    poss = f" Plus {f['possible']:,} possible {'match' if f['possible'] == 1 else 'matches'}, not counted." if f["possible"] else ""
+    cells.append(("Records", f'<p class="numeral sm">{f["total"]:,}</p>', f"confirmed, {span}.{poss}"))
+    if f["big"]:
+        items = "".join(f'<li><span class="strong">{e(money(r["penalty_usd"]))}</span> '
+                        f'<span class="small muted">{e(r["agency"] or "")} · {e(_yr(r))}</span><br>'
+                        f'<a class="small" href="{e(r["official_url"])}" rel="noopener">{e(_clip(r["title"] or r["record_id"], 54))}</a></li>'
+                        for r in f["big"])
+        cells.append(("Largest stated amounts", f'<ul class="gl-list">{items}</ul>', ""))
+    if f["latest"]:
+        r = f["latest"]
+        cells.append(("Most recent record", f'<p class="gl-big">{e(r["event_date"])}</p>',
+                      None, f'{e(kind_of(r)[0])}: <a href="{e(r["official_url"])}" rel="noopener">'
+                            f'{e(_clip(r["title"] or r["record_id"], 70))}</a>'))
+    if f["agencies"]:
+        items = "".join(f'<li><span>{e(AGENCY_INFO.get(a, (a,))[0] if a != "unknown" else "Agency not given")}</span>'
+                        f'<span class="v">{n:,}</span></li>' for a, n in f["agencies"])
+        cells.append(("Agencies that appear most", f'<ul class="gl-ag">{items}</ul>', ""))
+    if f["ftc"]:
+        more = (f' <a href="{e(f["ftc_url"])}" rel="noopener">Obligations on Decretal</a>' if f["ftc_url"] else "")
+        cells.append(("FTC orders", f'<p class="numeral sm">{f["ftc"]:,}</p>', None,
+                      f'{f["ftc_open"]:,} with obligations in force or not yet due, as tracked by Decretal.{more}'))
+    lis = []
+    for cell in cells:
+        k, body, note = cell[0], cell[1], cell[2]
+        note_html = cell[3] if len(cell) > 3 else (e(note) if note else "")
+        lis.append(f'<li><p class="small gl-k">{e(k)}</p>{body}'
+                   + (f'<p class="small muted gl-note">{note_html}</p>' if note_html else "") + "</li>\n")
+    return ('<section class="wrap rule sec tight" aria-labelledby="h-glance">\n<div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="h-glance">At a glance</h2><p class="small muted side-note">'
+            "Facts counted from the records on this page. No scores and no opinions.</p></div>\n"
+            f'<div class="span9"><p class="lead glance-read">{e(plain_reading(f, name))}</p>'
+            f'<ul class="gl">\n{"".join(lis)}</ul></div>\n</div>\n</section>\n')
+
+
+def look_at(c: dict, f: dict, name: str) -> list[str]:
+    """Three or four due diligence pointers, each computed from the page's data."""
+    recs = c["records"]
+    out = []
+    by_kind: dict[str, set] = {}
+    count: dict[str, int] = {}
     for r in recs:
-        if r["status"] and not r.get("note_label"):
-            by_status[r["status"]] = by_status.get(r["status"], 0) + 1
-    big = sorted((r for r in recs if r["penalty_usd"]), key=lambda r: (-r["penalty_usd"], r["record_id"]))[:5]
-    if len(c["records"]) < 3:
-        return ""
+        y = _year(r["event_date"])
+        label = kind_of(r)[0]
+        count[label] = count.get(label, 0) + 1
+        if y:
+            by_kind.setdefault(label, set()).add(y)
+    rep = sorted(((k, ys) for k, ys in by_kind.items() if len(ys) >= 3), key=lambda kv: (-len(kv[1]), kv[0]))
+    if rep:
+        k, ys = rep[0]
+        out.append(f"Repeated records of one kind: {count[k]:,} {k} records across {len(ys)} different years "
+                   f"({min(ys)} to {max(ys)}). A pattern over years says more than any single record.")
+    if f["ref"] and f["total"]:
+        y = int(f["ref"][:4])
+        n = sum(1 for r in recs if _year(r["event_date"]) and y - 2 <= _year(r["event_date"]) <= y
+                and r["event_date"] <= f["ref"])
+        out.append(f"Recent records: {n:,} of {f['total']:,} are dated in the last three years of data "
+                   f"({y - 2} to {y}). Older records may describe a company that has since changed.")
+    if f["total"] and f["own"] != f["total"]:
+        out.append(f"Exact company or relative: {f['own']:,} of {f['total']:,} records name {name} itself, and "
+                   f"{f['total'] - f['own']:,} name {f['kids_with']:,} other family "
+                   f"{'member' if f['kids_with'] == 1 else 'members'}. The Attached to column shows which.")
+    if f["predates"]:
+        out.append(f"Ownership dates: {f['predates']:,} {'record is' if f['predates'] == 1 else 'records are'} dated "
+                   f"before the parent's recorded ownership of the named company, so the parent may not have owned it then.")
+    elif f["possible"]:
+        out.append(f"Possible matches: {f['possible']:,} more {'record shares' if f['possible'] == 1 else 'records share'} "
+                   "a name with this family but could not be confirmed. They are listed apart and not counted.")
+    out.append("Read the source: each title opens the official record, which is the authority. Status words are "
+               "the source's own.")
+    return out[:4]
 
-    def breakdown(title, counts):
-        top = max(counts.values())
-        rows = "".join(f'<li><span class="bd-name">{e(k)}</span><span class="v">{n:,}</span>{share_svg(n, top)}</li>'
-                       for k, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:6])
-        return f'<div class="span4"><h2 class="tile-h glance-h">{title}</h2><ul class="bd">{rows}</ul></div>\n'
-    cols = [breakdown("Records by agency", by_agency)]
-    if by_status:
-        cols.append(breakdown("Records by status, in the source's words", by_status))
-    if big:
-        items = "".join(f'<li><span class="bd-name"><a href="{e(r["official_url"])}" rel="noopener">'
-                        f'{e(_clip(r["title"] or r["record_id"], 44))}</a><br><span class="small muted">'
-                        f'{e(r["event_date"] or "undated")}</span></span><span class="v strong">{e(money(r["penalty_usd"]))}'
-                        "</span></li>" for r in big)
-        cols.append(f'<div class="span4"><h2 class="tile-h glance-h">Largest penalties</h2><ul class="bd two">{items}</ul></div>\n')
-    return ('<section class="wrap rule sec tight" aria-label="At a glance">\n<div class="grid stack">\n'
-            + "".join(cols) + "</div>\n</section>\n")
 
-
-def company_html(c: dict) -> str:
+def company_html(c: dict, ref_date: str | None = None) -> str:
+    """ref_date: the newest record date in the build (no later than the build date), for 'recent'."""
     top = c["top_entity"]
     raw_name = c["display_name"]
     name = nice_name(raw_name)
@@ -1009,57 +1406,32 @@ def company_html(c: dict) -> str:
     else:
         tile = ('<div class="tile blue"><h2 class="tile-h">No confirmed records</h2><p class="capt">Only possible '
                 "matches are on file for this company family. They are listed below.</p></div>")
-    size = c.get("family_size") or len(c["members"]) or 1
+    f = glance_facts(c, ref_date)
     head = ('<section class="wrap page-head" aria-labelledby="h-name">\n'
             '<nav class="crumbs small" aria-label="Breadcrumb"><a href="/companies/">Companies</a> / '
             f"<span>{e(name)}</span></nav>\n"
             '<div class="grid stack">\n<div class="span8 between co-title">\n'
-            f'<div><p class="small muted eyebrow">Company record</p>'
+            f'<div><p class="small muted eyebrow">Company family and its public records</p>'
             f'<h1 class="giant {_title_class(name)}" id="h-name">{e(name)}</h1></div>\n'
             f'<div class="title-foot"><ul class="chips static" aria-label="Identifiers">{chips_html}</ul>'
             f'<p class="small actions"><a href="/compare/?c={e(c["slug"])}">Compare</a>'
             f'<a href="/api/v1/company/{e(c["slug"])}.csv">CSV</a>'
             f'<a href="/api/v1/company/{e(c["slug"])}.json">JSON</a></p></div>\n</div>\n'
             f'<div class="span4 vline">{tile}</div>\n</div>\n</section>\n')
-    nums = ('<section class="wrap rule nums" aria-label="Totals">\n<div class="grid stack">\n'
-            f'<div class="span4"><p class="numeral">{t["record_count"]:,}</p>'
-            '<p class="small cap">Confirmed records<br>match grades A and B</p></div>\n'
-            f'<div class="span4"><p class="numeral" title="{e(money(t["penalty_total_usd"]))}">'
-            f'{compact(t["penalty_total_usd"], "$")}</p>'
-            '<p class="small cap">Penalties on record<br>as stated in the source records</p></div>\n'
-            f'<div class="span4"><p class="numeral">{size:,}</p>'
-            f'<p class="small cap">{"Legal entities" if size != 1 else "Legal entity"} in the family<br>'
-            "under one ultimate owner</p></div>\n</div>\n</section>\n")
-    out = [head, nums, _glance_html(c)]
+    out = [head, _glance_html(c, f, name)]
+    tips = "".join(f'<li><span class="n">{i}</span><span>{e(x)}</span></li>\n' for i, x in enumerate(look_at(c, f, name), 1))
+    out.append('<section class="wrap rule sec tight" aria-labelledby="h-look">\n<div class="grid stack">\n'
+               '<div class="span3"><h2 class="mid" id="h-look">What to look at</h2><p class="small muted side-note">'
+               "A due diligence reading guide, written from this page's own numbers.</p></div>\n"
+               f'<div class="span9"><ol class="list look">\n{tips}</ol></div>\n</div>\n</section>\n')
 
-    timeline = years_svg(c["records"], f"Confirmed records for {raw_name} by year")
-    if timeline:
-        out.append('<section class="wrap rule sec tight" aria-labelledby="h-years">\n<div class="grid stack">\n'
-                   '<div class="span3"><h2 class="mid" id="h-years">Records by year</h2><p class="small muted side-note">'
-                   "Confirmed records by the date the source gives. The tallest year is labelled.</p></div>\n"
-                   f'<div class="span9">{timeline}</div>\n</div>\n</section>\n')
-    out.append('<section class="wrap rule sec tight" aria-labelledby="h-recs">\n<div class="grid stack">\n'
-               '<div class="span3"><h2 class="mid" id="h-recs">Records</h2><p class="small muted side-note">Newest '
-               "first. Each title links to the official record. Status is the source's own word.</p></div>\n"
-               '<div class="span9">\n')
-    if c["records"]:
-        out.append(_filters(c["records"]))
-        out.append(rows_html(c["records"], raw_name, "recs"))
-        out.append('<p class="small muted" data-count="recs" role="status" hidden></p>\n'
-                   '<p class="more" data-more="recs" hidden><button type="button" class="box mist" data-step>Show more'
-                   '</button><button type="button" class="text-btn" data-all>Show all</button></p>\n')
-    else:
-        out.append('<p class="lead">No confirmed records.</p>\n')
-    if c["records_not_shown"]:
-        out.append(f'<p class="small muted">{c["records_not_shown"]:,} more records are in the data file.</p>\n')
-    out.append("</div>\n</div>\n</section>\n")
-
+    members = {m["entity_id"]: m for m in c["members"]}
     kids = sorted((m for m in c["members"] if not m["is_top"] and m["record_count"]),
                   key=lambda m: (-m["record_count"], m["name"]))
     out.append('<section class="wrap rule sec tight" aria-labelledby="h-fam">\n<div class="grid stack">\n'
-               '<div class="span3"><h2 class="mid" id="h-fam">Companies named in these records</h2>'
-               '<p class="small muted side-note">Ownership as reported to the entity registries, with the date each '
-               "link was first recorded where one is given.</p></div>\n")
+               '<div class="span3"><h2 class="mid" id="h-fam">Who owns whom</h2>'
+               '<p class="small muted side-note">The family members named in these records. Ownership as reported '
+               "to the entity registries, with the date each link was first recorded where one is given.</p></div>\n")
     if kids:
         out.append('<div class="span4">'
                    + tree_svg(nice_name(top["name"]), [(nice_name(m["name"]), f"{m['record_count']:,}") for m in kids[:4]],
@@ -1069,22 +1441,46 @@ def company_html(c: dict) -> str:
         out.append('<div class="span9">')
     out.append('<ol class="list members">\n')
     for i, m in enumerate(sorted(c["members"], key=lambda m: (not m["is_top"], -m["record_count"], m["name"])), 1):
-        bits = []
+        bits = [relation(m)]
         if place(m["hq_city"], m["hq_state"]):
             bits.append(place(m["hq_city"], m["hq_state"]))
         if ids_text(m["identifiers"]):
             bits.append(ids_text(m["identifiers"]))
-        if m["chain_to_top"]:
-            bits.append("owned via " + " then ".join(h["parent_name"] for h in m["chain_to_top"]))
+        if len(m["chain_to_top"]) > 1:
+            bits.append("owned via " + " then ".join(nice_name(h["parent_name"]) for h in m["chain_to_top"]))
         if m["owned_since"]:
             bits.append(f"ownership recorded since {m['owned_since']}")
         counts = f"{m['record_count']:,} record{'' if m['record_count'] == 1 else 's'}"
         if m["possible_match_count"]:
             counts += f", {m['possible_match_count']:,} possible"
-        sub = f'<br><span class="small muted">{e("; ".join(bits))}</span>' if bits else ""
-        out.append(f'<li><span class="n">{i}</span><span>{e(m["name"])}{sub}</span>'
+        sub = f'<br><span class="small muted">{e("; ".join(bits))}</span>'
+        out.append(f'<li id="{member_anchor(m["entity_id"])}"><span class="n">{i}</span><span>{e(nice_name(m["name"]))}{sub}</span>'
                    f'<span class="v">{e(counts)}</span></li>\n')
     out.append("</ol></div>\n</div>\n</section>\n")
+
+    timeline = years_svg(c["records"], f"Confirmed records for {raw_name} by year")
+    if timeline:
+        out.append('<section class="wrap rule sec tight" aria-labelledby="h-years">\n<div class="grid stack">\n'
+                   '<div class="span3"><h2 class="mid" id="h-years">Records by year</h2><p class="small muted side-note">'
+                   "Confirmed records by the date the source gives. The tallest year is labelled.</p></div>\n"
+                   f'<div class="span9">{timeline}</div>\n</div>\n</section>\n')
+    out.append('<section class="wrap rule sec tight" aria-labelledby="h-recs">\n<div class="grid stack">\n'
+               '<div class="span3"><h2 class="mid" id="h-recs">Records</h2><p class="small muted side-note">Newest '
+               "first. Each title links to the official record. Each row shows the family member it is attached "
+               "to and why.</p></div>\n"
+               '<div class="span9">\n')
+    if c["records"]:
+        out.append(kinds_html(c["records"]))
+        out.append(_filters(c["records"]))
+        out.append(rows_html(c["records"], name, "recs", members))
+        out.append('<p class="small muted" data-count="recs" role="status" hidden></p>\n'
+                   '<p class="more" data-more="recs" hidden><button type="button" class="box mist" data-step>Show more'
+                   '</button><button type="button" class="text-btn" data-all>Show all</button></p>\n')
+    else:
+        out.append('<p class="lead">No confirmed records.</p>\n')
+    if c["records_not_shown"]:
+        out.append(f'<p class="small muted">{c["records_not_shown"]:,} more records are in the data file.</p>\n')
+    out.append("</div>\n</div>\n</section>\n")
 
     pm = t["possible_match_count"]
     out.append('<section class="wrap rule sec tight" aria-labelledby="h-poss">\n<div class="grid stack">\n'
@@ -1095,7 +1491,7 @@ def company_html(c: dict) -> str:
     if c["possible_matches"]:
         out.append(f'<details class="poss"><summary>Show {len(c["possible_matches"]):,} possible '
                    f'{"match" if len(c["possible_matches"]) == 1 else "matches"}</summary>\n'
-                   + rows_html(c["possible_matches"], raw_name, "poss") + "</details>\n")
+                   + rows_html(c["possible_matches"], name, "poss", members) + "</details>\n")
     else:
         out.append('<p class="small muted">None.</p>\n')
     if c["possible_matches_not_shown"]:
@@ -1116,8 +1512,8 @@ def company_html(c: dict) -> str:
                f'<a class="text-link" href="/api/v1/company/{e(c["slug"])}.csv">Download the records as CSV</a><br>'
                f'<a class="text-link" href="/compare/?c={e(c["slug"])}">Compare with another company</a></p></div>\n'
                f'<div class="span9 prose">{how_made_html()}</div>\n</div>\n</section>\n')
-    desc = (f"{t['record_count']:,} confirmed public records and {money(t['penalty_total_usd']) or '$0'} in "
-            f"penalties on file for {name} and its corporate family, each linked to the official source.")
+    desc = (f"{name} and its corporate family: who owns whom, and {t['record_count']:,} public "
+            f"record{'' if t['record_count'] == 1 else 's'} tied to any member, each linked to the official source.")
     return page(name, "".join(out), description=desc, current="companies",
                 head=f'<link rel="alternate" type="application/json" href="/api/v1/company/{e(c["slug"])}.json">\n')
 
@@ -1129,8 +1525,8 @@ def tail_html() -> str:
             '<a href="/docs/">the API</a>.</p></section></noscript>\n'
             f'<section class="wrap rule sec tight"><div class="grid stack"><div class="span3"></div>'
             f'<div class="span9 prose">{how_made_html()}</div></div></section>\n')
-    return page("Company record", body, current="companies",
-                description=f"A company record on {config.PRODUCT}, built from public sources.")
+    return page("Company family", body, current="companies",
+                description=f"A company family and its public records. {config.PRODUCT}: {ABOUT}")
 
 
 # ---------------------------------------------------------------- method, docs, 404
@@ -1161,6 +1557,46 @@ def _ownership_svg() -> str:
             '<text class="c-lab" x="10" y="20">An example subsidiary and its parent</text></svg>')
 
 
+WHY_EXAMPLES = [
+    ("A", "Same name and address", "The record gives an address that matches the company's own."),
+    ("A", "Same name, and the record carries the company's own identifier", "Such as an SEC or LEI number."),
+    ("A", "Same name and address; other companies with this name are located elsewhere", "Namesakes exist but sit in other places."),
+    ("B", "Same distinctive name; no other company family has it", "No address to check, but the name is unique in the registries."),
+    ("B", "Same name; the only large company with this name", "Other holders of the name are small single filings or set aside."),
+    ("B", "A former name of this company, in use on the date of the record", "The company was called this at the time."),
+    ("B", "Reviewed name link", "A name checked by hand against the company."),
+    ("C", "Same name only; not confirmed", "Listed apart as a possible match and never counted."),
+]
+
+
+def _why_table() -> str:
+    rows = "".join(f'<tr><td><span class="pill g-{g.lower()}">{g}</span></td><td>{e(w)}</td><td class="muted">{e(n)}</td></tr>\n'
+                   for g, w, n in WHY_EXAMPLES)
+    return ('<section class="wrap rule sec tight"><div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="why">Why a record is attached</h2><p class="small muted side-note">'
+            "Every row on a company page names the family member the record is attached to, its relation to the "
+            "page's company (this company, a subsidiary, or a former name), and one of these reasons.</p></div>\n"
+            '<div class="span9"><div class="scroll"><table><thead><tr><th scope="col">Grade</th><th scope="col">'
+            'Reason shown</th><th scope="col">What it means</th></tr></thead>\n<tbody>\n' + rows
+            + "</tbody></table></div></div>\n</div></section>\n")
+
+
+def _kinds_table() -> str:
+    blocks = []
+    for g in GROUPS:
+        items = [(label, ex) for _sid, (label, grp, ex) in KINDS.items() if grp == g]
+        if not items:
+            continue
+        dl = "".join(f"<dt>{e(label)}</dt><dd>{e(ex)}</dd>" for label, ex in items)
+        blocks.append(f'<div class="kg"><p class="small kg-h">{e(g)}</p><dl>{dl}</dl></div>')
+    return ('<section class="wrap rule sec tight"><div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="kinds">Kinds of records</h2><p class="small muted side-note">'
+            "What each kind of record is, in one line. Company pages show the same line for each kind they "
+            "list.</p></div>\n"
+            f'<div class="span9"><div class="kinds"><div class="kinds-g">{"".join(blocks)}</div></div></div>\n'
+            "</div></section>\n")
+
+
 def method_html(sources: list[dict], stats: dict) -> str:
     g = stats["grades"]
     ranked_sources = sorted(sources, key=lambda x: -stats["by_source"].get(x["source_id"], 0))
@@ -1174,8 +1610,8 @@ def method_html(sources: list[dict], stats: dict) -> str:
     confirmed = g["A"] + g["B"]
     body = ('<section class="wrap page-head" aria-labelledby="h-m">\n<div class="grid stack head-row">\n'
             '<div class="span7"><h1 class="giant title-md" id="h-m">Method</h1></div>\n'
-            '<div class="span5"><p class="lead lead-b">How records are collected, matched to companies and graded, '
-            "and what the pages do not tell you.</p></div>\n</div>\n"
+            f'<div class="span5"><p class="lead lead-b">{e(PITCH)} This page explains how records are collected, '
+            "tied to companies and graded, and what the pages do not tell you.</p></div>\n</div>\n"
             + flow_html([("file", "Collect", "Bulk public files, read whole on every build", compact(stats["records"]) + " records"),
                          ("match", "Match", "Each named party compared with legal entities", compact(stats["entities"]) + " entities"),
                          ("cite", "Grade", "A and B are confirmed, C is only possible", f"{confirmed:,} confirmed"),
@@ -1206,6 +1642,7 @@ def method_html(sources: list[dict], stats: dict) -> str:
             + '</p><p class="small">of all matches are strong enough to count. The rest are shown as possible '
               "matches, and weaker candidates are not shown at all.</p></div></div>\n"
             "</div>\n</div></section>\n"
+            + _why_table() + _kinds_table() +
             '<section class="wrap rule sec tight"><div class="grid stack">\n'
             '<div class="span3"><h2 class="mid" id="families">Company families</h2><p class="small muted side-note">'
             "Subsidiaries are grouped under their ultimate owner using the ownership links companies report to the "
@@ -1248,7 +1685,7 @@ def method_html(sources: list[dict], stats: dict) -> str:
             + '<p class="small muted after-note">A contact address for corrections will be listed here. Until then '
               "this is a preview build.</p></div>\n</div></section>\n")
     return page("Method", body, current="method",
-                description=f"How {config.PRODUCT} collects public records, matches them to companies and grades each match.")
+                description=f"How {config.PRODUCT} collects public records, ties them to company families, grades each match, and what it does not cover.")
 
 
 def docs_html() -> str:
@@ -1273,7 +1710,7 @@ def docs_html() -> str:
              '<th scope="col">Key</th></tr></thead>\n')
     body = ('<section class="wrap page-head" aria-labelledby="h-d">\n<div class="grid stack head-row">\n'
             '<div class="span7"><h1 class="giant title-md" id="h-d">API and alerts</h1></div>\n'
-            '<div class="span5"><p class="lead lead-b">Everything on the site is also plain JSON. Reading needs no '
+            '<div class="span5"><p class="lead lead-b">Every company family and its public records is also plain JSON. Reading needs no '
             "key. A free key raises your limits and lets you subscribe to changes.</p></div>\n</div>\n</section>\n"
             '<section class="wrap rule sec tight"><div class="grid stack">\n'
             '<div class="span3"><h2 class="mid" id="files">Data files</h2><p class="small muted side-note">Static '
@@ -1305,15 +1742,16 @@ def docs_html() -> str:
             "429 until midnight UTC, while pages and data files keep working. Cite the official record linked on "
             "each line, and keep the match grade with any record you reuse.</p></div>\n</div></section>\n")
     return page("API and alerts", body, current="docs",
-                description=f"The free {config.PRODUCT} API, change alerts by webhook and MCP server.")
+                description=f"The free {config.PRODUCT} API, change alerts by webhook and MCP server. {ABOUT}")
 
 
 def notfound_html() -> str:
     body = ('<section class="wrap page-head" aria-labelledby="h-nf">\n<div class="grid stack head-row">\n'
             '<div class="span7"><h1 class="giant title-md" id="h-nf">Not found</h1></div>\n'
-            '<div class="span5"><p class="lead lead-b">There is no page at this address. Try a search, or browse '
-            'the <a href="/companies/">company list</a>.</p>\n' + _search_form("q") + "</div>\n</div>\n</section>\n")
-    return page("Not found", body, description="Page not found.")
+            '<div class="span5"><p class="lead lead-b">There is no page at this address. ' + e(PITCH)
+            + ' Try a search, or browse the <a href="/companies/">company list</a>.</p>\n' + _search_form("q")
+            + "</div>\n</div>\n</section>\n")
+    return page("Not found", body, description=f"Page not found. {config.PRODUCT}: {ABOUT}")
 
 
 HEADERS = """/*

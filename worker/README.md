@@ -1,4 +1,6 @@
-# Diligentic runtime Worker
+# Diligently runtime Worker
+
+(Identifiers such as `diligentic-worker`, `X-Diligentic-Tier`, the D1 database and the `diligentic.pages.dev` address keep the earlier name on purpose.)
 
 **Hosting, 2026-11-28:** the site is deployed as a Cloudflare Pages project (`pages/wrangler.jsonc`, address `diligentic.pages.dev`). The data build bundles `worker/src` into `build/site/_worker.js` and copies `pages/_routes.json`, which limits the Worker to the API paths; everything else is a free static asset. `worker/wrangler.jsonc` remains for local tests (`npm run test:routing`) and describes the earlier workers.dev deployment.
 
