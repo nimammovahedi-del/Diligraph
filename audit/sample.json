@@ -17451,84 +17451,6 @@
  },
  {
   "case": {
-   "agency": "DOJ",
-   "amount_kind": null,
-   "event_date": "2023-09-28",
-   "official_url": "https://www.justice.gov/usao-edpa/pr/boeing-pay-81-million-resolve-alleged-false-claims-act-violations-arising-manufacture",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "doj_press",
-   "status": null,
-   "title": "Boeing to Pay $8.1 Million to Resolve Alleged False Claims Act Violations Arising from Manufacture of V-22 Osprey Aircraft"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_tbcc7htswz",
-   "entity_kind": "company",
-   "hq_city": "Wilmington",
-   "hq_state": "DE",
-   "identifiers": {
-    "cik": [
-     "0000012927"
-    ],
-    "lei": [
-     "RVHJWBXLJ1RFUBSY1F30"
-    ],
-    "ticker": [
-     "BA",
-     "BA-PA"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "THE BOEING COMPANY",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "BOEING CO",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "THE BOEING COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 2,
-   "sic": "3721",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_tbcc7htswz",
-   "size": 4,
-   "slug": "the-boeing-company",
-   "top": "THE BOEING COMPANY",
-   "top_entity_id": "de_tbcc7htswz"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v6",
-   "evidence": "one candidate family, established single-word name: no other family carries the key 'BOEING', and ticker BA: legal name 'BOEING CO' of [de_tbcc7htswz] (merged duplicate [de_j0w146x6nx]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_tbcc7htswz",
-    "name": "THE BOEING COMPANY"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Boeing",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "doj_press:c470905d-1d5b-487a-824f-a5db99fa78f6",
-  "stratum": "B:established_single"
- },
- {
-  "case": {
    "agency": "EPA",
    "amount_kind": null,
    "case_number": "04-2010-3778",
@@ -20264,6 +20186,106 @@
   "party_role": "defendant",
   "party_seq": 1,
   "record_id": "epa_echo_cases:21057",
+  "stratum": "B:established_single"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": null,
+   "case_number": "10-2000-0112",
+   "enforcement_types": [
+    "EPCRA 325 Action For Penalty"
+   ],
+   "event_date": "2000-08-09",
+   "law_sections": [
+    "EPCRA 313: Toxic Chemical Release Reporting (TRI)"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=10-2000-0112",
+   "penalty_usd": null,
+   "programs": [
+    "Toxics Chemical Release Inventory (TRI)"
+   ],
+   "resolved_date": "2000-08-09",
+   "source": "epa_echo_cases",
+   "status": "Closed",
+   "statutes": [
+    "EPCRA"
+   ],
+   "title": "THE BOEING COMPANY - PORTLAND",
+   "violation_types": [
+    "Violations Of Reporting Requirements"
+   ]
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_tbcc7htswz",
+   "entity_kind": "company",
+   "hq_city": "Wilmington",
+   "hq_state": "DE",
+   "identifiers": {
+    "cik": [
+     "0000012927"
+    ],
+    "lei": [
+     "RVHJWBXLJ1RFUBSY1F30"
+    ],
+    "ticker": [
+     "BA",
+     "BA-PA"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "THE BOEING COMPANY",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "BOEING CO",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "THE BOEING COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 2,
+   "sic": "3721",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "PORTLAND",
+    "name": "BOEING COMPANY OF PORTLAND",
+    "state": "OR"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_tbcc7htswz",
+   "size": 4,
+   "slug": "the-boeing-company",
+   "top": "THE BOEING COMPANY",
+   "top_entity_id": "de_tbcc7htswz"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v6",
+   "evidence": "one candidate family, established single-word name: no other family carries the key 'BOEING', and ticker BA: legal name 'BOEING CO' of [de_tbcc7htswz] (merged duplicate [de_j0w146x6nx]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_tbcc7htswz",
+    "name": "THE BOEING COMPANY"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "THE BOEING COMPANY",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:55980",
   "stratum": "B:established_single"
  },
  {
@@ -25311,6 +25333,114 @@
  },
  {
   "case": {
+   "agency": "DOJ",
+   "amount_kind": null,
+   "event_date": "2018-08-01",
+   "official_url": "https://www.justice.gov/usao-ndca/pr/wells-fargo-agrees-pay-209-billion-penalty-allegedly-misrepresenting-quality-loans-used",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "doj_press",
+   "status": null,
+   "title": "Wells Fargo Agrees To Pay $2.09 Billion Penalty For Allegedly Misrepresenting Quality Of Loans Used In Residential Mortgage-Backed Securities"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_94vhr7mhnc",
+   "entity_kind": "company",
+   "hq_city": "San Francisco",
+   "hq_state": "CA",
+   "identifiers": {
+    "cik": [
+     "0000072971"
+    ],
+    "lei": [
+     "PBLD0EJDB5FWOLXP3B76"
+    ],
+    "ticker": [
+     "WFC",
+     "WFC-PA",
+     "WFC-PC",
+     "WFC-PD",
+     "WFC-PL",
+     "WFC-PY",
+     "WFC-PZ",
+     "WFCNP"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "WELLS FARGO & COMPANY",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "NORWEST CORP",
+     "valid_from": "1994-09-12",
+     "valid_to": "1998-10-21"
+    },
+    {
+     "kind": "former",
+     "name": "Northwest Bancorporation",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "Norwest Corporation",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "WELLS FARGO & CO/MN",
+     "valid_from": "1998-11-30",
+     "valid_to": "2012-04-10"
+    },
+    {
+     "kind": "legal",
+     "name": "WELLS FARGO & COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "WELLS FARGO & COMPANY/MN",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 6,
+   "sic": "6021",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_94vhr7mhnc",
+   "size": 47,
+   "slug": "wells-fargo-and-company",
+   "top": "WELLS FARGO & COMPANY",
+   "top_entity_id": "de_94vhr7mhnc"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v6",
+   "evidence": "2 candidate families, one substantial (ticker WFC); 1 same-named single filings treated as duplicates (de_w0zh0ym2s8): legal name 'WELLS FARGO & COMPANY' of [de_94vhr7mhnc]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_94vhr7mhnc",
+    "name": "WELLS FARGO & COMPANY"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Wells Fargo",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "doj_press:70778415-2ff3-47d1-b325-a25099e530b7",
+  "stratum": "B:one_substantial"
+ },
+ {
+  "case": {
    "agency": "EPA",
    "amount_kind": null,
    "case_number": "03-1996-0210",
@@ -27230,6 +27360,114 @@
  },
  {
   "case": {
+   "agency": "DOJ",
+   "amount_kind": null,
+   "event_date": "2020-02-21",
+   "official_url": "https://www.justice.gov/usao-cdca/pr/wells-fargo-agrees-pay-3-billion-resolve-criminal-and-civil-investigations-sales",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "doj_press",
+   "status": null,
+   "title": "Wells Fargo Agrees to Pay $3 Billion to Resolve Criminal and Civil Investigations into Sales Practices Involving the Opening of Millions of Accounts Without Customer Authorization"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_94vhr7mhnc",
+   "entity_kind": "company",
+   "hq_city": "San Francisco",
+   "hq_state": "CA",
+   "identifiers": {
+    "cik": [
+     "0000072971"
+    ],
+    "lei": [
+     "PBLD0EJDB5FWOLXP3B76"
+    ],
+    "ticker": [
+     "WFC",
+     "WFC-PA",
+     "WFC-PC",
+     "WFC-PD",
+     "WFC-PL",
+     "WFC-PY",
+     "WFC-PZ",
+     "WFCNP"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "WELLS FARGO & COMPANY",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "NORWEST CORP",
+     "valid_from": "1994-09-12",
+     "valid_to": "1998-10-21"
+    },
+    {
+     "kind": "former",
+     "name": "Northwest Bancorporation",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "Norwest Corporation",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "WELLS FARGO & CO/MN",
+     "valid_from": "1998-11-30",
+     "valid_to": "2012-04-10"
+    },
+    {
+     "kind": "legal",
+     "name": "WELLS FARGO & COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "WELLS FARGO & COMPANY/MN",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 6,
+   "sic": "6021",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_94vhr7mhnc",
+   "size": 47,
+   "slug": "wells-fargo-and-company",
+   "top": "WELLS FARGO & COMPANY",
+   "top_entity_id": "de_94vhr7mhnc"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v6",
+   "evidence": "2 candidate families, one substantial (ticker WFC); 1 same-named single filings treated as duplicates (de_w0zh0ym2s8): legal name 'WELLS FARGO & COMPANY' of [de_94vhr7mhnc]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_94vhr7mhnc",
+    "name": "WELLS FARGO & COMPANY"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Wells Fargo",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "doj_press:01be13b6-c9bf-4453-8905-e6eb0f74e053",
+  "stratum": "B:one_substantial"
+ },
+ {
+  "case": {
    "agency": "EPA",
    "amount_kind": null,
    "case_number": "02-2009-2006",
@@ -28020,114 +28258,6 @@
   "case": {
    "agency": "SEC",
    "amount_kind": null,
-   "event_date": "2020-03-23",
-   "official_url": "https://www.sec.gov/files/litigation/admin/2020/34-88453.pdf",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "Wells Fargo & Company"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_94vhr7mhnc",
-   "entity_kind": "company",
-   "hq_city": "San Francisco",
-   "hq_state": "CA",
-   "identifiers": {
-    "cik": [
-     "0000072971"
-    ],
-    "lei": [
-     "PBLD0EJDB5FWOLXP3B76"
-    ],
-    "ticker": [
-     "WFC",
-     "WFC-PA",
-     "WFC-PC",
-     "WFC-PD",
-     "WFC-PL",
-     "WFC-PY",
-     "WFC-PZ",
-     "WFCNP"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "WELLS FARGO & COMPANY",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "NORWEST CORP",
-     "valid_from": "1994-09-12",
-     "valid_to": "1998-10-21"
-    },
-    {
-     "kind": "former",
-     "name": "Northwest Bancorporation",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "Norwest Corporation",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "WELLS FARGO & CO/MN",
-     "valid_from": "1998-11-30",
-     "valid_to": "2012-04-10"
-    },
-    {
-     "kind": "legal",
-     "name": "WELLS FARGO & COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "WELLS FARGO & COMPANY/MN",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 6,
-   "sic": "6021",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_94vhr7mhnc",
-   "size": 47,
-   "slug": "wells-fargo-and-company",
-   "top": "WELLS FARGO & COMPANY",
-   "top_entity_id": "de_94vhr7mhnc"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v6",
-   "evidence": "2 candidate families, one substantial (ticker WFC); 1 same-named single filings treated as duplicates (de_w0zh0ym2s8): legal name 'WELLS FARGO & COMPANY' of [de_94vhr7mhnc]; no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_94vhr7mhnc",
-    "name": "WELLS FARGO & COMPANY"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Wells Fargo & Company",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "sec_enforcement:34-88453",
-  "stratum": "B:one_substantial"
- },
- {
-  "case": {
-   "agency": "SEC",
-   "amount_kind": null,
    "event_date": "2026-08-03",
    "official_url": "https://www.sec.gov/files/litigation/admin/2026/34-106026.pdf",
    "penalty_usd": null,
@@ -28442,114 +28572,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "sec_enforcement:34-99215",
-  "stratum": "B:one_substantial"
- },
- {
-  "case": {
-   "agency": "SEC",
-   "amount_kind": null,
-   "event_date": "2024-09-16",
-   "official_url": "https://www.sec.gov/files/litigation/admin/2024/34-101033.pdf",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "Wells Fargo & Company"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_94vhr7mhnc",
-   "entity_kind": "company",
-   "hq_city": "San Francisco",
-   "hq_state": "CA",
-   "identifiers": {
-    "cik": [
-     "0000072971"
-    ],
-    "lei": [
-     "PBLD0EJDB5FWOLXP3B76"
-    ],
-    "ticker": [
-     "WFC",
-     "WFC-PA",
-     "WFC-PC",
-     "WFC-PD",
-     "WFC-PL",
-     "WFC-PY",
-     "WFC-PZ",
-     "WFCNP"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "WELLS FARGO & COMPANY",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "NORWEST CORP",
-     "valid_from": "1994-09-12",
-     "valid_to": "1998-10-21"
-    },
-    {
-     "kind": "former",
-     "name": "Northwest Bancorporation",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "Norwest Corporation",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "WELLS FARGO & CO/MN",
-     "valid_from": "1998-11-30",
-     "valid_to": "2012-04-10"
-    },
-    {
-     "kind": "legal",
-     "name": "WELLS FARGO & COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "WELLS FARGO & COMPANY/MN",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 6,
-   "sic": "6021",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_94vhr7mhnc",
-   "size": 47,
-   "slug": "wells-fargo-and-company",
-   "top": "WELLS FARGO & COMPANY",
-   "top_entity_id": "de_94vhr7mhnc"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v6",
-   "evidence": "2 candidate families, one substantial (ticker WFC); 1 same-named single filings treated as duplicates (de_w0zh0ym2s8): legal name 'WELLS FARGO & COMPANY' of [de_94vhr7mhnc]; no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_94vhr7mhnc",
-    "name": "WELLS FARGO & COMPANY"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Wells Fargo & Company",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "sec_enforcement:34-101033",
   "stratum": "B:one_substantial"
  },
  {
