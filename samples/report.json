@@ -51,10 +51,10 @@
   },
   "irs_eo1_head.csv": {
    "url": "https://www.irs.gov/pub/irs-soi/eo1.csv",
-   "status": 206,
-   "bytes": 20001,
+   "status": 200,
+   "bytes": 400000,
    "content_type": "text/csv",
-   "content_range": "bytes 0-20000/49166596"
+   "content_range": null
   },
   "irs_eo_page.html": {
    "url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
@@ -103,6 +103,244 @@
    "status": 200,
    "bytes": 4713,
    "content_type": "application/rss+xml; charset=utf-8",
+   "content_range": null
+  },
+  "openfda_device_enforcement.json": {
+   "url": "https://api.fda.gov/device/enforcement.json?limit=10&sort=report_date:desc",
+   "status": 200,
+   "bytes": 231189,
+   "content_type": "application/json; charset=utf-8",
+   "content_range": null
+  },
+  "openfda_food_enforcement.json": {
+   "url": "https://api.fda.gov/food/enforcement.json?limit=10&sort=report_date:desc",
+   "status": 200,
+   "bytes": 12352,
+   "content_type": "application/json; charset=utf-8",
+   "content_range": null
+  },
+  "openfda_drug_skip.json": {
+   "url": "https://api.fda.gov/drug/enforcement.json?limit=5&skip=20000",
+   "status": 404,
+   "bytes": 80,
+   "content_type": "application/json; charset=utf-8",
+   "content_range": null
+  },
+  "openfda_download_index.json": {
+   "url": "https://api.fda.gov/download.json",
+   "status": 200,
+   "bytes": 400000,
+   "content_type": "application/json; charset=utf-8",
+   "content_range": null
+  },
+  "nhtsa_recalls_campaign.json": {
+   "url": "https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=23V838000",
+   "status": 200,
+   "bytes": 46845,
+   "content_type": "application/json;charset=UTF-8",
+   "content_range": null
+  },
+  "nhtsa_datasets_page.html": {
+   "url": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+   "status": 403,
+   "bytes": 402,
+   "content_type": "text/html",
+   "content_range": null
+  },
+  "nhtsa_flat_rcl.zip.head": {
+   "url": "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip",
+   "status": 200,
+   "bytes": 400000,
+   "content_type": "application/octet-stream",
+   "content_range": null
+  },
+  "cftc_enf_page.html": {
+   "url": "https://www.cftc.gov/LawRegulation/EnforcementActions/index.htm",
+   "status": 200,
+   "bytes": 52732,
+   "content_type": "text/html; charset=utf-8",
+   "content_range": null
+  },
+  "cftc_press_enf.html": {
+   "url": "https://www.cftc.gov/PressRoom/PressReleases?field_press_release_types_value=Enforcement",
+   "status": 200,
+   "bytes": 65444,
+   "content_type": "text/html; charset=utf-8",
+   "content_range": null
+  },
+  "nrc_actions_index.html": {
+   "url": "https://www.nrc.gov/reading-rm/doc-collections/enforcement/actions/index.html",
+   "status": 403,
+   "bytes": 450,
+   "content_type": "text/html",
+   "content_range": null
+  },
+  "nrc_actions_reactors.html": {
+   "url": "https://www.nrc.gov/reading-rm/doc-collections/enforcement/actions/reactors/index.html",
+   "status": 403,
+   "bytes": 515,
+   "content_type": "text/html",
+   "content_range": null
+  },
+  "nrc_actions_materials.html": {
+   "url": "https://www.nrc.gov/reading-rm/doc-collections/enforcement/actions/materials/index.html",
+   "status": 403,
+   "bytes": 464,
+   "content_type": "text/html",
+   "content_range": null
+  },
+  "bis_violations.html": {
+   "url": "https://www.bis.gov/enforcement/oee/violations",
+   "status": 200,
+   "bytes": 50177,
+   "content_type": "text/html; charset=utf-8",
+   "content_range": null
+  },
+  "eeoc_newsroom.html": {
+   "url": "https://www.eeoc.gov/newsroom/search?keys=settle",
+   "status": 200,
+   "bytes": 124802,
+   "content_type": "text/html; charset=utf-8",
+   "content_range": null
+  },
+  "nlrb_recent_filings.html": {
+   "url": "https://www.nlrb.gov/reports/graphs-data/recent-filings",
+   "status": 200,
+   "bytes": 274358,
+   "content_type": "text/html; charset=UTF-8",
+   "content_range": null
+  },
+  "nlrb_recent_csv.csv": {
+   "url": "https://www.nlrb.gov/reports/graphs-data/recent-filings?f%5B0%5D=case_type%3AC&s%5B0%5D=Open&csv=1",
+   "status": 200,
+   "bytes": 277817,
+   "content_type": "text/html; charset=UTF-8",
+   "content_range": null
+  },
+  "ofccp_foia_library.html": {
+   "url": "https://www.dol.gov/agencies/ofccp/foia/library",
+   "status": 200,
+   "bytes": 50981,
+   "content_type": "text/html; charset=UTF-8",
+   "content_range": null
+  },
+  "phmsa_enforcement.html": {
+   "url": "https://primis.phmsa.dot.gov/comm/reports/enforce/Enforcement.html",
+   "status": 200,
+   "bytes": 400000,
+   "content_type": "text/html",
+   "content_range": null
+  },
+  "phmsa_cases_open.html": {
+   "url": "https://primis.phmsa.dot.gov/comm/reports/enforce/CasesOpen_opid_0.html",
+   "status": 200,
+   "bytes": 400000,
+   "content_type": "text/html",
+   "content_range": null
+  },
+  "fedreg_consent_decrees.json": {
+   "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest&conditions%5Bterm%5D=%22consent+decree%22&conditions%5Bagencies%5D%5B%5D=justice-department",
+   "status": 200,
+   "bytes": 30884,
+   "content_type": "application/json; charset=utf-8",
+   "content_range": null
+  },
+  "nydfs_enforcement.html": {
+   "url": "https://www.dfs.ny.gov/industry_guidance/enforcement_actions",
+   "status": 200,
+   "bytes": 67143,
+   "content_type": "text/html; charset=utf-8",
+   "content_range": null
+  },
+  "txag_releases.html": {
+   "url": "https://www.texasattorneygeneral.gov/news/releases",
+   "status": 200,
+   "bytes": 132769,
+   "content_type": "text/html; charset=utf-8",
+   "content_range": null
+  },
+  "fca_fines_2025.html": {
+   "url": "https://www.fca.org.uk/news/news-stories/2025-fines",
+   "status": 200,
+   "bytes": 187410,
+   "content_type": "text/html; charset=UTF-8",
+   "content_range": null
+  },
+  "hhs_oig_cia.html": {
+   "url": "https://oig.hhs.gov/compliance/corporate-integrity-agreements/cia-documents.asp",
+   "status": 200,
+   "bytes": 92909,
+   "content_type": "text/html; charset=utf-8",
+   "content_range": null
+  },
+  "hhs_oig_enforcement_p2.html": {
+   "url": "https://oig.hhs.gov/fraud/enforcement/?type=cmp-and-affirmative-exclusions&page=2",
+   "status": 200,
+   "bytes": 75297,
+   "content_type": "text/html; charset=utf-8",
+   "content_range": null
+  },
+  "opensanctions_index.json": {
+   "url": "https://data.opensanctions.org/datasets/latest/index.json",
+   "status": 200,
+   "bytes": 400000,
+   "content_type": "application/json",
+   "content_range": null
+  },
+  "ncua_quarterly.html": {
+   "url": "https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data",
+   "status": 200,
+   "bytes": 70306,
+   "content_type": "text/html; charset=utf-8",
+   "content_range": null
+  },
+  "cms_datasets_index.json": {
+   "url": "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items?show-reference-ids=false",
+   "status": 200,
+   "bytes": 400000,
+   "content_type": "application/json",
+   "content_range": null
+  },
+  "cms_hospital_general.json": {
+   "url": "https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0?limit=5",
+   "status": 200,
+   "bytes": 11756,
+   "content_type": "application/json",
+   "content_range": null
+  },
+  "cms_nursing_ownership.json": {
+   "url": "https://data.cms.gov/provider-data/api/1/datastore/query/y2hd-n93e/0?limit=5",
+   "status": 200,
+   "bytes": 4068,
+   "content_type": "application/json",
+   "content_range": null
+  },
+  "fmcsa_census_big.json": {
+   "url": "https://data.transportation.gov/resource/az4n-8mr2.json?$limit=25&$where=power_units%20%3E%20100&$order=power_units%20DESC",
+   "status": 400,
+   "bytes": 2000,
+   "content_type": "application/json;charset=utf-8",
+   "content_range": null
+  },
+  "fmcsa_census_bigcount.json": {
+   "url": "https://data.transportation.gov/resource/az4n-8mr2.json?$select=count(*)&$where=power_units%20%3E%3D%2010",
+   "status": 400,
+   "bytes": 513,
+   "content_type": "application/json;charset=utf-8",
+   "content_range": null
+  },
+  "usaspending_parents.json": {
+   "url": "https://api.usaspending.gov/api/v2/recipient/?",
+   "status": 405,
+   "bytes": 40,
+   "content_type": "application/json",
+   "content_range": null
+  },
+  "wikidata_ticker_aliases.json": {
+   "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fc%20%3FcLabel%20%3Fcik%20(GROUP_CONCAT(DISTINCT%20%3Falt%3Bseparator%3D%22%7C%22)%20AS%20%3Falts)%20WHERE%20%7B%3Fc%20wdt%3AP5531%20%3Fcik%3B%20wdt%3AP414%20%3Fex.%20OPTIONAL%20%7B%3Fc%20skos%3AaltLabel%20%3Falt.%20FILTER(LANG(%3Falt)%3D%22en%22)%7D%20SERVICE%20wikibase%3Alabel%20%7Bbd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%7D%7D%20GROUP%20BY%20%3Fc%20%3FcLabel%20%3Fcik%20LIMIT%2040",
+   "status": 200,
+   "bytes": 17270,
+   "content_type": null,
    "content_range": null
   },
   "f5500_f_5500_2023_latest.csv": {
