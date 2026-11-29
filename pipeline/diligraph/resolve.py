@@ -56,6 +56,18 @@ equals the SEC entity's: SEC "CONOCOPHILLIPS" -> GLEIF "CONOCOPHILLIPS" while SE
 and one-to-one checks apply unchanged. ``key_on_several_sec`` (rule ``unique_name``, no equal
 US-state jurisdiction) is not tie-broken. ``stats["equal_legal_name_tiebreak"]`` counts the
 merges made through it, by the refusal they replaced.
+Same-name SEC group (``same_name_sec_group``, also counted there): for a
+``several_sec_candidates`` refusal the tie-break above cannot settle, when every SEC entity
+with the key whose legal name equals the selected carrier g's once an EDGAR registration tail
+is dropped (``without_edgar_tail``: "/NEW/", "/NY/", "/DE/", "/TA/", "/ADR"; then ``legal_fold``)
+has g's US-state jurisdiction, states no LEI and has an HQ compatible with g's
+(``hq_compatible``), there are two or more of them, all but at most one carry an EDGAR tail
+(the tails explain why there are several; "PHI CHI CORP" and "PHI CHI CORPORATION" without
+tails stay refused), and g is the only GLEIF carrier of the key
+equal to that name, all of them merge into g (rule ``name``) and are exempt from the
+one-to-one test: one state's registry does not hold two companies of one name, so the filers
+are one legal entity (UNION CARBIDE CORP /NEW/ and /NY/, both US-NY, into GLEIF UNION CARBIDE
+CORPORATION, US-NY). An HQ that conflicts keeps the whole group apart.
 Then, against the selected GLEIF entity g:
   * ``gleif_has_lei_duplicate``: g already absorbed an SEC entity by LEI (see rule 4);
   * jurisdiction: equal ``US-XX`` -> rule ``name``; otherwise compatible (NULL or bare
@@ -264,6 +276,14 @@ def hq_compatible(a_hq, b_hq, a_jur, b_jur) -> bool:
 _FOLD_FORMS = {"CO": "COMPANY", "CORP": "CORPORATION", "INC": "INCORPORATED", "LTD": "LIMITED"}
 
 
+_EDGAR_TAIL = re.compile(r"\s*/[A-Z]{2,3}/?\s*$")
+
+
+def without_edgar_tail(name: str | None) -> str:
+    """The name without an EDGAR registration tail ("/NEW/", "/NY/", "/DE/", "/TA/", "/ADR")."""
+    return _EDGAR_TAIL.sub("", (name or "").upper().rstrip())
+
+
 def legal_fold(name: str | None) -> str:
     """A full legal name with only case, accents, punctuation and the standard legal-form
     abbreviations folded (CO = COMPANY, CORP = CORPORATION, INC = INCORPORATED, LTD = LIMITED).
@@ -322,7 +342,9 @@ def _break_pair_ties(con, result: dict, secs: dict, carriers: dict, stats: dict)
     for sid, r in result.items():
         if r["reason"] == "merge":
             by_g.setdefault(r["g"], []).append(sid)
-    contested = {g: sids for g, sids in by_g.items() if len(sids) > 1}
+    # a same-name SEC group (all filers one legal entity, see _name_rules) is not a contest
+    contested = {g: sids for g, sids in by_g.items()
+                 if len(sids) > 1 and not all(result[x].get("same_name_group") for x in sids)}
     tie = Counter()
     if contested:
         ids = sorted({s for sids in contested.values() for s in sids})
@@ -432,6 +454,23 @@ def _name_rules(con, stats: dict) -> None:
             if sec_side == [sid] and gl_side == [g]:
                 r["reason"] = "merge"
                 r["equal_name"] = "several_sec_candidates"
+            else:
+                # (v2) same-name SEC group: every SEC peer whose legal name, EDGAR tail dropped,
+                # equals g's is in g's state of incorporation, states no LEI and has a compatible
+                # HQ; g is the only GLEIF carrier equal to that name. One state registry does not
+                # hold two companies of one name: the filers are one legal entity.
+                gl_t = legal_fold(without_edgar_tail(c["legal"]))
+                group = [x for x in peers if legal_fold(without_edgar_tail(secs[x]["legal"])) == gl_t]
+                gl_eq = [x for x, cx in carriers[sec["k"]].items()
+                         if legal_fold(without_edgar_tail(cx["legal"])) == gl_t]
+                tailed = sum(1 for x in group if _EDGAR_TAIL.search((secs[x]["legal"] or "").upper().rstrip()))
+                if (len(group) >= 2 and tailed >= len(group) - 1 and sid in group and gl_eq == [g]
+                        and _us_state_jur(c["jur"]) and all(
+                        secs[x]["jur"] == c["jur"] and not secs[x]["lei"] and
+                        hq_compatible(secs[x]["hq"], c["hq"], secs[x]["jur"], c["jur"]) for x in group)):
+                    r["reason"] = "merge"
+                    r["equal_name"] = "same_name_sec_group"
+                    r["same_name_group"] = True
         elif rule == "unique_name" and len(peers) > 1:
             r["reason"] = "key_on_several_sec"
         else:
