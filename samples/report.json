@@ -1,67 +1,118 @@
 {
- "dol": {
-  "dol_f_osha_violation_penalty_gt": {
+ "gap5": {
+  "doj_fcpa_2024.html": {
+   "url": "https://www.justice.gov/criminal/criminal-fraud/case/related-enforcement-actions/2024",
    "status": 200,
-   "bytes": 3376,
-   "seconds": 3.8,
-   "retry_after": null,
-   "rate_headers": {}
+   "bytes": 98468,
+   "content_type": "text/html; charset=UTF-8"
   },
-  "dol_f_osha_inspection_in": {
+  "doj_fcpa_chrono_2024.html": {
+   "url": "https://www.justice.gov/criminal-fraud/related-enforcement-actions-chronological-list-2024",
+   "status": 404,
+   "bytes": 2000,
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "doj_fcpa_a.html": {
+   "url": "https://www.justice.gov/criminal/criminal-fraud/case/related-enforcement-actions/a",
+   "status": 404,
+   "bytes": 2000,
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "nrc_reactors_b.html": {
+   "url": "https://www.nrc.gov/documents-reports/document-collections/enforcement-documents/significant-enforcement-actions/reactor-licensees/b",
    "status": 200,
-   "bytes": 1773,
-   "seconds": 2.8,
-   "retry_after": null,
-   "rate_headers": {}
+   "bytes": 146649,
+   "content_type": "text/html; charset=utf-8"
   },
-  "dol_f_osha_inspection_eq": {
-   "status": 502,
-   "bytes": 36,
-   "seconds": 0.2,
-   "retry_after": null,
-   "rate_headers": {}
-  },
-  "dol_f_whd_cmp_gt": {
+  "nrc_materials.html": {
+   "url": "https://www.nrc.gov/reading-rm/doc-collections/enforcement/actions/materials/index.html",
    "status": 200,
-   "bytes": 13880,
-   "seconds": 3.3,
-   "retry_after": null,
-   "rate_headers": {}
+   "bytes": 108813,
+   "content_type": "text/html; charset=utf-8"
   },
-  "dol_f_osha_violation_5000": {
+  "occ_export_csv.csv": {
+   "url": "https://apps.occ.gov/EASearch/Search/ExportToCsv",
    "status": 200,
-   "bytes": 300000,
-   "seconds": 3.8,
-   "retry_after": null,
-   "rate_headers": {}
+   "bytes": 900000,
+   "content_type": "text/csv"
   },
-  "dol_f_osha_violation_10000": {
-   "status": 413,
-   "bytes": 141,
-   "seconds": 4.5,
-   "retry_after": null,
-   "rate_headers": {}
-  },
-  "dol_f_whd_offset": {
+  "occ_export_csv_q.csv": {
+   "url": "https://apps.occ.gov/EASearch/Search/ExportToCsv?q=&startDteMin=01%2F01%2F2025&instOnly=true",
    "status": 200,
-   "bytes": 13936,
-   "seconds": 4.3,
-   "retry_after": null,
-   "rate_headers": {}
+   "bytes": 7312,
+   "content_type": "text/csv"
   },
-  "dol_f_osha_inspection_sorted_nr": {
+  "occ_export_json_q.json": {
+   "url": "https://apps.occ.gov/EASearch/Search/ExportToJSON?q=&startDteMin=01%2F01%2F2025&instOnly=true",
    "status": 200,
-   "bytes": 4528,
-   "seconds": 2.8,
-   "retry_after": null,
-   "rate_headers": {}
+   "bytes": 15185,
+   "content_type": "application/json"
   },
-  "dol_f_osha_inspection_sorted_close": {
+  "occ_search_q.html": {
+   "url": "https://apps.occ.gov/EASearch/?q=&startDteMin=01%2F01%2F2025&instOnly=true&pageSize=1000",
    "status": 200,
-   "bytes": 4521,
-   "seconds": 3.1,
-   "retry_after": null,
-   "rate_headers": {}
+   "bytes": 67729,
+   "content_type": "text/html; charset=utf-8"
+  },
+  "cpsc_violations_page.html": {
+   "url": "https://www.cpsc.gov/Recalls/violations",
+   "status": 200,
+   "bytes": 51289,
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "ncua_orders.html": {
+   "url": "https://ncua.gov/regulation-supervision/enforcement-actions/administrative-orders",
+   "status": 200,
+   "bytes": 123942,
+   "content_type": "text/html; charset=utf-8"
+  },
+  "fda_wl_xlsx_all.xlsx": {
+   "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters/datatables-data?page=0&length=10000&start=0",
+   "status": 200,
+   "bytes": 53193,
+   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "bis_penalties.html": {
+   "url": "https://www.bis.gov/enforcement/penalties",
+   "status": 200,
+   "bytes": 60783,
+   "content_type": "text/html; charset=utf-8"
+  },
+  "wa_ag_press_p1.html": {
+   "url": "https://www.atg.wa.gov/news/news-releases?page=1",
+   "status": 200,
+   "bytes": 91952,
+   "content_type": "text/html; charset=UTF-8"
+  },
+  "occ_script_0.js": {
+   "url": "https://apps.occ.gov/EASearch/assets/js/lib?v=89Q1yn808_VtE8XMqfueV1_UVN6TtpjDE31x5Q267RU1",
+   "status": 200,
+   "bytes": 360187
+  },
+  "occ_script_1.js": {
+   "url": "https://apps.occ.gov/EASearch/assets/js/lib-ex?v=gtGQT70_aSjTO30ZFD4Z2b53nXf8L-pDyKtozY3K5RA1",
+   "status": 200,
+   "bytes": 41450
+  },
+  "occ_script_2.js": {
+   "url": "https://apps.occ.gov/EASearch/js/site-init?v=AYhmvapUyc7uPW5R-iySvJdt24uZXm5Tdy8JLyPS7O81",
+   "status": 200,
+   "bytes": 408
+  },
+  "occ_script_3.js": {
+   "url": "https://occ.gov/scripts/environment-ext.js",
+   "status": 200,
+   "bytes": 270
+  },
+  "occ_script_4.js": {
+   "url": "https://occ.gov/scripts/google-analytics.js",
+   "status": 200,
+   "bytes": 353
+  },
+  "occ_script_5.js": {
+   "url": "https://apps.occ.gov//dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=OCC",
+   "status": 404,
+   "bytes": 1245
   }
  }
 }
