@@ -31,8 +31,9 @@ jobs:
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
           DOL_API_KEY: ${{ secrets.DOL_API_KEY }}
           SAM_API_KEY: ${{ secrets.SAM_API_KEY }}
+          COURTLISTENER_TOKEN: ${{ secrets.COURTLISTENER_TOKEN }}
           PYTHONPATH: pipeline
-        run: python -m diligraph.sources.sample --out build/samples --tmp "$RUNNER_TEMP/dl" --only ${{ inputs.only || 'registers' }}
+        run: python -m diligraph.sources.sample --out build/samples --tmp "$RUNNER_TEMP/dl" --only ${{ inputs.only || 'courts' }}
       - name: Store samples on the reports branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

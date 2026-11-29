@@ -394,6 +394,40 @@ def keyed(out: Path, tmp: Path) -> dict:
     return report
 
 
+COURT_PAGES = [
+    # (file, path and query under the CourtListener REST root)
+    ("cl_search_us_v_company.json", "search/?type=r&order_by=dateFiled%20desc&q=caseName%3A%28%22United%20States%20v.%22%20AND%20%28Inc%20OR%20Corp%20OR%20LLC%29%29"),
+    ("cl_search_sec_v.json", "search/?type=r&order_by=dateFiled%20desc&q=caseName%3A%22Securities%20and%20Exchange%20Commission%20v.%22"),
+    ("cl_search_ftc_v.json", "search/?type=r&order_by=dateFiled%20desc&q=caseName%3A%22Federal%20Trade%20Commission%20v.%22"),
+    ("cl_search_party.json", "search/?type=r&q=party%3A%22Wells%20Fargo%20Bank%22%20AND%20caseName%3A%22United%20States%22"),
+    ("cl_search_criminal.json", "search/?type=r&order_by=dateFiled%20desc&q=docketNumber%3Acr%20AND%20caseName%3A%28Inc%20OR%20Corp%20OR%20LLC%29"),
+    ("cl_dockets.json", "dockets/?court=nysd&order_by=-date_filed&nature_of_suit__icontains=securities"),
+    ("cl_parties.json", "parties/?docket__court=nysd"),
+    ("cl_fjc.json", "fjc-integrated-database/?plaintiff__startswith=USA&order_by=-date_filed"),
+]
+
+
+def courts(out: Path, tmp: Path) -> dict:
+    """CourtListener REST samples. The token travels in a header only and is cut out of anything saved."""
+    import os
+    dest = out / "courts"
+    dest.mkdir(parents=True, exist_ok=True)
+    token = os.environ.get("COURTLISTENER_TOKEN", "").strip()
+    if not token:
+        return {"error": "COURTLISTENER_TOKEN is not set"}
+    report = {}
+    for name, path in COURT_PAGES:
+        try:
+            resp = http.fetch("https://www.courtlistener.com/api/rest/v4/" + path,
+                              headers={"Authorization": "Token " + token}, timeout=90, retries=1, max_bytes=600_000)
+            body = resp.body.replace(token.encode(), b"REDACTED")
+            (dest / name).write_bytes(body)
+            report[name] = {"status": resp.status, "bytes": len(body), "content_type": resp.headers.get("Content-Type")}
+        except Exception as err:  # noqa: BLE001
+            report[name] = {"error": str(err).replace(token, "REDACTED")[:300]}
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="build/samples")
@@ -404,7 +438,7 @@ def main(argv: list[str] | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     report = {}
     for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec), ("agencies", agencies), ("keyed", keyed),
-                     ("registers", registers)):
+                     ("registers", registers), ("courts", courts)):
         if name not in args.only:
             continue
         try:
