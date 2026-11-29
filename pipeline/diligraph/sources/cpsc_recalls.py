@@ -66,7 +66,7 @@ from . import _orgnames, _records
 SOURCE_ID = "cpsc_recalls"
 AGENCY = "CPSC"
 API_URL = "https://www.saferproducts.gov/RestWebServices/Recall"
-FLOOR_YEAR = 2016
+FLOOR_YEAR = 2000
 COMMIT_EVERY = 1000
 ROLE_FIELDS = (("Manufacturers", "manufacturer"), ("Importers", "importer"), ("Distributors", "distributor"),
                ("Retailers", "retailer"))
