@@ -1,0 +1,273 @@
+[
+ {
+  "accessLevel": "public",
+  "landingPage": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+  "bureauCode": [
+   "009:38"
+  ],
+  "issued": "2025-01-08",
+  "@type": "dcat:Dataset",
+  "modified": "2026-10-26",
+  "released": "2026-11-12",
+  "publisher": {
+   "identifier": "4c1de1c4-f083-5877-8968-7ddc04756c49",
+   "data": {
+    "@type": "org:Organization",
+    "name": "Centers for Medicare & Medicaid Services (CMS)"
+   }
+  },
+  "identifier": "xubh-q36u",
+  "description": "A list of all hospitals that have been registered with Medicare. The list includes addresses, phone numbers, hospital type, and overall hospital rating.",
+  "title": "Hospital General Information",
+  "programCode": [
+   "009:000"
+  ],
+  "distribution": [
+   {
+    "identifier": "af9369a8-f9c7-53d6-8d77-dbd4bdfef5ab",
+    "data": {
+     "@type": "dcat:Distribution",
+     "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+     "mediaType": "text/csv",
+     "%Ref:downloadURL": [
+      {
+       "identifier": "d3bf87c5505155f549d603688414f3c6__1793059553__source",
+       "data": {
+        "filePath": "s3://211125755750-pdc-prod-hos-data/Hospital_General_Information_2.csv",
+        "identifier": "d3bf87c5505155f549d603688414f3c6",
+        "mimeType": "text/csv",
+        "perspective": "source",
+        "version": "1793059553",
+        "checksum": null
+       }
+      },
+      {
+       "identifier": "d3bf87c5505155f549d603688414f3c6__1793059553__local_url",
+       "data": {
+        "filePath": "https://h-o.st/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+        "identifier": "d3bf87c5505155f549d603688414f3c6",
+        "mimeType": "text/csv",
+        "perspective": "local_url",
+        "version": "1793059553",
+        "checksum": null
+       }
+      }
+     ],
+     "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+     "describedByType": "application/pdf"
+    }
+   }
+  ],
+  "theme": [
+   {
+    "identifier": "5628a6e0-bae4-5da6-8546-8bb13705c1d5",
+    "data": "Hospitals"
+   }
+  ],
+  "%modified": "2026-11-12T00:40:38-0500"
+ },
+ {
+  "accessLevel": "public",
+  "landingPage": "https://data.cms.gov/provider-data/dataset/4pq5-n9py",
+  "bureauCode": [
+   "009:38"
+  ],
+  "issued": "2026-09-01",
+  "@type": "dcat:Dataset",
+  "modified": "2026-10-01",
+  "released": "2026-10-28",
+  "nextUpdateDate": "2026-12-02",
+  "publisher": {
+   "identifier": "4c1de1c4-f083-5877-8968-7ddc04756c49",
+   "data": {
+    "@type": "org:Organization",
+    "name": "Centers for Medicare & Medicaid Services (CMS)"
+   }
+  },
+  "identifier": "4pq5-n9py",
+  "description": "General information on currently active nursing homes, including number of certified beds, quality measure scores, staffing and other information used in the Five-Star Rating System. Data are presented as one row per nursing home.",
+  "title": "Provider Information",
+  "programCode": [
+   "009:000"
+  ],
+  "distribution": [
+   {
+    "identifier": "ebfb50d6-1ee9-55cf-844c-97782e28f696",
+    "data": {
+     "@type": "dcat:Distribution",
+     "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/0970c657767e40f8521187d02ba8d0ed_1792181744/NH_ProviderInfo_Oct2026.csv",
+     "mediaType": "text/csv",
+     "%Ref:downloadURL": [
+      {
+       "identifier": "0970c657767e40f8521187d02ba8d0ed__1792181744__source",
+       "data": {
+        "filePath": "s3://211125755750-pdc-prod-nh-data/NH_ProviderInfo_Oct2026.csv",
+        "identifier": "0970c657767e40f8521187d02ba8d0ed",
+        "mimeType": "text/csv",
+        "perspective": "source",
+        "version": "1792181744",
+        "checksum": null
+       }
+      },
+      {
+       "identifier": "0970c657767e40f8521187d02ba8d0ed__1792181744__local_url",
+       "data": {
+        "filePath": "https://h-o.st/provider-data/sites/default/files/resources/0970c657767e40f8521187d02ba8d0ed_1792181744/NH_ProviderInfo_Oct2026.csv",
+        "identifier": "0970c657767e40f8521187d02ba8d0ed",
+        "mimeType": "text/csv",
+        "perspective": "local_url",
+        "version": "1792181744",
+        "checksum": null
+       }
+      }
+     ],
+     "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
+     "describedByType": "application/pdf"
+    }
+   }
+  ],
+  "theme": [
+   {
+    "identifier": "fd81c516-c2be-5fc3-81f2-8232d8b2b07b",
+    "data": "Nursing homes including rehab services"
+   }
+  ],
+  "%modified": "2026-10-28T02:10:57-0400"
+ },
+ {
+  "accessLevel": "public",
+  "landingPage": "https://data.cms.gov/provider-data/dataset/y2hd-n93e",
+  "bureauCode": [
+   "009:38"
+  ],
+  "issued": "2023-06-01",
+  "@type": "dcat:Dataset",
+  "modified": "2026-10-01",
+  "released": "2026-10-28",
+  "nextUpdateDate": "2026-12-02",
+  "publisher": {
+   "identifier": "4c1de1c4-f083-5877-8968-7ddc04756c49",
+   "data": {
+    "@type": "org:Organization",
+    "name": "Centers for Medicare & Medicaid Services (CMS)"
+   }
+  },
+  "identifier": "y2hd-n93e",
+  "description": "A list of ownership information for currently active nursing homes.",
+  "title": "Ownership",
+  "programCode": [
+   "009:000"
+  ],
+  "distribution": [
+   {
+    "identifier": "dda048e1-66e7-5a87-8b18-0abdc80ad99b",
+    "data": {
+     "@type": "dcat:Distribution",
+     "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/a2e6a7208dcd6857394bd1f9590336d2_1792181737/NH_Ownership_Oct2026.csv",
+     "mediaType": "text/csv",
+     "%Ref:downloadURL": [
+      {
+       "identifier": "a2e6a7208dcd6857394bd1f9590336d2__1792181737__source",
+       "data": {
+        "filePath": "s3://211125755750-pdc-prod-nh-data/NH_Ownership_Oct2026.csv",
+        "identifier": "a2e6a7208dcd6857394bd1f9590336d2",
+        "mimeType": "text/csv",
+        "perspective": "source",
+        "version": "1792181737",
+        "checksum": null
+       }
+      },
+      {
+       "identifier": "a2e6a7208dcd6857394bd1f9590336d2__1792181737__local_url",
+       "data": {
+        "filePath": "https://h-o.st/provider-data/sites/default/files/resources/a2e6a7208dcd6857394bd1f9590336d2_1792181737/NH_Ownership_Oct2026.csv",
+        "identifier": "a2e6a7208dcd6857394bd1f9590336d2",
+        "mimeType": "text/csv",
+        "perspective": "local_url",
+        "version": "1792181737",
+        "checksum": null
+       }
+      }
+     ],
+     "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
+     "describedByType": "application/pdf"
+    }
+   }
+  ],
+  "theme": [
+   {
+    "identifier": "fd81c516-c2be-5fc3-81f2-8232d8b2b07b",
+    "data": "Nursing homes including rehab services"
+   }
+  ],
+  "%modified": "2026-10-28T02:10:54-0400"
+ },
+ {
+  "accessLevel": "public",
+  "landingPage": "https://data.cms.gov/provider-data/dataset/23ew-n7w9",
+  "bureauCode": [
+   "009:38"
+  ],
+  "issued": "2020-03-14",
+  "@type": "dcat:Dataset",
+  "modified": "2026-10-22",
+  "released": "2026-10-28",
+  "nextUpdateDate": "2027-01-20",
+  "publisher": {
+   "identifier": "4c1de1c4-f083-5877-8968-7ddc04756c49",
+   "data": {
+    "@type": "org:Organization",
+    "name": "Centers for Medicare & Medicaid Services (CMS)"
+   }
+  },
+  "identifier": "23ew-n7w9",
+  "description": "A list of all dialysis facilities registered with Medicare that includes addresses and phone numbers, as well as services and quality of care provided.",
+  "title": "Dialysis Facility - Listing by Facility",
+  "programCode": [
+   "009:000"
+  ],
+  "distribution": [
+   {
+    "identifier": "39110b1a-2907-57f1-bbed-169239fe182b",
+    "data": {
+     "@type": "dcat:Distribution",
+     "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/610e4ab03db86f9cfac93530c3ba5a7c_1792706819/DFC_FACILITY_2.csv",
+     "mediaType": "text/csv",
+     "%Ref:downloadURL": [
+      {
+       "identifier": "610e4ab03db86f9cfac93530c3ba5a7c__1792706819__source",
+       "data": {
+        "filePath": "s3://211125755750-pdc-prod-df-data/DFC_FACILITY_2.csv",
+        "identifier": "610e4ab03db86f9cfac93530c3ba5a7c",
+        "mimeType": "text/csv",
+        "perspective": "source",
+        "version": "1792706819",
+        "checksum": null
+       }
+      },
+      {
+       "identifier": "610e4ab03db86f9cfac93530c3ba5a7c__1792706819__local_url",
+       "data": {
+        "filePath": "https://h-o.st/provider-data/sites/default/files/resources/610e4ab03db86f9cfac93530c3ba5a7c_1792706819/DFC_FACILITY_2.csv",
+        "identifier": "610e4ab03db86f9cfac93530c3ba5a7c",
+        "mimeType": "text/csv",
+        "perspective": "local_url",
+        "version": "1792706819",
+        "checksum": null
+       }
+      }
+     ],
+     "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/dialysis/DF_Data_Dictionary.pdf",
+     "describedByType": "application/pdf"
+    }
+   }
+  ],
+  "theme": [
+   {
+    "identifier": "ea23754a-16dc-558c-9183-5189dd4588f5",
+    "data": "Dialysis facilities"
+   }
+  ],
+  "%modified": "2026-10-28T01:10:49-0400"
+ }
+]

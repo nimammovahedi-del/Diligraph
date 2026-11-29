@@ -142,9 +142,11 @@ over for an uncontradicted one) and ``B:established_name``.
 
 Company registers (rule:v7)
 ---------------------------
-Form 5500 sponsors (``dol_form5500``), exempt organisations (``irs_eo_bmf``) and FDIC
-institutions and holding companies (``fdic_institutions``) are candidates like any entity. A
-canonical group whose identifiers all come from these sources is "register-only". They add
+Form 5500 sponsors (``dol_form5500``), exempt organisations (``irs_eo_bmf``), FDIC
+institutions and holding companies (``fdic_institutions``) and, since rule:v8, CMS hospitals and
+nursing homes (``cms_providers``) and FMCSA motor carriers (``fmcsa_census``) are candidates
+like any entity (``REGISTER_SOURCES``). A canonical group whose identifiers all come from these
+sources is "register-only". They add
 many single-entity families, so three rules keep them from making wrong matches and from
 turning existing A/B matches into C:
 * Same-place namesakes (``_register_duplicates``, strict pass, 2+ families): a register-only
@@ -170,11 +172,26 @@ turning existing A/B matches into C:
 Same-named register entities that did not merge and are not at the same place therefore give
 C for each (or A for the one corroborated), never a silent B for one of them.
 
+Brand aliases (rule:v8)
+-----------------------
+``wikidata_brands`` adds English Wikidata labels and aliases as 'trading' name rows of SEC
+entities (wikidata_brands.py). A trading row is a current name: it is a strict candidate like
+a legal row, it is never "primary", and the single-word and ``established`` B rules need a
+legal row, so on its own an alias gives at most: C for a single-word alias; B (0.80) for an
+alias with 2+ significant words; A only with address or identifier corroboration. Because an
+alias is not stated by any register, ``_restrict_aliases`` keeps an alias row only when (1) every
+name row of any source carrying the same key, or the same key with spaces removed, resolves to
+the alias's own canonical group (unique across the whole entity table, so an alias never adds a
+second candidate and never turns another entity's A/B into C) and (2) that group has a ticker. Otherwise the alias rows are
+dropped for that key and the other rows are graded as before. Alias rows never take part in
+the weak pass (loose key, d/b/a parts). Evidence names them "via Wikidata brand alias";
+``stats["brand_aliases"]`` counts kept and dropped keys.
+
 Row values
 ----------
 entity_id = the canonical entity; role 'respondent' (the subject of the record; the schema
 has no 'defendant' role); method 'identifier' / 'name_address' when corroborated that way
-(identifier wins), else 'name_only'; decided_by 'rule:v7'; evidence = one readable line;
+(identifier wins), else 'name_only'; decided_by 'rule:v8'; evidence = one readable line;
 owner_at_event = ``Ownership.top_at(entity, record.event_date)``.
 Event predates recorded ownership (rule:v4): an A/B row whose event_date is before
 ``Ownership.owned_since(entity)`` (the latest valid_from on the chain to the top) gets the
@@ -202,11 +219,17 @@ from datetime import datetime, timezone
 
 from . import families, normalize, resolve
 
-DECIDED_BY = "rule:v7"
+DECIDED_BY = "rule:v8"
 # rule:v7: company registers (Form 5500 sponsors, exempt organisations, FDIC institutions).
-REGISTER_SOURCES = frozenset(("dol_form5500", "irs_eo_bmf", "fdic_institutions"))
-# Keep order when same-place register namesakes are folded into another family: FDIC, IRS, 5500.
-REGISTER_RANK = {"fdic_institutions": 0, "irs_eo_bmf": 1, "dol_form5500": 2}
+# rule:v8: CMS hospitals and nursing homes, FMCSA motor carriers; Wikidata brand aliases.
+REGISTER_SOURCES = frozenset(("dol_form5500", "irs_eo_bmf", "fdic_institutions", "cms_providers", "fmcsa_census"))
+# Keep order when same-place register namesakes are folded into another family: FDIC, IRS, 5500,
+# CMS, FMCSA.
+REGISTER_RANK = {"fdic_institutions": 0, "irs_eo_bmf": 1, "dol_form5500": 2, "cms_providers": 3, "fmcsa_census": 4}
+# rule:v8: name rows from these sources are brand aliases (trading names that no register states),
+# restricted by ``_restrict_aliases``.
+ALIAS_SOURCES = frozenset(("wikidata_brands",))
+ALIAS_VIA = "Wikidata brand alias"
 # rule:v6: sources whose parties state their own address (one party per record): that address
 # corroborates like a facility of the record (leie: HHS-OIG LEIE; violations: FastDOL summaries).
 OWN_ADDRESS_SOURCES = ("hhs_oig_leie", "fastdol_cross_agency", "dol_osha", "dol_whd", "sam_exclusions",
@@ -553,6 +576,54 @@ def _register_duplicates(fams, register_only, group_src, tickers, eins, ent_loc,
     return dropped
 
 
+def _restrict_aliases(con, strict: dict) -> dict:
+    """(rule:v8) Drop brand-alias rows (``ALIAS_SOURCES``) from the strict candidates, in place,
+    unless the alias is unique across the whole entity table and its entity is listed: every
+    name row of any source and kind whose key equals the alias key, or equals it once spaces are
+    removed ("E I DU PONT DE NEMOURS" / "E I DUPONT DE NEMOURS"), resolves to the alias's own
+    canonical group, and that group has a ticker. Returns counts by outcome."""
+    out: Counter = Counter()
+    keyed = [k for k, rows in strict.items() if any(r[7] in ALIAS_SOURCES for r in rows)]
+    if not keyed:
+        return {}
+    canons = sorted({r[0] for k in keyed for r in strict[k] if r[7] in ALIAS_SOURCES})
+    con.execute("DROP TABLE IF EXISTS temp.ma")
+    con.execute("CREATE TEMP TABLE ma (entity_id TEXT PRIMARY KEY)")
+    con.executemany("INSERT INTO temp.ma VALUES (?)", ((c,) for c in canons))
+    listed = {r[0] for r in con.execute("""
+        SELECT DISTINCT coalesce(c.canon_id, i.entity_id) FROM entity_identifier i
+        LEFT JOIN temp.canon c ON c.entity_id = i.entity_id
+        WHERE i.scheme = 'ticker' AND coalesce(c.canon_id, i.entity_id) IN (SELECT entity_id FROM temp.ma)""")}
+    con.execute("DROP TABLE temp.ma")
+    con.execute("DROP TABLE IF EXISTS temp.mak")
+    con.execute("CREATE TEMP TABLE mak (ck TEXT PRIMARY KEY)")
+    con.executemany("INSERT OR IGNORE INTO temp.mak VALUES (?)", ((k.replace(" ", ""),) for k in keyed))
+    groups: dict[str, set] = defaultdict(set)
+    for ck, canon in con.execute("""
+            SELECT replace(n.name_norm, ' ', ''), coalesce(c.canon_id, n.entity_id) FROM entity_name n
+            LEFT JOIN temp.canon c ON c.entity_id = n.entity_id
+            WHERE replace(n.name_norm, ' ', '') IN (SELECT ck FROM temp.mak)"""):
+        groups[ck].add(canon)
+    con.execute("DROP TABLE temp.mak")
+    for key in keyed:
+        rows = strict[key]
+        alias_groups = {r[0] for r in rows if r[7] in ALIAS_SOURCES}
+        if len(groups[key.replace(" ", "")] | {r[0] for r in rows}) > 1:
+            why = "dropped:key_on_another_entity"
+        elif not alias_groups <= listed:
+            why = "dropped:no_ticker"
+        else:
+            out["kept"] += 1
+            continue
+        out[why] += 1
+        kept = [r for r in rows if r[7] not in ALIAS_SOURCES]
+        if kept:
+            strict[key] = kept
+        else:
+            del strict[key]
+    return dict(sorted(out.items()))
+
+
 def match_key(name: str) -> str:
     return normalize.name_key(_ET_AL.sub("", name or ""))
 
@@ -674,7 +745,9 @@ def run(con, own: families.Ownership | None = None) -> dict:
                    n.source_id, n.name_norm = e.name_norm
             FROM temp.mk k JOIN entity_name n ON n.name_norm = k.key JOIN entity e ON e.entity_id = n.entity_id
             LEFT JOIN temp.canon c ON c.entity_id = n.entity_id"""):
-        strict[key].append((canon, raw, kind, vf, vt, nm, "strict", src, bool(primary)))
+        strict[key].append((canon, raw, kind, vf, vt, nm, ALIAS_VIA if src in ALIAS_SOURCES else "strict", src,
+                            bool(primary)))
+    alias_stats = _restrict_aliases(con, strict)
 
     # ---- weak candidates, per party name, only when the strict pass found nothing
     weak: dict[str, list[tuple]] = {}
@@ -693,6 +766,8 @@ def run(con, own: families.Ownership | None = None) -> dict:
                         LEFT JOIN temp.canon c ON c.entity_id = n.entity_id
                         WHERE n.name_norm = ? OR (n.name_norm >= ? AND n.name_norm < ?)""",
                         (lk, lk + " ", lk + "!")):
+                    if src in ALIAS_SOURCES:      # rule:v8: brand aliases only ever match exactly
+                        continue
                     if norm != key and normalize.loose_key(norm) == lk:
                         found.append((canon, raw, kind, vf, vt, nm, f"loose key '{lk}'", src, bool(primary)))
                 loose_cache[lk] = found
@@ -705,7 +780,8 @@ def run(con, own: families.Ownership | None = None) -> dict:
                            n.source_id, n.name_norm = e.name_norm
                     FROM entity_name n JOIN entity e ON e.entity_id = n.entity_id
                     LEFT JOIN temp.canon c ON c.entity_id = n.entity_id WHERE n.name_norm = ?""", (tk,)):
-                rows.append((canon, raw, kind, vf, vt, nm, f"trading name '{tk}'", src, bool(primary)))
+                if src not in ALIAS_SOURCES:
+                    rows.append((canon, raw, kind, vf, vt, nm, f"trading name '{tk}'", src, bool(primary)))
         if rows:
             weak[name] = rows
 
@@ -1071,6 +1147,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
     stats["matches_by_grade_method"] = dict(sorted(by_method.items()))
     stats["former_name_only"] = dict(sorted(former.items()))
     stats["contradictions"] = dict(sorted(contra_stats.items()))
+    stats["brand_aliases"] = alias_stats
     stats["strict_keys_with_candidates"] = len(strict)
     stats["weak_names_with_candidates"] = len(weak)
     stats["rows_written"] = written
