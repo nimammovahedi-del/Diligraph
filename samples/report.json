@@ -1,118 +1,179 @@
 {
- "gap5": {
-  "doj_fcpa_2024.html": {
-   "url": "https://www.justice.gov/criminal/criminal-fraud/case/related-enforcement-actions/2024",
+ "routes": {
+  "r_fcc_edocs_rss_eb": {
+   "url": "https://api2.fcc.gov/api/exp/v1.0.0/edocspublic/rss/bureaus/EB",
    "status": 200,
-   "bytes": 98468,
-   "content_type": "text/html; charset=UTF-8"
+   "bytes": 739,
+   "content_type": "application/rss+xml; charset=UTF-8",
+   "final_url": "https://api2.fcc.gov/api/exp/v1.0.0/edocspublic/rss/bureaus/EB"
   },
-  "doj_fcpa_chrono_2024.html": {
-   "url": "https://www.justice.gov/criminal-fraud/related-enforcement-actions-chronological-list-2024",
+  "r_fcc_edocs_rss_order": {
+   "url": "https://api2.fcc.gov/api/exp/v1.0.0/edocspublic/rss/docTypes/Order",
+   "status": 200,
+   "bytes": 1133,
+   "content_type": "application/rss+xml; charset=UTF-8",
+   "final_url": "https://api2.fcc.gov/api/exp/v1.0.0/edocspublic/rss/docTypes/Order"
+  },
+  "r_fcc_edocs_api_docs": {
+   "url": "https://api-prod.fcc.gov/api/exp/v1/edocspublic/documents?bureau=EB&limit=20",
+   "status": 500,
+   "bytes": 276,
+   "content_type": "application/json; charset=UTF-8",
+   "final_url": "https://api-prod.fcc.gov/api/exp/v1/edocspublic/documents?bureau=EB&limit=20"
+  },
+  "r_ferc_elib_search": {
+   "url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/Search/AdvancedSearch",
+   "status": 200,
+   "bytes": 100,
+   "content_type": "application/json; charset=utf-8",
+   "final_url": "https://elibrary.ferc.gov/eLibraryWebAPI/api/Search/AdvancedSearch"
+  },
+  "r_fr_cpsc_settlement": {
+   "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest&conditions%5Bagencies%5D%5B%5D=consumer-product-safety-commission&conditions%5Bterm%5D=settlement%20agreement&conditions%5Btype%5D%5B%5D=NOTICE",
+   "status": 200,
+   "bytes": 40648,
+   "content_type": "application/json; charset=utf-8",
+   "final_url": "https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest&conditions%5Bagencies%5D%5B%5D=consumer-product-safety-commission&conditions%5Bterm%5D=settlement%20agreement&conditions%5Btype%5D%5B%5D=NOTICE"
+  },
+  "r_regs_dot_ost_docs": {
+   "url": "https://api.regulations.gov/v4/documents?filter%5BagencyId%5D=DOT-OST&filter%5BsearchTerm%5D=consent%20order&page%5Bsize%5D=25&sort=-lastModifiedDate&api_key=DEMO_KEY",
+   "status": 200,
+   "bytes": 14764,
+   "content_type": "application/json",
+   "final_url": "https://api.regulations.gov/v4/documents?filter%5BagencyId%5D=DOT-OST&filter%5BsearchTerm%5D=consent%20order&page%5Bsize%5D=25&sort=-lastModifiedDate&api_key=DEMO_KEY"
+  },
+  "r_wb_dot_orders": {
+   "url": "https://web.archive.org/web/2026id_/https://www.transportation.gov/airconsumer/enforcement-orders",
+   "status": 200,
+   "bytes": 12441,
+   "content_type": "text/html; charset=UTF-8",
+   "final_url": "https://web.archive.org/web/20261101035919id_/https://www.transportation.gov/airconsumer/enforcement-orders"
+  },
+  "r_wb_ferc_penalties": {
+   "url": "https://web.archive.org/web/2026id_/https://www.ferc.gov/enforcement-legal/enforcement/civil-penalties",
+   "status": 200,
+   "bytes": 66295,
+   "content_type": "text/html; charset=UTF-8",
+   "final_url": "https://web.archive.org/web/20260227030423id_/https://www.ferc.gov/civil-penalties"
+  },
+  "r_wb_fcc_orders": {
+   "url": "https://web.archive.org/web/2026id_/https://www.fcc.gov/enforcement/orders",
+   "status": 200,
+   "bytes": 16760,
+   "content_type": "text/html; charset=UTF-8",
+   "final_url": "https://web.archive.org/web/20261010111740id_/https://www.fcc.gov/enforcement/orders"
+  },
+  "r_wb_hhs_ocr_agreements": {
+   "url": "https://web.archive.org/web/2026id_/https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/index.html",
+   "status": 200,
+   "bytes": 42161,
+   "content_type": "text/html; charset=UTF-8",
+   "final_url": "https://web.archive.org/web/20261023152818id_/https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/index.html"
+  },
+  "r_wb_hhs_breach": {
+   "url": "https://web.archive.org/web/2026id_/https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf",
+   "status": 200,
+   "bytes": 13501,
+   "content_type": "text/html;charset=UTF-8",
+   "final_url": "https://web.archive.org/web/20261111040623id_/https://ocrportal.hhs.gov/ocr/breach/breach_frontpage.jsf?faces-redirect=true"
+  },
+  "r_wb_nhtsa_penalties": {
+   "url": "https://web.archive.org/web/2026id_/https://www.nhtsa.gov/laws-regulations/civil-penalty-settlement-agreements",
    "status": 404,
    "bytes": 2000,
-   "content_type": "text/html; charset=UTF-8"
+   "content_type": "text/html",
+   "final_url": "https://web.archive.org/web/2026id_/https://www.nhtsa.gov/laws-regulations/civil-penalty-settlement-agreements"
   },
-  "doj_fcpa_a.html": {
-   "url": "https://www.justice.gov/criminal/criminal-fraud/case/related-enforcement-actions/a",
-   "status": 404,
+  "r_phmsa_pd_resolved": {
+   "url": "https://primis.phmsa.dot.gov/enforcement-data/page-data/civil-penalties/cases-resolved/page-data.json",
+   "status": 200,
+   "bytes": 2363,
+   "content_type": "application/json",
+   "final_url": "https://primis.phmsa.dot.gov/enforcement-data/page-data/civil-penalties/cases-resolved/page-data.json"
+  },
+  "r_wb_phmsa_enforce": {
+   "url": "https://web.archive.org/web/2026id_/https://primis.phmsa.dot.gov/comm/reports/enforce/Enforcement.html",
+   "status": 200,
+   "bytes": 130349,
+   "content_type": "text/html",
+   "final_url": "https://web.archive.org/web/20260202131631id_/https://primis.phmsa.dot.gov/enforcement-data/"
+  },
+  "r_wb_doj_ccdb": {
+   "url": "https://web.archive.org/web/2026id_/https://www.justice.gov/corporate-crime/corporate-crime-case-database",
+   "status": 0,
+   "bytes": 46,
+   "content_type": null,
+   "final_url": "https://web.archive.org/web/2026id_/https://www.justice.gov/corporate-crime/corporate-crime-case-database"
+  },
+  "r_wb_cfpb_actions": {
+   "url": "https://web.archive.org/web/2026id_/https://www.consumerfinance.gov/enforcement/actions/",
+   "status": 0,
+   "bytes": 46,
+   "content_type": null,
+   "final_url": "https://web.archive.org/web/2026id_/https://www.consumerfinance.gov/enforcement/actions/"
+  },
+  "r_wb_cms_hpt": {
+   "url": "https://web.archive.org/web/2026id_/https://www.cms.gov/priorities/key-initiatives/hospital-price-transparency/enforcement-actions",
+   "status": 0,
+   "bytes": 46,
+   "content_type": null,
+   "final_url": "https://web.archive.org/web/2026id_/https://www.cms.gov/priorities/key-initiatives/hospital-price-transparency/enforcement-actions"
+  },
+  "r_wb_fsa_actions": {
+   "url": "https://web.archive.org/web/2026id_/https://studentaid.gov/data-center/enforcement/actions",
+   "status": 0,
+   "bytes": 46,
+   "content_type": null,
+   "final_url": "https://web.archive.org/web/2026id_/https://studentaid.gov/data-center/enforcement/actions"
+  },
+  "r_wb_bsee_penalties": {
+   "url": "https://web.archive.org/web/2026id_/https://www.bsee.gov/civil-penalties-program",
+   "status": 0,
+   "bytes": 46,
+   "content_type": null,
+   "final_url": "https://web.archive.org/web/2026id_/https://www.bsee.gov/civil-penalties-program"
+  },
+  "r_bsee_rawdata": {
+   "url": "https://www.data.bsee.gov/Main/RawData.aspx",
+   "status": 200,
+   "bytes": 81206,
+   "content_type": "text/html; charset=utf-8",
+   "final_url": "https://www.data.bsee.gov/Main/RawData.aspx"
+  },
+  "r_wb_fsis_qer": {
+   "url": "https://web.archive.org/web/2026id_/https://www.fsis.usda.gov/inspection/regulatory-enforcement/quarterly-enforcement-reports",
+   "status": 0,
+   "bytes": 46,
+   "content_type": null,
+   "final_url": "https://web.archive.org/web/2026id_/https://www.fsis.usda.gov/inspection/regulatory-enforcement/quarterly-enforcement-reports"
+  },
+  "r_wb_ams_paca": {
+   "url": "https://web.archive.org/web/2026id_/https://www.ams.usda.gov/paca-releases",
+   "status": 0,
+   "bytes": 46,
+   "content_type": null,
+   "final_url": "https://web.archive.org/web/2026id_/https://www.ams.usda.gov/paca-releases"
+  },
+  "r_fra_report_fy2025": {
+   "url": "https://railroads.dot.gov/sites/fra.dot.gov/files/2026-06/FY2025%20Annual%20Enforcement%20Report.pdf",
+   "status": 403,
+   "bytes": 487,
+   "content_type": "text/html",
+   "final_url": "https://railroads.dot.gov/sites/fra.dot.gov/files/2026-06/FY2025%20Annual%20Enforcement%20Report.pdf"
+  },
+  "r_osha_news_rss": {
+   "url": "https://www.osha.gov/news/newsreleases.xml",
+   "status": 403,
+   "bytes": 919,
+   "content_type": "text/html",
+   "final_url": "https://www.osha.gov/news/newsreleases.xml"
+  },
+  "r_cdx_dot_airconsumer": {
+   "url": "https://web.archive.org/cdx/search/cdx?url=www.transportation.gov/airconsumer/*&output=json&limit=50&filter=statuscode:200&collapse=urlkey",
+   "status": 503,
    "bytes": 2000,
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "nrc_reactors_b.html": {
-   "url": "https://www.nrc.gov/documents-reports/document-collections/enforcement-documents/significant-enforcement-actions/reactor-licensees/b",
-   "status": 200,
-   "bytes": 146649,
-   "content_type": "text/html; charset=utf-8"
-  },
-  "nrc_materials.html": {
-   "url": "https://www.nrc.gov/reading-rm/doc-collections/enforcement/actions/materials/index.html",
-   "status": 200,
-   "bytes": 108813,
-   "content_type": "text/html; charset=utf-8"
-  },
-  "occ_export_csv.csv": {
-   "url": "https://apps.occ.gov/EASearch/Search/ExportToCsv",
-   "status": 200,
-   "bytes": 900000,
-   "content_type": "text/csv"
-  },
-  "occ_export_csv_q.csv": {
-   "url": "https://apps.occ.gov/EASearch/Search/ExportToCsv?q=&startDteMin=01%2F01%2F2025&instOnly=true",
-   "status": 200,
-   "bytes": 7312,
-   "content_type": "text/csv"
-  },
-  "occ_export_json_q.json": {
-   "url": "https://apps.occ.gov/EASearch/Search/ExportToJSON?q=&startDteMin=01%2F01%2F2025&instOnly=true",
-   "status": 200,
-   "bytes": 15185,
-   "content_type": "application/json"
-  },
-  "occ_search_q.html": {
-   "url": "https://apps.occ.gov/EASearch/?q=&startDteMin=01%2F01%2F2025&instOnly=true&pageSize=1000",
-   "status": 200,
-   "bytes": 67729,
-   "content_type": "text/html; charset=utf-8"
-  },
-  "cpsc_violations_page.html": {
-   "url": "https://www.cpsc.gov/Recalls/violations",
-   "status": 200,
-   "bytes": 51289,
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "ncua_orders.html": {
-   "url": "https://ncua.gov/regulation-supervision/enforcement-actions/administrative-orders",
-   "status": 200,
-   "bytes": 123942,
-   "content_type": "text/html; charset=utf-8"
-  },
-  "fda_wl_xlsx_all.xlsx": {
-   "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters/datatables-data?page=0&length=10000&start=0",
-   "status": 200,
-   "bytes": 53193,
-   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-  },
-  "bis_penalties.html": {
-   "url": "https://www.bis.gov/enforcement/penalties",
-   "status": 200,
-   "bytes": 60783,
-   "content_type": "text/html; charset=utf-8"
-  },
-  "wa_ag_press_p1.html": {
-   "url": "https://www.atg.wa.gov/news/news-releases?page=1",
-   "status": 200,
-   "bytes": 91952,
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "occ_script_0.js": {
-   "url": "https://apps.occ.gov/EASearch/assets/js/lib?v=89Q1yn808_VtE8XMqfueV1_UVN6TtpjDE31x5Q267RU1",
-   "status": 200,
-   "bytes": 360187
-  },
-  "occ_script_1.js": {
-   "url": "https://apps.occ.gov/EASearch/assets/js/lib-ex?v=gtGQT70_aSjTO30ZFD4Z2b53nXf8L-pDyKtozY3K5RA1",
-   "status": 200,
-   "bytes": 41450
-  },
-  "occ_script_2.js": {
-   "url": "https://apps.occ.gov/EASearch/js/site-init?v=AYhmvapUyc7uPW5R-iySvJdt24uZXm5Tdy8JLyPS7O81",
-   "status": 200,
-   "bytes": 408
-  },
-  "occ_script_3.js": {
-   "url": "https://occ.gov/scripts/environment-ext.js",
-   "status": 200,
-   "bytes": 270
-  },
-  "occ_script_4.js": {
-   "url": "https://occ.gov/scripts/google-analytics.js",
-   "status": 200,
-   "bytes": 353
-  },
-  "occ_script_5.js": {
-   "url": "https://apps.occ.gov//dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=OCC",
-   "status": 404,
-   "bytes": 1245
+   "content_type": "text/html",
+   "final_url": "https://web.archive.org/cdx/search/cdx?url=www.transportation.gov/airconsumer/*&output=json&limit=50&filter=statuscode:200&collapse=urlkey"
   }
  }
 }
