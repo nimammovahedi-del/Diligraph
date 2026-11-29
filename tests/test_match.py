@@ -357,7 +357,7 @@ class RuleV2Tests(unittest.TestCase):
         run(con)
         self.assertEqual([tuple(x) for x in con.execute("SELECT decided_by, grade FROM record_match")],
                          [(match.DECIDED_BY, "B")])
-        self.assertEqual(match.DECIDED_BY, "rule:v6")
+        self.assertEqual(match.DECIDED_BY, "rule:v7")
 
 
 class RuleV3Tests(unittest.TestCase):

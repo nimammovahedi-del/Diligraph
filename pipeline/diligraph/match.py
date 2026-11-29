@@ -140,11 +140,41 @@ row per family. ``stats["contradictions"]`` counts the caps by code,
 ``uncontradicted_member_preferred`` (a family where a contradicted candidate was passed
 over for an uncontradicted one) and ``B:established_name``.
 
+Company registers (rule:v7)
+---------------------------
+Form 5500 sponsors (``dol_form5500``), exempt organisations (``irs_eo_bmf``) and FDIC
+institutions and holding companies (``fdic_institutions``) are candidates like any entity. A
+canonical group whose identifiers all come from these sources is "register-only". They add
+many single-entity families, so three rules keep them from making wrong matches and from
+turning existing A/B matches into C:
+* Same-place namesakes (``_register_duplicates``, strict pass, 2+ families): a register-only
+  family of one entity, no ticker, matched through its primary legal name and not
+  contradicted, is folded into another candidate family that has an entity with its HQ city and
+  state, states no different EIN and does not differ in legal form (kept: not register-only
+  first, then FDIC, IRS, 5500, then active, then smaller id). It gets no row; the kept row's
+  evidence ends "N same-named register entries at the same HQ treated as duplicates (ids)"
+  (``party_outcomes["register_namesakes_folded"]``). Grading then goes on with the families
+  left (one left: the one-family rules).
+* One corroborated family (``_one_corroborated``, 2-5 families): A (0.85) for the only
+  corroborated family when it is not contradicted, matched through a current name, its key
+  has 2+ words with a significant one, and every other family is register-only,
+  uncorroborated and has a known US HQ (it is somewhere else). No row for the others.
+  Namesakes from SEC/GLEIF keep the C-for-each rule.
+* Contradiction ``register_hq_state_differs``: for a party that states its own address
+  (``OWN_ADDRESS_SOURCES``), a register-only family that is not corroborated and whose HQ
+  states all differ from the party's state is capped at C (a small firm or nonprofit of the
+  same name in another state is likely another one).
+* ``_one_substantial`` never treats a register-only entity as a duplicate filing (a same-place
+  one was folded above; one elsewhere in the state is as likely a different small firm), nor a
+  single entity that states an EIN none of the substantial family's EINs equals.
+Same-named register entities that did not merge and are not at the same place therefore give
+C for each (or A for the one corroborated), never a silent B for one of them.
+
 Row values
 ----------
 entity_id = the canonical entity; role 'respondent' (the subject of the record; the schema
 has no 'defendant' role); method 'identifier' / 'name_address' when corroborated that way
-(identifier wins), else 'name_only'; decided_by 'rule:v6'; evidence = one readable line;
+(identifier wins), else 'name_only'; decided_by 'rule:v7'; evidence = one readable line;
 owner_at_event = ``Ownership.top_at(entity, record.event_date)``.
 Event predates recorded ownership (rule:v4): an A/B row whose event_date is before
 ``Ownership.owned_since(entity)`` (the latest valid_from on the chain to the top) gets the
@@ -172,7 +202,11 @@ from datetime import datetime, timezone
 
 from . import families, normalize, resolve
 
-DECIDED_BY = "rule:v6"
+DECIDED_BY = "rule:v7"
+# rule:v7: company registers (Form 5500 sponsors, exempt organisations, FDIC institutions).
+REGISTER_SOURCES = frozenset(("dol_form5500", "irs_eo_bmf", "fdic_institutions"))
+# Keep order when same-place register namesakes are folded into another family: FDIC, IRS, 5500.
+REGISTER_RANK = {"fdic_institutions": 0, "irs_eo_bmf": 1, "dol_form5500": 2}
 # rule:v6: sources whose parties state their own address (one party per record): that address
 # corroborates like a facility of the record (leie: HHS-OIG LEIE; violations: FastDOL summaries).
 OWN_ADDRESS_SOURCES = ("hhs_oig_leie", "fastdol_cross_agency", "dol_osha", "dol_whd", "sam_exclusions",
@@ -413,11 +447,15 @@ def _substance(f: dict, top: str, tickers: dict, family_size) -> str | None:
     return None
 
 
-def _one_substantial(fams, tokens, significant, tickers, family_size, group_hq):
+def _one_substantial(fams, tokens, significant, tickers, family_size, group_hq, eins=None, register_only=None):
     """(substantial top, [other tops]) when exactly one candidate family is substantial (a ticker
     in a candidate's merged group, or 5+ entities) and every other one looks like a duplicate
     filing of it: a single-entity family, no ticker, matched through its primary legal name,
-    and no HQ-state conflict with the substantial one (registered-agent tolerance allowed)."""
+    no HQ-state conflict with the substantial one (registered-agent tolerance allowed), and
+    (rule:v7) not a register-only entity (a same-place one was folded before; one elsewhere in
+    the state is as likely a different small firm) and no EIN that differs from every EIN of
+    the substantial family: two different EINs are two different legal entities."""
+    eins = eins or {}
     subs = [t for t, f in fams.items() if _substance(f, t, tickers, family_size)]
     if len(subs) != 1:
         return None
@@ -436,7 +474,82 @@ def _one_substantial(fams, tokens, significant, tickers, family_size, group_hq):
         if not any(resolve.hq_compatible(a[0], b[0], a[1], b[1])
                    for a in group_hq.get(o["best"], [(None, None)]) for b in group_hq.get(f["best"], [(None, None)])):
             return None
+        if _ein_conflict(eins.get(o["best"], set()), set().union(*(eins.get(c, set()) for c in f["cands"]))):
+            return None
+        if register_only and register_only(o["best"]):
+            return None
     return top, others
+
+
+def _ein_conflict(a: set, b: set) -> bool:
+    """Both sides state EINs and none is shared: two different legal entities."""
+    return bool(a and b and not (a & b))
+
+
+def _one_corroborated(fams, tokens, significant, fam_loc, register_only) -> str | None:
+    """(rule:v7) The top of the one corroborated family among 2-5, when it is not contradicted,
+    matched through a current name, its key has 2+ words with a significant one, and every other
+    family is a register-only family (Form 5500 / IRS / FDIC entities only), uncorroborated and
+    with a known US HQ (so it is located elsewhere). Namesakes from SEC or GLEIF keep the
+    earlier rule (C for each), so only the ambiguity the registers add is resolved this way."""
+    hits = [t for t, f in fams.items() if f["corroborated"]]
+    if len(hits) != 1:
+        return None
+    top = hits[0]
+    f = fams[top]
+    if f["contra"] or f["basis"] != "current" or len(tokens) < 2 or not significant:
+        return None
+    for t, o in fams.items():
+        if t != top and (not fam_loc.get(t) or not all(register_only(c) for c in o["cands"])):
+            return None
+    return top
+
+
+def _register_duplicates(fams, register_only, group_src, tickers, eins, ent_loc, fam_loc, ent) -> dict:
+    """(rule:v7) Same-place register namesakes. A family is folded into another candidate family
+    (no row of its own; returned as {top: entity id}) when it is one register-only entity (Form
+    5500, IRS or FDIC, nothing from SEC/GLEIF), without a ticker, matched through its primary
+    legal name and not contradicted, and the other family has an entity whose HQ is in the same
+    city and state, does not state a different EIN (``_ein_conflict``) and does not differ in
+    legal form. The family kept is the one ranked first: not register-only, then FDIC, IRS,
+    5500, then active, then smaller top id. So a bank that appears in FDIC and in the 5500
+    sponsors, or a GLEIF company that also sponsors a plan at its HQ, gives one candidate."""
+    def rank(t):
+        f = fams[t]
+        reg = all(register_only(c) for c in f["cands"])
+        src = min((REGISTER_RANK.get(x, 9) for c in f["cands"] for x in group_src.get(c, ())), default=9)
+        return (reg, src if reg else 0, ent.get(f["best"], {}).get("status") != "active", t)
+
+    order = sorted(fams, key=rank)
+    dropped: dict[str, str] = {}
+    for t in reversed(order):
+        f = fams[t]
+        if len(f["cands"]) != 1 or f["contra"] or not all(register_only(c) for c in f["cands"]):
+            continue
+        canon = f["best"]
+        row = f["cands"][canon]["row"]
+        if canon in tickers or not row[10]:
+            continue
+        cities = {k for k in ent_loc.get(canon, ()) if k.startswith("c:")}
+        if not cities:
+            continue
+        for x in order:
+            if x == t or x in dropped:
+                continue
+            if rank(x) > rank(t):
+                break
+            g = fams[x]
+            if not cities & set(fam_loc.get(x, {})):
+                continue
+            if _ein_conflict(eins.get(canon, set()), set().union(*(eins.get(c, set()) for c in g["cands"]))):
+                continue
+            if form_differs(row[3], g["cands"][g["best"]]["row"][3]):
+                continue
+            dropped[t] = canon
+            break
+    if len(dropped) == len(fams):
+        dropped.pop(order[0], None)
+    return dropped
 
 
 def match_key(name: str) -> str:
@@ -621,6 +734,22 @@ def run(con, own: families.Ownership | None = None) -> dict:
             GROUP BY 1"""):
         tickers[canon] = value
     family_size = Counter(t for t, _ in own.tops.values())
+    # rule:v7: EINs and identifier sources of each candidate's canonical group
+    eins: dict[str, set] = defaultdict(set)
+    group_src: dict[str, set] = defaultdict(set)
+    for canon, scheme, value, src in con.execute("""
+            SELECT m.entity_id, i.scheme, i.value, i.source_id FROM temp.mc m
+            JOIN entity_identifier i ON i.entity_id = m.entity_id
+            UNION ALL
+            SELECT c.canon_id, i.scheme, i.value, i.source_id FROM temp.canon c
+            JOIN temp.mc m ON m.entity_id = c.canon_id JOIN entity_identifier i ON i.entity_id = c.entity_id"""):
+        group_src[canon].add(src)
+        if scheme == "ein":
+            eins[canon].add(value)
+
+    def register_only(canon: str) -> bool:
+        src = group_src.get(canon)
+        return bool(src) and src <= REGISTER_SOURCES
 
     # ---- locations of every entity in a candidate family (merged duplicates included)
     fam_loc: dict[str, dict] = defaultdict(dict)     # top -> loc key -> entity id (first by id)
@@ -654,6 +783,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
         for lk in _loc_keys(state, city, postal):
             fac_loc[rid].append((lk, f"facility '{_short(fname, 50)}' at {city or ''}, {state} {postal or ''}".rstrip()))
     # rule:v6: sources whose parties carry their own address corroborate with it (after any facility)
+    own_state: dict[str, str] = {}
     for rid, city, state, postal in con.execute(f"""
             SELECT p.record_id, p.addr_city, p.addr_state, p.addr_postal
             FROM record_party p JOIN temp.mr USING (record_id) JOIN record r ON r.record_id = p.record_id
@@ -662,6 +792,9 @@ def run(con, own: families.Ownership | None = None) -> dict:
             ORDER BY p.record_id, p.party_seq""", OWN_ADDRESS_SOURCES):
         for lk in _loc_keys(state, city, postal):
             fac_loc[rid].append((lk, f"party's own address {city or ''}, {state} {postal or ''}".rstrip()))
+        st = (state or "").strip().upper()
+        if st in US_STATES:
+            own_state.setdefault(rid, st)
     ident_top: dict[str, dict] = defaultdict(dict)   # record -> top -> text
     for rid, scheme, value, canon in con.execute(f"""
             SELECT p.record_id, j.key, j.value, coalesce(c.canon_id, i.entity_id)
@@ -744,6 +877,14 @@ def run(con, own: families.Ownership | None = None) -> dict:
             if best["contra"] is None and any(c["contra"] for c in f["cands"].values()):
                 contra_stats["uncontradicted_member_preferred"] += 1
             f["method"] = "identifier" if f["ident"] else "name_address" if f["loc"] else "name_only"
+            # rule:v7: a register-only family (Form 5500 / IRS / FDIC entities, no SEC or GLEIF
+            # entity) whose HQ states all differ from the state of the party's own address
+            pst = own_state.get(record_id)
+            if pst and f["contra"] is None and not f["corroborated"] and all(register_only(c) for c in f["cands"]):
+                states = {hq for c in f["cands"] for hq, _j in group_hq.get(c, ()) if hq}
+                if states and pst not in states:
+                    f["contra"] = ("register_hq_state_differs",
+                                   f"register entity HQ in {'/'.join(sorted(states))}, party's own address in {pst}")
 
         def name_text(f) -> str:
             _flag, _r, kind, nm, vf, vt, via, raw, _b, contra, _p = f["cands"][f["best"]]["row"]
@@ -766,6 +907,15 @@ def run(con, own: families.Ownership | None = None) -> dict:
             return "no address or identifier corroboration"
 
         chosen: list[tuple[str, str, float, str]] = []   # (top, grade, confidence, evidence)
+        dup_note = ""
+        if pass_name == "strict" and len(fams) > 1:
+            dropped = _register_duplicates(fams, register_only, group_src, tickers, eins, ent_loc, fam_loc, ent)
+            if dropped:
+                for t in dropped:
+                    del fams[t]
+                outcome["register_namesakes_folded"] += 1
+                dup_note = (f"; {len(dropped)} same-named register entr{'y' if len(dropped) == 1 else 'ies'} "
+                            f"at the same HQ treated as duplicates ({', '.join(sorted(dropped.values()))})")
         n = len(fams)
         if pass_name == "weak":
             if n > MAX_CANDIDATES:
@@ -827,8 +977,18 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 outcome["D:generic_single_word"] += 1
                 continue
             tops = sorted(fams)
-            dominant = _one_substantial(fams, tokens, significant, tickers, family_size, group_hq)
-            if dominant and n <= MAX_CANDIDATES:
+            winner = _one_corroborated(fams, tokens, significant, fam_loc, register_only) if n <= MAX_CANDIDATES else None
+            dominant = None if winner else _one_substantial(fams, tokens, significant, tickers, family_size,
+                                                            group_hq, eins, register_only)
+            if winner:
+                f = fams[winner]
+                others = [t for t in tops if t != winner]
+                outcome["A:several_families_one_corroborated"] += 1
+                chosen.append((winner, "A", 0.85, (
+                    f"{n} candidate families, only this one corroborated; the other {len(others)} located "
+                    f"elsewhere ({', '.join(fams[o]['best'] for o in others)}): {name_text(f)}; {corr_text(f)}")))
+                tops = []
+            elif dominant and n <= MAX_CANDIDATES:
                 top, others = dominant
                 f = fams[top]
                 outcome["B:several_families_one_substantial"] += 1
@@ -852,6 +1012,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 chosen.append((top, "C", conf, f"{n} candidate families: {name_text(f)}; {corr_text(f)}{note}"))
 
         for top, grade, conf, evidence in chosen:
+            evidence += dup_note
             f = fams[top]
             # A compiled employer list names many franchisees and local namesakes of famous
             # brands (a "McDonald's" there is usually a franchise owner, not the corporation),
