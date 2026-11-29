@@ -599,6 +599,31 @@ def gap5(out: Path, tmp: Path) -> dict:
     return report
 
 
+def routes(out: Path, tmp: Path) -> dict:
+    """First 200 KB of the most promising alternative routes from probe phase 6 (org lists only:
+    this result is stored on a public branch)."""
+    from . import probe
+    from .routes import SAMPLE_ROUTES
+    rows = {probe_id: (url, headers, body) for probe_id, _, url, headers, body in probe.PROBES}
+    dest = out / "routes"
+    dest.mkdir(parents=True, exist_ok=True)
+    report = {}
+    for probe_id in SAMPLE_ROUTES:
+        url, headers, body = rows[probe_id]
+        headers = {k: v for k, v in headers.items() if k.lower() != "range"}
+        try:
+            resp = probe.fetch_probe(probe_id, url, headers, body, timeout=90, max_bytes=200_000)
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            ext = (".json" if "json" in ctype else ".xml" if "xml" in ctype or "rss" in ctype
+                   else ".pdf" if "pdf" in ctype else ".html" if "html" in ctype else ".bin")
+            (dest / (probe_id + ext)).write_bytes(resp.body)
+            report[probe_id] = {"url": url, "status": resp.status, "bytes": len(resp.body),
+                                "content_type": resp.headers.get("Content-Type"), "final_url": resp.url}
+        except Exception as err:  # noqa: BLE001
+            report[probe_id] = {"url": url, "error": str(err)[:300]}
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="build/samples")
@@ -609,7 +634,8 @@ def main(argv: list[str] | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     report = {}
     for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec), ("agencies", agencies), ("keyed", keyed),
-                     ("registers", registers), ("courts", courts), ("gap", gap), ("gap2", gap2), ("dol", dol), ("gap5", gap5)):
+                     ("registers", registers), ("courts", courts), ("gap", gap), ("gap2", gap2), ("dol", dol), ("gap5", gap5),
+                     ("routes", routes)):
         if name not in args.only:
             continue
         try:

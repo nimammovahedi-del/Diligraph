@@ -3,10 +3,15 @@ name: Source check
 # `reports` branch, so collectors are written against what sources return today.
 on:
   workflow_dispatch:
+    inputs:
+      phase:
+        description: "Phases to run (space separated, e.g. 6 for the alternative routes); empty runs all"
+        default: ""
   push:
     branches: [main]
     paths:
       - pipeline/diligraph/sources/probe.py
+      - pipeline/diligraph/sources/routes.py
       - .github/workflows/probe-sources.yml
 permissions:
   contents: write
@@ -16,7 +21,7 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,10 +31,12 @@ jobs:
         env:
           SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}
           PYTHONPATH: pipeline
-        run: python -m diligraph.sources.probe --out build/probe.json
+          PHASE: ${{ inputs.phase }}
+        run: python -m diligraph.sources.probe --out build/probe.json ${PHASE:+--phase $PHASE}
       - name: Store report on the reports branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PHASE: ${{ inputs.phase }}
         run: |
           set -euo pipefail
           work="$(mktemp -d)"
@@ -42,7 +49,10 @@ jobs:
             git checkout -q --orphan reports
           fi
           mkdir -p probe
-          cp "$GITHUB_WORKSPACE/build/probe.json" probe/latest.json
+          # A run limited to some phases is stored beside the full report, not over it.
+          name="latest"
+          if [ -n "${PHASE:-}" ]; then name="phase-$(echo "$PHASE" | tr ' ' '-')"; fi
+          cp "$GITHUB_WORKSPACE/build/probe.json" "probe/$name.json"
           git add -A
           git -c user.name="diligraph-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Source check $(date -u +%Y-%m-%dT%H:%MZ)"

@@ -12,7 +12,10 @@ from . import config
 
 # Minimum seconds between requests to one host. SEC asks for no more than 10 a second;
 # we stay far below every published limit.
-HOST_DELAY = {"www.sec.gov": 0.25, "data.sec.gov": 0.25, "efts.sec.gov": 0.25}
+HOST_DELAY = {"www.sec.gov": 0.25, "data.sec.gov": 0.25, "efts.sec.gov": 0.25,
+              # shared public archives and demo-key APIs: slower than the default
+              "web.archive.org": 3.0, "archive.org": 3.0, "index.commoncrawl.org": 2.0,
+              "api.regulations.gov": 2.0, "api.govinfo.gov": 2.0, "api.github.com": 7.0}
 DEFAULT_DELAY = 0.5
 _last_call: dict[str, float] = {}
 

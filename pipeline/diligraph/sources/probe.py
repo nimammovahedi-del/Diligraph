@@ -9,13 +9,19 @@ the sources actually return today.
 from __future__ import annotations
 
 import argparse
+import http.client as httpclient
 import json
 import os
+import ssl
 import sys
 import time
+import urllib.error
+import urllib.request
+import zlib
 from pathlib import Path
+from urllib.parse import urlsplit
 
-from .. import http
+from .. import config, http
 
 RANGE = {"Range": "bytes=0-2047"}
 JSON_POST = {"Content-Type": "application/json"}
@@ -247,20 +253,152 @@ PROBES: list[tuple[str, int, str, dict, bytes | None]] = [
     ("g_canada_competition", 5, "https://open.canada.ca/data/api/3/action/package_search?q=enforcement+penalties&rows=5", {}, None),
 ]
 
+from .routes import ROUTES, SPECIAL_ROUTES  # noqa: E402  (phase 6: alternative routes to blocked sources)
 
-def run(only: set[str] | None = None) -> list[dict]:
+PROBES += [(probe_id, 6, url, headers, body) for probe_id, url, headers, body, _ in ROUTES]
+NOTES: dict[str, str] = {probe_id: note for probe_id, _, _, _, note in ROUTES}
+
+
+# --- special fetches used by some phase 6 rows ---------------------------------------
+
+_CA_ISSUERS_OID = bytes.fromhex("06082b06010505073002")   # 1.3.6.1.5.5.7.48.2 id-ad-caIssuers
+
+
+def aia_issuer_urls(der: bytes) -> list[str]:
+    """CA Issuers URLs from a DER certificate's Authority Information Access extension.
+    The access location follows the OID as a [6] uniformResourceIdentifier (tag 0x86)."""
+    urls, i = [], der.find(_CA_ISSUERS_OID)
+    while i != -1:
+        j = i + len(_CA_ISSUERS_OID)
+        if j + 1 < len(der) and der[j] == 0x86:
+            length, start = der[j + 1], j + 2
+            if length & 0x80:
+                n = length & 0x7F
+                length, start = int.from_bytes(der[j + 2:j + 2 + n], "big"), j + 2 + n
+            urls.append(der[start:start + length].decode("ascii", "replace"))
+        i = der.find(_CA_ISSUERS_OID, i + 1)
+    return urls
+
+
+def _to_pem(blob: bytes) -> str | None:
+    if blob.lstrip().startswith(b"-----BEGIN CERTIFICATE"):
+        return blob.decode("ascii", "replace")
+    if blob[:1] == b"\x30":      # DER certificate (a PKCS#7 .p7c bundle is not handled)
+        return ssl.DER_cert_to_PEM_cert(blob)
+    return None
+
+
+def fetch_with_aia(url: str, headers: dict, body: bytes | None, *, timeout: float = 45,
+                   max_bytes: int = 200_000) -> http.Response:
+    """Fetch a host that sends its leaf certificate without the intermediate. The leaf the
+    server presents is read (not trusted), its AIA CA Issuers URL gives the intermediate,
+    and the request is then made with full verification against the system roots plus
+    that intermediate. Verification is never turned off."""
+    parts = urlsplit(url)
+    notes = []
+    try:
+        leaf_pem = ssl.get_server_certificate((parts.hostname, parts.port or 443), timeout=timeout)
+        der = ssl.PEM_cert_to_DER_cert(leaf_pem)
+        extra, seen = [], set()
+        for _ in range(3):                      # follow at most three issuers up the chain
+            issuers = [u for u in aia_issuer_urls(der) if u not in seen]
+            if not issuers:
+                break
+            seen.add(issuers[0])
+            got = http.fetch(issuers[0], timeout=timeout, retries=1, max_bytes=100_000)
+            pem = _to_pem(got.body) if got.status == 200 else None
+            notes.append(f"{issuers[0]} -> {got.status} {'ok' if pem else 'unusable'}")
+            if not pem:
+                break
+            extra.append(pem)
+            der = ssl.PEM_cert_to_DER_cert(pem)
+        ctx = ssl.create_default_context()
+        if extra:
+            ctx.load_verify_locations(cadata="\n".join(extra))
+        opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx))
+        req_headers = {"User-Agent": config.user_agent(), "Accept-Encoding": "identity", **headers}
+        http._pace(parts.netloc)
+        req = urllib.request.Request(url, headers=req_headers, data=body)
+        try:
+            with opener.open(req, timeout=timeout) as resp:
+                out = http.Response(resp.geturl(), resp.status, dict(resp.headers.items()), resp.read(max_bytes))
+        except urllib.error.HTTPError as err:
+            out = http.Response(url, err.code, dict(err.headers.items()) if err.headers else {}, err.read(2000))
+    except (OSError, ValueError, ssl.SSLError) as err:
+        out = http.Response(url, 0, {}, str(err).encode()[:2000])
+    out.headers["X-Probe-AIA"] = "; ".join(notes) or "no CA Issuers URL found"
+    return out
+
+
+def fetch_keepalive(url: str, headers: dict, body: bytes | None, *, timeout: float = 45,
+                    max_bytes: int = 200_000) -> http.Response:
+    """One HTTP/1.1 request with Connection: keep-alive and gzip, the way an ordinary client
+    sends it (urllib always sends Connection: close). Same honest User-Agent; no redirects
+    are followed, the Location header is recorded instead."""
+    parts = urlsplit(url)
+    conn_cls = httpclient.HTTPSConnection if parts.scheme == "https" else httpclient.HTTPConnection
+    path = (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+    req_headers = {"User-Agent": config.user_agent(), "Accept-Encoding": "gzip, deflate",
+                   "Connection": "keep-alive", **headers}
+    http._pace(parts.netloc)
+    conn = conn_cls(parts.hostname, parts.port, timeout=timeout)
+    try:
+        conn.request("POST" if body else "GET", path, body=body, headers=req_headers)
+        resp = conn.getresponse()
+        raw = resp.read(max_bytes)
+        hdrs = dict(resp.getheaders())
+        enc = (resp.getheader("Content-Encoding") or "").lower()
+        if enc in ("gzip", "deflate"):
+            try:
+                raw = zlib.decompressobj(16 + zlib.MAX_WBITS if enc == "gzip" else zlib.MAX_WBITS).decompress(raw, max_bytes)
+            except zlib.error:
+                pass
+        return http.Response(url, resp.status, hdrs, raw)
+    except (OSError, httpclient.HTTPException) as err:
+        return http.Response(url, 0, {}, str(err).encode()[:2000])
+    finally:
+        conn.close()
+
+
+def fetch_commoncrawl(url: str, headers: dict, body: bytes | None, *, timeout: float = 45,
+                      max_bytes: int = 200_000) -> http.Response:
+    """Common Crawl index query against the newest crawl named in collinfo.json."""
+    info = http.fetch("https://index.commoncrawl.org/collinfo.json", timeout=timeout, retries=1, max_bytes=200_000)
+    try:
+        latest = json.loads(info.body)[0]["id"]
+    except (ValueError, LookupError, TypeError):
+        return http.Response(url, info.status, info.headers, b"collinfo unreadable: " + info.body[:500])
+    return http.fetch(url.replace("LATEST", latest), headers=headers, timeout=timeout, retries=1, max_bytes=max_bytes)
+
+
+SPECIAL_FETCH = {"aia": fetch_with_aia, "keepalive": fetch_keepalive, "commoncrawl": fetch_commoncrawl}
+
+
+def fetch_probe(probe_id: str, url: str, headers: dict, body: bytes | None, *,
+                timeout: float = 45, max_bytes: int = 200_000) -> http.Response:
+    special = SPECIAL_ROUTES.get(probe_id)
+    if special:
+        return SPECIAL_FETCH[special](url, headers, body, timeout=timeout, max_bytes=max_bytes)
+    return http.fetch(url, headers=headers, data=body, timeout=timeout, retries=1, max_bytes=max_bytes)
+
+
+def run(only: set[str] | None = None, phases: set[int] | None = None) -> list[dict]:
     results = []
     have_sec_contact = bool(os.environ.get("SEC_CONTACT_EMAIL", "").strip())
     for probe_id, phase, url, headers, body in PROBES:
         if only and probe_id not in only:
             continue
+        if phases and phase not in phases:
+            continue
         row: dict = {"id": probe_id, "phase": phase, "url": url}
+        if probe_id in NOTES:
+            row["about"] = NOTES[probe_id]
         if "sec.gov" in url and not have_sec_contact:
             row.update(status=None, note="skipped: SEC_CONTACT_EMAIL not set")
             results.append(row)
             continue
         started = time.monotonic()
-        resp = http.fetch(url, headers=headers, data=body, timeout=45, retries=1, max_bytes=200_000)
+        resp = fetch_probe(probe_id, url, headers, body)
         text = resp.body[:600].decode("utf-8", "replace")
         row.update(
             status=resp.status,
@@ -275,6 +413,9 @@ def run(only: set[str] | None = None) -> list[dict]:
             table_rows=resp.body.count(b"<tr"),
             links=resp.body.count(b"<a "),
         )
+        for extra in ("Location", "X-Probe-AIA", "Server"):
+            if resp.headers.get(extra):
+                row[extra.lower().replace("-", "_")] = resp.headers[extra]
         results.append(row)
     return results
 
@@ -283,8 +424,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="build/probe.json")
     parser.add_argument("--only", nargs="*")
+    parser.add_argument("--phase", nargs="*", type=int, help="run only these phases (6 = alternative routes)")
     args = parser.parse_args(argv)
-    results = run(set(args.only) if args.only else None)
+    results = run(set(args.only) if args.only else None, set(args.phase) if args.phase else None)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

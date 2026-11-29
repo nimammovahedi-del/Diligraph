@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Sources to sample (space separated: small echo gleif sec)"
+        description: "Sources to sample (space separated: small echo gleif sec ... gap5 routes)"
         default: "sec"
   push:
     branches: [main]
