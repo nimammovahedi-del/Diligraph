@@ -1,8 +1,10 @@
 name: Data build
 # Runs every collector on the full public data and stores a report of the results on
-# the `reports` branch. Manual for now; it becomes the scheduled job once pages exist.
+# the `reports` branch. Runs daily and on changes.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * *"   # daily, 1:17 AM Pacific; lets rate limited sources and the DOJ archive fill in
   push:
     branches: [main]
     paths:
