@@ -1,148 +1,54 @@
 {
- "gap": {
+ "gap2": {
+  "dol_datasets_p1.json": {
+   "status": 200,
+   "bytes": 11725
+  },
+  "dol_datasets_p2.json": {
+   "status": 200,
+   "bytes": 8367
+  },
+  "dol_datasets_p3.json": {
+   "status": 200,
+   "bytes": 11194
+  },
+  "dol_datasets_p4.json": {
+   "status": 200,
+   "bytes": 11543
+  },
+  "dol_datasets_p5.json": {
+   "status": 200,
+   "bytes": 6591
+  },
   "doj_corporate_crime_db.html": {
    "url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database",
-   "status": 400,
-   "bytes": 2000,
-   "content_type": "text/html"
-  },
-  "doj_corporate_crime_db_p1.html": {
-   "url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database?page=1",
-   "status": 403,
-   "bytes": 439,
-   "content_type": "text/html"
-  },
-  "doj_fcpa_actions.html": {
-   "url": "https://www.justice.gov/criminal/criminal-fraud/enforcement-actions",
    "status": 200,
-   "bytes": 102844,
-   "content_type": "text/html; charset=UTF-8"
+   "bytes": 141738
   },
-  "sec_fcpa_cases.html": {
-   "url": "https://www.sec.gov/enforce/sec-enforcement-actions-fcpa-cases",
+  "doj_corporate_crime_db_b.html": {
+   "url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database",
    "status": 200,
-   "bytes": 147211,
-   "content_type": "text/html; charset=utf-8"
+   "bytes": 141738
   },
-  "ftc_cases_p0.html": {
-   "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings",
+  "doj_corporate_crime_home.html": {
+   "url": "https://www.justice.gov/corporate-crime",
    "status": 200,
-   "bytes": 900000,
-   "content_type": "text/html; charset=UTF-8"
+   "bytes": 65516
   },
-  "ftc_cases_p300.html": {
-   "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings?page=300",
+  "doj_atr_cases.html": {
+   "url": "https://www.justice.gov/atr/antitrust-case-filings-alpha",
    "status": 200,
-   "bytes": 900000,
-   "content_type": "text/html; charset=UTF-8"
+   "bytes": 2301
   },
-  "ncua_orders.html": {
-   "url": "https://ncua.gov/regulation-supervision/enforcement-actions/administrative-orders",
+  "occ_easearch_all.html": {
+   "url": "https://apps.occ.gov/EASearch/?Search=bank&Category=&ItemsPerPage=50&Sort=StartDateDescending",
    "status": 200,
-   "bytes": 123942,
-   "content_type": "text/html; charset=utf-8"
-  },
-  "occ_easearch.html": {
-   "url": "https://apps.occ.gov/EASearch/?Search=&Category=&ItemsPerPage=100&Sort=StartDateDescending&AutoCompleteSelection=",
-   "status": 200,
-   "bytes": 57057,
-   "content_type": "text/html; charset=utf-8"
-  },
-  "occ_easearch_p2.html": {
-   "url": "https://apps.occ.gov/EASearch/?Search=&Category=&ItemsPerPage=100&Sort=StartDateDescending&AutoCompleteSelection=&CurrentPage=2",
-   "status": 200,
-   "bytes": 57057,
-   "content_type": "text/html; charset=utf-8"
-  },
-  "ofccp_conciliation.html": {
-   "url": "https://www.dol.gov/agencies/ofccp/foia/library/conciliation-agreements",
-   "status": 200,
-   "bytes": 248651,
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "eeoc_newsroom.html": {
-   "url": "https://www.eeoc.gov/newsroom/search?keys=&field_content_category_target_id=All&page=1",
-   "status": 200,
-   "bytes": 125365,
-   "content_type": "text/html; charset=utf-8"
-  },
-  "nrc_actions_index.html": {
-   "url": "https://www.nrc.gov/reading-rm/doc-collections/enforcement/actions/index.html",
-   "status": 403,
-   "bytes": 489,
-   "content_type": "text/html"
-  },
-  "nrc_actions_reactors.html": {
-   "url": "https://www.nrc.gov/reading-rm/doc-collections/enforcement/actions/reactors/index.html",
-   "status": 200,
-   "bytes": 106549,
-   "content_type": "text/html; charset=utf-8"
-  },
-  "bis_penalties.html": {
-   "url": "https://www.bis.gov/enforcement/penalties",
-   "status": 200,
-   "bytes": 60783,
-   "content_type": "text/html; charset=utf-8"
+   "bytes": 57057
   },
   "cpsc_violations.html": {
    "url": "https://www.cpsc.gov/Recalls/violations",
    "status": 200,
-   "bytes": 51289,
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "ddtc_penalties.html": {
-   "url": "https://www.pmddtc.state.gov/ddtc_public/ddtc_public?id=ddtc_kb_article_page&sys_id=384b968adb3cd30044f9ff621f961941",
-   "status": 200,
-   "bytes": 259236,
-   "content_type": "text/html;charset=UTF-8"
-  },
-  "ny_ag_press.html": {
-   "url": "https://ag.ny.gov/press-releases?keys=settlement",
-   "status": 200,
-   "bytes": 76568,
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "wa_ag_press.html": {
-   "url": "https://www.atg.wa.gov/news/news-releases",
-   "status": 200,
-   "bytes": 90896,
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "phmsa_civil_penalty.html": {
-   "url": "https://primis.phmsa.dot.gov/comm/reports/enforce/CivilPenalty_opid_0.html",
-   "status": 200,
-   "bytes": 900000,
-   "content_type": "text/html"
-  },
-  "fda_warning_letters_export.xlsx": {
-   "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters/datatables-data?page=0&length=100&start=3000",
-   "status": 200,
-   "bytes": 53194,
-   "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-  },
-  "fincen_enforcement.html": {
-   "url": "https://www.fincen.gov/news/enforcement-actions/",
-   "status": 200,
-   "bytes": 183697,
-   "content_type": "text/html; charset=utf-8"
-  },
-  "uk_cma_cases.json": {
-   "url": "https://www.gov.uk/api/search.json?filter_format=cma_case&count=20&fields=title,link,public_timestamp,case_type,case_state,market_sector",
-   "status": 200,
-   "bytes": 8928,
-   "content_type": "application/json"
-  },
-  "dol_enforcedata_catalog.html": {
-   "url": "https://enforcedata.dol.gov/views/data_catalogs.php",
-   "status": 200,
-   "bytes": 9768,
-   "content_type": "text/html"
-  },
-  "cpr_registry.html": {
-   "url": "https://corporate-prosecution-registry.com/browse/",
-   "status": 200,
-   "bytes": 30589,
-   "content_type": "text/html; charset=utf-8"
+   "bytes": 51289
   }
  }
 }
