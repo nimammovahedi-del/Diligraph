@@ -520,31 +520,33 @@ def dol(out: Path, tmp: Path) -> dict:
     key = os.environ.get("DOL_API_KEY", "").strip()
     if not key:
         return {"error": "DOL_API_KEY is not set"}
+    from urllib.parse import quote
+
+    def f(field, operator, value):
+        return "filter_object=" + quote(json.dumps({"field": field, "operator": operator, "value": value}, separators=(",", ":")))
+
     calls = [
-        ("dol_try_osha_inspection_meta", "OSHA/inspection/json/metadata", ""),
-        ("dol_try_osha_inspection_5", "OSHA/inspection/json", "limit=5"),
-        ("dol_try_osha_inspection_sorted", "OSHA/inspection/json", "limit=5&sort_by=open_date&sort=desc"),
-        ("dol_try_osha_inspection_200", "OSHA/inspection/json", "limit=200&offset=0"),
-        ("dol_try_osha_violation_5", "OSHA/violation/json", "limit=5"),
-        ("dol_try_osha_violation_sorted", "OSHA/violation/json", "limit=5&sort_by=issuance_date&sort=desc"),
-        ("dol_try_osha_violation_1000", "OSHA/violation/json", "limit=1000"),
-        ("dol_try_whd_meta", "WHD/enforcement/json/metadata", ""),
-        ("dol_try_whd_5", "WHD/enforcement/json", "limit=5"),
-        ("dol_try_whd_sorted", "WHD/enforcement/json", "limit=5&sort_by=findings_end_date&sort=desc"),
-        ("dol_try_whd_1000", "WHD/enforcement/json", "limit=1000"),
-        ("dol_try_msha_violation_5", "MSHA/violation/json", "limit=5"),
-        ("dol_try_ebsa_ocats_5", "EBSA/ocats/json", "limit=5"),
+        ("dol_f_osha_violation_penalty_gt", "OSHA/violation/json", "limit=5&sort_by=issuance_date&sort=desc&" + f("initial_penalty", "gt", 100000)),
+        ("dol_f_osha_inspection_in", "OSHA/inspection/json", "limit=5&" + f("activity_nr", "in", [11494119, 305489502])),
+        ("dol_f_osha_inspection_eq", "OSHA/inspection/json", "limit=5&" + f("activity_nr", "eq", 305489502)),
+        ("dol_f_whd_cmp_gt", "WHD/enforcement/json", "limit=5&sort_by=findings_end_date&sort=desc&" + f("cmp_assd", "gt", 50000)),
+        ("dol_f_osha_violation_5000", "OSHA/violation/json", "limit=5000&sort_by=issuance_date&sort=desc"),
+        ("dol_f_osha_violation_10000", "OSHA/violation/json", "limit=10000&sort_by=issuance_date&sort=desc"),
+        ("dol_f_whd_offset", "WHD/enforcement/json", "limit=5&offset=300000"),
+        ("dol_f_osha_inspection_sorted_nr", "OSHA/inspection/json", "limit=5&sort_by=activity_nr&sort=desc"),
+        ("dol_f_osha_inspection_sorted_close", "OSHA/inspection/json", "limit=5&sort_by=close_case_date&sort=desc"),
     ]
+    time.sleep(240)
     report = {}
     for i, (name, path, query) in enumerate(calls):
         if i:
-            time.sleep(20)
+            time.sleep(30)
         url = f"https://apiprod.dol.gov/v4/get/{path}?{query}{'&' if query else ''}X-API-KEY={key}"
         started = time.monotonic()
         try:
             resp = http.fetch(url, timeout=120, retries=0, max_bytes=300_000)
             body = resp.body.replace(key.encode(), b"REDACTED")
-            (dest / (name + ".json")).write_bytes(body[:60_000])
+            (dest / (name + ".json")).write_bytes(body[:20_000])
             report[name] = {"status": resp.status, "bytes": len(body), "seconds": round(time.monotonic() - started, 1),
                             "retry_after": resp.headers.get("Retry-After"),
                             "rate_headers": {k: v for k, v in resp.headers.items() if "rate" in k.lower() or "limit" in k.lower()}}
