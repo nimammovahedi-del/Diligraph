@@ -47,6 +47,13 @@ class CfpbTestCase(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.con = db.create()
         self.addCleanup(self.con.close)
+        ka = mock.patch.object(cfpb._routes_a, "fetch_keepalive",
+                               return_value=http.Response("", 0, {}, b"Connection refused"))
+        self.keepalive = ka.start()
+        self.addCleanup(ka.stop)
+        shapes = mock.patch.object(cfpb, "SHAPES", ["plain", "browserish", "keepalive"])
+        shapes.start()
+        self.addCleanup(shapes.stop)
 
     def fetch(self, overrides=None, sub="run"):
         pages = url_map(overrides)

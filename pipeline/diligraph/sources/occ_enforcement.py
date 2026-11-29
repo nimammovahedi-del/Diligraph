@@ -67,23 +67,40 @@ Field rules
                    termination_as_written ("N/A"), subject_matters (list), institution (on a
                    Company row), amount_as_written, official_url_kind.
 
+Fetch (route check of 2026-11-29)
+    The bare export URL was refused from the runners ("connection refused"), while the same
+    export in the search form's q= shape (``?q=&startDteMin=01/01/2026``, route r_occ_export_q)
+    answered with text/csv. ``fetch`` tries the q= form with a date floor of 1980 (all actions),
+    then ``?q=`` alone, then the exact form that answered (this year's actions only, read as a
+    partial list), then the bare URL; each with the request shapes plain, ordinary Accept
+    headers, keep-alive (``_routes_a``). GUESS: the widened date floor and the bare ``?q=`` were
+    not seen in a route check; a "full" answer without any action older than last year is read
+    as partial. When no export answers, the HTML search page in the q= form (r_occ_search_q,
+    one page of about ten rows, same columns) is converted to the export's columns, as a partial
+    list. The search form page itself (r_shape_ka_occ_easearch, r_wb_occ_easearch) and the
+    www.occ.gov information page (r_occ_www_ea) hold no action rows and are not used.
+    ``fetch_log.json`` records each attempt.
+
 Idempotency and disappearance: as ``_records`` (upserts; parties replaced with their record;
 after a full run, rows gone from the file get withdrawn_at; a run that saw under half of the
-live records withdraws nothing).
+live records, or read a partial list, withdraws nothing).
 """
 from __future__ import annotations
 
 import csv
 import hashlib
+import html
+import json
 import re
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import quote
 
-from .. import http
+from .. import http  # noqa: F401  (tests patch http through this name)
 from ..match import person_reason
 from ..normalize import name_key
-from . import _records
+from . import _records, _routes_a
 
 SOURCE_ID = "occ_enforcement"
 AGENCY = "OCC"
@@ -91,6 +108,7 @@ URL = "https://apps.occ.gov/EASearch/Search/ExportToCsv"
 SEARCH_URL = "https://apps.occ.gov/EASearch"
 DOC_URL = "https://occ.gov/static/enforcement-actions/ea{doc}.pdf"
 TIMEOUT = 180
+EXPORT_FLOOR_YEAR = 1980         # before the first action (1987)
 
 SOURCE = {
     "source_id": SOURCE_ID,
@@ -106,7 +124,9 @@ SOURCE = {
                       "from the OCC's full CSV export. Actions against individuals are not loaded."),
     "known_gaps": ("Older actions often have no docket number. Links to the order document follow the OCC's "
                    "document-number pattern and fall back to the search page when the number does not fit it. "
-                   "Restitution amounts written 'See Order' are not loaded."),
+                   "Restitution amounts written 'See Order' are not loaded. When the OCC's full export does not answer, "
+                   "only the actions of the current year (or one page of the search) are read and older actions keep "
+                   "their last loaded state."),
 }
 
 EXPECTED = ("Institution", "CharterNumber", "Company", "Individual", "Location", "TypeCode", "Type", "Amount",
@@ -126,10 +146,115 @@ _NUMBER = re.compile(r"^\$?\s*[\d,]+(?:\.\d+)?$")
 
 # ---------------------------------------------------------------- fetch
 
+def export_attempts(year: int) -> list[tuple[str, str, str]]:
+    """(name, url, scope) in the order tried. scope 'full' or 'partial' (a date-limited list)."""
+    return [
+        # the q= form that answered with text/csv on 2026-11-29 (r_occ_export_q), widened to 1980
+        ("export_q_since_1980", f"{URL}?q=&startDteMin={quote('01/01/' + str(EXPORT_FLOOR_YEAR), safe='')}", "full"),
+        ("export_q", f"{URL}?q=", "full"),
+        # the exact form that answered (actions started this year only)
+        ("export_q_this_year", f"{URL}?q=&startDteMin={quote(f'01/01/{year}', safe='')}", "partial"),
+        ("export_plain", URL, "full"),          # the old URL: refused ("connection refused") on 2026-11-29
+    ]
+
+
+def _is_export(body: bytes) -> bool:
+    return body.lstrip(b"\xef\xbb\xbf").lstrip()[:40].lower().startswith(b"institution,")
+
+
+def _oldest_year(path: Path) -> int | None:
+    years = []
+    with open(path, encoding="utf-8-sig", errors="replace", newline="") as fh:
+        reader = csv.reader(fh)
+        header = [h.strip() for h in next(reader, [])]
+        if "StartDate" not in header:
+            return None
+        i = header.index("StartDate")
+        for row in reader:
+            d = parse_date(row[i] if i < len(row) else "")
+            if d:
+                years.append(int(d[:4]))
+    return min(years) if years else None
+
+
 def fetch(tmp_dir) -> dict[str, Path]:
-    dest = Path(tmp_dir) / SOURCE_ID / "occ_enforcement.csv"
-    http.download(URL, dest, timeout=TIMEOUT, headers={"Accept": "text/csv"})
-    return {"occ": dest}
+    """The CSV export, tried in the forms of ``export_attempts`` and each with the request shapes
+    of ``_routes_a`` (plain, then ordinary Accept headers, then keep-alive). When no export
+    answers, the HTML search page in the q= form (r_occ_search_q: one page of results) is read
+    into the same CSV columns. ``fetch_log.json`` says which form gave the file and whether it
+    is the full list; a partial list never withdraws records."""
+    out = Path(tmp_dir) / SOURCE_ID
+    out.mkdir(parents=True, exist_ok=True)
+    dest = out / "occ_enforcement.csv"
+    year = datetime.now().year
+    log: dict = {"attempts": []}
+    for name, url, scope in export_attempts(year):
+        resp, shape = _routes_a.get(url, shapes=("plain", "browserish", "keepalive"), accept=None,
+                                    timeout=TIMEOUT)
+        ok = resp.status == 200 and _is_export(resp.body)
+        log["attempts"].append({"form": name, "shape": shape, "status": resp.status, "csv": ok})
+        if not ok:
+            continue
+        dest.write_bytes(resp.body)
+        oldest = _oldest_year(dest)
+        if scope == "full" and (oldest is None or oldest >= year - 1):
+            scope = "partial"           # a "full" form that came back with this year's actions only
+            log["note"] = f"{name} held no action older than {year - 1}; read as partial"
+        log.update({"form": name, "url": url, "shape": shape, "scope": scope, "oldest_year": oldest})
+        break
+    else:
+        url = f"{SEARCH_URL}/?q=&startDteMin={quote(f'01/01/{year}', safe='')}&pageSize=100"
+        resp, shape = _routes_a.get(url, timeout=TIMEOUT)
+        rows = parse_search_page(resp.body.decode("utf-8", errors="replace")) if resp.status == 200 else []
+        log["attempts"].append({"form": "search_page", "shape": shape, "status": resp.status, "rows": len(rows)})
+        if not rows:
+            raise RuntimeError("OCC enforcement: no CSV export and no search result answered: "
+                               + "; ".join(f"{a['form']} {a['shape']} HTTP {a['status'] or 'no answer'}"
+                                           for a in log["attempts"]))
+        with open(dest, "w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(EXPECTED)
+            w.writerows([r.get(c, "") for c in EXPECTED] for r in rows)
+        log.update({"form": "search_page", "url": url, "shape": shape, "scope": "partial"})
+    log_path = out / "fetch_log.json"
+    log_path.write_text(json.dumps(log, indent=1), encoding="utf-8")
+    return {"occ": dest, "fetch_log": log_path}
+
+
+# The search page's cells (data-th) -> export columns. Type: code is the cell text, label its title.
+_SEARCH_CELLS = {"Institution": "Institution", "Charter Number": "CharterNumber", "Company Name": "Company",
+                 "Individual": "Individual", "City, State": "Location", "Amount": "Amount",
+                 "Start Date": "StartDate", "Start Doc": "StartDocuments", "Termination Date": "TerminationDate",
+                 "Termination Doc": "TerminationDocuments", "Docket Number": "DocketNumber",
+                 "Subject Matters": "SubjectMatters"}
+_RESULT_ROW = re.compile(r'<tr class="show-results">(.*?)</tr>', re.S)
+_CELL = re.compile(r'<td\b[^>]*data-th="([^"]+)"[^>]*>(.*?)</td>', re.S)
+_TYPE_TITLE = re.compile(r'<span title="([^"]*)"')
+_TAG = re.compile(r"<[^>]+>")
+
+
+def _cell_text(fragment: str) -> str:
+    return _clean(html.unescape(_TAG.sub(" ", fragment)).replace("\xa0", " "))
+
+
+def parse_search_page(body: str) -> list[dict]:
+    """Rows of an EASearch result page as dicts keyed by the export's column names."""
+    rows = []
+    for tr in _RESULT_ROW.findall(body):
+        row = {}
+        for label, cell in _CELL.findall(tr):
+            if label == "Type":
+                t = _TYPE_TITLE.search(cell)
+                row["TypeCode"] = _cell_text(cell)
+                row["Type"] = html.unescape(t.group(1)).strip() if t else ""
+            elif label in _SEARCH_CELLS:
+                text = _cell_text(cell)
+                if label == "Amount":
+                    text = text.replace("$", "").replace(",", "")
+                row[_SEARCH_CELLS[label]] = text
+        if row:
+            rows.append(row)
+    return rows
 
 
 # ---------------------------------------------------------------- helpers
@@ -308,6 +433,15 @@ def load(con, paths: dict, *, limit: int | None = None) -> dict:
     path = Path(paths["occ"])
     when = _now()
     stats = _new_stats()
+    log = {}
+    if paths.get("fetch_log"):
+        try:
+            log = json.loads(Path(paths["fetch_log"]).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            log = {}
+    partial = log.get("scope") == "partial"
+    stats["fetch_form"] = log.get("form")
+    stats["fetch_shape"] = log.get("shape")
     with open(path, encoding="utf-8-sig", errors="replace", newline="") as fh:
         reader = csv.reader(fh)
         header = [h.strip() for h in next(reader, [])]
@@ -319,7 +453,7 @@ def load(con, paths: dict, *, limit: int | None = None) -> dict:
         index = {name: i for i, name in enumerate(header)}
         try:
             _records.upsert_source(con, SOURCE)
-            capture_id = _records.capture(con, SOURCE_ID, URL, path, when)
+            capture_id = _records.capture(con, SOURCE_ID, log.get("url") or URL, path, when)
             live_before = _records.live_count(con, SOURCE_ID)
             seen: set[str] = set()
             key_count: Counter = Counter()
@@ -356,8 +490,10 @@ def load(con, paths: dict, *, limit: int | None = None) -> dict:
                 stats["rows_loaded"] += 1
                 if stats["rows_loaded"] % COMMIT_EVERY == 0:
                     con.commit()
-            if limit is None:
+            if limit is None and not partial:
                 _records.withdraw_missing(con, SOURCE_ID, seen, when, stats, live_before)
+            elif partial:
+                stats["withdrawal_skipped"] = f"partial list ({log.get('form')})"
             _records.finish(con, SOURCE_ID, when, stats)
             con.commit()
         except BaseException:
