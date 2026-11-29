@@ -4192,86 +4192,6 @@
  },
  {
   "case": {
-   "agency": "EPA",
-   "amount_kind": "penalty",
-   "case_number": "EF-2015-8256",
-   "enforcement_types": [
-    "CAA 205 Action For Mobile/Title II"
-   ],
-   "event_date": "2015-09-30",
-   "law_sections": [
-    "CAA 203: Prohibited Acts - Motor Vehicle & Motor Vehicle  Engines"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=EF-2015-8256",
-   "penalty_usd": 130000.0,
-   "programs": [
-    "Mobile Sources"
-   ],
-   "resolved_date": "2015-09-30",
-   "source": "epa_echo_cases",
-   "status": "Final Order Issued",
-   "statutes": [
-    "CAA"
-   ],
-   "title": "Forest River"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_69g41ma0hp",
-   "entity_kind": "company",
-   "hq_city": "ELKHART",
-   "hq_state": "IN",
-   "identifiers": {},
-   "jurisdiction": null,
-   "legal_name": "FOREST RIVER, INC.",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "FOREST RIVER, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 1,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "ELKHART",
-    "name": "FOREST RIVER INCORPORATED",
-    "state": "IN"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_69g41ma0hp",
-   "size": 1,
-   "slug": "forest-river-inc",
-   "top": "FOREST RIVER, INC.",
-   "top_entity_id": "de_69g41ma0hp"
-  },
-  "match": {
-   "confidence": 0.9,
-   "decided_by": "rule:v10",
-   "evidence": "one candidate family, corroborated: legal name 'FOREST RIVER, INC.' of [de_69g41ma0hp]; facility 'FOREST RIVER INCORPORATED' at ELKHART, IN 46515 = HQ of FOREST RIVER, INC. [de_69g41ma0hp] ELKHART, IN 46514; 1 same-named register entry at the same HQ treated as duplicates (de_pzfady0dwp)",
-   "grade": "A",
-   "method": "name_address",
-   "owner_at_event": {
-    "entity_id": "de_69g41ma0hp",
-    "name": "FOREST RIVER, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Forest River, Inc.",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:3600399313",
-  "stratum": "A"
- },
- {
-  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2019-08-27",
@@ -7442,6 +7362,67 @@
  },
  {
   "case": {
+   "agency": "FDA",
+   "amount_kind": null,
+   "event_date": "2023-08-22",
+   "official_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22F-1555-2023%22",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "openfda_enforcement",
+   "status": "Terminated",
+   "title": "Class II recall F-1555-2023: 100 vegetarian Fenugreek Capsules 90 count, 600mg, packaged in 150cc Amber Glass Packer with White Polypropylene Cap."
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_23smf0hvts",
+   "entity_kind": "company",
+   "hq_city": "ALBUQUERQUE",
+   "hq_state": "NM",
+   "identifiers": {},
+   "jurisdiction": null,
+   "legal_name": "VITALITY WORKS, INC.",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "VITALITY WORKS, INC.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 1,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_23smf0hvts",
+   "size": 1,
+   "slug": "vitality-works-inc",
+   "top": "VITALITY WORKS, INC.",
+   "top_entity_id": "de_23smf0hvts"
+  },
+  "match": {
+   "confidence": 0.9,
+   "decided_by": "rule:v10",
+   "evidence": "one candidate family, corroborated: legal name 'VITALITY WORKS, INC.' of [de_23smf0hvts]; party's own address Albuquerque, NM 87121-1958 = HQ of VITALITY WORKS, INC. [de_23smf0hvts] ALBUQUERQUE, NM 87121",
+   "grade": "A",
+   "method": "name_address",
+   "owner_at_event": {
+    "entity_id": "de_23smf0hvts",
+    "name": "VITALITY WORKS, INC."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Vitality Works, Inc",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "openfda_enforcement:F-1555-2023",
+  "stratum": "A"
+ },
+ {
+  "case": {
    "agency": "DOJ",
    "amount_kind": null,
    "event_date": "2025-09-10",
@@ -10132,80 +10113,6 @@
  },
  {
   "case": {
-   "agency": "DOJ",
-   "amount_kind": null,
-   "event_date": "2021-09-30",
-   "official_url": "https://www.justice.gov/archives/opa/pr/justice-department-secures-settlement-santander-consumer-usa-inc-remedy-violations",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "doj_press",
-   "status": null,
-   "title": "Justice Department Secures Settlement with Santander Consumer USA Inc. to Remedy Violations of the Servicemembers Civil Relief Act"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_g19evqk2s4",
-   "entity_kind": "company",
-   "hq_city": "Dallas",
-   "hq_state": "TX",
-   "identifiers": {
-    "cik": [
-     "0001540151"
-    ],
-    "lei": [
-     "549300CKTOSVCXZTTR71"
-    ]
-   },
-   "jurisdiction": "US-IL",
-   "legal_name": "SANTANDER CONSUMER USA INC.",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "SANTANDER CONSUMER USA INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "Santander Consumer USA Inc.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 2,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_d4sp0zg5ga",
-   "size": 177,
-   "slug": "banco-santander-s-a",
-   "top": "BANCO SANTANDER S.A.",
-   "top_entity_id": "de_d4sp0zg5ga"
-  },
-  "match": {
-   "confidence": 0.8,
-   "decided_by": "rule:v10",
-   "evidence": "one candidate family, distinctive name (SANTANDER CONSUMER): legal name 'SANTANDER CONSUMER USA INC.' of [de_g19evqk2s4]; no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_d4sp0zg5ga",
-    "name": "BANCO SANTANDER S.A."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Santander Consumer USA Inc.",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "doj_press:1dabf672-5b63-4896-9a23-b6d6740c9f52",
-  "stratum": "B:distinctive_name"
- },
- {
-  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2025-07-03",
@@ -10408,6 +10315,67 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "openfda_enforcement:D-1711-2019",
+  "stratum": "B:distinctive_name"
+ },
+ {
+  "case": {
+   "agency": "NHTSA",
+   "amount_kind": null,
+   "event_date": "2023-08-07",
+   "official_url": "https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=23V558000",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "nhtsa_recalls",
+   "status": null,
+   "title": "Forest River, Inc. recall 23V558000: EQUIPMENT:RECREATIONAL VEHICLE/TRAILER"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_69g41ma0hp",
+   "entity_kind": "company",
+   "hq_city": "ELKHART",
+   "hq_state": "IN",
+   "identifiers": {},
+   "jurisdiction": null,
+   "legal_name": "FOREST RIVER, INC.",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "FOREST RIVER, INC.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 1,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_69g41ma0hp",
+   "size": 1,
+   "slug": "forest-river-inc",
+   "top": "FOREST RIVER, INC.",
+   "top_entity_id": "de_69g41ma0hp"
+  },
+  "match": {
+   "confidence": 0.8,
+   "decided_by": "rule:v10",
+   "evidence": "one candidate family, distinctive name (FOREST RIVER): legal name 'FOREST RIVER, INC.' of [de_69g41ma0hp]; no address or identifier corroboration; 1 same-named register entry at the same HQ treated as duplicates (de_pzfady0dwp)",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_69g41ma0hp",
+    "name": "FOREST RIVER, INC."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Forest River, Inc.",
+  "party_role": "manufacturer",
+  "party_seq": 0,
+  "record_id": "nhtsa_recalls:23V558000",
   "stratum": "B:distinctive_name"
  },
  {
@@ -15525,6 +15493,83 @@
  },
  {
   "case": {
+   "agency": "DOJ",
+   "amount_kind": null,
+   "event_date": "2001-11-28",
+   "official_url": "https://www.federalregister.gov/documents/2001/11/28/01-29498/united-states-v-microsoft-corporation-revised-proposed-final-judgment-and-competitive-impact",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "fedreg_consent_decrees",
+   "status": null,
+   "title": "United States v. Microsoft Corporation; Revised Proposed Final Judgment and Competitive Impact Statement"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_ttvf6qn377",
+   "entity_kind": "company",
+   "hq_city": "REDMOND",
+   "hq_state": "WA",
+   "identifiers": {
+    "cik": [
+     "0000789019"
+    ],
+    "lei": [
+     "INR2EJN1ERAN0W5ZP974"
+    ],
+    "ticker": [
+     "MSFT"
+    ]
+   },
+   "jurisdiction": "US-WA",
+   "legal_name": "MICROSOFT CORPORATION",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "MICROSOFT CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "MICROSOFT CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 2,
+   "sic": "7372",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_ttvf6qn377",
+   "size": 23,
+   "slug": "microsoft-corporation",
+   "top": "MICROSOFT CORPORATION",
+   "top_entity_id": "de_ttvf6qn377"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v10",
+   "evidence": "one candidate family, established single-word name: no other family carries the key 'MICROSOFT', and ticker MSFT: legal name 'MICROSOFT CORP' of [de_ttvf6qn377] (merged duplicate [de_rmp17zqcts]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_ttvf6qn377",
+    "name": "MICROSOFT CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Microsoft Corporation",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "fedreg_consent_decrees:01-29498",
+  "stratum": "B:established_single"
+ },
+ {
+  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2024-01-30",
@@ -17045,6 +17090,83 @@
  },
  {
   "case": {
+   "agency": "OFAC",
+   "amount_kind": "penalty_or_settlement",
+   "event_date": "2023-04-06",
+   "official_url": "https://ofac.treasury.gov/media/931591/download?inline",
+   "penalty_usd": 2980265.86,
+   "resolved_date": null,
+   "source": "ofac_enforcement",
+   "status": null,
+   "title": "Microsoft Corporation"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_ttvf6qn377",
+   "entity_kind": "company",
+   "hq_city": "REDMOND",
+   "hq_state": "WA",
+   "identifiers": {
+    "cik": [
+     "0000789019"
+    ],
+    "lei": [
+     "INR2EJN1ERAN0W5ZP974"
+    ],
+    "ticker": [
+     "MSFT"
+    ]
+   },
+   "jurisdiction": "US-WA",
+   "legal_name": "MICROSOFT CORPORATION",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "MICROSOFT CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "MICROSOFT CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 2,
+   "sic": "7372",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_ttvf6qn377",
+   "size": 23,
+   "slug": "microsoft-corporation",
+   "top": "MICROSOFT CORPORATION",
+   "top_entity_id": "de_ttvf6qn377"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v10",
+   "evidence": "one candidate family, established single-word name: no other family carries the key 'MICROSOFT', and ticker MSFT: legal name 'MICROSOFT CORP' of [de_ttvf6qn377] (merged duplicate [de_rmp17zqcts]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_ttvf6qn377",
+    "name": "MICROSOFT CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Microsoft Corporation",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "ofac_enforcement:media-931591",
+  "stratum": "B:established_single"
+ },
+ {
+  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2018-05-10",
@@ -17653,200 +17775,6 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:3603464984",
-  "stratum": "B:established_single"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": "penalty",
-   "case_number": "07-1989-0226",
-   "enforcement_types": [
-    "FIFRA 14 AO For Comp And Penalties (Old)"
-   ],
-   "event_date": "1989-03-24",
-   "law_sections": [
-    "FIFRA 12A: Fed. Insect, Fung & Rod Act"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=07-1989-0226",
-   "penalty_usd": 400.0,
-   "programs": [
-    "To Support Conversion"
-   ],
-   "resolved_date": "1989-10-09",
-   "source": "epa_echo_cases",
-   "status": "Closed",
-   "statutes": [
-    "FIFRA"
-   ],
-   "title": "ECOLAB, INC., DES MOINES, IA",
-   "violation_types": [
-    "FIFRA"
-   ]
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_h1t03vg9dr",
-   "entity_kind": "company",
-   "hq_city": "SAINT PAUL",
-   "hq_state": "MN",
-   "identifiers": {
-    "cik": [
-     "0000031462"
-    ],
-    "lei": [
-     "82DYEISM090VG8LTLS26"
-    ],
-    "ticker": [
-     "ECL"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "ECOLAB INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "ECOLAB INC",
-     "valid_from": "1994-02-10",
-     "valid_to": "2015-09-10"
-    },
-    {
-     "kind": "former",
-     "name": "ECONOMICS LABORATORY, INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "ECOLAB INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": "2840",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "WAUCONDA",
-    "name": "WAUCONDA SAND & GRAVEL",
-    "state": "IL"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_h1t03vg9dr",
-   "size": 11,
-   "slug": "ecolab-inc",
-   "top": "ECOLAB INC.",
-   "top_entity_id": "de_h1t03vg9dr"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v10",
-   "evidence": "one candidate family, established single-word name: no other family carries the key 'ECOLAB', and ticker ECL: legal name 'ECOLAB INC.' of [de_h1t03vg9dr] (merged duplicate [de_dt6922x7d8]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_h1t03vg9dr",
-    "name": "ECOLAB INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "ECOLAB, INC.",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:43495",
-  "stratum": "B:established_single"
- },
- {
-  "case": {
-   "agency": "MSHA",
-   "amount_kind": "proposed_penalty_total",
-   "event_date": "2026-09-22",
-   "official_url": "https://www.msha.gov/data-and-reports/mine-data-retrieval-system",
-   "penalty_usd": 114013.0,
-   "resolved_date": null,
-   "source": "msha_assessed",
-   "status": null,
-   "title": "3M Company, assessed violations at 3M - Downtown Plant (mine 4702918)"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_5dsv54yr9k",
-   "entity_kind": "company",
-   "hq_city": "St. Paul",
-   "hq_state": "MN",
-   "identifiers": {
-    "cik": [
-     "0000066740"
-    ],
-    "lei": [
-     "LUZQVYP4VS22CLWDAR65"
-    ],
-    "ticker": [
-     "MMM"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "3M COMPANY",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "MINNESOTA MINING & MANUFACTURING CO",
-     "valid_from": "1993-08-13",
-     "valid_to": "2002-02-06"
-    },
-    {
-     "kind": "former",
-     "name": "MINNESOTA MINING AND MANUFACTURING COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "3M CO",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "3M COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "3841",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_5dsv54yr9k",
-   "size": 16,
-   "slug": "3m-company",
-   "top": "3M COMPANY",
-   "top_entity_id": "de_5dsv54yr9k"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v10",
-   "evidence": "one candidate family, established single-word name: no other family carries the key '3M', and ticker MMM: legal name '3M CO' of [de_5dsv54yr9k] (merged duplicate [de_ac4vejhhm1]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_5dsv54yr9k",
-    "name": "3M COMPANY"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "3M Company",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "msha_assessed:4702918-L00273",
   "stratum": "B:established_single"
  },
  {
