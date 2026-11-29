@@ -113,7 +113,8 @@ _SHORT_LABELS = {"epa_noncompliance_quarters": "non-compliant quarters", "nlrb_u
 SUMMARY_COLUMNS = {agency: [(canon, _SHORT_LABELS.get(canon, many).capitalize(), violations.COLUMNS[canon][0] == "money")
                             for canon, _one, many in figs] for agency, figs in violations.AGENCY_FIGURES}
 SUMMARY_TYPES = {"violation_summary": "Summary across agencies, not a single enforcement action",
-                 "assessed_violation_summary": "Summary of MSHA assessed violations at one mine, not a single enforcement action"}
+                 "assessed_violation_summary": "Summary of MSHA assessed violations at one mine, not a single enforcement action",
+                 "noncompliance_summary": "Summary of BSEE incidents of noncompliance for one operator in one year, not a single action"}
 
 
 class ExportError(RuntimeError):
