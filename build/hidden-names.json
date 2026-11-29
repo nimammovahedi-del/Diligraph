@@ -2,13 +2,13 @@
  "names": [
   {
    "key": "US POSTAL SERVICE",
-   "hidden_rows": 808,
+   "hidden_rows": 817,
    "as_written": "US. POSTAL SERVICE",
    "entities_total": 0,
    "entities": [],
-   "parties": 808,
+   "parties": 817,
    "parties_by_best_grade": {
-    "none": 808
+    "none": 817
    },
    "c_evidence_top": []
   },
@@ -219,10 +219,10 @@
     "de_9dpsx7e1nk | UNITED PARCEL SERVICE, INC. | gleif_lei | active | US-DE | Wilmington, DE | lei:D01LMJZU09ULLNCY6Z23 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:survivor of de_v2t328vq1v",
     "de_v2t328vq1v | UNITED PARCEL SERVICE INC | sec_edgar | merged->de_9dpsx7e1nk | US-DE | ATLANTA, GA | cik:0001090727,ticker:UPS | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:merged:name"
    ],
-   "parties": 435,
+   "parties": 440,
    "parties_by_best_grade": {
     "A": 6,
-    "B": 89,
+    "B": 94,
     "C": 340
    },
    "c_evidence_top": [
@@ -648,9 +648,9 @@
     "de_t3cwe67nj2 | Target Corporation | gleif_lei | active | US-MN | Minneapolis, MN | lei:8WDDFXB5T1Z6J0XC1L66 | names:legal | family df_t3cwe67nj2 top de_t3cwe67nj2 size 3 | resolve:survivor of de_nzjss8bnfn,de_v6yj5b1gep",
     "de_v6yj5b1gep | TARGET CORPORATION | dol_form5500 | merged->de_t3cwe67nj2 | - | BROOKLYN PARK, MN | - | names:legal | family df_t3cwe67nj2 top de_t3cwe67nj2 size 3 | resolve:merged:ein"
    ],
-   "parties": 385,
+   "parties": 391,
    "parties_by_best_grade": {
-    "B": 227,
+    "B": 233,
     "C": 158
    },
    "c_evidence_top": [
@@ -738,15 +738,42 @@
     "de_m0hfd0tjvr | SAFEWAY INC | fmcsa_census | active | - | BOISE, ID | - | names:legal | no family row (standalone) | resolve:-",
     "de_q5d355tdhp | SAFEWAY INC. | dol_form5500 | merged->de_385y2p8jtb | - | PLEASANTON, CA | - | names:legal | family df_385y2p8jtb top de_385y2p8jtb size 1 | resolve:merged:ein"
    ],
-   "parties": 171,
+   "parties": 172,
    "parties_by_best_grade": {
-    "B": 25,
+    "B": 26,
     "C": 146
    },
    "c_evidence_top": [
     {
      "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Safeway, Inc.",
      "matches": 146
+    }
+   ]
+  },
+  {
+   "key": "HEALTHCARE SERVICES GROUP",
+   "hidden_rows": 145,
+   "as_written": "Healthcare Services Group, Inc.",
+   "entities_total": 4,
+   "entities": [
+    "de_22hkmfph8c | Healthcare Services Group, Inc. | gleif_lei | active | US | Bensalem, PA | lei:529900GVZ1D2FBYMS719 | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:survivor of de_8cm91kx6r1,de_j8547yzq6f",
+    "de_8cm91kx6r1 | HEALTHCARE SERVICES GROUP INC | sec_edgar | merged->de_22hkmfph8c | US-PA | BENSALEM, PA | cik:0000731012,ticker:HCSG | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:merged:unique_name",
+    "de_j8547yzq6f | HEALTHCARE SERVICES GROUP, INC. | dol_form5500 | merged->de_22hkmfph8c | - | BENSALEM, PA | - | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:merged:ein",
+    "de_nedy0z3awm | HOSPITAL SERVICES GROUP, INC. | dol_form5500 | active | - | JEFFERSON CITY, MO | - | names:trading | family df_nedy0z3awm top de_nedy0z3awm size 1 | resolve:-"
+   ],
+   "parties": 147,
+   "parties_by_best_grade": {
+    "A": 2,
+    "C": 145
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'HEALTHCARE SERVICES GROUP INC' of [de_22hkmfph8c] (merge",
+     "matches": 145
+    },
+    {
+     "evidence": "2 candidate families: trading name 'HEALTHCARE SERVICES GROUP' of [de_nedy0z3awm]; no addr",
+     "matches": 145
     }
    ]
   },
@@ -761,33 +788,6 @@
     "none": 144
    },
    "c_evidence_top": []
-  },
-  {
-   "key": "HEALTHCARE SERVICES GROUP",
-   "hidden_rows": 143,
-   "as_written": "Healthcare Services Group, Inc.",
-   "entities_total": 4,
-   "entities": [
-    "de_22hkmfph8c | Healthcare Services Group, Inc. | gleif_lei | active | US | Bensalem, PA | lei:529900GVZ1D2FBYMS719 | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:survivor of de_8cm91kx6r1,de_j8547yzq6f",
-    "de_8cm91kx6r1 | HEALTHCARE SERVICES GROUP INC | sec_edgar | merged->de_22hkmfph8c | US-PA | BENSALEM, PA | cik:0000731012,ticker:HCSG | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:merged:unique_name",
-    "de_j8547yzq6f | HEALTHCARE SERVICES GROUP, INC. | dol_form5500 | merged->de_22hkmfph8c | - | BENSALEM, PA | - | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:merged:ein",
-    "de_nedy0z3awm | HOSPITAL SERVICES GROUP, INC. | dol_form5500 | active | - | JEFFERSON CITY, MO | - | names:trading | family df_nedy0z3awm top de_nedy0z3awm size 1 | resolve:-"
-   ],
-   "parties": 145,
-   "parties_by_best_grade": {
-    "A": 2,
-    "C": 143
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'HEALTHCARE SERVICES GROUP INC' of [de_22hkmfph8c] (merge",
-     "matches": 143
-    },
-    {
-     "evidence": "2 candidate families: trading name 'HEALTHCARE SERVICES GROUP' of [de_nedy0z3awm]; no addr",
-     "matches": 143
-    }
-   ]
   },
   {
    "key": "PHONESOAP",
@@ -1012,10 +1012,10 @@
     "de_6wfkh84dcc | DOLLAR GENERAL CORPORATION | dol_form5500 | merged->de_5nwkx3fc27 | - | GOODLETTSVILLE, TN | - | names:legal | family df_5nwkx3fc27 top de_5nwkx3fc27 size 1 | resolve:merged:ein",
     "de_zmhkfdea8v | DOLLAR GENERAL CORP | sec_edgar | merged->de_5nwkx3fc27 | US-TN | GOODLETTSVILLE, TN | cik:0000029534,ticker:DG | names:legal | family df_5nwkx3fc27 top de_5nwkx3fc27 size 1 | resolve:merged:name"
    ],
-   "parties": 189,
+   "parties": 196,
    "parties_by_best_grade": {
     "A": 31,
-    "B": 33,
+    "B": 40,
     "C": 125
    },
    "c_evidence_top": [
@@ -1169,9 +1169,9 @@
     "de_qzzcqzbbgq | KROGER CO | sec_edgar | merged->de_wb8h38vjhm | US-OH | CINCINNATI, OH | cik:0000056873,ticker:KR | names:legal | family df_wb8h38vjhm top de_wb8h38vjhm size 1 | resolve:merged:name",
     "de_wb8h38vjhm | THE KROGER CO. | gleif_lei | active | US-OH | Cincinnati, OH | lei:6CPEOKI6OYJ13Q6O7870 | names:legal | family df_wb8h38vjhm top de_wb8h38vjhm size 1 | resolve:survivor of de_8cb6qdh9bd,de_qzzcqzbbgq"
    ],
-   "parties": 223,
+   "parties": 224,
    "parties_by_best_grade": {
-    "B": 110,
+    "B": 111,
     "C": 113
    },
    "c_evidence_top": [
@@ -3131,10 +3131,10 @@
     "de_a5hr6phh4a | HOME DEPOT U.S.A., INC. | gleif_lei | active | US-DE | Atlanta, GA | lei:549300FEMQDH6Q0NT330 | names:legal | family df_a5hr6phh4a top de_a5hr6phh4a size 1 | resolve:-",
     "de_vaabp9ck84 | HOME DEPOT USA, INC. | dol_form5500 | active | - | ATLANTA, GA | - | names:legal | no family row (standalone) | resolve:-"
    ],
-   "parties": 75,
+   "parties": 78,
    "parties_by_best_grade": {
     "A": 3,
-    "B": 6,
+    "B": 9,
     "C": 66
    },
    "c_evidence_top": [
@@ -4082,6 +4082,30 @@
    ]
   },
   {
+   "key": "HENKELS AND MCCOY",
+   "hidden_rows": 56,
+   "as_written": "Henkels & McCoy, Inc.",
+   "entities_total": 2,
+   "entities": [
+    "de_adzxrcgh1g | HENKELS & MCCOY INC | fmcsa_census | active | - | BLUE BELL, PA | - | names:legal | family df_adzxrcgh1g top de_adzxrcgh1g size 1 | resolve:-",
+    "de_k49q8ef2ys | PRECISION TRANSPORT COMPANY LLC | fmcsa_census | active | - | EAU CLAIRE, WI | - | names:trading | family df_k49q8ef2ys top de_k49q8ef2ys size 1 | resolve:-"
+   ],
+   "parties": 56,
+   "parties_by_best_grade": {
+    "C": 56
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'HENKELS & MCCOY INC' of [de_adzxrcgh1g]; no address or i",
+     "matches": 56
+    },
+    {
+     "evidence": "2 candidate families: trading name 'HENKELS & MCCOY' of [de_k49q8ef2ys]; no address or ide",
+     "matches": 56
+    }
+   ]
+  },
+  {
    "key": "J RANCK ELECTRIC",
    "hidden_rows": 56,
    "as_written": "J. RANCK ELECTRIC, INC.",
@@ -4247,30 +4271,6 @@
    "c_evidence_top": []
   },
   {
-   "key": "HENKELS AND MCCOY",
-   "hidden_rows": 55,
-   "as_written": "Henkels & McCoy, Inc.",
-   "entities_total": 2,
-   "entities": [
-    "de_adzxrcgh1g | HENKELS & MCCOY INC | fmcsa_census | active | - | BLUE BELL, PA | - | names:legal | family df_adzxrcgh1g top de_adzxrcgh1g size 1 | resolve:-",
-    "de_k49q8ef2ys | PRECISION TRANSPORT COMPANY LLC | fmcsa_census | active | - | EAU CLAIRE, WI | - | names:trading | family df_k49q8ef2ys top de_k49q8ef2ys size 1 | resolve:-"
-   ],
-   "parties": 55,
-   "parties_by_best_grade": {
-    "C": 55
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'HENKELS & MCCOY INC' of [de_adzxrcgh1g]; no address or i",
-     "matches": 55
-    },
-    {
-     "evidence": "2 candidate families: trading name 'HENKELS & MCCOY' of [de_k49q8ef2ys]; no address or ide",
-     "matches": 55
-    }
-   ]
-  },
-  {
    "key": "INSTRUMENTATION LABORATORY",
    "hidden_rows": 55,
    "as_written": "Instrumentation Laboratory Co.",
@@ -4413,9 +4413,9 @@
     "de_s214pkxmft | Cargill, Inc | sec_edgar | merged->de_vxk508hcy4 | US-DE | MINNETONKA, MN | cik:0000884100 | names:legal,former | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:merged:name",
     "de_vxk508hcy4 | CARGILL, INCORPORATED | gleif_lei | active | US-DE | WILMINGTON, DE | lei:QXZYQNMR4JZ5RIRN4T31 | names:legal | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:survivor of de_b3srsqa83f,de_s214pkxmft"
    ],
-   "parties": 121,
+   "parties": 122,
    "parties_by_best_grade": {
-    "B": 67,
+    "B": 68,
     "C": 54
    },
    "c_evidence_top": [

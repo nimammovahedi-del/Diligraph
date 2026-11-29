@@ -4244,6 +4244,86 @@
  },
  {
   "case": {
+   "agency": "EPA",
+   "amount_kind": "penalty",
+   "case_number": "EF-2015-8256",
+   "enforcement_types": [
+    "CAA 205 Action For Mobile/Title II"
+   ],
+   "event_date": "2015-09-30",
+   "law_sections": [
+    "CAA 203: Prohibited Acts - Motor Vehicle & Motor Vehicle  Engines"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=EF-2015-8256",
+   "penalty_usd": 130000.0,
+   "programs": [
+    "Mobile Sources"
+   ],
+   "resolved_date": "2015-09-30",
+   "source": "epa_echo_cases",
+   "status": "Final Order Issued",
+   "statutes": [
+    "CAA"
+   ],
+   "title": "Forest River"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_69g41ma0hp",
+   "entity_kind": "company",
+   "hq_city": "ELKHART",
+   "hq_state": "IN",
+   "identifiers": {},
+   "jurisdiction": null,
+   "legal_name": "FOREST RIVER, INC.",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "FOREST RIVER, INC.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 1,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "ELKHART",
+    "name": "FOREST RIVER INCORPORATED",
+    "state": "IN"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_69g41ma0hp",
+   "size": 1,
+   "slug": "forest-river-inc",
+   "top": "FOREST RIVER, INC.",
+   "top_entity_id": "de_69g41ma0hp"
+  },
+  "match": {
+   "confidence": 0.9,
+   "decided_by": "rule:v11",
+   "evidence": "one candidate family, corroborated: legal name 'FOREST RIVER, INC.' of [de_69g41ma0hp]; facility 'FOREST RIVER INCORPORATED' at ELKHART, IN 46515 = HQ of FOREST RIVER, INC. [de_69g41ma0hp] ELKHART, IN 46514; 1 same-named register entry at the same HQ treated as duplicates (de_pzfady0dwp)",
+   "grade": "A",
+   "method": "name_address",
+   "owner_at_event": {
+    "entity_id": "de_69g41ma0hp",
+    "name": "FOREST RIVER, INC."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Forest River, Inc.",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:3600399313",
+  "stratum": "A"
+ },
+ {
+  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2024-01-11",
@@ -7420,67 +7500,6 @@
  },
  {
   "case": {
-   "agency": "FDA",
-   "amount_kind": null,
-   "event_date": "2023-08-22",
-   "official_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22F-1555-2023%22",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "openfda_enforcement",
-   "status": "Terminated",
-   "title": "Class II recall F-1555-2023: 100 vegetarian Fenugreek Capsules 90 count, 600mg, packaged in 150cc Amber Glass Packer with White Polypropylene Cap."
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_23smf0hvts",
-   "entity_kind": "company",
-   "hq_city": "ALBUQUERQUE",
-   "hq_state": "NM",
-   "identifiers": {},
-   "jurisdiction": null,
-   "legal_name": "VITALITY WORKS, INC.",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "VITALITY WORKS, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 1,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_23smf0hvts",
-   "size": 1,
-   "slug": "vitality-works-inc",
-   "top": "VITALITY WORKS, INC.",
-   "top_entity_id": "de_23smf0hvts"
-  },
-  "match": {
-   "confidence": 0.9,
-   "decided_by": "rule:v11",
-   "evidence": "one candidate family, corroborated: legal name 'VITALITY WORKS, INC.' of [de_23smf0hvts]; party's own address Albuquerque, NM 87121-1958 = HQ of VITALITY WORKS, INC. [de_23smf0hvts] ALBUQUERQUE, NM 87121",
-   "grade": "A",
-   "method": "name_address",
-   "owner_at_event": {
-    "entity_id": "de_23smf0hvts",
-    "name": "VITALITY WORKS, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Vitality Works, Inc",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "openfda_enforcement:F-1555-2023",
-  "stratum": "A"
- },
- {
-  "case": {
    "agency": "DOJ",
    "amount_kind": null,
    "event_date": "2025-09-10",
@@ -10078,6 +10097,80 @@
  },
  {
   "case": {
+   "agency": "DOJ",
+   "amount_kind": null,
+   "event_date": "2021-09-30",
+   "official_url": "https://www.justice.gov/archives/opa/pr/justice-department-secures-settlement-santander-consumer-usa-inc-remedy-violations",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "doj_press",
+   "status": null,
+   "title": "Justice Department Secures Settlement with Santander Consumer USA Inc. to Remedy Violations of the Servicemembers Civil Relief Act"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_g19evqk2s4",
+   "entity_kind": "company",
+   "hq_city": "Dallas",
+   "hq_state": "TX",
+   "identifiers": {
+    "cik": [
+     "0001540151"
+    ],
+    "lei": [
+     "549300CKTOSVCXZTTR71"
+    ]
+   },
+   "jurisdiction": "US-IL",
+   "legal_name": "SANTANDER CONSUMER USA INC.",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "SANTANDER CONSUMER USA INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "Santander Consumer USA Inc.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 2,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_d4sp0zg5ga",
+   "size": 177,
+   "slug": "banco-santander-s-a",
+   "top": "BANCO SANTANDER S.A.",
+   "top_entity_id": "de_d4sp0zg5ga"
+  },
+  "match": {
+   "confidence": 0.8,
+   "decided_by": "rule:v11",
+   "evidence": "one candidate family, distinctive name (SANTANDER CONSUMER): legal name 'SANTANDER CONSUMER USA INC.' of [de_g19evqk2s4]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_d4sp0zg5ga",
+    "name": "BANCO SANTANDER S.A."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Santander Consumer USA Inc.",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "doj_press:1dabf672-5b63-4896-9a23-b6d6740c9f52",
+  "stratum": "B:distinctive_name"
+ },
+ {
+  "case": {
    "agency": "EPA",
    "amount_kind": null,
    "case_number": "02-2026-2005",
@@ -10384,67 +10477,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "openfda_enforcement:D-1711-2019",
-  "stratum": "B:distinctive_name"
- },
- {
-  "case": {
-   "agency": "NHTSA",
-   "amount_kind": null,
-   "event_date": "2023-08-07",
-   "official_url": "https://api.nhtsa.gov/recalls/campaignNumber?campaignNumber=23V558000",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "nhtsa_recalls",
-   "status": null,
-   "title": "Forest River, Inc. recall 23V558000: EQUIPMENT:RECREATIONAL VEHICLE/TRAILER"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_69g41ma0hp",
-   "entity_kind": "company",
-   "hq_city": "ELKHART",
-   "hq_state": "IN",
-   "identifiers": {},
-   "jurisdiction": null,
-   "legal_name": "FOREST RIVER, INC.",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "FOREST RIVER, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 1,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_69g41ma0hp",
-   "size": 1,
-   "slug": "forest-river-inc",
-   "top": "FOREST RIVER, INC.",
-   "top_entity_id": "de_69g41ma0hp"
-  },
-  "match": {
-   "confidence": 0.8,
-   "decided_by": "rule:v11",
-   "evidence": "one candidate family, distinctive name (FOREST RIVER): legal name 'FOREST RIVER, INC.' of [de_69g41ma0hp]; no address or identifier corroboration; 1 same-named register entry at the same HQ treated as duplicates (de_pzfady0dwp)",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_69g41ma0hp",
-    "name": "FOREST RIVER, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Forest River, Inc.",
-  "party_role": "manufacturer",
-  "party_seq": 0,
-  "record_id": "nhtsa_recalls:23V558000",
   "stratum": "B:distinctive_name"
  },
  {
@@ -11615,6 +11647,95 @@
   "party_role": "manufacturer",
   "party_seq": 0,
   "record_id": "nhtsa_recalls:20V747000",
+  "stratum": "B:established_name"
+ },
+ {
+  "case": {
+   "agency": "OSHA",
+   "amount_kind": "penalty",
+   "event_date": "2015-04-21",
+   "official_url": "https://www.osha.gov/ords/imis/establishment.inspection_detail?id=340570456",
+   "penalty_usd": 66000.0,
+   "resolved_date": "2016-02-16",
+   "source": "dol_osha",
+   "status": null,
+   "title": "DOLLAR GENERAL CORPORATION"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_5nwkx3fc27",
+   "entity_kind": "company",
+   "hq_city": "Goodlettsville",
+   "hq_state": "TN",
+   "identifiers": {
+    "cik": [
+     "0000029534"
+    ],
+    "lei": [
+     "OPX52SQVOZI8IVSWYU66"
+    ],
+    "ticker": [
+     "DG"
+    ]
+   },
+   "jurisdiction": "US-TN",
+   "legal_name": "DOLLAR GENERAL CORPORATION",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "DOLLAR GENERAL CORPORATION-TN",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "DOLLAR GENERAL CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "DOLLAR GENERAL CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "trading",
+     "name": "Dollar General Store",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "5331",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_5nwkx3fc27",
+   "size": 1,
+   "slug": "dollar-general-corporation",
+   "top": "DOLLAR GENERAL CORPORATION",
+   "top_entity_id": "de_5nwkx3fc27"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v11",
+   "evidence": "one candidate family, established name: no other family carries the key 'DOLLAR GENERAL', and ticker DG: legal name 'DOLLAR GENERAL CORP' of [de_5nwkx3fc27] (merged duplicate [de_zmhkfdea8v]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_5nwkx3fc27",
+    "name": "DOLLAR GENERAL CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "DOLLAR GENERAL CORPORATION",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "dol_osha:340570456",
   "stratum": "B:established_name"
  },
  {
@@ -14269,111 +14390,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "dol_osha:346364771",
-  "stratum": "B:established_name"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "09-2005-0275",
-   "enforcement_types": [
-    "CERCLA 122G1A Agrmt For De Minimus Cr"
-   ],
-   "event_date": "2005-09-01",
-   "law_sections": [
-    "CERCLA 122G: Administrative De Minimis Settlement"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=09-2005-0275",
-   "penalty_usd": null,
-   "programs": [
-    "CERCLA-Other"
-   ],
-   "resolved_date": "2005-09-01",
-   "source": "epa_echo_cases",
-   "status": "Closed",
-   "statutes": [
-    "CERCLA"
-   ],
-   "title": "Omega Chemical Site"
-  },
-  "co_defendants": [
-   "Advanced Cardiovascular Systems, Inc.",
-   "Allan Hancock College",
-   "Allergan, Inc.",
-   "ALPS Electric (North America), Inc.",
-   "Amada Mfg America Inc.",
-   "Aristech Chemical Corporation",
-   "Arnold Construction Co.",
-   "Arrow Electronics, Inc."
-  ],
-  "co_defendants_total": 101,
-  "entity": {
-   "entity_id": "de_43ectmnrm1",
-   "entity_kind": "company",
-   "hq_city": "Glenview",
-   "hq_state": "IL",
-   "identifiers": {
-    "cik": [
-     "0000049826"
-    ],
-    "lei": [
-     "76NA4I14SZCFAYMNSV04"
-    ],
-    "ticker": [
-     "ITW"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "ILLINOIS TOOL WORKS INC.",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "ILLINOIS TOOL WORKS INC",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "ILLINOIS TOOL WORKS INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 2,
-   "sic": "3560",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "WHITTIER",
-    "name": "OMEGA CHEMICAL SITE",
-    "state": "CA"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_43ectmnrm1",
-   "size": 3,
-   "slug": "illinois-tool-works-inc",
-   "top": "ILLINOIS TOOL WORKS INC.",
-   "top_entity_id": "de_43ectmnrm1"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v11",
-   "evidence": "one candidate family, established name: no other family carries the key 'ILLINOIS TOOL WORKS', and ticker ITW: legal name 'ILLINOIS TOOL WORKS INC' of [de_43ectmnrm1] (merged duplicate [de_ykvnh7wwja]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_43ectmnrm1",
-    "name": "ILLINOIS TOOL WORKS INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Illinois Tool Works, Inc.",
-  "party_role": "defendant",
-  "party_seq": 82,
-  "record_id": "epa_echo_cases:162567",
   "stratum": "B:established_name"
  },
  {
@@ -20974,125 +20990,6 @@
   "case": {
    "agency": "EPA",
    "amount_kind": null,
-   "case_number": "02-1999-0023",
-   "enforcement_types": [
-    "Civil Judicial Action"
-   ],
-   "event_date": "1999-09-30",
-   "law_sections": [
-    "CERCLA 107A: Cost Recovery",
-    "CERCLA 122G: Administrative De Minimis Settlement"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=02-1999-0023",
-   "penalty_usd": null,
-   "programs": [
-    "CERCLA-Other",
-    "Cost Recovery/Financial"
-   ],
-   "resolved_date": "2002-08-22",
-   "source": "epa_echo_cases",
-   "status": "Closed",
-   "statutes": [
-    "CERCLA"
-   ],
-   "title": "ALCO SCRAP CO ET AL"
-  },
-  "co_defendants": [
-   "ALCO SCRAP CO",
-   "ALLIED WASTE PRODUCTS INC",
-   "ANSAM METALS CORP",
-   "ASSOCIATED LEAD NKA AL DIVESTITURES",
-   "ATKINS WASTE MATERIALS",
-   "BELMONT METALS INC",
-   "BRANDYWINE RECYCLERS INC",
-   "BROOKFIELD AUTO WRECKER INC"
-  ],
-  "co_defendants_total": 72,
-  "entity": {
-   "entity_id": "de_c1asggn4ax",
-   "entity_kind": "company",
-   "hq_city": "Camden",
-   "hq_state": "NJ",
-   "identifiers": {
-    "cik": [
-     "0000016732"
-    ],
-    "lei": [
-     "5493007JDSMX8Z5Z1902"
-    ],
-    "ticker": [
-     "CPB"
-    ]
-   },
-   "jurisdiction": "US-NJ",
-   "legal_name": "THE CAMPBELL'S COMPANY",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "CAMPBELL SOUP CO",
-     "valid_from": "1994-12-14",
-     "valid_to": "2024-11-12"
-    },
-    {
-     "kind": "former",
-     "name": "CAMPBELL SOUP COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "CAMPBELL'S Co",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "THE CAMPBELL'S COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "2000",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "PEDRICKTOWN",
-    "name": "NATIONAL SMELTING OF NEW JERSEY INCORPORATED",
-    "state": "NJ"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_c1asggn4ax",
-   "size": 4,
-   "slug": "the-campbell-s-company",
-   "top": "THE CAMPBELL'S COMPANY",
-   "top_entity_id": "de_c1asggn4ax"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v11",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'CAMPBELL SOUP CO' (used 1994-12-14 to 2024-11-12; case dated 1999-09-30) of [de_c1asggn4ax] (merged duplicate [de_v9j2psx1v0]); no address or identifier corroboration; 1 same-named register entry at the same HQ treated as duplicates (de_exxve0y7vf)",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_c1asggn4ax",
-    "name": "THE CAMPBELL'S COMPANY"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "CAMPBELL SOUP COMPANY",
-  "party_role": "defendant",
-  "party_seq": 8,
-  "record_id": "epa_echo_cases:6821",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
    "case_number": "03-1999-0085",
    "enforcement_types": [
     "CERCLA 106 AO For Resp Action/Imm Haz"
@@ -22245,6 +22142,114 @@
   "party_role": "defendant",
   "party_seq": 5,
   "record_id": "epa_echo_cases:33104",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": null,
+   "case_number": "03-2006-6047",
+   "enforcement_types": [
+    "EPCRA 325 Action For Penalty"
+   ],
+   "event_date": "2006-09-26",
+   "law_sections": [
+    "EPCRA 313: Toxic Chemical Release Reporting (TRI)"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=03-2006-6047",
+   "penalty_usd": null,
+   "programs": [
+    "Toxics Chemical Release Inventory (TRI)"
+   ],
+   "resolved_date": "2006-09-26",
+   "source": "epa_echo_cases",
+   "status": "Final Order Issued",
+   "statutes": [
+    "EPCRA"
+   ],
+   "title": "POLYONE CORPORATION"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_z6613p2dbt",
+   "entity_kind": "company",
+   "hq_city": "Avon Lake",
+   "hq_state": "OH",
+   "identifiers": {
+    "cik": [
+     "0001122976"
+    ],
+    "lei": [
+     "SM8L9RZYIB34LNTWO040"
+    ],
+    "ticker": [
+     "AVNT"
+    ]
+   },
+   "jurisdiction": "US-OH",
+   "legal_name": "AVIENT CORPORATION",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "POLYONE CORP",
+     "valid_from": "2000-09-06",
+     "valid_to": "2020-06-26"
+    },
+    {
+     "kind": "former",
+     "name": "POLYONE CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "AVIENT CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "AVIENT CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "2821",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "BETHLEHEM",
+    "name": "POLYONE CORPORATION",
+    "state": "PA"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_z6613p2dbt",
+   "size": 5,
+   "slug": "avient-corporation",
+   "top": "AVIENT CORPORATION",
+   "top_entity_id": "de_z6613p2dbt"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v11",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'POLYONE CORP' (used 2000-09-06 to 2020-06-26; case dated 2006-09-26) of [de_z6613p2dbt] (merged duplicate [de_cpnhsh0c83]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_z6613p2dbt",
+    "name": "AVIENT CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "POLYONE CORPORATION",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:600012138",
   "stratum": "B:former_name"
  },
  {
