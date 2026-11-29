@@ -83,6 +83,16 @@ def person_reason(name: str) -> str | None:
     return None
 
 
+def trading_reason(name: str) -> str | None:
+    """None when ``name`` may be stored as a trading name of an organisation already kept: it
+    needs no organisation word (a trade name rarely has one), but must pass every other test of
+    ``person_reason`` and ``match.person_reason`` (the rule form5500.py applies to DBA names)."""
+    why = person_reason(name)
+    if why == "no_organisation_word":
+        why = match.person_reason(name)
+    return why
+
+
 def entity_kind(name: str, default: str) -> str:
     """'government' when the name reads as a public body (``match.government_reason``), so the
     matcher never offers it as a company; otherwise ``default``."""

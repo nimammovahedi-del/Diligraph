@@ -78,3 +78,26 @@ never publishes them, and stats never print them. All three are optional collect
 and Form 5500 sponsors into the exempt organisation with their EIN; `match.py` (rule:v7) keeps
 same-place register namesakes from blocking a match and holds register-only matches that
 contradict a party's own state at C.
+
+## More registers (`cms_providers.py`, `fmcsa_census.py`, `wikidata_brands.py`)
+
+Three more optional collectors in `build.REGISTER_COLLECTORS`, through the same `_register.py`
+writer and person screening (`_register.trading_reason` is the DBA rule of form5500.py).
+
+- `cms_providers`: Medicare-certified hospitals (CMS dataset xubh-q36u) and nursing homes
+  (4pq5-n9py), one entity per CMS Certification Number (`ccn`). Nursing homes are listed under
+  their legal business name with the facility name as a trading name; hospitals under the
+  facility name. CSVs come from the CMS metastore index (datastore API pages as fallback). A
+  nursing home whose legal business name is not clearly an organisation is skipped whole. The
+  Ownership dataset is not read (no owner identifier or address; owners are often persons).
+- `fmcsa_census`: active motor carriers with 20 or more power units (`usdot`), legal name and
+  DBA, physical city/state/ZIP; officer names, phones and e-mail are never requested.
+- `wikidata_brands`: English labels and aliases of listed Wikidata companies with an SEC CIK
+  (P5531), as 'trading' names of the EXISTING SEC entity with that CIK; no entity is created.
+  Tickers, legal names, single common words, parenthesised or web names, person-like names,
+  names shared by several CIKs and names unrelated to the filer's own names are dropped.
+
+`resolve.py` merges a CMS facility into the one SEC/GLEIF/IRS/5500 group with its legal-name key
+at the same HQ state and city (`cms_name_place`); FMCSA has no merge rule. `match.py` (rule:v8)
+treats CMS and FMCSA entities as register-only, and keeps a brand alias only when no other
+canonical group carries its key (spaces ignored) and the entity's group has a ticker.
