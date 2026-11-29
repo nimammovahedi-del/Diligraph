@@ -390,12 +390,14 @@ def _nav(current: str) -> str:
             '<header class="top">\n<nav class="nav" aria-label="Site">\n'
             f'<a class="brand" href="/">{MARK}<span>{e(config.PRODUCT)}</span></a>\n'
             f'<p class="nav-tag">{e(TAGLINE)}</p>\n'
-            '<div class="nav-links">'
+            '<div class="nav-links" id="site-menu">'
             + link("/companies/", "Companies", "companies") + link("/states/", "States", "states")
             + link("/agencies/", "Agencies", "agencies") + link("/compare/", "Compare", "compare")
             + link("/method/", "Method", "method")
             + link("/docs/", "API and alerts", "docs") + "</div>\n"
             '<a class="box blue nav-cta" href="/#search">Search</a>\n'
+            '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-button '
+            'hidden><span class="menu-ico" aria-hidden="true"></span>Menu</button>\n'
             "</nav>\n</header>\n")
 
 
@@ -448,7 +450,8 @@ def page(title: str, body: str, *, description: str, current: str = "", head: st
 def _search_form(input_id: str, placeholder: str = "Search a company") -> str:
     return (f'<form class="search" role="search" action="/companies/" data-search>\n'
             f'<label class="vh" for="{input_id}">Search companies by name</label>\n'
-            f'<input id="{input_id}" name="q" type="search" autocomplete="off" spellcheck="false" '
+            f'<input id="{input_id}" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" '
+            'inputmode="search" enterkeyhint="search" '
             f'placeholder="{e(placeholder)}" aria-describedby="{input_id}-s" aria-controls="{input_id}-r">\n'
             '<button type="submit">Search</button>\n</form>\n'
             f'<p class="vh" id="{input_id}-s" role="status" aria-live="polite"></p>\n'
@@ -1631,7 +1634,7 @@ def company_html(c: dict, ref_date: str | None = None) -> str:
                '<p class="small muted side-note">The family members named in these records. Ownership as reported '
                "to the entity registries, with the date each link was first recorded where one is given.</p></div>\n")
     if kids:
-        out.append('<div class="span4">'
+        out.append('<div class="span4 co-tree">'
                    + tree_svg(nice_name(top["name"]), [(nice_name(m["name"]), f"{m['record_count']:,}") for m in kids[:4]],
                               f"Ownership sketch of {top['name']} and the companies named most often in its records")
                    + "</div>\n<div class=\"span5\">")
