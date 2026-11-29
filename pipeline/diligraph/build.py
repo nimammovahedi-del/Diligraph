@@ -141,6 +141,11 @@ def match_report(con) -> dict:
     out: dict = {}
     out["matches_by_grade"] = _rows(con, "select grade, method, count(*) n, count(distinct record_id) records "
                                          "from record_match group by 1, 2 order by 1, 2")
+    out["confirmed_by_source"] = _rows(con, """
+        select r.source_id, r.agency, count(distinct r.record_id) records,
+               count(distinct case when m.grade in ('A', 'B') then r.record_id end) confirmed
+        from record r left join record_match m on m.record_id = r.record_id
+        where r.withdrawn_at is null group by 1, 2 order by 1, 2""")
     out["top_families"] = _rows(con, """
         select family_id, display_name, slug, record_count, round(penalty_total_usd) penalty_total_usd,
                (select count(*) from family_member m where m.family_id = f.family_id) members
