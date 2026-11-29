@@ -247,6 +247,30 @@ class MatchAndExportTests(unittest.TestCase):
         self.assertIn("Multiple agencies (FastDOL compilation)", row)
         self.assertIn("Licence: CC BY 4.0. Attribution: FastDOL (2026)", page)
 
+    def test_figures_are_structured_per_agency_and_counted_apart(self):
+        out = self.tmp / "site"
+        export.run(self.con, out, page_families=5, built_at="2026-12-01T06:00:00Z", own=self.own)
+        slug = self.con.execute("SELECT slug FROM family WHERE top_entity_id = ?", (self.g,)).fetchone()[0]
+        (rec,) = json.loads((out / "api/v1/company" / f"{slug}.json").read_text())["records"]
+        osha = next(p for p in rec["summary_parts"] if p["agency"] == "OSHA")
+        items = {i["key"]: (i["value"], i["money"]) for i in osha["items"]}
+        self.assertEqual(items["osha_violations"], (4, False))
+        self.assertEqual(items["osha_penalties"], (12500, True))
+        for p in rec["summary_parts"]:                 # only agencies with a non-zero figure, no zero items
+            self.assertTrue(p["items"])
+            self.assertTrue(all(i["value"] for i in p["items"]))
+        page = (out / "c" / slug / "index.html").read_text()
+        row = next(r for r in page.split("<tbody>", 1)[1].split("<tr ") if "QUORVANT" in r)
+        self.assertIn('<p class="sp-h">OSHA</p>', row)
+        self.assertNotIn('<span class="small">Summary row of a third-party', row)   # the prose is a title only
+        agencies = (out / "agencies/index.html").read_text()
+        self.assertNotIn('data-ag="employer-summaries"', agencies)
+        self.assertIn('href="/agencies/employer-summaries/"', agencies)
+        osha_panel = agencies.split('id="osha"', 1)[1].split('<section class="wrap sec tight ag-panel"', 1)[0]
+        self.assertIn("Employer summaries (compiled by FastDOL)", osha_panel)
+        self.assertIn(">official records, confirmed</p>", osha_panel)
+        self.assertIn("QUORVANT", (out / "agencies/employer-summaries/index.html").read_text().upper())
+
 
 if __name__ == "__main__":
     unittest.main()

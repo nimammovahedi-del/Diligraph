@@ -76,9 +76,9 @@ KINDS = {
     "dol_whd": ("Wage and hour case", "Workplace and pay",
                 "A Labor Department review of whether workers were paid the minimum wage and overtime they were "
                 "owed."),
-    "fastdol_cross_agency": ("Cross-agency summary", "Workplace and pay",
-                             "One line per employer adding up many federal labour and safety records, compiled "
-                             "by FastDOL. It is not a single action."),
+    "fastdol_cross_agency": ("Employer summary", "Employer summaries (several agencies)",
+                             "One line per employer location adding up its records at OSHA, WHD, MSHA, EPA and "
+                             "NLRB, compiled by FastDOL. It has no date and is not a single action."),
     "nlrb_cases": ("Labor board charge", "Workplace and pay",
                    "A charge filed with the National Labor Relations Board that an employer broke labour law. A "
                    "charge is an allegation, not a finding."),
@@ -154,6 +154,20 @@ GROUP_LINES = {
     "Courts": "Federal court cases, consent decrees, Justice Department releases",
     "Ownership": "Who owns whom, from SEC filings and the global legal entity registry",
 }
+
+
+SUMMARY_GROUP = "Employer summaries (several agencies)"
+SUMMARY_AGENCY = "Multiple agencies (FastDOL compilation)"      # the agency value the collector stores
+SUMMARY_WHAT = ("Each row is one employer location from FastDOL's Cross-Agency Federal Violations compilation "
+                "(CC BY 4.0), with that employer's totals at OSHA, WHD, MSHA, EPA and NLRB as FastDOL publishes "
+                "them. The rows have no dates or case numbers, they overlap the agencies' own records shown "
+                "elsewhere, and nothing is added up across agencies.")
+SUMMARY_AGENCY_GROUP = {"OSHA": "Workplace and pay", "WHD": "Workplace and pay", "NLRB": "Workplace and pay",
+                        "MSHA": "Safety and recalls", "EPA": "Environment"}
+
+
+def is_employer_summary(r: dict) -> bool:
+    return r.get("source") == "fastdol_cross_agency" or r.get("agency") == SUMMARY_AGENCY
 
 
 def kind_of(r: dict) -> tuple[str, str, str]:
@@ -605,7 +619,8 @@ def flow_html(steps: list[tuple[str, str, str, str]], label: str) -> str:
 
 
 def group_counts(stats: dict) -> dict[str, int]:
-    """Records loaded per plain-words group, from the build's per-source counts; Ownership counts entities."""
+    """Official records loaded per plain-words group, from the build's per-source counts (employer summaries
+    are not in any group); Ownership counts entities."""
     out = {g: 0 for g in GROUPS}
     for sid, n in (stats.get("by_source") or {}).items():
         g = KINDS.get(sid, ("", "", ""))[1]
@@ -692,10 +707,13 @@ def home_html(ctx: dict) -> str:
             "</div>\n</div>\n</section>\n")
 
     counts = group_counts(s)
+    summ = (ctx.get("summaries") or {}).get("loaded_per_group") or {}
     cells = "".join(
         f'<li><p class="numeral sm" title="{n:,}">{compact(n)}</p><p class="src-name">{e(g)}</p>'
         f'<p class="small muted">{e(GROUP_LINES[g])}</p>'
-        f'<p class="small cell-u">{"legal entities" if g == "Ownership" else "records"}</p></li>\n'
+        f'<p class="small cell-u">{"legal entities" if g == "Ownership" else "official records"}'
+        + (f'<br><a href="/agencies/employer-summaries/">+ {compact(summ[g])} employer summaries</a>'
+           if summ.get(g) else "") + '</p></li>\n'
         for g, n in counts.items() if n or g == "Ownership")
     get = ('<section class="wrap sec" aria-labelledby="h-get">\n<div class="grid stack dir-head">\n'
            '<div class="span7"><h2 class="big" id="h-get">What you get</h2></div>\n'
@@ -838,12 +856,18 @@ def rows_html(rows: list[dict], top: str, table_id: str, members: dict | None = 
            '<th scope="col">Name in the record</th><th scope="col">Attached to, and why</th></tr></thead>\n<tbody>\n']
     for r in rows:
         label, _group, _ex = kind_of(r)
-        meta = label if label == r["agency"] else f'{label} · {r["agency"] or "agency not given"}'
+        ag = agency_short(r["agency"])
+        meta = ("Employer summary · compiled by FastDOL" if is_employer_summary(r)
+                else label if label == ag else f'{label} · {ag or "agency not given"}')
         title = (f'<span class="small kind">{e(meta)}</span><br>'
                  f'<a href="{e(r["official_url"])}" rel="noopener">{e(r["title"] or r["record_id"])}</a>')
+        if r.get("location"):
+            title += f'<br><span class="small muted">{e(r["location"])}</span>'
         if r.get("summary_label"):
             title += f'<br><strong class="flag">{e(r["summary_label"])}</strong>'
-            if r.get("summary"):
+            if r.get("summary_parts"):
+                title += parts_html(r["summary_parts"], r.get("summary"))
+            elif r.get("summary"):
                 title += f'<br><span class="small">{e(r["summary"])}</span>'
         if r.get("note_label"):
             title += f'<br><span class="small strong">{e(r["note_label"])}</span>'
@@ -876,6 +900,26 @@ def rows_html(rows: list[dict], top: str, table_id: str, members: dict | None = 
     return "".join(out)
 
 
+def agency_short(agency: str | None) -> str:
+    return AGENCY_INFO.get(agency or "", (agency or "",))[0]
+
+
+def fig(value, is_money: bool) -> str:
+    if isinstance(value, str):
+        return value
+    return money(value) if is_money else f"{value:,}"
+
+
+def parts_html(parts: list[dict], prose: str | None = None) -> str:
+    """An employer summary's figures, one small block per agency; nothing is added across agencies."""
+    blocks = "".join(
+        f'<div class="sp-a"><p class="sp-h">{e(p["agency"])}</p><dl>'
+        + "".join(f'<div><dt>{e(i["label"])}</dt><dd>{e(fig(i["value"], i["money"]))}</dd></div>' for i in p["items"])
+        + "</dl></div>" for p in parts)
+    tip = f' title="{e(prose)}"' if prose else ""
+    return f'<div class="sp"{tip}>{blocks}</div>'
+
+
 def kinds_html(records: list[dict]) -> str:
     """'What these records are': one plain line per kind of record on the page, grouped."""
     groups: dict[str, dict[str, list]] = {}
@@ -885,7 +929,7 @@ def kinds_html(records: list[dict]) -> str:
     if not groups:
         return ""
     out = ['<div class="kinds"><h3 class="tile-h">What these records are</h3><div class="kinds-g">']
-    for g in [*GROUPS, "Other"]:
+    for g in [*GROUPS, SUMMARY_GROUP, "Other"]:
         if g not in groups:
             continue
         items = "".join(f'<dt>{e(label)} <span class="v">{n:,}</span></dt>'
@@ -914,7 +958,7 @@ def _filters(records: list[dict]) -> str:
         out.append(f'<button type="button" aria-pressed="false" data-f="p">With a penalty {with_pen:,}</button>')
     if len(agencies) > 1:
         for a, n in sorted(agencies.items(), key=lambda kv: (-kv[1], kv[0]))[:5]:
-            out.append(f'<button type="button" aria-pressed="false" data-f="a" data-v="{e(a)}">{e(a)} {n:,}</button>')
+            out.append(f'<button type="button" aria-pressed="false" data-f="a" data-v="{e(a)}">{e(agency_short(a))} {n:,}</button>')
     out.append("</div>\n")
     return "".join(out)
 
@@ -1056,9 +1100,9 @@ AGENCY_INFO = {
     "EPA": ("EPA", "Environmental Protection Agency",
             "Civil enforcement cases under federal environmental law, from the EPA's ECHO database."),
     "Multiple agencies (FastDOL compilation)": (
-        "Multiple agencies", "Several agencies, compiled by FastDOL",
-        "Per-employer summaries of labour, safety and other federal violations. A summary row counts many "
-        "actions together and is not a single enforcement action."),
+        "Employer summaries", "Employer summaries (several agencies)",
+        "Per-employer totals at OSHA, WHD, MSHA, EPA and NLRB, compiled by FastDOL. A summary row counts many "
+        "records together, has no date and is not a single action."),
     "FTC": ("FTC", "Federal Trade Commission",
             "Orders and agreements, and cases the FTC filed in federal court against a company. Each order's obligations are tracked by the sister project Decretal."),
     "HHS-OIG": ("HHS-OIG", "Health and Human Services, Office of Inspector General",
@@ -1115,9 +1159,72 @@ def _agency_id(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "agency"
 
 
+SUMMARY_LIST_CAP = 50
+SUMMARY_TABLE_CAP = 300
+SUMMARY_SECTION = "Employer summaries (compiled by FastDOL)"
+
+
+def _summary_rows_for(summ: dict, agency: str) -> list[dict]:
+    """The rows with figures at one agency, largest first by the agency's money column (else its first column)."""
+    cols = summ["columns"][agency]
+    key = next((k for k, _l, m in cols if m), cols[0][0])
+    rows = [r for r in summ["rows"] if agency in r["figures"]]
+    return sorted(rows, key=lambda r: (-(r["figures"][agency].get(key) or 0), r["employer"], r["slug"]))
+
+
+def _summary_table(summ: dict, agencies: list[str], rows: list[dict], *, table_id: str = "", cls: str = "dir") -> str:
+    """Employer, location, then one column group per agency. Blank cells: no figure at that agency."""
+    groups = "".join(f'<th scope="colgroup" colspan="{len(summ["columns"][a])}" class="sg">{e(a)}</th>' for a in agencies)
+    heads = "".join(f'<th scope="col" class="r{" sg" if i == 0 else ""}">{e(label)}</th>'
+                    for a in agencies for i, (_k, label, _m) in enumerate(summ["columns"][a]))
+    two = len(agencies) > 1
+    out = [f'<div class="scroll"><table class="{cls} sumtab"{f" id={chr(34)}{table_id}{chr(34)}" if table_id else ""}>\n<thead>'
+           + (f'<tr><th scope="col" colspan="2"></th>{groups}</tr>' if two else "")
+           + f'<tr><th scope="col">Employer and company family</th><th scope="col">Location</th>{heads}</tr></thead>\n<tbody>\n']
+    for r in rows:
+        cells = []
+        for a in agencies:
+            vals = r["figures"].get(a) or {}
+            for i, (k, label, is_money) in enumerate(summ["columns"][a]):
+                v = vals.get(k)
+                cells.append(f'<td data-h="{e(a + " " + label.lower())}" class="r{" sg" if i == 0 else ""}">'
+                             f'{e(fig(v, is_money)) if v is not None else ""}</td>')
+        out.append(f'<tr><td data-h="Employer">{e(nice_name(r["employer"]))}<br><a class="small" '
+                   f'href="{e(company_href(r["slug"], r["tier"]))}">{e(nice_name(r["family"]))}</a></td>'
+                   f'<td data-h="Location">{e(r["location"])}</td>{"".join(cells)}</tr>\n')
+    out.append("</tbody>\n</table></div>\n")
+    return "".join(out)
+
+
+def _agency_summaries_html(summ: dict, agency: str, official: int, aid: str) -> str:
+    if agency not in summ.get("columns", {}):
+        return ""
+    rows = _summary_rows_for(summ, agency)
+    if not rows:
+        return ""
+    cols = summ["columns"][agency]
+    key = next((label for _k, label, m in cols if m), cols[0][1])
+    shown = rows[:SUMMARY_LIST_CAP]
+    listed = (f"The {len(shown):,} with the largest {key.lower()} are listed, of {len(rows):,}; every row is on its "
+              "company page." if len(rows) > len(shown) else f"All {len(rows):,} are listed.")
+    return (f'<div class="ag-summ" id="{aid}-summaries">'
+            f'<h3 class="mid">{e(SUMMARY_SECTION)}</h3>'
+            f'<p class="small muted side-note wide">{len(rows):,} employer {"summary has" if len(rows) == 1 else "summaries have"} '
+            f'{e(agency)} figures. They are counted apart from the {official:,} official {e(agency)} records above, '
+            "which they overlap, and they have no dates. "
+            '<a href="/agencies/employer-summaries/">What these rows are</a></p>'
+            + _summary_table(summ, [agency], shown, cls="recs")
+            + f'<p class="small muted after-note">{listed}</p></div>\n')
+
+
 def agencies_html(ctx: dict) -> str:
-    """One tab per agency. Without JavaScript every panel is shown, one after another."""
-    agencies = ctx["by_agency"]
+    """One tab per agency. Without JavaScript every panel is shown, one after another. Employer summaries
+    have their own page; each agency they have figures for shows them in a section apart from its records."""
+    agencies = {a: v for a, v in ctx["by_agency"].items() if a != SUMMARY_AGENCY}
+    summ = ctx.get("summaries") or {"rows": [], "per_agency": {}, "columns": {}}
+    for a, n in summ.get("per_agency", {}).items():
+        if n and a not in agencies:
+            agencies[a] = {"families": 0, "records": 0, "penalty_usd": 0.0, "top": [], "by_decade": {}}
     order = sorted(agencies, key=lambda a: (-agencies[a]["records"], a))
     tabs, panels = [], []
     for a in order:
@@ -1137,17 +1244,21 @@ def agencies_html(ctx: dict) -> str:
                  f'{bars_svg(bars, f"{short}: confirmed records by decade", height=170)}</figure>' if len(bars) > 1 else "")
         listed = (f'The {len(v["top"]):,} company families with the most records are listed, of {v["families"]:,}. '
                   'Search covers the rest.'
-                  if v["families"] > len(v["top"]) else f'All {v["families"]:,} company families are listed.')
+                  if v["families"] > len(v["top"]) else f'All {v["families"]:,} company families are listed.'
+                  if v["families"] else "No official records from this agency are tied to a company family in this build.")
+        n_summ = summ.get("per_agency", {}).get(a, 0)
+        summ_num = (f'<div><p class="numeral sm">{compact(n_summ)}</p><p class="small">employer summaries, '
+                    f'<a href="#{aid}-summaries">counted apart</a></p></div>' if n_summ else "")
         panels.append(
             f'<section class="wrap sec tight ag-panel" id="{aid}" data-ag-panel aria-labelledby="h-{aid}">\n'
             '<div class="grid stack">\n<div class="span5">'
             f'<h2 class="mid" id="h-{aid}">{e(full)}</h2>'
             + (f'<p class="small muted side-note wide">{e(what)}</p>' if what else "")
-            + '<div class="ag-nums">'
-            f'<div><p class="numeral sm">{compact(v["records"])}</p><p class="small">confirmed records</p></div>'
+            + f'<div class="ag-nums{" n4" if n_summ else ""}">'
+            f'<div><p class="numeral sm">{compact(v["records"])}</p><p class="small">official records, confirmed</p></div>'
             f'<div><p class="numeral sm">{v["families"]:,}</p><p class="small">company families</p></div>'
             f'<div><p class="numeral sm">{e(compact(v["penalty_usd"], "$")) if v["penalty_usd"] else "none"}</p>'
-            '<p class="small">penalties stated</p></div></div>'
+            '<p class="small">penalties stated</p></div>' + summ_num + '</div>'
             + chart + "</div>\n"
             '<div class="span7">'
             '<div class="ag-tools" data-ag-tools hidden>'
@@ -1165,7 +1276,11 @@ def agencies_html(ctx: dict) -> str:
             '<p class="more ag-more" data-ag-more hidden><button type="button" class="box">Show more</button>'
             '<span class="small muted" data-ag-count></span></p>'
             f'<p class="small muted after-note">{listed}</p>'
-            "</div>\n</div>\n</section>\n")
+            + _agency_summaries_html(summ, a, v["records"], aid)
+            + "</div>\n</div>\n</section>\n")
+    if summ.get("rows"):
+        tabs.append(f'<a class="ag-sub" href="/agencies/employer-summaries/"><span>{e(SUMMARY_GROUP)}</span>'
+                    f'<span class="ag-n">{compact(len(summ["rows"]))}</span></a>')
     body = ('<section class="wrap page-head" aria-labelledby="h-ag">\n<div class="grid stack head-row">\n'
             '<div class="span7"><h1 class="giant title-md" id="h-ag">Records by agency</h1></div>\n'
             '<div class="span5"><p class="lead lead-b">Pick an agency to see what it publishes, in plain words, and the '
@@ -1174,6 +1289,57 @@ def agencies_html(ctx: dict) -> str:
             + "".join(panels))
     return page("Records by agency", body, current="agencies",
                 description=f"Public records grouped by the agency that published them. {config.PRODUCT}: {ABOUT}")
+
+
+def summaries_html(ctx: dict) -> str:
+    """The employer summaries page: what the rows are, how many have figures at each agency, links to each
+    agency's section, and one table with a column group per agency (rows with the most agencies first)."""
+    summ = ctx.get("summaries") or {"rows": [], "per_agency": {}, "by_agencies": {}, "columns": {}}
+    rows, agencies = summ["rows"], [a for a in summ["columns"] if summ["per_agency"].get(a)]
+    per = bars_svg([(a, summ["per_agency"][a], f'{summ["per_agency"][a]:,}') for a in agencies],
+                   "Employer summaries with figures at each agency", height=190)
+    by_n = bars_svg([(f"{n} {'agency' if n == 1 else 'agencies'}", summ["by_agencies"].get(n, 0),
+                      f'{summ["by_agencies"].get(n, 0):,}') for n in range(1, 6) if summ["by_agencies"].get(n)],
+                    "Employer summaries by the number of agencies with figures", height=190)
+    links = "".join(f'<a class="box mist" href="/agencies/#{_agency_id(agency_short(a))}">{e(a)}: '
+                    f'{summ["per_agency"][a]:,} {"row" if summ["per_agency"][a] == 1 else "rows"}</a>' for a in agencies)
+    ordered = sorted(rows, key=lambda r: (-sum(1 for a in r["figures"] if a in summ["columns"]), r["employer"], r["slug"]))
+    shown = ordered[:SUMMARY_TABLE_CAP]
+    listed = (f"The {len(shown):,} rows with figures at the most agencies are listed, of {len(rows):,}. Every row is on "
+              "its company page and in the company's JSON and CSV." if len(rows) > len(shown)
+              else f"All {len(rows):,} rows are listed.")
+    body = ('<section class="wrap page-head" aria-labelledby="h-es">\n'
+            '<nav class="crumbs small" aria-label="Breadcrumb"><a href="/agencies/">Agencies</a> / '
+            f"<span>{e(SUMMARY_GROUP)}</span></nav>\n"
+            '<div class="grid stack head-row">\n'
+            '<div class="span7"><h1 class="giant title-md" id="h-es">Employer summaries</h1></div>\n'
+            f'<div class="span5"><p class="lead lead-b">{e(SUMMARY_WHAT)}</p></div>\n</div>\n</section>\n'
+            '<section class="wrap rule sec tight" aria-label="Counts"><div class="grid stack">\n'
+            f'<div class="span4"><p class="numeral">{compact(len(rows))}</p><p class="small cap">confirmed employer '
+            "summaries<br>tied to a company family</p>"
+            '<p class="small muted side-note">Each row counts once under every agency it has figures for. They are '
+            "never added to an agency's official records.</p></div>\n"
+            f'<div class="span4"><figure class="tile"><figcaption><h3>Rows with figures at each agency</h3></figcaption>{per}'
+            "</figure></div>\n"
+            f'<div class="span4"><figure class="tile"><figcaption><h3>Rows by number of agencies</h3></figcaption>{by_n}'
+            "</figure></div>\n</div></section>\n"
+            '<section class="wrap rule sec tight" aria-labelledby="h-es-ag"><div class="grid stack">\n'
+            '<div class="span3"><h2 class="mid" id="h-es-ag">By agency</h2><p class="small muted side-note">Each agency '
+            "page has a section with its own columns, next to its official records.</p></div>\n"
+            f'<div class="span9"><p class="es-links">{links}</p></div>\n</div></section>\n'
+            '<section class="wrap rule sec tight" aria-labelledby="h-es-all">\n'
+            '<h2 class="mid es-h" id="h-es-all">All agencies side by side</h2>\n'
+            '<p class="small muted after-note">One column group per agency, figures as FastDOL publishes them. A blank '
+            "group means no figure at that agency, and a blank cell a zero or missing figure. Nothing is added up across "
+            "agencies.</p>\n"
+            + _summary_table(summ, agencies, shown, table_id="recs", cls="recs")
+            + '<p class="small muted" data-count="recs" role="status" hidden></p>\n'
+              '<p class="more" data-more="recs" hidden><button type="button" class="box mist" data-step>Show more'
+              '</button><button type="button" class="text-btn" data-all>Show all</button></p>\n'
+            + f'<p class="small muted after-note">{listed} Source: FastDOL, Cross-Agency Federal Violations Database '
+              "(CC BY 4.0).</p>\n</section>\n")
+    return page("Employer summaries", body, current="agencies",
+                description=f"Employer summaries compiled by FastDOL, by agency. {config.PRODUCT}: {ABOUT}")
 
 
 def compare_html(ctx: dict | None = None) -> str:
@@ -1274,8 +1440,15 @@ def glance_facts(c: dict, ref_date: str | None = None) -> dict:
     ref = ref_date or (dated[0]["event_date"] if dated else None)
     big = sorted((r for r in recs if r["penalty_usd"] and not r.get("summary_label")),
                  key=lambda r: (-r["penalty_usd"], r["record_id"]))[:3]
-    agencies = sorted(((a, v["records"]) for a, v in c["totals"]["by_agency"].items()), key=lambda kv: (-kv[1], kv[0]))
+    agencies = sorted(((a, v["records"]) for a, v in c["totals"]["by_agency"].items() if a != SUMMARY_AGENCY),
+                      key=lambda kv: (-kv[1], kv[0]))
     ftc = [r for r in recs if r.get("note_label")]
+    summ = [r for r in recs if r.get("summary_label")]
+    emp = [r for r in recs if is_employer_summary(r)]
+    emp_agencies: dict[str, int] = {}
+    for r in emp:
+        for p in r.get("summary_parts") or []:
+            emp_agencies[p["agency"]] = emp_agencies.get(p["agency"], 0) + 1
     return {"total": total, "own": own, "years": (years[0], years[-1]) if years else None,
             "members_with": sum(1 for m in c["members"] if m["record_count"]),
             "kids_with": sum(1 for m in c["members"] if m["record_count"] and not m["is_top"]),
@@ -1284,6 +1457,8 @@ def glance_facts(c: dict, ref_date: str | None = None) -> dict:
             "ftc": len(ftc), "ftc_open": sum(1 for r in ftc if _open_obligations(r["status"])),
             "ftc_url": next((r["more_url"] for r in ftc if r.get("more_url")), None),
             "possible": c["totals"]["possible_match_count"],
+            "summaries": len(summ), "employer": len(emp), "employer_agencies": emp_agencies,
+            "official": total - len(summ),
             "predates": sum(1 for r in recs if r["predates_recorded_ownership"])}
 
 
@@ -1316,7 +1491,9 @@ def _glance_html(c: dict, f: dict, name: str) -> str:
     span = (f"from {f['years'][0]} to {f['years'][1]}" if f["years"] and f["years"][0] != f["years"][1]
             else f"all in {f['years'][0]}" if f["years"] else "none dated")
     poss = f" Plus {f['possible']:,} possible {'match' if f['possible'] == 1 else 'matches'}, not counted." if f["possible"] else ""
-    cells.append(("Records", f'<p class="numeral sm">{f["total"]:,}</p>', f"confirmed, {span}.{poss}"))
+    summ = (f" Plus {f['summaries']:,} undated {'summary' if f['summaries'] == 1 else 'summaries'}, counted apart."
+            if f["summaries"] else "")
+    cells.append(("Records", f'<p class="numeral sm">{f["official"]:,}</p>', f"confirmed, {span}.{summ}{poss}"))
     if f["big"]:
         items = "".join(f'<li><span class="strong">{e(money(r["penalty_usd"]))}</span> '
                         f'<span class="small muted">{e(r["agency"] or "")} · {e(_yr(r))}</span><br>'
@@ -1329,9 +1506,14 @@ def _glance_html(c: dict, f: dict, name: str) -> str:
                       None, f'{e(kind_of(r)[0])}: <a href="{e(r["official_url"])}" rel="noopener">'
                             f'{e(_clip(r["title"] or r["record_id"], 70))}</a>'))
     if f["agencies"]:
-        items = "".join(f'<li><span>{e(AGENCY_INFO.get(a, (a,))[0] if a != "unknown" else "Agency not given")}</span>'
+        items = "".join(f'<li><span>{e(agency_short(a) if a != "unknown" else "Agency not given")}</span>'
                         f'<span class="v">{n:,}</span></li>' for a, n in f["agencies"])
         cells.append(("Agencies that appear most", f'<ul class="gl-ag">{items}</ul>', ""))
+    if f["employer"]:
+        items = " · ".join(f"{a} {n:,}" for a, n in sorted(f["employer_agencies"].items(), key=lambda kv: (-kv[1], kv[0])))
+        cells.append(("Employer summaries", f'<p class="numeral sm">{f["employer"]:,}</p>', None,
+                      f'Rows compiled by FastDOL, with figures at {e(items) or "no agency"}. Not single actions; '
+                      'see <a href="/agencies/employer-summaries/">what they are</a>.'))
     if f["ftc"]:
         more = (f' <a href="{e(f["ftc_url"])}" rel="noopener">Obligations on Decretal</a>' if f["ftc_url"] else "")
         cells.append(("FTC orders", f'<p class="numeral sm">{f["ftc"]:,}</p>', None,
@@ -1370,12 +1552,16 @@ def look_at(c: dict, f: dict, name: str) -> list[str]:
         y = int(f["ref"][:4])
         n = sum(1 for r in recs if _year(r["event_date"]) and y - 2 <= _year(r["event_date"]) <= y
                 and r["event_date"] <= f["ref"])
-        out.append(f"Recent records: {n:,} of {f['total']:,} are dated in the last three years of data "
+        out.append(f"Recent records: {n:,} of {f['official']:,} records are dated in the last three years of data "
                    f"({y - 2} to {y}). Older records may describe a company that has since changed.")
     if f["total"] and f["own"] != f["total"]:
         out.append(f"Exact company or relative: {f['own']:,} of {f['total']:,} records name {name} itself, and "
                    f"{f['total'] - f['own']:,} name {f['kids_with']:,} other family "
                    f"{'member' if f['kids_with'] == 1 else 'members'}. The Attached to column shows which.")
+    if f["employer"] and len(out) < 3:
+        out.append(f"Employer summaries: {f['employer']:,} undated "
+                   f"{'row adds' if f['employer'] == 1 else 'rows add'} up records at several agencies, as compiled by "
+                   "FastDOL. Read them as a pointer to the agencies' own records, not as extra cases.")
     if f["predates"]:
         out.append(f"Ownership dates: {f['predates']:,} {'record is' if f['predates'] == 1 else 'records are'} dated "
                    f"before the parent's recorded ownership of the named company, so the parent may not have owned it then.")
@@ -1583,7 +1769,7 @@ def _why_table() -> str:
 
 def _kinds_table() -> str:
     blocks = []
-    for g in GROUPS:
+    for g in (*GROUPS, SUMMARY_GROUP):
         items = [(label, ex) for _sid, (label, grp, ex) in KINDS.items() if grp == g]
         if not items:
             continue
@@ -1659,8 +1845,10 @@ def method_html(sources: list[dict], stats: dict) -> str:
             "</div></section>\n"
             '<section class="wrap rule sec tight"><div class="grid stack">\n'
             '<div class="span3"><h2 class="mid" id="sources">Sources</h2><p class="small muted side-note">Status '
-            "words, titles and amounts are shown as the source wrote them. A summary row from a compiled list is "
-            "labelled as a summary, not as a single enforcement action.</p>"
+            "words, titles and amounts are shown as the source wrote them. A summary row is labelled as a summary, "
+            "not as a single action, and is never counted as a dated record. Employer summaries from the FastDOL "
+            'compilation show their figures per agency and are counted under each agency apart from its own records: '
+            '<a href="/agencies/employer-summaries/">employer summaries</a>.</p>'
             f'<figure class="tile src-tile"><figcaption><h3>Records loaded by source</h3></figcaption>{src_bars}</figure></div>\n'
             '<div class="span9">'
             '<div class="scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th>'
@@ -1694,7 +1882,9 @@ def docs_html() -> str:
                 f"<td>{key}</td></tr>\n")
     static = (ep("GET", "/api/v1/index.json", "Build time, counts and the list of endpoints.", "no")
               + ep("GET", "/api/v1/companies.json", "Every company family that has its own page.", "no")
-              + ep("GET", "/api/v1/company/{slug}.json", "One company family: totals, records, members, sources.", "no")
+              + ep("GET", "/api/v1/company/{slug}.json", "One company family: totals, records, members, sources. Each record "
+                   "has <code>match_why</code>; an employer summary also has <code>summary_parts</code>, its figures "
+                   "per agency.", "no")
               + ep("GET", "/api/v1/company/{slug}.csv", "The same company's confirmed and possible records as a "
                    "spreadsheet file.", "no")
               + ep("GET", "/api/v1/tail/{hh}.json", "Smaller families, keyed by slug. <code>hh</code> is the first "

@@ -84,6 +84,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import config, families, match, resolve, site
+from .sources import violations
 from .site import GRADE_TEXT, HOW_MADE, company_html, search_key, tail_html  # noqa: F401
 
 SCHEMA_VERSION = 1
@@ -92,7 +93,7 @@ TAIL_RECORD_CAP = 50
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 ASSET_FILES = ("site.css", "site.js", "sg-latin.woff2", "sg-latin-ext.woff2")
 # index, companies, method, docs, 404, t, favicon, _headers, companies.json, index.json, manifest + assets
-FIXED_FILES = 14 + len(site.STATES) + len(ASSET_FILES)     # + states index, agencies, compare, one per state
+FIXED_FILES = 15 + len(site.STATES) + len(ASSET_FILES)     # + states index, agencies, employer summaries, compare, one per state
 MAX_FILE_BYTES = 20 * 1024 * 1024
 SEARCH_SHARD_BYTES = 1024 * 1024
 SEARCH_MAX_PREFIX = 8
@@ -103,6 +104,14 @@ SAFE_SLUG = re.compile(r"^[a-z0-9][a-z0-9_-]{0,119}$")
 # this label and the record's summary text, never as a single enforcement action.
 TRACKED_SOURCE = "aftermath_ftc_orders"
 TRACKED_LABEL = "FTC order. Its obligations are tracked by Decretal."
+# The employer summary rows of the FastDOL compilation: their per-agency figures are exported as
+# ``summary_parts`` (one group per agency with a non-zero figure) and counted per agency apart from the
+# agency's own records, never added into them and never summed across agencies.
+EMPLOYER_SUMMARY_SOURCE = violations.SOURCE_ID
+_SHORT_LABELS = {"epa_noncompliance_quarters": "non-compliant quarters", "nlrb_ulp_cases": "unfair labor practice cases",
+                 "nlrb_representation_cases": "representation cases"}
+SUMMARY_COLUMNS = {agency: [(canon, _SHORT_LABELS.get(canon, many).capitalize(), violations.COLUMNS[canon][0] == "money")
+                            for canon, _one, many in figs] for agency, figs in violations.AGENCY_FIGURES}
 SUMMARY_TYPES = {"violation_summary": "Summary across agencies, not a single enforcement action",
                  "assessed_violation_summary": "Summary of MSHA assessed violations at one mine, not a single enforcement action"}
 
@@ -152,6 +161,59 @@ def _date_desc(rows: list[dict]) -> list[dict]:
     return sorted(rows, key=lambda r: r["event_date"] or "", reverse=True)
 
 
+def summary_parts(extra_json: str | None) -> list[dict]:
+    """[{agency, items: [{key, label, value, money}]}] from an employer summary's stored figures: only agencies
+    with a non-zero figure, items in the collector's order, zero and missing items left out."""
+    try:
+        figures = (json.loads(extra_json or "{}") or {}).get("figures") or {}
+    except ValueError:
+        return []
+    out = []
+    for agency, cols in SUMMARY_COLUMNS.items():
+        items = [{"key": canon, "label": label, "value": figures[canon], "money": money}
+                 for canon, label, money in cols
+                 if isinstance(figures.get(canon), (int, float)) and not isinstance(figures.get(canon), bool)
+                 and figures[canon]]
+        if items:
+            out.append({"agency": agency, "items": items})
+    if figures.get("debarred") is True:
+        out.append({"agency": "SAM.gov", "items": [{"key": "debarred", "label": "Debarment flag", "value": "yes",
+                                                    "money": False}]})
+    return out
+
+
+def _employer_summaries(companies: dict, order: list[str], con) -> dict:
+    """Confirmed employer summary rows (each once, under its best-ranked family), the counts per agency and by
+    number of agencies, and the same counts over every loaded row for the landing page."""
+    seen: dict[str, dict] = {}
+    for fid in order:
+        c = companies[fid]
+        for r in c["records"]:
+            if r["source"] != EMPLOYER_SUMMARY_SOURCE or r["record_id"] in seen:
+                continue
+            parts = {p["agency"]: {i["key"]: i["value"] for i in p["items"]} for p in r.get("summary_parts") or []}
+            seen[r["record_id"]] = {"employer": r["title"] or r["party_name"], "location": r.get("location") or "",
+                                    "slug": c["slug"], "tier": c["tier"], "family": c["display_name"],
+                                    "figures": parts}
+    rows = [seen[k] for k in sorted(seen)]
+    per_agency = {a: sum(1 for r in rows if a in r["figures"]) for a in SUMMARY_COLUMNS}
+    by_n: dict[int, int] = {}
+    for r in rows:
+        n = sum(1 for a in r["figures"] if a in SUMMARY_COLUMNS)
+        by_n[n] = by_n.get(n, 0) + 1
+    loaded = {a: 0 for a in SUMMARY_COLUMNS}
+    groups: dict[str, int] = {}
+    for (extra,) in con.execute("SELECT extra_json FROM record WHERE source_id = ? AND withdrawn_at IS NULL",
+                                (EMPLOYER_SUMMARY_SOURCE,)):
+        agencies = {p["agency"] for p in summary_parts(extra)} & set(loaded)
+        for a in agencies:
+            loaded[a] += 1
+        for g in {site.SUMMARY_AGENCY_GROUP[a] for a in agencies}:
+            groups[g] = groups.get(g, 0) + 1
+    return {"rows": rows, "per_agency": per_agency, "by_agencies": by_n, "loaded_per_agency": loaded,
+            "loaded_per_group": groups, "columns": SUMMARY_COLUMNS}
+
+
 # ---------------------------------------------------------------- gathering
 
 def _load(con, own, stats) -> tuple[dict, dict]:
@@ -160,7 +222,7 @@ def _load(con, own, stats) -> tuple[dict, dict]:
         SELECT fm.family_id, m.record_id, m.party_seq, coalesce(c.canon_id, m.entity_id) AS eid, m.grade,
                m.method, m.confidence, m.evidence, p.name_as_written AS party, r.source_id, r.agency, r.title,
                r.event_date, r.status, r.amount_usd, r.amount_kind, r.official_url, r.withdrawn_at,
-               r.record_type, r.summary, r.extra_json
+               r.record_type, r.summary, r.extra_json, r.addr_city, r.addr_state
         FROM record_match m
         JOIN record r ON r.record_id = m.record_id
         JOIN record_party p ON p.record_id = m.record_id AND p.party_seq = m.party_seq
@@ -201,6 +263,12 @@ def _load(con, own, stats) -> tuple[dict, dict]:
         if r["record_type"] in SUMMARY_TYPES:
             item["summary_label"] = SUMMARY_TYPES[r["record_type"]]
             item["summary"] = r["summary"]
+        if r["source_id"] == EMPLOYER_SUMMARY_SOURCE:
+            parts = summary_parts(r["extra_json"])
+            if parts:
+                item["summary_parts"] = parts
+            if r["addr_city"] or r["addr_state"]:
+                item["location"] = ", ".join(x for x in (r["addr_city"], r["addr_state"]) if x)
         if r["source_id"] == TRACKED_SOURCE:
             item["note_label"] = TRACKED_LABEL
             item["summary"] = r["summary"]
@@ -403,6 +471,8 @@ def _browse(companies: dict, order: list[str]) -> dict:
                                       "city": c["top_entity"].get("hq_city"), "record_count": t["record_count"],
                                       "penalty_total_usd": t["penalty_total_usd"]})
         for agency, v in t["by_agency"].items():
+            if agency == violations.AGENCY:        # employer summaries are counted per agency, apart
+                continue
             a = by_agency.setdefault(agency, {"families": 0, "records": 0, "penalty_usd": 0.0, "top": [],
                                               "by_decade": {}})
             if len(t["by_agency"]) == 1:          # exact: every record of this family is this agency's
@@ -537,6 +607,7 @@ def run(con, out_dir, *, page_families: int = 500, built_at: str | None = None, 
                 "sources": [sources[k] for k in sorted(sources)], "built_at": built_at}
     site_ctx.update(_highlights(companies, ranked(exported), built_at))
     site_ctx.update(_browse(companies, ranked(exported)))
+    site_ctx["summaries"] = _employer_summaries(companies, ranked(exported), con)
 
     planned = 3 * len(pages) + 256 + len(shards) + FIXED_FILES
     stats["files_planned"] = planned
@@ -611,6 +682,7 @@ def _write_all(out, stats, companies, fams, pages, tails, shards, max_prefix, li
             "families": 0, "records": 0, "penalty_usd": 0.0, "list": []}))
     write("agencies/index.html", site.agencies_html(site_ctx))
     write("compare/index.html", site.compare_html(site_ctx))
+    write("agencies/employer-summaries/index.html", site.summaries_html(site_ctx))
     write("404.html", site.notfound_html())
     write("t/index.html", tail_html())
     write("favicon.svg", site.FAVICON)
