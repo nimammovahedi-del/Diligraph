@@ -555,6 +555,50 @@ def dol(out: Path, tmp: Path) -> dict:
     return report
 
 
+GAP5_PAGES = [
+    ("doj_fcpa_2024.html", "https://www.justice.gov/criminal/criminal-fraud/case/related-enforcement-actions/2024"),
+    ("doj_fcpa_chrono_2024.html", "https://www.justice.gov/criminal-fraud/related-enforcement-actions-chronological-list-2024"),
+    ("doj_fcpa_a.html", "https://www.justice.gov/criminal/criminal-fraud/case/related-enforcement-actions/a"),
+    ("nrc_reactors_b.html", "https://www.nrc.gov/documents-reports/document-collections/enforcement-documents/significant-enforcement-actions/reactor-licensees/b"),
+    ("nrc_materials.html", "https://www.nrc.gov/reading-rm/doc-collections/enforcement/actions/materials/index.html"),
+    ("occ_export_csv.csv", "https://apps.occ.gov/EASearch/Search/ExportToCsv"),
+    ("occ_export_csv_q.csv", "https://apps.occ.gov/EASearch/Search/ExportToCsv?q=&startDteMin=01%2F01%2F2025&instOnly=true"),
+    ("occ_export_json_q.json", "https://apps.occ.gov/EASearch/Search/ExportToJSON?q=&startDteMin=01%2F01%2F2025&instOnly=true"),
+    ("occ_search_q.html", "https://apps.occ.gov/EASearch/?q=&startDteMin=01%2F01%2F2025&instOnly=true&pageSize=1000"),
+    ("cpsc_violations_page.html", "https://www.cpsc.gov/Recalls/violations"),
+    ("ncua_orders.html", "https://ncua.gov/regulation-supervision/enforcement-actions/administrative-orders"),
+    ("fda_wl_xlsx_all.xlsx", "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters/datatables-data?page=0&length=10000&start=0"),
+    ("bis_penalties.html", "https://www.bis.gov/enforcement/penalties"),
+    ("wa_ag_press_p1.html", "https://www.atg.wa.gov/news/news-releases?page=1"),
+]
+
+
+def gap5(out: Path, tmp: Path) -> dict:
+    """Follow-up pages named by the 2026-11-29 collector work (FCPA year lists, NRC, OCC export)."""
+    import re
+    dest = out / "gap"
+    dest.mkdir(parents=True, exist_ok=True)
+    report = {}
+    for name, url in GAP5_PAGES:
+        try:
+            resp = http.fetch(url, timeout=120, retries=1, max_bytes=900_000)
+            (dest / name).write_bytes(resp.body)
+            report[name] = {"url": url, "status": resp.status, "bytes": len(resp.body),
+                            "content_type": resp.headers.get("Content-Type")}
+        except Exception as err:  # noqa: BLE001
+            report[name] = {"url": url, "error": str(err)[:300]}
+    try:   # the OCC search page names its script; the export parameters are in it
+        page = http.fetch("https://apps.occ.gov/EASearch/", timeout=60, retries=1, max_bytes=300_000).body.decode("utf-8", "replace")
+        for i, src in enumerate(re.findall(r'<script[^>]+src="([^"]+)"', page)[:6]):
+            url = src if src.startswith("http") else "https://apps.occ.gov" + src
+            resp = http.fetch(url, timeout=60, retries=1, max_bytes=900_000)
+            (dest / f"occ_script_{i}.js").write_bytes(resp.body)
+            report[f"occ_script_{i}.js"] = {"url": url, "status": resp.status, "bytes": len(resp.body)}
+    except Exception as err:  # noqa: BLE001
+        report["occ_scripts"] = {"error": str(err)[:300]}
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="build/samples")
@@ -565,7 +609,7 @@ def main(argv: list[str] | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     report = {}
     for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec), ("agencies", agencies), ("keyed", keyed),
-                     ("registers", registers), ("courts", courts), ("gap", gap), ("gap2", gap2), ("dol", dol)):
+                     ("registers", registers), ("courts", courts), ("gap", gap), ("gap2", gap2), ("dol", dol), ("gap5", gap5)):
         if name not in args.only:
             continue
         try:
