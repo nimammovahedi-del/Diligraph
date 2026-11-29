@@ -19,13 +19,13 @@ about 12,100 rows) and ``?page=187`` (administrative proceedings, about 18,800 r
 The RSS feeds of both lists hold only the newest rows, which page 0 already has; they are not read.
 
 Scope
-    The newest ``MAX_PAGES[kind]`` pages of each list (50 each: about 5,000 litigation releases
-    and 5,000 administrative proceedings). In the samples one page is about four months of
+    The newest ``MAX_PAGES[kind]`` pages of each list (up to 300 and 400 pages of 100 rows,
+    raised 2026-11-29 from 50 each so that years before 2018 are read as well). In the samples one page is about four months of
     litigation releases and about ten weeks of proceedings, but older years were busier, so
     the date range covered is not fixed; ``stats["date_range"]`` reports it. Pages are fetched
     one at a time through ``http`` (0.25 s per-host pacing) plus ``PAGE_PAUSE`` seconds, so at
-    most about one request a second (sec.gov allows 10); 100 pages take about 3-4 minutes.
-    ``TIME_BUDGET_SECONDS`` (150 s per list) stops a list earlier when sec.gov is slow.
+    most about one request a second (sec.gov allows 10); 100 pages take about 2 minutes.
+    ``TIME_BUDGET_SECONDS`` (420 s per list) stops a list earlier when sec.gov is slow.
     Paging stops at a page that is not HTTP 200 or has no rows (page 0 failing raises), or
     when the pager has no next page.
 
@@ -78,9 +78,9 @@ LISTS = {
     "litigation_release": f"{BASE}/enforcement-litigation/litigation-releases",
     "administrative_proceeding": f"{BASE}/enforcement-litigation/administrative-proceedings",
 }
-MAX_PAGES = {"litigation_release": 50, "administrative_proceeding": 50}
+MAX_PAGES = {"litigation_release": 300, "administrative_proceeding": 400}
 PAGE_PAUSE = 0.75
-TIME_BUDGET_SECONDS = 150          # per list
+TIME_BUDGET_SECONDS = 420          # per list
 COMMIT_EVERY = 500
 DEFAULT_ROLE = {"litigation_release": "defendant", "administrative_proceeding": "respondent"}
 
