@@ -1,54 +1,95 @@
 {
- "gap2": {
-  "dol_datasets_p1.json": {
+ "dol": {
+  "dol_try_osha_inspection_meta": {
    "status": 200,
-   "bytes": 11725
+   "bytes": 36428,
+   "seconds": 0.5,
+   "retry_after": null,
+   "rate_headers": {}
   },
-  "dol_datasets_p2.json": {
+  "dol_try_osha_inspection_5": {
    "status": 200,
-   "bytes": 8367
+   "bytes": 4489,
+   "seconds": 3.2,
+   "retry_after": null,
+   "rate_headers": {}
   },
-  "dol_datasets_p3.json": {
-   "status": 200,
-   "bytes": 11194
+  "dol_try_osha_inspection_sorted": {
+   "status": 502,
+   "bytes": 36,
+   "seconds": 0.2,
+   "retry_after": null,
+   "rate_headers": {}
   },
-  "dol_datasets_p4.json": {
+  "dol_try_osha_inspection_200": {
    "status": 200,
-   "bytes": 11543
+   "bytes": 180034,
+   "seconds": 2.9,
+   "retry_after": null,
+   "rate_headers": {}
   },
-  "dol_datasets_p5.json": {
+  "dol_try_osha_violation_5": {
    "status": 200,
-   "bytes": 6591
+   "bytes": 3333,
+   "seconds": 3.1,
+   "retry_after": null,
+   "rate_headers": {}
   },
-  "doj_corporate_crime_db.html": {
-   "url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database",
+  "dol_try_osha_violation_sorted": {
    "status": 200,
-   "bytes": 141738
+   "bytes": 3326,
+   "seconds": 3.6,
+   "retry_after": null,
+   "rate_headers": {}
   },
-  "doj_corporate_crime_db_b.html": {
-   "url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database",
+  "dol_try_osha_violation_1000": {
    "status": 200,
-   "bytes": 141738
+   "bytes": 300000,
+   "seconds": 3.5,
+   "retry_after": null,
+   "rate_headers": {}
   },
-  "doj_corporate_crime_home.html": {
-   "url": "https://www.justice.gov/corporate-crime",
+  "dol_try_whd_meta": {
    "status": 200,
-   "bytes": 65516
+   "bytes": 112384,
+   "seconds": 0.6,
+   "retry_after": null,
+   "rate_headers": {}
   },
-  "doj_atr_cases.html": {
-   "url": "https://www.justice.gov/atr/antitrust-case-filings-alpha",
+  "dol_try_whd_5": {
    "status": 200,
-   "bytes": 2301
+   "bytes": 14005,
+   "seconds": 2.8,
+   "retry_after": null,
+   "rate_headers": {}
   },
-  "occ_easearch_all.html": {
-   "url": "https://apps.occ.gov/EASearch/?Search=bank&Category=&ItemsPerPage=50&Sort=StartDateDescending",
+  "dol_try_whd_sorted": {
    "status": 200,
-   "bytes": 57057
+   "bytes": 13827,
+   "seconds": 2.8,
+   "retry_after": null,
+   "rate_headers": {}
   },
-  "cpsc_violations.html": {
-   "url": "https://www.cpsc.gov/Recalls/violations",
+  "dol_try_whd_1000": {
    "status": 200,
-   "bytes": 51289
+   "bytes": 300000,
+   "seconds": 3.5,
+   "retry_after": null,
+   "rate_headers": {}
+  },
+  "dol_try_msha_violation_5": {
+   "status": 429,
+   "bytes": 0,
+   "seconds": 0.2,
+   "retry_after": null,
+   "rate_headers": {}
+  },
+  "dol_try_ebsa_ocats_5": {
+   "status": 429,
+   "bytes": 0,
+   "seconds": 0.2,
+   "retry_after": null,
+   "rate_headers": {}
   }
  }
 }
