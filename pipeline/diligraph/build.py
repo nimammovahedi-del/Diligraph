@@ -31,6 +31,7 @@ from .sources import cftc_enforcement, fedreg_consent_decrees, nlrb_cases, nydfs
 from .sources import court_cases
 from .sources import eeoc_press, ftc_cases
 from .sources import doj_corporate_crime, fincen_enforcement, ofccp_conciliation, sec_fcpa_cases
+from .sources import doj_fcpa_actions, nrc_enforcement, occ_enforcement
 from .sources import cms_nursing_penalties, hhs_oig_enforcement, nhtsa_recalls, openfda_enforcement
 from .sources import (aftermath, cfpb_enforcement, cms_providers, cpsc_recalls, doj_press, dol_osha, dol_whd, echo,
                       edgar, fdic, fda_warning_letters, fmcsa_census, form5500, frb_enforcement, gleif, irs_eo, leie,
@@ -68,6 +69,11 @@ AGENCY_COLLECTORS.update({"ftc_cases": ftc_cases, "eeoc_press": eeoc_press})
 # cases) and the DOJ Corporate Crime Case Database (paged, up to 40 pages).
 AGENCY_COLLECTORS.update({"fincen_enforcement": fincen_enforcement, "ofccp_conciliation": ofccp_conciliation,
                           "sec_fcpa_cases": sec_fcpa_cases, "doj_corporate_crime": doj_corporate_crime})
+# Added 2026-11-29: OCC enforcement actions (the EASearch CSV export), the DOJ Fraud Section's FCPA
+# related enforcement actions (one page per year) and NRC escalated enforcement actions issued to
+# reactor licensees (one page per letter, listed under the plant).
+AGENCY_COLLECTORS.update({"occ_enforcement": occ_enforcement, "doj_fcpa_actions": doj_fcpa_actions,
+                          "nrc_enforcement": nrc_enforcement})
 COLLECTORS.update(AGENCY_COLLECTORS)
 OPTIONAL_COLLECTORS = frozenset(("aftermath", *REGISTER_COLLECTORS, *AGENCY_COLLECTORS))   # a failure is reported, the job does not fail
 URL_CHECK_SOURCES = (leie.SOURCE_ID, violations.SOURCE_ID)   # one record each, after the ECHO three
