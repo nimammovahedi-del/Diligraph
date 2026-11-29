@@ -120,13 +120,18 @@ jobs:
           cp pages/_routes.json build/site/_routes.json
           sed -i "s/\"BUILD_ID\": \"dev\"/\"BUILD_ID\": \"${GITHUB_SHA::12}-${GITHUB_RUN_ID}\"/" pages/wrangler.jsonc
           cd pages
-          "$wrangler" pages project create diligentic --production-branch main || echo "project already exists"
-          "$wrangler" pages deploy --branch main --commit-dirty=true
-          # Webhook sign-up needs a signing key; create one once, never printed.
-          if ! "$wrangler" pages secret list --project-name diligentic 2>/dev/null | grep -q WEBHOOK_SIGNING_KEY; then
-            openssl rand -hex 32 | "$wrangler" pages secret put WEBHOOK_SIGNING_KEY --project-name diligentic || echo "could not set WEBHOOK_SIGNING_KEY"
-            "$wrangler" pages deploy --branch main --commit-dirty=true   # a new secret applies from the next deployment
-          fi
+          # Two projects get the same files: "diligently" (the product's name since 2026-11-29) and the
+          # earlier "diligentic" address, kept so that old links go on working.
+          for project in diligently diligentic; do
+            sed -i "s/\"name\": \"[a-z]*\"/\"name\": \"$project\"/" wrangler.jsonc
+            "$wrangler" pages project create "$project" --production-branch main || echo "project already exists"
+            "$wrangler" pages deploy --branch main --commit-dirty=true
+            # Webhook sign-up needs a signing key; create one once, never printed.
+            if ! "$wrangler" pages secret list --project-name "$project" 2>/dev/null | grep -q WEBHOOK_SIGNING_KEY; then
+              openssl rand -hex 32 | "$wrangler" pages secret put WEBHOOK_SIGNING_KEY --project-name "$project" || echo "could not set WEBHOOK_SIGNING_KEY"
+              "$wrangler" pages deploy --branch main --commit-dirty=true   # a new secret applies from the next deployment
+            fi
+          done
       - name: Fail if a collector failed
         if: steps.collect.outcome == 'failure'
         run: exit 1
