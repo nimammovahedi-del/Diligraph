@@ -4,6 +4,7 @@ Fixture: 4 of the 12 case cards of the real first page and its pager, copied ver
 individuals named in one overview renamed "Zztest".
 """
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -101,8 +102,17 @@ class CorporateCrimeTest(unittest.TestCase):
             paths = cc.fetch(self.tmp / "run")
         self.assertIn("page_000", paths)
 
+    def test_later_page_refused_with_most_pages_unread_fails(self):
+        body = FIX.read_bytes()                       # the pager lists 16 pages
+        self.assertEqual(cc.pages_listed(body.decode()), 16)
+        with self.assertRaises(cc.FetchError) as ctx:
+            self.fetch({cc.LIST_URL: (200, body), cc.LIST_URL + "?page=1": (403, b"")})
+        self.assertIn("only 1 of the 16 pages", str(ctx.exception))
+        self.assertIn("HTTP 403", str(ctx.exception))
+
     def test_later_page_refused_keeps_first_and_no_withdrawal(self):
-        body = FIX.read_bytes()
+        body = re.sub(rb"\?page=\d+", b"?page=1", FIX.read_bytes())   # a pager of two pages: half is read
+        self.assertEqual(cc.pages_listed(body.decode()), 2)
         paths, _ = self.fetch({cc.LIST_URL: (200, body), cc.LIST_URL + "?page=1": (403, b"")})
         log = json.loads(paths["fetch_log"].read_text())
         self.assertFalse(log["complete"])
