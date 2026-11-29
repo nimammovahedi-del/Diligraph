@@ -531,6 +531,28 @@ def _names(items) -> list[str]:
     return [clean_title(x.get("name")) for x in items if isinstance(x, dict) and x.get("name")]
 
 
+_MONEY = re.compile(r"\$\s?(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s?(million|billion|thousand|m|b|k)?\b(\+)?", re.IGNORECASE)
+_PAY_WORDS = re.compile(r"\b(?:pays?|paid|settles?|settlement|penalty|penalties|fined?|forfeits?|restitution|resolves?)\b",
+                        re.IGNORECASE)
+_SCALE = {"thousand": 1e3, "k": 1e3, "million": 1e6, "m": 1e6, "billion": 1e9, "b": 1e9}
+
+
+def headline_amount(title: str) -> float | None:
+    """The dollar figure of a settlement headline, when it states exactly one ("Agrees to Pay
+    $5 Million"). None for two or more figures, or a headline with no payment word."""
+    if not _PAY_WORDS.search(title):
+        return None
+    found = _MONEY.findall(title)
+    if len(found) != 1:
+        return None
+    number, scale, _plus = found[0]
+    try:
+        value = float(number.replace(",", "")) * _SCALE.get(scale.lower(), 1.0)
+    except ValueError:
+        return None
+    return value if 1_000 <= value <= 100e9 else None
+
+
 def build(item: dict, stats: dict, known=frozenset()) -> tuple[dict, list[dict]] | None:
     uuid = (item.get("uuid") or "").strip()
     url = (item.get("url") or "").strip()
@@ -553,13 +575,19 @@ def build(item: dict, stats: dict, known=frozenset()) -> tuple[dict, list[dict]]
     date = event_date(item.get("date"))
     if date is None:
         stats["bad_dates"] += 1
+    # a figure is kept only when a company is the subject, so it is that company's payment
+    amount = headline_amount(title) if orgs[0]["role"] == "defendant" and \
+        sum(o["role"] == "defendant" for o in orgs) == 1 else None
+    if amount is not None:
+        stats["with_amount"] += 1
     extra = {"components": _names(item.get("component")), "topics": _names(item.get("topic")),
              "press_release_number": (item.get("number") or "").strip(),
              "org_roles": [{"name": o["name"], "role": o["role"], "why": o["why"]} for o in orgs]}
     record = {
         "record_id": f"{SOURCE_ID}:{uuid}", "native_id": uuid, "record_type": "press_release", "agency": "DOJ",
         "title": title, "summary": None, "event_date": date, "resolved_date": None, "status": None,
-        "amount_usd": None, "amount_kind": None, "name_as_written": orgs[0]["name"], "addr_state": None,
+        "amount_usd": amount, "amount_kind": "amount_in_headline" if amount is not None else None,
+        "name_as_written": orgs[0]["name"], "addr_state": None,
         "addr_city": None, "addr_postal": None, "official_url": url, "extra_json": _records.compact_json(extra),
     }
     parties = [{"role": o["role"], "name": o["name"], "norm": name_key(o["name"])} for o in orgs]
@@ -571,7 +599,7 @@ def _new_stats() -> dict:
     stats.update({"pages_read": 0, "pages_bad": 0, "releases_read": 0, "records_loaded": 0,
                   "releases_without_org": 0, "duplicates": 0, "skipped": {}, "parties_stored": 0,
                   "parties_by_role": {}, "persons_skipped": 0, "government_skipped": 0,
-                  "candidates_rejected": {}, "bad_dates": 0, "listed_company_subjects": 0,
+                  "candidates_rejected": {}, "bad_dates": 0, "listed_company_subjects": 0, "with_amount": 0,
                   "same_matter_duplicates": 0, "known_company_keys": 0, "date_range": None, "api_count": None,
                   "fetch_log": None})
     return stats
