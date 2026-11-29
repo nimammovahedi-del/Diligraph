@@ -109,11 +109,12 @@ class RegisterNamesakeTests(unittest.TestCase):
         _, mstats = run(con)
         (eid, grade, ev), = rows(con, r)
         self.assertEqual((eid, grade), (ge, "B"))
-        self.assertIn(f"2 same-named register entities elsewhere not taken as the party ({', '.join(sorted([carrier, bank]))})",
-                      ev)
-        self.assertEqual(mstats["one_substantial_set_aside"], {"register": 2})
+        # (rule:v10) the Ohio carrier is folded as a same-state duplicate; the Connecticut bank is set aside
+        self.assertIn(f"1 same-named register entities elsewhere not taken as the party ({bank})", ev)
+        self.assertIn(f"in the same state, same legal form, treated as duplicates ({carrier})", ev)
+        self.assertEqual(mstats["one_substantial_set_aside"], {"register": 1})
         self.assertEqual(mstats["party_outcomes"]["B:several_families_one_substantial"], 1)
-        self.assertEqual(match.DECIDED_BY, "rule:v9")
+        self.assertEqual(match.DECIDED_BY, "rule:v10")
 
     def test_single_word_needs_a_ticker(self):
         con = self.con
@@ -262,7 +263,10 @@ class SpacingTests(unittest.TestCase):
         self.assertEqual(grades(con, r_two), [])                         # two families once spaces go
         self.assertEqual(grades(con, r_short), [])
         self.assertEqual(sorted(grades(con, r_strict)), sorted([(eidp, "C"), (dupont, "C")]))
-        self.assertEqual(mstats["spacing_variants"], {"several_families": 1})
+        self.assertEqual(mstats["spacing_variants"]["several_families"], 1)
+        ex, = mstats["spacing_variants"]["several_families_examples"]     # rule:v10: which families collide
+        self.assertTrue(ex.startswith("EI DUPONT DE NEMOURS: 2 families: "), ex)
+        self.assertIn(dupont, ex)
         self.assertEqual(mstats["party_outcomes"]["no_candidate"], 2)
 
     def test_spacing_grade_is_never_better_than_the_normal_rules(self):
@@ -348,9 +352,13 @@ class EqualLegalNameTests(unittest.TestCase):
         fmcsa(con, 1009, "GENERAL MOTORS LLC", hq_state="MI", hq_city="DETROIT")
         r_new = case(con, 1, ["GENERAL MOTORS LLC"], event_date="2015-01-01")
         r_old = case(con, 2, ["GENERAL MOTORS CORPORATION"], event_date="2005-01-01")
+        r_undated = case(con, 3, ["GENERAL MOTORS CORPORATION"], event_date=None)
         run(con)
         self.assertEqual(grades(con, r_new), [(gm, "B")])
-        self.assertEqual({g for _, g in grades(con, r_old)}, {"C"})
+        # (rule:v10) inside the former name's window its holder is the party
+        old = con.execute("SELECT entity_id FROM entity WHERE legal_name = 'Motors Liquidation Co'").fetchone()[0]
+        self.assertEqual(grades(con, r_old), [(old, "B")])
+        self.assertEqual({g for _, g in grades(con, r_undated)}, {"C"})
 
 
 class ProbeTests(unittest.TestCase):
