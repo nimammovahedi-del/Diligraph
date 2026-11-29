@@ -1,395 +1,119 @@
 {
- "agencies": {
-  "doj_press_p0.json": {
-   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC",
+ "registers": {
+  "usaspending_recipients.json": {
+   "url": "https://api.usaspending.gov/api/v2/recipient/",
    "status": 200,
-   "bytes": 261532,
-   "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC",
-   "content_type": "application/json"
+   "bytes": 4564,
+   "content_type": "application/json",
+   "content_range": null
   },
-  "doj_press_p1.json": {
-   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&page=1&sort=date&direction=DESC",
+  "usaspending_recipient_search.json": {
+   "url": "https://api.usaspending.gov/api/v2/recipient/",
    "status": 200,
-   "bytes": 269193,
-   "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&page=1&sort=date&direction=DESC",
-   "content_type": "application/json"
+   "bytes": 1802,
+   "content_type": "application/json",
+   "content_range": null
   },
-  "doj_press_fields.json": {
-   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC&fields=title,date,url,uuid,component,topic,number",
+  "usaspending_bulk_listing.json": {
+   "url": "https://api.usaspending.gov/api/v2/bulk_download/list_monthly_files/",
    "status": 200,
-   "bytes": 27713,
-   "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC&fields=title,date,url,uuid,component,topic,number",
-   "content_type": "application/json"
+   "bytes": 541,
+   "content_type": "application/json",
+   "content_range": null
   },
-  "sec_litigation_releases.html": {
-   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases",
+  "fdic_institutions.json": {
+   "url": "https://banks.data.fdic.gov/api/institutions?limit=25&offset=0&sort_by=ASSET&sort_order=DESC",
    "status": 200,
-   "bytes": 228885,
-   "final_url": "https://www.sec.gov/enforcement-litigation/litigation-releases",
-   "content_type": "text/html; charset=utf-8"
+   "bytes": 63017,
+   "content_type": "application/json; charset=utf-8",
+   "content_range": null
   },
-  "sec_litigation_releases_p1.html": {
-   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases?page=1",
+  "fdic_institutions_csv.csv": {
+   "url": "https://banks.data.fdic.gov/api/institutions?limit=25&format=csv&fields=NAME,CERT,FED_RSSD,ADDRESS,CITY,STALP,ZIP,ACTIVE,RSSDHCR,NAMEHCR,CITYHCR,STALPHCR,ESTYMD,ENDEFYMD",
    "status": 200,
-   "bytes": 233944,
-   "final_url": "https://www.sec.gov/enforcement-litigation/litigation-releases?page=1",
-   "content_type": "text/html; charset=utf-8"
+   "bytes": 4197,
+   "content_type": "text/csv; charset=utf-8",
+   "content_range": null
   },
-  "sec_litigation_rss.xml": {
-   "url": "https://www.sec.gov/enforcement-litigation/litigation-releases/rss",
+  "fmcsa_census.json": {
+   "url": "https://data.transportation.gov/resource/az4n-8mr2.json?$limit=25&$where=legal_name%20like%20%27%25%20INC%27",
    "status": 200,
-   "bytes": 10938,
-   "final_url": "https://www.sec.gov/enforcement-litigation/litigation-releases/rss",
-   "content_type": "application/rss+xml; charset=utf-8"
+   "bytes": 30627,
+   "content_type": "application/json;charset=utf-8",
+   "content_range": null
   },
-  "sec_admin_proceedings.html": {
-   "url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings",
+  "fmcsa_census_count.json": {
+   "url": "https://data.transportation.gov/resource/az4n-8mr2.json?$select=count(*)",
    "status": 200,
-   "bytes": 215773,
-   "final_url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings",
-   "content_type": "text/html; charset=utf-8"
+   "bytes": 22,
+   "content_type": "application/json;charset=utf-8",
+   "content_range": null
   },
-  "sec_admin_proceedings_rss.xml": {
-   "url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/rss",
+  "irs_eo1_head.csv": {
+   "url": "https://www.irs.gov/pub/irs-soi/eo1.csv",
+   "status": 206,
+   "bytes": 20001,
+   "content_type": "text/csv",
+   "content_range": "bytes 0-20000/49166596"
+  },
+  "irs_eo_page.html": {
+   "url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
    "status": 200,
-   "bytes": 9557,
-   "final_url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/rss",
-   "content_type": "application/rss+xml; charset=utf-8"
+   "bytes": 116195,
+   "content_type": "text/html; charset=UTF-8",
+   "content_range": null
   },
-  "fed_enforcementactions.csv": {
-   "url": "https://www.federalreserve.gov/supervisionreg/files/enforcementactions.csv",
+  "cms_nursing_penalties.json": {
+   "url": "https://data.cms.gov/provider-data/api/1/datastore/query/g6vv-u9sr/0?limit=25",
    "status": 200,
-   "bytes": 458228,
-   "final_url": "https://www.federalreserve.gov/supervisionreg/files/enforcementactions.csv",
-   "content_type": "application/octet-stream"
+   "bytes": 12447,
+   "content_type": "application/json",
+   "content_range": null
   },
-  "occ_easearch.html": {
-   "url": "https://apps.occ.gov/EASearch/",
+  "cms_nursing_providers.json": {
+   "url": "https://data.cms.gov/provider-data/api/1/datastore/query/4pq5-n9py/0?limit=5",
    "status": 200,
-   "bytes": 17770,
-   "final_url": "https://apps.occ.gov/EASearch/",
-   "content_type": "text/html; charset=utf-8"
+   "bytes": 38919,
+   "content_type": "application/json",
+   "content_range": null
   },
-  "occ_easearch_results.html": {
-   "url": "https://apps.occ.gov/EASearch/?Search=bank&Category=&ItemsPerPage=50&Sort=&AutoCompleteSelection=",
+  "wikidata_cik_brands.json": {
+   "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fc%20%3FcLabel%20%3Fcik%20%3Falt%20WHERE%20%7B%3Fc%20wdt%3AP5531%20%3Fcik.%20OPTIONAL%20%7B%3Fc%20skos%3AaltLabel%20%3Falt.%20FILTER(LANG(%3Falt)%3D%22en%22)%7D%20SERVICE%20wikibase%3Alabel%20%7Bbd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%7D%7D%20LIMIT%2060",
    "status": 200,
-   "bytes": 57057,
-   "final_url": "https://apps.occ.gov/EASearch/?Search=bank&Category=&ItemsPerPage=50&Sort=&AutoCompleteSelection=",
-   "content_type": "text/html; charset=utf-8"
-  },
-  "cfpb_enforcement_actions.html": {
-   "url": "https://www.consumerfinance.gov/enforcement/actions/",
-   "status": 200,
-   "bytes": 180257,
-   "final_url": "https://www.consumerfinance.gov/enforcement/actions/",
-   "content_type": "text/html; charset=utf-8"
-  },
-  "cfpb_enforcement_actions_p2.html": {
-   "url": "https://www.consumerfinance.gov/enforcement/actions/?page=2",
-   "status": 200,
-   "bytes": 181653,
-   "final_url": "https://www.consumerfinance.gov/enforcement/actions/?page=2",
-   "content_type": "text/html; charset=utf-8"
-  },
-  "doj_ccdb_p0.html": {
-   "url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database",
-   "status": 400,
-   "bytes": 2000,
-   "final_url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database",
-   "content_type": "text/html"
-  },
-  "doj_ccdb_p1.html": {
-   "url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database?page=1",
-   "status": 403,
-   "bytes": 439,
-   "final_url": "https://www.justice.gov/corporate-crime/corporate-crime-case-database?page=1",
-   "content_type": "text/html"
-  },
-  "doj_atr_filings.html": {
-   "url": "https://www.justice.gov/atr/antitrust-case-filings",
-   "status": 404,
-   "bytes": 205,
-   "final_url": "https://www.justice.gov/atr/antitrust-case-filings",
-   "content_type": "text/html"
-  },
-  "doj_atr_filings_alpha.html": {
-   "url": "https://www.justice.gov/atr/antitrust-case-filings-alpha",
-   "status": 200,
-   "bytes": 2301,
-   "final_url": "https://www.justice.gov/atr/antitrust-case-filings-alpha",
-   "content_type": "text/html"
-  },
-  "doj_fcpa_actions.html": {
-   "url": "https://www.justice.gov/criminal/criminal-fraud/related-enforcement-actions",
-   "status": 404,
-   "bytes": 2000,
-   "final_url": "https://www.justice.gov/criminal/criminal-fraud/related-enforcement-actions",
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "doj_fcpa_2024.html": {
-   "url": "https://www.justice.gov/criminal/criminal-fraud/case/related-enforcement-actions/2024",
-   "status": 200,
-   "bytes": 98462,
-   "final_url": "https://www.justice.gov/criminal/criminal-fraud/case/related-enforcement-actions/2024",
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "doj_civil_fraud.html": {
-   "url": "https://www.justice.gov/civil/fraud-section-press-releases",
-   "status": 400,
-   "bytes": 2000,
-   "final_url": "https://www.justice.gov/civil/fraud-section-press-releases",
-   "content_type": "text/html"
-  },
-  "doj_press_body_p0.json": {
-   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&fields=title,date,url,uuid,component,topic,teaser,body",
-   "status": 200,
-   "bytes": 92496,
-   "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&fields=title,date,url,uuid,component,topic,teaser,body",
-   "content_type": "application/json"
-  },
-  "doj_press_topic_fca.json": {
-   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&parameters[topic]=False%20Claims%20Act&fields=title,date,url,uuid,topic",
-   "status": 200,
-   "bytes": 7832,
-   "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&parameters[topic]=False%20Claims%20Act&fields=title,date,url,uuid,topic",
-   "content_type": "application/json"
-  },
-  "doj_press_title_inc.json": {
-   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&parameters[title]=Inc.&fields=title,date,url,uuid,topic",
-   "status": 200,
-   "bytes": 8711,
-   "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&parameters[title]=Inc.&fields=title,date,url,uuid,topic",
-   "content_type": "application/json"
-  },
-  "doj_press_title_agrees.json": {
-   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC&parameters[title]=agrees%20to%20pay&fields=title,date,url,uuid,topic,component",
-   "status": 200,
-   "bytes": 27114,
-   "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=50&sort=date&direction=DESC&parameters[title]=agrees%20to%20pay&fields=title,date,url,uuid,topic,component",
-   "content_type": "application/json"
-  },
-  "doj_press_comp_atr.json": {
-   "url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&parameters[component]=Antitrust%20Division&fields=title,date,url,uuid,component",
-   "status": 200,
-   "bytes": 8993,
-   "final_url": "https://www.justice.gov/api/v1/press_releases.json?pagesize=20&sort=date&direction=DESC&parameters[component]=Antitrust%20Division&fields=title,date,url,uuid,component",
-   "content_type": "application/json"
-  },
-  "ofac_enforcement.html": {
-   "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information",
-   "status": 200,
-   "bytes": 63434,
-   "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information",
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "ofac_enforcement_2025.html": {
-   "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2025-enforcement-information",
-   "status": 200,
-   "bytes": 46979,
-   "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2025-enforcement-information",
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "ofac_enforcement_2008.html": {
-   "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2008-enforcement-information",
-   "status": 200,
-   "bytes": 82652,
-   "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2008-enforcement-information",
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "ofac_enforcement_2016.html": {
-   "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2016-enforcement-information",
-   "status": 200,
-   "bytes": 47074,
-   "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2016-enforcement-information",
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "ofac_enforcement_2020.html": {
-   "url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2020-enforcement-information",
-   "status": 200,
-   "bytes": 48910,
-   "final_url": "https://ofac.treasury.gov/civil-penalties-and-enforcement-information/2020-enforcement-information",
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "cpsc_recalls_2026.json": {
-   "url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-09-01",
-   "status": 200,
-   "bytes": 375447,
-   "final_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-09-01",
-   "content_type": "application/json; charset=utf-8"
+   "bytes": 25456,
+   "content_type": null,
+   "content_range": null
   },
   "openfda_drug_enforcement.json": {
-   "url": "https://api.fda.gov/drug/enforcement.json?limit=20&sort=report_date:desc",
+   "url": "https://api.fda.gov/drug/enforcement.json?limit=10&sort=report_date:desc",
    "status": 200,
-   "bytes": 28334,
-   "final_url": "https://api.fda.gov/drug/enforcement.json?limit=20&sort=report_date:desc",
-   "content_type": "application/json; charset=utf-8"
+   "bytes": 14222,
+   "content_type": "application/json; charset=utf-8",
+   "content_range": null
   },
-  "openfda_device_enforcement.json": {
-   "url": "https://api.fda.gov/device/enforcement.json?limit=20&sort=report_date:desc",
+  "hhs_oig_cmp.html": {
+   "url": "https://oig.hhs.gov/fraud/enforcement/?type=cmp-and-affirmative-exclusions",
    "status": 200,
-   "bytes": 273464,
-   "final_url": "https://api.fda.gov/device/enforcement.json?limit=20&sort=report_date:desc",
-   "content_type": "application/json; charset=utf-8"
+   "bytes": 71934,
+   "content_type": "text/html; charset=utf-8",
+   "content_range": null
   },
-  "openfda_food_enforcement.json": {
-   "url": "https://api.fda.gov/food/enforcement.json?limit=20&sort=report_date:desc",
+  "cftc_enf_rss.xml": {
+   "url": "https://www.cftc.gov/RSS/RSSENF/rssenf.xml",
    "status": 200,
-   "bytes": 24817,
-   "final_url": "https://api.fda.gov/food/enforcement.json?limit=20&sort=report_date:desc",
-   "content_type": "application/json; charset=utf-8"
+   "bytes": 4713,
+   "content_type": "application/rss+xml; charset=utf-8",
+   "content_range": null
   },
-  "fda_warning_letters.json": {
-   "url": "https://www.fda.gov/files/api/datatables/static/warning-letters.json",
-   "status": 200,
-   "bytes": 700000,
-   "final_url": "https://www.fda.gov/files/api/datatables/static/warning-letters.json",
-   "content_type": "application/json"
+  "f5500_f_5500_2023_latest.csv": {
+   "url": "https://www.askebsa.dol.gov/FOIA%20Files/2023/Latest/F_5500_2023_Latest.zip",
+   "rows": 232198,
+   "bytes": 140656574
   },
-  "fda_warning_letters_page.html": {
-   "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
-   "status": 200,
-   "bytes": 77597,
-   "final_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters",
-   "content_type": "text/html; charset=UTF-8"
-  },
-  "cftc_enforcement.html": {
-   "url": "https://www.cftc.gov/LawRegulation/EnforcementActions/index.htm",
-   "status": 200,
-   "bytes": 52732,
-   "final_url": "https://www.cftc.gov/LawRegulation/EnforcementActions/index.htm",
-   "content_type": "text/html; charset=utf-8"
-  },
-  "fincen_enforcement.html": {
-   "url": "https://www.fincen.gov/news/enforcement-actions/",
-   "status": 200,
-   "bytes": 183697,
-   "final_url": "https://www.fincen.gov/news/enforcement-actions/",
-   "content_type": "text/html; charset=utf-8"
-  },
-  "bis_penalties.html": {
-   "url": "https://www.bis.gov/enforcement/penalties",
-   "status": 200,
-   "bytes": 60783,
-   "final_url": "https://www.bis.gov/enforcement/penalties",
-   "content_type": "text/html; charset=utf-8"
-  },
-  "eeoc_newsroom.html": {
-   "url": "https://www.eeoc.gov/newsroom/search",
-   "status": 200,
-   "bytes": 124362,
-   "final_url": "https://www.eeoc.gov/newsroom/search",
-   "content_type": "text/html; charset=utf-8"
-  },
-  "phmsa_enforcement.html": {
-   "url": "https://primis.phmsa.dot.gov/comm/reports/enforce/Enforcement.html",
-   "status": 200,
-   "bytes": 300000,
-   "final_url": "https://primis.phmsa.dot.gov/enforcement-data/",
-   "content_type": "text/html"
-  },
-  "federal_register_cfpb.json": {
-   "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=5&conditions%5Bagencies%5D%5B%5D=consumer-financial-protection-bureau",
-   "status": 200,
-   "bytes": 9966,
-   "final_url": "https://www.federalregister.gov/api/v1/documents.json?per_page=5&conditions%5Bagencies%5D%5B%5D=consumer-financial-protection-bureau",
-   "content_type": "application/json; charset=utf-8"
-  },
-  "dol_enfxfr_catalog.html": {
-   "url": "https://enfxfr.dol.gov/data_catalog/",
-   "status": 200,
-   "bytes": 9768,
-   "final_url": "https://data.dol.gov:443/",
-   "content_type": "text/html"
-  },
-  "msha_Mines.txt": {
-   "url": "https://arlweb.msha.gov/OpenGovernmentData/DataSets/Mines.zip",
-   "zip_bytes": 7323049,
-   "bytes": 39445309,
-   "lines_total": 92144
-  },
-  "msha_AssessedViolations.txt": {
-   "url": "https://arlweb.msha.gov/OpenGovernmentData/DataSets/AssessedViolations.zip",
-   "zip_bytes": 109968903,
-   "bytes": 1335797142,
-   "lines_total": 3050224
-  },
-  "msha_Violations.txt": {
-   "url": "https://arlweb.msha.gov/OpenGovernmentData/DataSets/Violations.zip",
-   "zip_bytes": 121272466,
-   "bytes": 1447956905,
-   "lines_total": 3116521
-  },
-  "msha_Controllers": {
-   "url": "https://arlweb.msha.gov/OpenGovernmentData/DataSets/Controllers.zip",
-   "error": "download failed for https://arlweb.msha.gov/OpenGovernmentData/DataSets/Controllers.zip: HTTP 404"
-  },
-  "msha_ControllerOperatorHistory.txt": {
-   "url": "https://arlweb.msha.gov/OpenGovernmentData/DataSets/ControllerOperatorHistory.zip",
-   "zip_bytes": 4515298,
-   "bytes": 26630286,
-   "lines_total": 170607
-  }
- },
- "keyed": {
-  "dol_datasets.json": {
-   "status": 200,
-   "bytes": 11725,
-   "content_type": "application/json"
-  },
-  "dol_osha_inspection.json": {
-   "status": 502,
-   "bytes": 36,
-   "content_type": "application/json"
-  },
-  "dol_osha_inspection_meta.json": {
-   "status": 200,
-   "bytes": 36428,
-   "content_type": "\"application/json\""
-  },
-  "dol_osha_violation.json": {
-   "status": 502,
-   "bytes": 36,
-   "content_type": "application/json"
-  },
-  "dol_osha_violation_meta.json": {
-   "status": 200,
-   "bytes": 28337,
-   "content_type": "\"application/json\""
-  },
-  "dol_whd_enforcement.json": {
-   "status": 502,
-   "bytes": 36,
-   "content_type": "application/json"
-  },
-  "dol_whd_enforcement_meta.json": {
-   "status": 200,
-   "bytes": 112384,
-   "content_type": "\"application/json\""
-  },
-  "dol_osha_inspection_sorted.json": {
-   "status": 502,
-   "bytes": 36,
-   "content_type": "application/json"
-  },
-  "dol_osha_inspection_offset.json": {
-   "status": 502,
-   "bytes": 36,
-   "content_type": "application/json"
-  },
-  "sam_exclusions.json": {
-   "status": 200,
-   "bytes": 83844,
-   "content_type": "application/hal+json"
-  },
-  "sam_exclusions_all.json": {
-   "status": 200,
-   "bytes": 26185,
-   "content_type": "application/hal+json"
-  },
-  "sam_exclusions_extract.json": {
-   "status": 200,
-   "bytes": 600000,
-   "content_type": "application/zip"
+  "f5500_f_5500_2023_latest_layout.txt": {
+   "url": "https://www.askebsa.dol.gov/FOIA%20Files/2023/Latest/F_5500_2023_Latest.zip",
+   "rows": 142,
+   "bytes": 4748
   }
  }
 }
