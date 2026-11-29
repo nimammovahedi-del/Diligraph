@@ -510,6 +510,49 @@ def gap2(out: Path, tmp: Path) -> dict:
     return report
 
 
+def dol(out: Path, tmp: Path) -> dict:
+    """Which request shapes the DOL API accepts for the OSHA and WHD tables (it answered 500 and
+    429 to the collectors). One call every 20 seconds; the key is cut out of anything saved."""
+    import os
+    import time
+    dest = out / "gap"
+    dest.mkdir(parents=True, exist_ok=True)
+    key = os.environ.get("DOL_API_KEY", "").strip()
+    if not key:
+        return {"error": "DOL_API_KEY is not set"}
+    calls = [
+        ("dol_try_osha_inspection_meta", "OSHA/inspection/json/metadata", ""),
+        ("dol_try_osha_inspection_5", "OSHA/inspection/json", "limit=5"),
+        ("dol_try_osha_inspection_sorted", "OSHA/inspection/json", "limit=5&sort_by=open_date&sort=desc"),
+        ("dol_try_osha_inspection_200", "OSHA/inspection/json", "limit=200&offset=0"),
+        ("dol_try_osha_violation_5", "OSHA/violation/json", "limit=5"),
+        ("dol_try_osha_violation_sorted", "OSHA/violation/json", "limit=5&sort_by=issuance_date&sort=desc"),
+        ("dol_try_osha_violation_1000", "OSHA/violation/json", "limit=1000"),
+        ("dol_try_whd_meta", "WHD/enforcement/json/metadata", ""),
+        ("dol_try_whd_5", "WHD/enforcement/json", "limit=5"),
+        ("dol_try_whd_sorted", "WHD/enforcement/json", "limit=5&sort_by=findings_end_date&sort=desc"),
+        ("dol_try_whd_1000", "WHD/enforcement/json", "limit=1000"),
+        ("dol_try_msha_violation_5", "MSHA/violation/json", "limit=5"),
+        ("dol_try_ebsa_ocats_5", "EBSA/ocats/json", "limit=5"),
+    ]
+    report = {}
+    for i, (name, path, query) in enumerate(calls):
+        if i:
+            time.sleep(20)
+        url = f"https://apiprod.dol.gov/v4/get/{path}?{query}{'&' if query else ''}X-API-KEY={key}"
+        started = time.monotonic()
+        try:
+            resp = http.fetch(url, timeout=120, retries=0, max_bytes=300_000)
+            body = resp.body.replace(key.encode(), b"REDACTED")
+            (dest / (name + ".json")).write_bytes(body[:60_000])
+            report[name] = {"status": resp.status, "bytes": len(body), "seconds": round(time.monotonic() - started, 1),
+                            "retry_after": resp.headers.get("Retry-After"),
+                            "rate_headers": {k: v for k, v in resp.headers.items() if "rate" in k.lower() or "limit" in k.lower()}}
+        except Exception as err:  # noqa: BLE001
+            report[name] = {"error": str(err).replace(key, "REDACTED")[:300]}
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="build/samples")
@@ -520,7 +563,7 @@ def main(argv: list[str] | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     report = {}
     for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec), ("agencies", agencies), ("keyed", keyed),
-                     ("registers", registers), ("courts", courts), ("gap", gap), ("gap2", gap2)):
+                     ("registers", registers), ("courts", courts), ("gap", gap), ("gap2", gap2), ("dol", dol)):
         if name not in args.only:
             continue
         try:
