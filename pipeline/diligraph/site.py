@@ -800,7 +800,7 @@ AGENCY_INFO = {
     "CFTC": ("CFTC", "Commodity Futures Trading Commission",
              "Enforcement actions published by the regulator of futures, options and swaps markets."),
     "EEOC": ("EEOC", "Equal Employment Opportunity Commission",
-             "Employment discrimination suits the Commission filed in federal court. A filed case is an allegation, not a finding."),
+             "Employment discrimination suits the Commission filed in federal court, and its press releases on suits, settlements and consent decrees with a named company. A filed case is an allegation, not a finding."),
     "NLRB": ("NLRB", "National Labor Relations Board",
              "Unfair labor practice charges filed against employers. A charge is an allegation, not a finding."),
     "NYDFS": ("NY DFS", "New York State Department of Financial Services",
