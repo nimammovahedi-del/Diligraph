@@ -50,6 +50,8 @@ CREATE INDEX entity_state_name ON entity(hq_state, name_norm);
 CREATE TABLE entity_identifier (
   scheme         TEXT NOT NULL,              -- cik, lei, uei, ein, frs, osha_estab, nlrb_party, fdic_cert, ticker,
                                              -- rssd (Federal Reserve RSSD id: FDIC institutions and holding companies)
+                                             -- ccn (CMS Certification Number: Medicare-certified hospitals, nursing homes)
+                                             -- usdot (USDOT number: FMCSA motor carriers)
   value          TEXT NOT NULL,
   entity_id      TEXT NOT NULL REFERENCES entity(entity_id),
   source_id      TEXT NOT NULL REFERENCES source(source_id),

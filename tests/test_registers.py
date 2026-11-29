@@ -190,7 +190,7 @@ class RegisterEndToEndTests(unittest.TestCase):
         self.assertEqual(grades(con, r_orchard), [(self.old_bank, "A")])
         self.assertEqual(mstats["party_outcomes"]["A:several_families_one_corroborated"], 1)
         self.assertEqual(mstats["contradictions"]["capped_C:register_hq_state_differs"], 1)
-        self.assertEqual(match.DECIDED_BY, "rule:v7")
+        self.assertEqual(match.DECIDED_BY, "rule:v8")
         self.assert_nothing_contradicted_is_published()
 
     def assert_nothing_contradicted_is_published(self):

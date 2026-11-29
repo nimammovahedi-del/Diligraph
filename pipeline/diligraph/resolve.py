@@ -71,7 +71,9 @@ in two places merge nothing, and neither does a group with fewer than two member
 Register rules
 --------------
 Register entities are those with identifiers from ``dol_form5500`` (Form 5500 sponsors),
-``irs_eo_bmf`` (exempt organisations) or ``fdic_institutions`` (banks and holding companies).
+``irs_eo_bmf`` (exempt organisations), ``fdic_institutions`` (banks and holding companies),
+``cms_providers`` (Medicare-certified hospitals and nursing homes) or ``fmcsa_census`` (motor
+carriers).
 They are always losers; the survivor is the canonical entity of the target (a GLEIF survivor
 when the SEC target was merged by the rules above, so merges never chain). Applied after the
 SEC/GLEIF rules, in this order:
@@ -96,6 +98,17 @@ SEC/GLEIF rules, in this order:
     FDIC entities pick the same group: all refused). Namesakes only elsewhere:
     ``fdic_namesakes_elsewhere``. Holding companies (FDIC abbreviations expanded by fdic.py)
     reach their SEC filer this way; a GLEIF HQ at a registered agent's address does not match.
+  * ``cms_name_place`` (CMS hospitals and nursing homes, no shared identifier): the CMS entity's
+    legal-name key (the nursing home's legal business name, or the hospital's facility name), of
+    two or more words with at least one significant word (``match.name_profile``), is the key of
+    a legal-name row of SEC, GLEIF, IRS EO or Form 5500 entities, and among those the ones with
+    the same HQ state AND city, equal parenthetical qualifiers and no differing legal form belong
+    to exactly one canonical group. Refused: ``cms_several_targets``, ``cms_target_paired_twice``
+    (two CMS facilities pick the same group, e.g. a hospital and the nursing unit it runs under
+    the same legal name: all refused), ``cms_namesakes_elsewhere`` (same name only in other
+    places), ``cms_name_not_distinctive``, ``cms_no_hq``. Facility trade names (provider_name)
+    take no part. FMCSA carriers (``fmcsa_census``) have no merge rule: same-place namesakes are
+    folded by the matcher only.
 Not done: 5500/IRS entities against SEC/GLEIF by name, and FDIC against 5500/IRS by name (a
 wrong merge is worse than a missed one; the matcher treats same-place register namesakes as
 duplicates instead, see match.py). Counters: ``merges_by_rule`` (rules above),
@@ -433,7 +446,9 @@ def _name_rules(con, stats: dict) -> None:
 
 # ---------------------------------------------------------------- register rules (rule:v5)
 
-REGISTER_SOURCES = ("dol_form5500", "irs_eo_bmf", "fdic_institutions")
+REGISTER_SOURCES = ("dol_form5500", "irs_eo_bmf", "fdic_institutions", "cms_providers", "fmcsa_census")
+# Sources whose entities a CMS facility may join by name and place (rule cms_name_place).
+CMS_TARGET_SOURCES = ("sec_edgar", "gleif_lei", "irs_eo_bmf", "dol_form5500")
 EIN_SOURCES = ("dol_form5500", "irs_eo_bmf")
 
 
@@ -470,19 +485,20 @@ def _register_rules(con, stats: dict) -> None:
     def canon(x):
         return want.get(x, x)
 
-    stats["register_entities"] = {src: n for src, n in con.execute("""
-        SELECT source_id, count(DISTINCT entity_id) FROM entity_identifier WHERE source_id IN (?,?,?)
-        GROUP BY 1 ORDER BY 1""", REGISTER_SOURCES)}
+    stats["register_entities"] = {src: n for src, n in con.execute(f"""
+        SELECT source_id, count(DISTINCT entity_id) FROM entity_identifier
+        WHERE source_id IN ({",".join("?" * len(REGISTER_SOURCES))}) GROUP BY 1 ORDER BY 1""", REGISTER_SOURCES)}
 
     class _Reg(dict):
         """Register entity facts, read on first use (the registers hold many entities that
         no rule ever looks at, so they are not all held in memory)."""
 
         def __missing__(self, eid):
-            r = con.execute("""
+            r = con.execute(f"""
                 SELECT min(i.source_id), e.legal_name, e.name_norm, e.hq_state, e.hq_city
                 FROM entity e JOIN entity_identifier i ON i.entity_id = e.entity_id
-                WHERE e.entity_id = ? AND i.source_id IN (?,?,?)""", (eid, *REGISTER_SOURCES)).fetchone()
+                WHERE e.entity_id = ? AND i.source_id IN ({",".join("?" * len(REGISTER_SOURCES))})""",
+                (eid, *REGISTER_SOURCES)).fetchone()
             if r is None or r[0] is None:
                 raise KeyError(eid)
             value = {"source": r[0], "legal": r[1], "key": r[2], "hq": r[3], "city": m._city(r[4])}
@@ -502,8 +518,8 @@ def _register_rules(con, stats: dict) -> None:
     def own_keys(eid):
         if eid not in keys_cache:
             keys_cache[eid] = {r[0] for r in con.execute(
-                "SELECT name_norm FROM entity_name WHERE entity_id = ? AND name_kind IN ('legal','trading','as_written')",
-                (eid,))}
+                "SELECT name_norm FROM entity_name WHERE entity_id = ? AND name_kind IN ('legal','trading','as_written')"
+                " AND source_id <> 'wikidata_brands'", (eid,))}   # brand aliases never support a merge
         return keys_cache[eid]
 
     members_of: dict[str, list[str]] = {}
@@ -665,6 +681,52 @@ def _register_rules(con, stats: dict) -> None:
                 outcome[fid] = ("refused:fdic_target_paired_twice", t)
             continue
         merge(fids[0], t, "fdic_name_place")
+
+    # ---- rule cms_name_place: a CMS facility into the one SEC/GLEIF/IRS/5500 group with its legal
+    # name key at the same HQ state and city
+    cms = [r[0] for r in con.execute("SELECT DISTINCT entity_id FROM entity_identifier WHERE source_id = "
+                                     "'cms_providers' ORDER BY 1") if r[0] not in want]
+    marks = ",".join("?" * len(CMS_TARGET_SOURCES))
+    chosen = {}
+    for cid in cms:
+        r = reg[cid]
+        if len(r["key"].split()) < 2 or not m.name_profile(r["key"])[1]:
+            refused["cms_name_not_distinctive"] += 1
+            continue
+        if not (r["hq"] and r["city"]):
+            refused["cms_no_hq"] += 1
+            continue
+        targets, elsewhere = set(), 0
+        parens, legal = m.parentheticals(r["legal"]), r["legal"]
+        for tid, tname, thq, tcity in con.execute(f"""
+                SELECT n.entity_id, n.name, e.hq_state, e.hq_city FROM entity_name n
+                JOIN entity e ON e.entity_id = n.entity_id
+                WHERE n.name_norm = ? AND n.name_kind = 'legal' AND n.entity_id <> ?
+                  AND EXISTS (SELECT 1 FROM entity_identifier i WHERE i.entity_id = n.entity_id
+                              AND i.source_id IN ({marks}))""", (r["key"], cid, *CMS_TARGET_SOURCES)):
+            if thq != r["hq"] or m._city(tcity) != r["city"]:
+                elsewhere += 1
+                continue
+            if m.parentheticals(tname) != parens or m.form_differs(legal, tname):
+                refused["cms_namesake_contradicted"] += 1
+                continue
+            targets.add(canon(tid))
+        if not targets:
+            if elsewhere:
+                note("cms_namesakes_elsewhere", cid)
+            continue
+        if len(targets) > 1:
+            note("cms_several_targets", cid)
+            outcome[cid] = ("refused:cms_several_targets", None)
+            continue
+        chosen.setdefault(targets.pop(), []).append(cid)
+    for t, cids in sorted(chosen.items()):
+        if len(cids) > 1:
+            for cid in cids:
+                note("cms_target_paired_twice", cid, t)
+                outcome[cid] = ("refused:cms_target_paired_twice", t)
+            continue
+        merge(cids[0], t, "cms_name_place")
 
     con.executemany("INSERT INTO temp.rs_want (loser, survivor, rule) VALUES (?,?,?)", new)
     con.executemany("INSERT OR REPLACE INTO temp.resolve_outcome VALUES (?,?,?)",
