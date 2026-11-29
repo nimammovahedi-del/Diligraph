@@ -9,7 +9,8 @@ corroborating evidence only): ECHO defendants/respondents, and the one 'responde
 each HHS-OIG LEIE exclusion and FastDOL violation-summary record. Skipped and counted by reason, in this order:
 ``record_withdrawn`` (the source removed the record), ``manual_decision`` (a record_match
 row for the party exists whose decided_by does not start with 'rule:'; it is left alone),
-``empty_key``, ``placeholder`` (UNKNOWN, N/A, OWNER/OPERATOR ...), ``government``
+``empty_key``, ``placeholder`` (UNKNOWN, N/A, OWNER/OPERATOR, rule:v11 "LEGAL BUSINESS NAME NOT
+AVAILABLE" ...), ``government``
 (``government_reason``), ``person`` (``person_reason``) and ``government_entity`` (every
 candidate entity has entity_kind 'government').
 
@@ -28,7 +29,8 @@ read as spaces; the first pattern that hits names the reason:
   a department/service/military word); US/U.S. + ARMY, NAVY, DEPARTMENT...;
   ARMY, NAVY, NAVAL, AIR FORCE, MARINE CORPS, NATIONAL GUARD, COAST GUARD, AFB; TRIBE,
   TRIBAL, PUEBLO, RANCHERIA, BAND OF, INDIAN COMMUNITY/RESERVATION, NATION; named federal
-  agencies (VETERANS AFFAIRS, POSTAL SERVICE, NASA, ...); a name ending in ADMINISTRATION.
+  agencies (VETERANS AFFAIRS, POSTAL SERVICE, rule:v11 the word USPS, NASA, ...); a name ending in
+  ADMINISTRATION.
   Never for a name whose last word is a company legal form (INC, CORP, CO, COMPANY, LLC,
   LTD, LP, LLP, PLC...; ``GOV_EXEMPT_FORMS``), so "UNITED STATES STEEL CORP" and
   "PUBLIC SERVICE CO" are not caught. Acronyms (PRASA) are not caught:
@@ -295,11 +297,30 @@ dropped for that key and the other rows are graded as before. Alias rows never t
 the weak pass (loose key, d/b/a parts). Evidence names them "via Wikidata brand alias";
 ``stats["brand_aliases"]`` counts kept and dropped keys.
 
+Curated name pins (rule:v11)
+----------------------------
+``curated/name_pins.json`` (``load_pins``) lists party name keys checked by hand: {"key": match key,
+"id": "lei:<LEI>" or "cik:<CIK>", "name": the entity's legal name (for the reader), "note": why this
+name is that entity, "from"/"to": optional ISO dates}. Entities are named by public identifier only.
+Each key is pinned at most once. The identifier is looked up in entity_identifier and followed
+through ``entity_canon`` to the surviving entity, which must be active and not a government body;
+otherwise the pin does nothing and is listed in ``stats["pins_unresolved"]``. A pin applies to a
+party whose match key equals its key, after the skips above, and, when it has dates, only to a
+record whose event_date lies within from..to (both included; an undated record only when the pin
+has no dates). The party is graded by the normal rules first, on scratch counters: when they give an
+A to any entity (address or identifier corroboration) the normal result is kept
+(``stats["pins_yielded_to_corroborated"]``). Otherwise the normal result is dropped and one row is
+written for the pinned entity: grade B, method 'name_only', confidence 0.75, evidence "curated name
+pin: <note> ('<key>' = <legal name> [<entity>], <id>)", outcome ``B:name_pin``. This holds whether
+or not the normal rules found candidates, so a pin also serves as an alias. The compiled-employer-list
+cap still applies: a pin row of such a record is held at C (``C:name_pin_compiled_list``,
+``stats["pins_held_by_compiled_list"]``). ``stats["pins_applied"]`` counts B pin rows per key.
+
 Row values
 ----------
 entity_id = the canonical entity; role 'respondent' (the subject of the record; the schema
 has no 'defendant' role); method 'identifier' / 'name_address' when corroborated that way
-(identifier wins), else 'name_only'; decided_by 'rule:v10'; evidence = one readable line;
+(identifier wins), else 'name_only'; decided_by 'rule:v11'; evidence = one readable line;
 owner_at_event = ``Ownership.top_at(entity, record.event_date)``.
 Event predates recorded ownership (rule:v4): an A/B row whose event_date is before
 ``Ownership.owned_since(entity)`` (the latest valid_from on the chain to the top) gets the
@@ -307,7 +328,7 @@ evidence prefix ``PREDATES_TAG`` and is counted in
 ``stats["ab_event_predates_recorded_ownership"]``. The record still counts on the current
 family (OxyChem cases from before Berkshire's 2026 purchase stay on Berkshire, flagged).
 confidence: A identifier 0.97, A address 0.90; B 0.80 (0.70 through a former name or one
-substantial family among several, 0.75 established name);
+substantial family among several, 0.75 established name or curated name pin);
 C one family 0.40 (+0.10 corroborated); C several strict families 0.60/n (+0.10
 corroborated); C weak pass 0.25/n.
 
@@ -319,20 +340,26 @@ inserted. Rows written by anyone else are never touched.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 import unicodedata
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from pathlib import Path
 
 from . import families, normalize, resolve
 
-DECIDED_BY = "rule:v10"
+DECIDED_BY = "rule:v11"
 # rule:v7: company registers (Form 5500 sponsors, exempt organisations, FDIC institutions).
 # rule:v8: CMS hospitals and nursing homes, FMCSA motor carriers; Wikidata brand aliases.
 # rule:v9: register namesakes elsewhere no longer hide one substantial family; spacing variants.
 # rule:v10: substance at family level, more set-asides, same-state register namesakes, N.A.,
 # dated former-name holders.
+# rule:v11: curated name pins (curated/name_pins.json); Postal Service and placeholder skips.
+PINS_PATH = Path(__file__).resolve().parent / "curated" / "name_pins.json"
+PIN_SCHEMES = ("lei", "cik")
+PIN_CONFIDENCE = 0.75
 REGISTER_SOURCES = frozenset(("dol_form5500", "irs_eo_bmf", "fdic_institutions", "cms_providers", "fmcsa_census"))
 # Keep order when same-place register namesakes are folded into another family: FDIC, IRS, 5500,
 # CMS, FMCSA.
@@ -410,7 +437,8 @@ RON JAY
 
 _PLACEHOLDER = re.compile(r"^(?:UNKNOWN|UNK|NA|N A|NONE|NULL|NOT AVAILABLE|NOT APPLICABLE|TBD|"
                           r"UNKNOWN (?:OWNER|OPERATOR|DEFENDANT|PARTY|RESPONDENT|COMPANY)|OWNER|OPERATOR|"
-                          r"OWNER OPERATOR|OWNER AND OPERATOR|RESPONSIBLE PARTY|VARIOUS|ET AL|JOHN DOE|JANE DOE)$")
+                          r"OWNER OPERATOR|OWNER AND OPERATOR|RESPONSIBLE PARTY|VARIOUS|ET AL|JOHN DOE|JANE DOE|"
+                          r"(?:LEGAL )?(?:BUSINESS )?NAME NOT AVAILABLE)$")
 
 _GOV_PATTERNS = [
     ("place_of", re.compile(r"\b(?:CITY|TOWN|VILLAGE|COUNTY|BOROUGH|TOWNSHIP|PARISH|STATE|COMMONWEALTH|DISTRICT|"
@@ -433,7 +461,7 @@ _GOV_PATTERNS = [
     ("military", re.compile(r"\b(?:ARMY|NAVY|NAVAL|AIR FORCE|MARINE CORPS|NATIONAL GUARD|COAST GUARD|AFB)\b")),
     ("tribal", re.compile(r"\b(?:TRIBE|TRIBES|TRIBAL|PUEBLO|RANCHERIA|BAND OF|INDIAN COMMUNITY|"
                           r"INDIAN RESERVATION|NATION)\b")),
-    ("federal_agency", re.compile(r"\b(?:VETERANS AFFAIRS|VETERANS ADMINISTRATION|POSTAL SERVICE|FOREST SERVICE|"
+    ("federal_agency", re.compile(r"\b(?:VETERANS AFFAIRS|VETERANS ADMINISTRATION|POSTAL SERVICE|USPS|FOREST SERVICE|"
                                   r"NATIONAL PARK SERVICE|ENVIRONMENTAL PROTECTION AGENCY|GENERAL SERVICES "
                                   r"ADMINISTRATION|NASA|NATIONAL AERONAUTICS|TENNESSEE VALLEY AUTHORITY|"
                                   r"BUREAU OF RECLAMATION)\b")),
@@ -1047,7 +1075,40 @@ def _short(text: str | None, n: int = 70) -> str:
     return text if len(text) <= n else text[: n - 1] + "…"
 
 
-def run(con, own: families.Ownership | None = None) -> dict:
+def load_pins(path=None) -> list[dict]:
+    """The curated name pins (``curated/name_pins.json``): a list of {key, id, name, note, from?, to?}."""
+    with open(path or PINS_PATH, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def index_pins(entries: list[dict]) -> dict[str, dict]:
+    """key -> pin, with the identifier split into scheme and value. A key may be pinned once; the
+    identifier must be an LEI or a CIK."""
+    out: dict[str, dict] = {}
+    for p in entries:
+        key = p["key"]
+        if key in out:
+            raise ValueError(f"name pin key {key!r} given twice")
+        scheme, _, value = (p.get("id") or "").partition(":")
+        if scheme not in PIN_SCHEMES or not value:
+            raise ValueError(f"name pin {key!r}: id must be lei:<LEI> or cik:<CIK>, got {p.get('id')!r}")
+        out[key] = dict(p, scheme=scheme, value=value)
+    return out
+
+
+def pin_applies(pin: dict, event_date: str | None) -> bool:
+    """A pin with no dates applies to every record; one with from/to only to dated records inside
+    the window (both ends included)."""
+    lo, hi = pin.get("from"), pin.get("to")
+    if not lo and not hi:
+        return True
+    if not event_date:
+        return False
+    day = event_date[:10]
+    return (not lo or day >= lo) and (not hi or day <= hi)
+
+
+def run(con, own: families.Ownership | None = None, pins: list[dict] | None = None) -> dict:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     _ensure_schema(con)
     if own is None:
@@ -1294,7 +1355,29 @@ def run(con, own: families.Ownership | None = None) -> dict:
     former: Counter = Counter()
     contra_stats: Counter = Counter()
     substantial_set_aside: Counter = Counter()
-    for record_id, seq, name, key, event_date in parties:
+
+    # rule:v11: curated name pins, resolved to the surviving active entity carrying the identifier
+    pins = index_pins(load_pins() if pins is None else pins)
+    pin_target: dict[str, tuple[str, str]] = {}      # key -> (canonical entity id, legal name)
+    pins_unresolved: dict[str, str] = {}
+    for pkey, pin in sorted(pins.items()):
+        found = sorted(con.execute("""
+            SELECT DISTINCT coalesce(c.canon_id, i.entity_id), e.legal_name FROM entity_identifier i
+            LEFT JOIN temp.canon c ON c.entity_id = i.entity_id
+            JOIN entity e ON e.entity_id = coalesce(c.canon_id, i.entity_id)
+            WHERE i.scheme = ? AND i.value = ? AND e.status = 'active' AND coalesce(e.entity_kind, '') <> 'government'""",
+            (pin["scheme"], pin["value"])))
+        if found:
+            pin_target[pkey] = tuple(found[0])
+        else:
+            pins_unresolved[pkey] = pin["id"]
+    pins_applied: Counter = Counter()
+    pins_capped: Counter = Counter()
+    pin_yielded: Counter = Counter()
+
+    def decide(record_id, name, key, event_date, outcome, former, contra_stats, substantial_set_aside, skipped):
+        """The normal grading of one party: (chosen [(top, grade, confidence, evidence)], fams, dup_note).
+        The counters are parameters so that a pinned party can be graded on scratch counters."""
         rows = strict.get(key)
         pass_name = "strict"
         if not rows:
@@ -1305,11 +1388,11 @@ def run(con, own: families.Ownership | None = None) -> dict:
             pass_name = "spacing"
         if not rows:
             outcome["no_candidate"] += 1
-            continue
+            return [], {}, ""
         rows = [r for r in rows if ent.get(r[0], {}).get("kind") != "government"]
         if not rows:
             skipped["government_entity"] += 1
-            continue
+            return [], {}, ""
         tokens, significant = name_profile(key)
         if pass_name == "spacing":
             # never better than the normal rules: the least distinctive reading of the party key and
@@ -1414,7 +1497,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
         if pass_name == "weak":
             if n > MAX_CANDIDATES:
                 outcome["D:too_many_candidates"] += 1
-                continue
+                return [], {}, ""
             for top in sorted(fams):
                 f = fams[top]
                 note = f"; {f['contra'][1]}" if f["contra"] else ""
@@ -1430,7 +1513,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 former["former_only_qualifying"] += 1
             if generic_single:
                 outcome["D:generic_single_word"] += 1
-                continue
+                return [], {}, ""
             canon = f["best"]
             row_kind = f["cands"][canon]["row"][2]
             # rule:v10: a ticker anywhere in the family establishes it too
@@ -1488,7 +1571,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
         else:
             if generic_single:
                 outcome["D:generic_single_word"] += 1
-                continue
+                return [], {}, ""
             tops = sorted(fams)
             # rule:v10: families set aside as contradicted do not count toward MAX_CANDIDATES here
             n_eff = sum(1 for f in fams.values() if not _set_aside_contra(f))
@@ -1541,7 +1624,7 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 tops = [t for t in tops if fams[t]["corroborated"]]
                 if not tops or len(tops) > MAX_CANDIDATES:
                     outcome["D:too_many_candidates"] += 1
-                    continue
+                    return [], {}, ""
                 outcome["C:many_families_corroborated_subset"] += 1
             else:
                 outcome["C:several_families"] += 1
@@ -1550,10 +1633,33 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 conf = round(0.60 / n + (0.10 if f["corroborated"] else 0), 3)
                 note = f"; {f['contra'][1]}" if f["contra"] else ""
                 chosen.append((top, "C", conf, f"{n} candidate families: {name_text(f)}; {corr_text(f)}{note}"))
+        return chosen, fams, dup_note
 
-        for top, grade, conf, evidence in chosen:
-            evidence += dup_note
-            f = fams[top]
+    for record_id, seq, name, key, event_date in parties:
+        pin = pins.get(key)
+        target = pin_target.get(key) if pin and pin_applies(pin, event_date) else None
+        pinned = False
+        if target:
+            scratch = (Counter(), Counter(), Counter(), Counter(), Counter())
+            chosen, fams, dup_note = decide(record_id, name, key, event_date, *scratch)
+            if any(g == "A" for _t, g, _c, _e in chosen):
+                # the normal rules corroborate the party (address or identifier): they win
+                for real, tmp in zip((outcome, former, contra_stats, substantial_set_aside, skipped), scratch):
+                    real.update(tmp)
+                pin_yielded[key] += 1
+            else:
+                pinned = True
+        else:
+            chosen, fams, dup_note = decide(record_id, name, key, event_date, outcome, former, contra_stats,
+                                            substantial_set_aside, skipped)
+        if pinned:
+            entity_id, legal = target
+            out = [(entity_id, "B", PIN_CONFIDENCE, "name_only",
+                    f"curated name pin: {pin['note']} ('{key}' = {_short(legal, 60)} [{entity_id}], {pin['id']})")]
+        else:
+            out = [(fams[top]["best"], grade, conf, fams[top]["method"], evidence + dup_note)
+                   for top, grade, conf, evidence in chosen]
+        for entity_id, grade, conf, method, evidence in out:
             # A compiled employer list names many franchisees and local namesakes of famous
             # brands (a "McDonald's" there is usually a franchise owner, not the corporation),
             # so a name-only match from it is never better than a possible match.
@@ -1561,8 +1667,12 @@ def run(con, own: families.Ownership | None = None) -> dict:
                 grade, conf = "C", min(conf, 0.50)
                 evidence = "[compiled employer list: name-only match held as possible] " + evidence
                 outcome["capped_C:compiled_list_name_only"] += 1
-            entity_id = f["best"]
-            method = f["method"]
+                if pinned:
+                    pins_capped[key] += 1
+                    outcome["C:name_pin_compiled_list"] += 1
+            elif pinned:
+                pins_applied[key] += 1
+                outcome["B:name_pin"] += 1
             if grade in ("A", "B") and event_date:
                 if entity_id not in owned_since:
                     owned_since[entity_id] = own.owned_since(entity_id)
@@ -1616,6 +1726,10 @@ def run(con, own: families.Ownership | None = None) -> dict:
     stats["national_association_rows"] = na_keys
     stats["strict_keys_with_candidates"] = len(strict)
     stats["weak_names_with_candidates"] = len(weak)
+    stats["pins_applied"] = dict(sorted(pins_applied.items()))
+    stats["pins_held_by_compiled_list"] = dict(sorted(pins_capped.items()))
+    stats["pins_yielded_to_corroborated"] = dict(sorted(pin_yielded.items()))
+    stats["pins_unresolved"] = {"count": len(pins_unresolved), "keys": pins_unresolved}
     stats["rows_written"] = written
     stats["changes"] = {"deleted": max(deleted, 0), "inserted": max(inserted, 0)}
     return stats
