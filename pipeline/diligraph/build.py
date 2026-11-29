@@ -8,7 +8,7 @@ sample into ``--audit`` (``audit_export``). Each step is caught on its own like 
 so a failure in one still lets the report be written (and fails the job).
 
 Collectors in ``OPTIONAL_COLLECTORS`` (the Aftermath export, a sister project's site that
-may be down or not yet built) do not fail the job: their error is recorded in the report
+may be down or not yet built; the company registers; the agency sources) do not fail the job: their error is recorded in the report
 with ``"optional": true`` and the build goes on with what the other sources loaded.
 
 The site is written but not deployed here.
@@ -27,12 +27,16 @@ import traceback
 from pathlib import Path
 
 from . import audit_export, db, export, families, http, match, normalize, resolve
-from .sources import (aftermath, cfpb_enforcement, cpsc_recalls, doj_press, dol_osha, dol_whd, echo, edgar,
-                      fda_warning_letters, frb_enforcement, gleif, leie, msha_assessed, ofac_enforcement,
-                      sam_exclusions, sec_enforcement, violations)
+from .sources import (aftermath, cfpb_enforcement, cpsc_recalls, doj_press, dol_osha, dol_whd, echo, edgar, fdic,
+                      fda_warning_letters, form5500, frb_enforcement, gleif, irs_eo, leie, msha_assessed,
+                      ofac_enforcement, sam_exclusions, sec_enforcement, violations)
 
-COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar, "leie": leie, "violations": violations,
-              "aftermath": aftermath}
+# Company registers added 2026-11-29 (Form 5500 sponsors, IRS exempt organisations, FDIC
+# institutions): entity rows only, read after EDGAR. Optional: a failure is reported and the
+# build goes on with the entities already in the database.
+REGISTER_COLLECTORS = {"form5500": form5500, "irs_eo": irs_eo, "fdic": fdic}
+COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar, **REGISTER_COLLECTORS, "leie": leie,
+              "violations": violations, "aftermath": aftermath}
 # Agency sources added 2026-11-28. Each reads an agency page, file or keyed API that can change
 # or refuse a runner, so a failure is reported and the job carries on without that source.
 AGENCY_COLLECTORS = {"msha_assessed": msha_assessed, "fda_warning_letters": fda_warning_letters,
@@ -41,7 +45,7 @@ AGENCY_COLLECTORS = {"msha_assessed": msha_assessed, "fda_warning_letters": fda_
                      "doj_press": doj_press, "sec_enforcement": sec_enforcement,
                      "frb_enforcement": frb_enforcement, "cfpb_enforcement": cfpb_enforcement}
 COLLECTORS.update(AGENCY_COLLECTORS)
-OPTIONAL_COLLECTORS = frozenset(("aftermath", *AGENCY_COLLECTORS))   # a failure is reported, the job does not fail
+OPTIONAL_COLLECTORS = frozenset(("aftermath", *REGISTER_COLLECTORS, *AGENCY_COLLECTORS))   # a failure is reported, the job does not fail
 URL_CHECK_SOURCES = (leie.SOURCE_ID, violations.SOURCE_ID)   # one record each, after the ECHO three
 # Keyed APIs with small daily allowances (SAM allows about ten requests a day). Their raw files
 # are kept between builds: a copy younger than CACHE_FRESH_HOURS is used without asking the
@@ -79,6 +83,10 @@ def summarise(con) -> dict:
                   "record", "record_party", "capture"):
         out["tables"][table] = con.execute(f"select count(*) from {table}").fetchone()[0]
     out["entity_kinds"] = _rows(con, "select entity_kind, status, count(*) n from entity group by 1,2 order by n desc")
+    out["entities_by_source"] = _rows(con, """
+        select i.source_id, count(distinct i.entity_id) entities,
+               count(distinct case when e.status = 'merged' then i.entity_id end) merged
+        from entity_identifier i join entity e on e.entity_id = i.entity_id group by 1 order by 1""")
     out["link_kinds"] = _rows(con, "select link_kind, count(*) n, sum(end_date is null) open_ended from ownership_link group by 1")
     out["record_status"] = _rows(con, "select status, count(*) n from record group by 1 order by n desc limit 15")
     out["records_by_source"] = _rows(con, "select source_id, record_type, count(*) n, sum(withdrawn_at is not null) "

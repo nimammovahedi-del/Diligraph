@@ -50,3 +50,31 @@ sha256 differs from the manifest (`ExportError`).
 - The build treats this collector as optional (`build.OPTIONAL_COLLECTORS`): if the export is
   unreachable or fails a check, the report records the error with `"optional": true` and the
   job does not fail.
+
+## Company registers (`form5500.py`, `irs_eo.py`, `fdic.py`)
+
+Three registers widen the entity table beyond GLEIF and EDGAR so that small and private firms,
+nonprofits and banks named in agency records can be matched. They write `entity`,
+`entity_name` and `entity_identifier` rows only (FDIC also `ownership_link`), through the shared
+writer in `_register.py` (batched upserts, per-batch name/identifier diff as in `edgar.py`,
+merged entities keep their merge). Names that are not clearly an organisation are skipped and
+counted (`_register.person_reason`: the `_orgnames` organisation test, professional
+designations such as "DDS", and `match.person_reason`). EINs are matching keys only; the export
+never publishes them, and stats never print them. All three are optional collectors in
+`build.py`.
+
+- `dol_form5500`: Form 5500 plan sponsors, one entity per sponsor EIN (latest filing wins),
+  multiemployer boards and direct filing entities left out; DBA name as a trading name; HQ from
+  the location address, else the mailing address; `naics` from BUSINESS_CODE. The short-form
+  file is read only when it can be fetched and its (unverified) columns are present.
+- `irs_eo_bmf`: the four EO BMF region files, organisations with INCOME_CD 6 or more (gross
+  receipts of $1M or more) that are not subordinates of a group exemption; `entity_kind`
+  'nonprofit'.
+- `fdic_institutions`: every FDIC-insured institution (open and closed) from the BankFind API,
+  with `fdic_cert`, `rssd` and `lei` identifiers and prior names; its top holding company as a
+  second entity (`rssd`) linked as `direct_parent` (ended for a closed institution).
+
+`resolve.py` merges them into SEC/GLEIF entities (shared EIN, FDIC LEI, FDIC name + HQ city)
+and Form 5500 sponsors into the exempt organisation with their EIN; `match.py` (rule:v7) keeps
+same-place register namesakes from blocking a match and holds register-only matches that
+contradict a party's own state at C.

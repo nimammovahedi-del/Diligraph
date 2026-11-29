@@ -251,7 +251,7 @@ class MatchTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(tuple(rows[0])[:3], (g, "A", "name_address"))
         self.assertIn("party's own address AKRON, OH 44308 = HQ of Zylotex Medical Supply Inc", rows[0]["evidence"])
-        self.assertEqual(rows[0]["decided_by"], "rule:v6")
+        self.assertEqual(rows[0]["decided_by"], match.DECIDED_BY)
 
     def test_zip_alone_corroborates(self):
         g, rows = self.run_match("Fairlawn", "44308")

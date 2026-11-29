@@ -68,6 +68,41 @@ whole group stays unmerged (Union Carbide /NEW/ Seadrift TX and /NY/ Danbury CT)
 in two places merge nothing, and neither does a group with fewer than two members at L
 (the uniqueness refusal then stands). Counted apart in ``merges_by_rule``.
 
+Register rules
+--------------
+Register entities are those with identifiers from ``dol_form5500`` (Form 5500 sponsors),
+``irs_eo_bmf`` (exempt organisations) or ``fdic_institutions`` (banks and holding companies).
+They are always losers; the survivor is the canonical entity of the target (a GLEIF survivor
+when the SEC target was merged by the rules above, so merges never chain). Applied after the
+SEC/GLEIF rules, in this order:
+  * ``ein``: a 5500 sponsor or exempt organisation whose EIN an SEC filer states. Refused when
+    the EIN is stated by SEC entities of more than one canonical group
+    (``ein_on_several_sec``); when no name of the register entity (legal or DBA) agrees with a
+    name of the target's group (``names_agree``: equal strict or loose key, or one key's two or
+    more significant words all in the other; ``ein_name_differs``: a subsidiary or plan
+    administrator filing under someone else's EIN is left apart); or when the register HQ state
+    differs from every known HQ state of the group (``ein_hq_state_conflict``).
+  * ``ein_register``: a 5500 sponsor not merged above into the exempt organisation with the same
+    EIN (its canonical entity), with the same name and HQ checks (``ein_register_*``).
+  * ``fdic_lei``: an FDIC institution whose LEI GLEIF holds. Refused when two FDIC entities
+    state the LEI (``lei_claimed_by_several_fdic``); an LEI GLEIF lacks is counted
+    (``fdic_lei_not_in_gleif``) and blocks the name rule for that institution.
+  * ``fdic_name_place`` (no shared identifier): the FDIC entity's name key, of two or more words,
+    is the key of a legal-name row of SEC or GLEIF entities, and among those carriers the ones
+    with the same HQ state AND city (``match._city``), whose parenthetical qualifiers equal the
+    FDIC name's and whose legal form does not differ (``match.form_differs``), belong to exactly
+    one canonical group. Refused: ``fdic_several_targets``, ``target_has_fdic_lei_duplicate``
+    (the group already absorbed an FDIC institution by LEI), ``fdic_target_paired_twice`` (two
+    FDIC entities pick the same group: all refused). Namesakes only elsewhere:
+    ``fdic_namesakes_elsewhere``. Holding companies (FDIC abbreviations expanded by fdic.py)
+    reach their SEC filer this way; a GLEIF HQ at a registered agent's address does not match.
+Not done: 5500/IRS entities against SEC/GLEIF by name, and FDIC against 5500/IRS by name (a
+wrong merge is worse than a missed one; the matcher treats same-place register namesakes as
+duplicates instead, see match.py). Counters: ``merges_by_rule`` (rules above),
+``register_entities`` by source, ``register_not_merged`` by reason and
+``register_refusal_examples`` (names and ids, never an EIN). An undone merge restores status
+'inactive' for an FDIC entity whose identifiers carry an end date, else 'active'.
+
 Stats: ``not_merged`` has one reason per SEC entity with a GLEIF namesake that was not
 merged, plus the LEI refusals. ``refusal_breakdown`` gives patterns and examples for
 hq_state_conflict, jurisdiction_differs and several_gleif_candidates.
@@ -172,6 +207,7 @@ def _desired(con, stats: dict) -> None:
     """)
 
     _name_rules(con, stats)
+    _register_rules(con, stats)
 
 
 def jurisdictions_compatible(a: str | None, b: str | None) -> bool:
@@ -394,6 +430,249 @@ def _name_rules(con, stats: dict) -> None:
     stats["refusal_breakdown"] = _breakdown(secs, result, carriers, m)
 
 
+
+# ---------------------------------------------------------------- register rules (rule:v5)
+
+REGISTER_SOURCES = ("dol_form5500", "irs_eo_bmf", "fdic_institutions")
+EIN_SOURCES = ("dol_form5500", "irs_eo_bmf")
+
+
+def names_agree(a_keys, b_keys) -> bool:
+    """True when a name key of one side equals one of the other side (strict or loose key), or
+    the significant words of one key are all in a key of the other and are at least two
+    ("HILMAR CHEESE" / "HILMAR CHEESE CO INC"). One shared word alone ("KOCH" against "KOCH
+    MODULAR PROCESS SYSTEMS") is not enough."""
+    from . import match as m
+    from .normalize import loose_key
+    for a in a_keys:
+        for b in b_keys:
+            if not a or not b:
+                continue
+            if a == b or loose_key(a) == loose_key(b):
+                return True
+            sa, sb = set(m.name_profile(a)[1]), set(m.name_profile(b)[1])
+            small, big = (sa, sb) if len(sa) <= len(sb) else (sb, sa)
+            if len(small) >= 2 and small <= big:
+                return True
+    return False
+
+
+def _register_rules(con, stats: dict) -> None:
+    """Merges of register entities (Form 5500 sponsors, exempt organisations, FDIC institutions
+    and holding companies) into SEC/GLEIF entities, and of a Form 5500 sponsor into the exempt
+    organisation with its EIN. See the module doc, "Register rules"."""
+    from . import match as m
+
+    refused = stats["register_not_merged"] = Counter()
+    examples: dict[str, list[str]] = {}
+    want = dict(con.execute("SELECT loser, survivor FROM temp.rs_want"))
+
+    def canon(x):
+        return want.get(x, x)
+
+    stats["register_entities"] = {src: n for src, n in con.execute("""
+        SELECT source_id, count(DISTINCT entity_id) FROM entity_identifier WHERE source_id IN (?,?,?)
+        GROUP BY 1 ORDER BY 1""", REGISTER_SOURCES)}
+
+    class _Reg(dict):
+        """Register entity facts, read on first use (the registers hold many entities that
+        no rule ever looks at, so they are not all held in memory)."""
+
+        def __missing__(self, eid):
+            r = con.execute("""
+                SELECT min(i.source_id), e.legal_name, e.name_norm, e.hq_state, e.hq_city
+                FROM entity e JOIN entity_identifier i ON i.entity_id = e.entity_id
+                WHERE e.entity_id = ? AND i.source_id IN (?,?,?)""", (eid, *REGISTER_SOURCES)).fetchone()
+            if r is None or r[0] is None:
+                raise KeyError(eid)
+            value = {"source": r[0], "legal": r[1], "key": r[2], "hq": r[3], "city": m._city(r[4])}
+            self[eid] = value
+            return value
+
+        def __contains__(self, eid):
+            try:
+                self[eid]
+            except KeyError:
+                return False
+            return True
+
+    reg = _Reg()
+    keys_cache: dict[str, set] = {}
+
+    def own_keys(eid):
+        if eid not in keys_cache:
+            keys_cache[eid] = {r[0] for r in con.execute(
+                "SELECT name_norm FROM entity_name WHERE entity_id = ? AND name_kind IN ('legal','trading','as_written')",
+                (eid,))}
+        return keys_cache[eid]
+
+    members_of: dict[str, list[str]] = {}
+    for lo, su in want.items():
+        members_of.setdefault(su, []).append(lo)
+
+    def group(t):
+        """The target and every entity merged into it so far."""
+        return [t] + members_of.get(t, [])
+
+    def place(eid):
+        r = con.execute("SELECT hq_state, jurisdiction FROM entity WHERE entity_id = ?", (eid,)).fetchone()
+        return r[0], r[1]
+
+    def note(reason, rid, target=None):
+        refused[reason] += 1
+        ex = examples.setdefault(reason, [])
+        if len(ex) < 8:
+            r = reg[rid]
+            text = f"{r['source']} {r['legal']} [{rid}] {r['city'] or '-'}, {r['hq'] or '-'}"
+            if target:
+                t = con.execute("SELECT legal_name, hq_city, hq_state FROM entity WHERE entity_id = ?",
+                                (target,)).fetchone()
+                text += f" | {t[0]} [{target}] {t[1] or '-'}, {t[2] or '-'}"
+            ex.append(text)
+
+    new: list[tuple] = []
+    outcome: dict[str, tuple] = {}
+
+    def merge(rid, target, rule):
+        want[rid] = target
+        members_of.setdefault(target, []).append(rid)
+        new.append((rid, target, rule))
+        outcome[rid] = (f"merged:{rule}", target)
+
+    def checks(rid, target) -> str | None:
+        """None when the register entity may join target's group, else the refusal reason."""
+        members = group(target)
+        r = reg[rid]
+        if not names_agree(own_keys(rid), set().union(*(own_keys(x) for x in members))):
+            return "name_differs"
+        hqs = [place(x) for x in members]
+        if r["hq"] and not any(not hq or hq == r["hq"] for hq, _jur in hqs):
+            return "hq_state_conflict"
+        return None
+
+    # ---- rule ein: a Form 5500 sponsor or exempt organisation whose EIN an SEC filer states
+    pairs: dict[str, set] = {}
+    for rid, sid in con.execute("""
+            SELECT r.entity_id, s.entity_id FROM entity_identifier r
+            JOIN entity_identifier s ON s.scheme = 'ein' AND s.value = r.value AND s.source_id = 'sec_edgar'
+            WHERE r.scheme = 'ein' AND r.source_id IN (?,?)""", EIN_SOURCES):
+        pairs.setdefault(rid, set()).add(sid)
+    for rid in sorted(pairs):
+        if rid not in reg:
+            continue
+        targets = {canon(x) for x in pairs[rid]}
+        if len(targets) > 1:
+            note("ein_on_several_sec", rid)
+            outcome[rid] = ("refused:ein_on_several_sec", None)
+            continue
+        target = targets.pop()
+        why = checks(rid, target)
+        if why:
+            note(f"ein_{why}", rid, target)
+            outcome[rid] = (f"refused:ein_{why}", target)
+            continue
+        merge(rid, target, "ein")
+
+    # ---- rule ein_register: a Form 5500 sponsor into the exempt organisation with its EIN
+    for fid, iid in con.execute("""
+            SELECT f.entity_id, i.entity_id FROM entity_identifier f
+            JOIN entity_identifier i ON i.scheme = 'ein' AND i.value = f.value AND i.source_id = 'irs_eo_bmf'
+            WHERE f.scheme = 'ein' AND f.source_id = 'dol_form5500' ORDER BY f.entity_id""").fetchall():
+        if fid in want or fid not in reg or iid not in reg:
+            continue
+        target = canon(iid)
+        why = checks(fid, target)
+        if why:
+            note(f"ein_register_{why}", fid, target)
+            outcome.setdefault(fid, (f"refused:ein_register_{why}", target))
+            continue
+        merge(fid, target, "ein_register")
+
+    # ---- rule fdic_lei: an FDIC institution whose LEI GLEIF holds
+    fdic_lei: dict[str, set] = {}
+    lei_owners: dict[str, set] = {}
+    for fid, value, gid in con.execute("""
+            SELECT f.entity_id, f.value, g.entity_id FROM entity_identifier f
+            LEFT JOIN entity_identifier g ON g.scheme = 'lei' AND g.value = f.value AND g.source_id = 'gleif_lei'
+            WHERE f.scheme = 'lei' AND f.source_id = 'fdic_institutions'"""):
+        fdic_lei.setdefault(fid, set())
+        lei_owners.setdefault(value, set()).add(fid)
+        if gid:
+            fdic_lei[fid].add(gid)
+    states_lei = set(fdic_lei)
+    lei_survivors = set()
+    for fid in sorted(fdic_lei):
+        gids = fdic_lei[fid]
+        if not gids:
+            note("fdic_lei_not_in_gleif", fid)
+            outcome[fid] = ("refused:fdic_lei_not_in_gleif", None)
+            continue
+        shared = any(len(owners) > 1 for v, owners in lei_owners.items() if fid in owners)
+        if shared or len({canon(g) for g in gids}) > 1:
+            note("lei_claimed_by_several_fdic" if shared else "fdic_states_several_leis", fid)
+            outcome[fid] = ("refused:lei_shared", None)
+            continue
+        target = canon(gids.pop())
+        merge(fid, target, "fdic_lei")
+        lei_survivors.add(target)
+
+    # ---- rule fdic_name_place: same name key (legal names), same HQ state and city, one target
+    fdic = [r[0] for r in con.execute("SELECT DISTINCT entity_id FROM entity_identifier WHERE source_id = "
+                                      "'fdic_institutions' ORDER BY 1")
+            if r[0] not in want and r[0] not in states_lei]
+    chosen: dict[str, list[str]] = {}
+    for fid in fdic:
+        r = reg[fid]
+        if len(r["key"].split()) < 2:
+            refused["fdic_single_word_name"] += 1
+            continue
+        if not (r["hq"] and r["city"]):
+            refused["fdic_no_hq"] += 1
+            continue
+        targets, elsewhere = set(), 0
+        parens, legal = m.parentheticals(r["legal"]), r["legal"]
+        for cid, cname, chq, ccity in con.execute("""
+                SELECT n.entity_id, n.name, e.hq_state, e.hq_city FROM entity_name n
+                JOIN entity e ON e.entity_id = n.entity_id
+                WHERE n.name_norm = ? AND n.name_kind = 'legal'
+                  AND (n.entity_id IN (SELECT entity_id FROM temp.rs_sec)
+                       OR n.entity_id IN (SELECT entity_id FROM temp.rs_gl))""", (r["key"],)):
+            if chq != r["hq"] or m._city(ccity) != r["city"]:
+                elsewhere += 1
+                continue
+            if m.parentheticals(cname) != parens or m.form_differs(legal, cname):
+                refused["fdic_namesake_contradicted"] += 1
+                continue
+            targets.add(canon(cid))
+        if not targets:
+            if elsewhere:
+                note("fdic_namesakes_elsewhere", fid)
+            continue
+        if len(targets) > 1:
+            note("fdic_several_targets", fid)
+            outcome[fid] = ("refused:fdic_several_targets", None)
+            continue
+        t = targets.pop()
+        if t in lei_survivors:
+            note("target_has_fdic_lei_duplicate", fid, t)
+            outcome[fid] = ("refused:target_has_fdic_lei_duplicate", t)
+            continue
+        chosen.setdefault(t, []).append(fid)
+    for t, fids in sorted(chosen.items()):
+        if len(fids) > 1:
+            for fid in fids:
+                note("fdic_target_paired_twice", fid, t)
+                outcome[fid] = ("refused:fdic_target_paired_twice", t)
+            continue
+        merge(fids[0], t, "fdic_name_place")
+
+    con.executemany("INSERT INTO temp.rs_want (loser, survivor, rule) VALUES (?,?,?)", new)
+    con.executemany("INSERT OR REPLACE INTO temp.resolve_outcome VALUES (?,?,?)",
+                    [(e, o, t) for e, (o, t) in sorted(outcome.items())])
+    stats["register_not_merged"] = dict(sorted(refused.items()))
+    stats["register_refusal_examples"] = examples
+
+
 def _breakdown(secs, result, carriers, m) -> dict:
     out: dict = {}
     for reason in ("hq_state_conflict", "jurisdiction_differs", "several_gleif_candidates"):
@@ -441,8 +720,13 @@ def run(con) -> dict:
 
         # ---- apply as a difference
         changes = stats["changes"]
+        # an undone merge restores 'active' (the only status EDGAR, Form 5500 and the IRS file
+        # write), or 'inactive' for an FDIC entity whose identifiers carry an end date
         changes["unmerged"] = con.execute("""
-            UPDATE entity SET status = 'active', merged_into = NULL
+            UPDATE entity SET merged_into = NULL,
+                   status = CASE WHEN EXISTS (SELECT 1 FROM entity_identifier i WHERE i.entity_id = entity.entity_id
+                                              AND i.source_id = 'fdic_institutions' AND i.valid_to IS NOT NULL)
+                                 THEN 'inactive' ELSE 'active' END
             WHERE status = 'merged' AND entity_id NOT IN (SELECT loser FROM temp.rs_want)
         """).rowcount
         changes["merged_new_or_moved"] = con.execute("""
