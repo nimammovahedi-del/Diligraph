@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Enforcement Actions Search | OCC</title>
+  <meta name="description" content="Enforcement Actions Search. Office of the Comptroller of the Currency (OCC)">
+  <link href="/EASearch/assets/img/occ-seal.gif" rel="icon">
+
+
+
+  <link rel="preload" href="https://occ.gov/fonts/merriweather/Latin-Merriweather-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://occ.gov/fonts/open-sans/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://occ.gov/fonts/open-sans/OpenSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://occ.gov/fonts/open-sans/OpenSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://occ.gov/fonts/fontawesome/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+
+  
+  <link href="/EASearch/assets/css/lib?v=F0YfNyygDRlrAzzX8tus0W6zh5zAHJ0wJsXWibGx1Ek1" rel="stylesheet"/>
+
+
+  <link href="https://occ.gov/css/import.css" rel="stylesheet">
+  <link href="/EASearch/css/site?v=udNwWsOkdP8smKAyaIruHi_CikhdC3AnmGk86OFCWUw1" rel="stylesheet"/>
+
+
+  <script src="/EASearch/assets/js/lib?v=89Q1yn808_VtE8XMqfueV1_UVN6TtpjDE31x5Q267RU1"></script>
+
+  <script src="/EASearch/assets/js/lib-ex?v=gtGQT70_aSjTO30ZFD4Z2b53nXf8L-pDyKtozY3K5RA1"></script>
+
+  <script src="/EASearch/js/site-init?v=AYhmvapUyc7uPW5R-iySvJdt24uZXm5Tdy8JLyPS7O81"></script>
+
+  <script>occApp.EAS.baseHref = '/EASearch';</script>
+  <script src="https://occ.gov/scripts/environment-ext.js"></script>
+
+  <script async src="https://occ.gov/scripts/google-analytics.js"></script>
+  <!-- We participate in the US government's analytics program. See the data at analytics.usa.gov. -->
+  <script async src="//dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=OCC" id="_fed_an_ua_tag"></script>
+  
+  <script>CE_NO_COOKIES = true;</script>
+</head>
+
+<body id="nav-pubson">
+  
+
+
+<header id="defaultHeader">
+  
+  <a href="https://occ.gov">
+    <img src="/EASearch/assets/img/occ-logo-des.svg" alt="Office of the Comptroller of the Currency">
+  </a>
+</header>
+
+<div id="defaultMessage" style="display:none"></div>
+
+
+  <section id="site-content" class="usa-section">
+    <div class="grid-container">
+      <div class="grid-row grid-gap">
+
+        <section id="occgov_content_section" class="usa-layout-docs__main grid-col usa-layout-docs">
+          <h1 class="margin-top-05">Enforcement Actions Search</h1>
+          
+
+          <main id="main_content">
+            
+
+
+<div class="enforcement-actions table-view">
+<form action="/EASearch/" id="simpleForm" method="get">
+
+
+
+<section class="simple-search">
+  <div class="margin-bottom-2">
+    <label for="inputSearchS" class="usa-label display-inline maxw-auto">
+      Enter a bank name, person's name, city, state, or other details.
+      <button type="button" class="tooltip-open" aria-label="Show Help">
+        <span class="fa fa-lg fa-question-circle" aria-hidden="true"></span>
+      </button>
+    </label>
+
+    <div class="tooltip-info usa-alert usa-alert--info usa-alert--no-icon" role="status" style="display:none">
+      <button type="button" class="tooltip-close" aria-label="Close Help">
+        <span class="fa fa-lg fa-window-close" aria-hidden="true"></span>
+      </button>
+      <div class="usa-alert__body">
+        <h4 class="usa-alert__heading">Help</h4>
+        <p class="usa-alert__text">
+          Enter details to help find enforcement actions.<br /><br />
+          <b>Example #1:</b> John Doe, New York, NY<br />
+          
+          <b>Example #2:</b> Woodgrove Bank, civil money penalty<br />
+          <b>Example #3:</b> Contoso Ltd., formal agreements, 2015<br /><br />
+          Use the Advanced Search to select a date range.<br />
+          To only return all records, leave the search field empty.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-row margin-top-05">
+      <div class="grid-col-fill">
+        <input class="usa-input maxw-full" id="inputSearchS" name="q" placeholder="Search enforcement actions" type="search" value="" />
+      </div>
+      <div class="grid-col-auto">
+        <button id="btnSimpleSearch" type="submit" title="Search">
+          <span class="fa fa-search" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-row grid-gap flex-align-center margin-bottom-2">
+    <div class="grid-col-fill display-flex flex-align-center">
+      
+      <div id="simpleProgress" class="font-body-xs" style="display:none">Loading<span aria-hidden="true">...</span></div>
+      <div class="category-info">
+        <span>Search within</span>
+        <span class="category-details text-bold">Bank Name</span>
+      </div>
+    </div>
+    <div class="grid-col-auto">  
+      <a href="javascript:void(0)" id="showAdvancedSearch" class="action-link" aria-label="Show Advanced Search" role="button">Advanced<span aria-hidden="true">...</span></a>
+    </div>
+  </div>
+
+  
+  
+</section>
+</form>
+<form action="/EASearch/" id="advancedForm" method="get"><section class="slider advanced-search" style="display:none">
+  <h2>Advanced Search</h2>
+  
+  <div class="margin-bottom-2">
+    <label for="inputSearchA" class="usa-label display-inline maxw-auto">
+      Enter a bank name, person's name, city, state, or other details.
+      <button type="button" class="tooltip-open" aria-label="Show Help">
+        <span class="fa fa-lg fa-question-circle" aria-hidden="true"></span>
+      </button>
+    </label>
+
+    <div class="tooltip-info usa-alert usa-alert--info usa-alert--no-icon" role="status" style="display:none">
+      <button type="button" class="tooltip-close" aria-label="Close Help">
+        <span class="fa fa-lg fa-window-close" aria-hidden="true"></span>
+      </button>
+      <div class="usa-alert__body">
+        <h4 class="usa-alert__heading">Help</h4>
+        <p class="usa-alert__text">
+          Enter details to help find enforcement actions.<br /><br />
+          <b>Example #1:</b> John Doe, New York, NY<br />
+                      
+          <b>Example #2:</b> Woodgrove Bank, civil money penalty<br />
+          <b>Example #3:</b> Contoso Ltd., formal agreements, 2015<br /><br />
+          Use the Advanced Search to select a date range.<br />
+          To only return all records, leave the search field empty.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-row margin-top-05">
+      <div class="grid-col-fill">
+        <input class="usa-input maxw-full advanced-input" id="inputSearchA" name="q" placeholder="Search enforcement actions" type="search" value="" />
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-row grid-gap flex-align-center margin-bottom-2">
+    <div class="grid-col-fill display-flex flex-align-center">
+      <div class="search-spinner-element search-spinner" style="display:none"></div>
+      <div id="advancedProgress" class="font-body-xs" style="display:none">Loading<span aria-hidden="true">...</span></div>
+      <div class="category-info">
+        <span>Search within</span>
+        <span class="category-details text-bold">Bank Name</span>
+      </div>
+    </div>
+    <div class="grid-col-auto">
+      <a href="javascript:void(0)" id="showSimpleSearch" class="action-link" aria-label="Show Simple Search" role="button">Close Advanced<span aria-hidden="true">...</span></a>
+    </div>
+  </div>
+
+  <div class="relative">
+    <div class="margin-bottom-2">
+      <fieldset class="date-ranges">
+        <legend class="usa-sr-only">Date Ranges:</legend>
+        <div class="date-range">
+          
+          <div class="usa-label margin-top-1">Start Date Range:</div>
+          <div class="mobile-lg:display-inline">
+            <input aria-label="Enter Beginning Start Date, format as mm/dd/yyyy" class="usa-input date begin-date" data-val="true" data-val-required="The startDteMin field is required." id="startDteMin" name="startDteMin" placeholder="mm/dd/yyyy" type="text" value="01/01/2025" />
+          </div>
+          <div class="mobile-lg:display-inline mobile-lg:margin-left-2">
+            <input aria-label="Enter Ending Start Date, format as mm/dd/yyyy" class="usa-input date end-date" data-val="true" data-val-required="The startDteMax field is required." id="startDteMax" name="startDteMax" placeholder="mm/dd/yyyy" type="text" value="" />
+          </div>
+        </div>
+        <div class="date-range">
+          
+          <div class="usa-label margin-top-1">Termination Date Range:</div>
+          <div class="mobile-lg:display-inline">
+            <input aria-label="Enter Beginning Termination Date, format as mm/dd/yyyy" class="usa-input date begin-date" data-val="true" data-val-required="The termDteMin field is required." id="termDteMin" name="termDteMin" placeholder="mm/dd/yyyy" type="text" value="" />
+          </div>
+          <div class="mobile-lg:display-inline mobile-lg:margin-left-2">
+            <input aria-label="Enter Ending Termination Date, format as mm/dd/yyyy" class="usa-input date end-date" data-val="true" data-val-required="The termDteMax field is required." id="termDteMax" name="termDteMax" placeholder="mm/dd/yyyy" type="text" value="" />
+          </div>
+        </div>
+        <div id="dateError" style="display:none">Error</div>
+      </fieldset>
+    </div>
+
+    <div class="margin-bottom-2">
+      <fieldset>
+        <legend class="usa-sr-only">Enforcement Action Types:</legend>
+        <div class="margin-bottom-2">
+          
+          <label for="selectEATypes" class="usa-label margin-top-1 margin-bottom-05" aria-label="Select Action Type(s). Press enter to open selection, tab through available options and enter to select/unselect.">Select Action Type(s):</label>
+          <div id="selectEATypesContainer"></div>
+        </div>
+
+        <div class="occ-custom-checkbox">
+          <input data-val="true" data-val-required="The indOnly field is required." id="indOnly" name="indOnly" title="Individual Actions" type="checkbox" value="true" /><input name="indOnly" type="hidden" value="false" />
+          <label for="indOnly">Show Records for Individuals</label>
+        </div>
+        <div class="occ-custom-checkbox">
+          <input checked="checked" data-val="true" data-val-required="The instOnly field is required." id="instOnly" name="instOnly" title="Institution Actions" type="checkbox" value="true" /><input name="instOnly" type="hidden" value="false" />
+          <label for="instOnly">Show Records for Institutions</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="margin-bottom-2">
+      <fieldset class="padding-top-2">
+        <legend class="usa-sr-only">Terminated Records:</legend>
+        <div class="occ-custom-checkbox">
+          <input data-val="true" data-val-required="The terminatedOnly field is required." id="terminatedOnly" name="terminatedOnly" title="Terminated Records" type="checkbox" value="true" /><input name="terminatedOnly" type="hidden" value="false" />
+          <label for="terminatedOnly">Show Terminated Records</label>
+        </div>
+        <div class="occ-custom-checkbox">
+          <input data-val="true" data-val-required="The activeOnly field is required." id="activeOnly" name="activeOnly" title="Active Records" type="checkbox" value="true" /><input name="activeOnly" type="hidden" value="false" />
+          <label for="activeOnly">Show Active Records</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="margin-bottom-2">
+      <fieldset>
+        <legend class="usa-sr-only">Enforcement Subject Matters:</legend>
+        <label for="selectSubjectMatters" class="usa-label margin-top-1 margin-bottom-05" aria-label="Select Subject Matter(s). Press enter to open selection, tab through available options and enter to select/unselect.">Select Subject Matter(s):</label>
+        
+        
+        
+        
+        <div id="selectEASubjectMattersContainer"></div>
+      </fieldset>
+    </div>
+
+    <div class="disclaimer-1829 padding-top-1 padding-bottom-3" style="display:none">
+      <span class="disclaimer-1829-title">* Disclaimer: 1829 - Prohibition Notifications: </span>Prohibition Notifications prior to December 23, 2022, do not appear on these lists due to statutory changes to <a href="https://uscode.house.gov/view.xhtml?req=(title:12%20section:1829%20edition:prelim)" target="_blank" rel="noopener noreferrer">12 USC § 1829</a> pursuant to the Fair Hiring in Banking Act.
+    </div>
+
+    <div>
+      <button type="submit" id="btnAdvancedSearch" title="Search" class="usa-button usa-button--primary margin-bottom-1">
+        Search
+      </button>
+      <button type="reset" id="btnAdvancedReset" class="usa-button usa-button--outline margin-bottom-1" title="Reset">
+        Reset
+      </button>
+    </div>
+  </div>
+</section>
+</form>
+    <div class="data">
+        <div id="divControls" class="grid-row grid-gap">
+    <div class="tablet-lg:grid-col-fill">
+      <div class="search-spinner-element search-spinner-container" style="display:none">
+        <div class="search-spinner"></div>
+      </div>
+      <div id="allRecordsContainer" style="display:none">
+        <div id="allRecords" tabindex="0" role="alert" aria-live="polite">
+          <span id="fromRecords">1</span> to <span id="toRecords">10</span> of <span id="totalRecords">10</span> total records
+        </div>
+      </div>
+    </div>
+
+    <div id="selectView" class="tablet-lg:grid-col-auto">
+      <ul class="usa-button-group usa-button-group--segmented flex-justify-center">
+        <li class="usa-button-group__item">
+          
+          <div tabindex="0" class="usa-button usa-button--outline" data-type="Cards" title="Card View">
+            <span class="fa fa-th-list display-none mobile-lg:display-inline-block" aria-hidden="true"></span>
+            <span class="control-link-text" role="link">Card View</span>
+            <span class="usa-sr-only">Screen readers work best with Card View.</span>
+            <span class="usa-sr-only">Press enter to view results in a card format.</span>
+          </div>
+        </li>
+        <li class="usa-button-group__item">
+          
+          <div tabindex="0" class="usa-button usa-button--outline selected" data-type="Table" title="Table View">
+            <span class="fa fa-table display-none mobile-lg:display-inline-block" aria-hidden="true"></span>
+            <span class="control-link-text" role="link">Table View</span>
+            <span class="usa-sr-only">Press enter to view results in a table format.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="tablet-lg:grid-col-fill">
+      <div class="grid-row flex-justify-center tablet-lg:flex-justify-end">
+        <label for="sortBy" title="Sort by list">Sort By: </label>
+        <select id="sortBy" class="usa-select display-inline">
+            <option value="1">Bank Name (A-Z)</option>
+            <option value="101">Bank Name (Z-A)</option>
+            <option value="2">Charter No. (Low-High)</option>
+            <option value="102">Charter No. (High-Low)</option>
+            <option value="4">Individual Name (A-Z)</option>
+            <option value="104">Individual Name (Z-A)</option>
+            <option value="5">City, State (A-Z)</option>
+            <option value="105">City, State (Z-A)</option>
+            <option value="6">Action Type (A-Z)</option>
+            <option value="106">Action Type (Z-A)</option>
+            <option value="7">Amount (Low-High)</option>
+            <option value="107">Amount (High-Low)</option>
+            <option value="8">Start Date (Older-Newer)</option>
+            <option value="108">Start Date (Newer-Older)</option>
+            <option value="9">Termination Date (Older-Newer)</option>
+            <option value="109">Termination Date (Newer-Older)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+
+
+      <div class="data-wrapper">
+        <table class="table stacked-table table-striped">
+          <thead class="table-header-group">
+            <tr>
+              <th id="party-header" tabindex="0" colspan="4" data-row="1" scope="col">
+                <div class="top th-padding relative">
+                  Party Subject to Action
+                </div>
+              </th>
+              <th id="location-header" rowspan="2" data-top-col="2" data-bottom-col="5" data-row="1" data-order="5" data-sort="5" scope="col" class="relative">
+                <div class="mid th-padding">
+                  City, State
+                </div>
+                <span class="fa fa-times absolute" tabindex="0"><span class="usa-sr-only">Hide Column</span></span>
+                <span class="fa fa-sort absolute sort-indicator" tabindex="0">
+                  <span class="usa-sr-only">Sort by City, State link. Press enter to sort.</span>
+                </span>
+              </th>
+              <th id="action-header" colspan="2" data-row="1" scope="col">
+                <div class="top th-padding">
+                  Action
+                </div>
+              </th>
+              <th id="start-header" colspan="2" data-row="1" scope="col">
+                <div class="top th-padding">
+                  Start
+                </div>
+              </th>
+              <th id="termination-header" colspan="2" data-row="1" scope="col">
+                <div class="top th-padding">
+                  Termination
+                </div>
+              </th>
+              <th id="docket-header" rowspan="2" data-top-col="6" data-bottom-col="12" data-row="1" data-order="12" scope="col" class="relative">
+                <div class="mid th-padding">
+                  Docket Number
+                </div>
+                <span class="fa fa-times absolute" tabindex="0">
+                  <span class="usa-sr-only">Hide Column</span>
+                </span>
+              </th>
+              <th id="ea-subject-matters-header" rowspan="2" data-top-col="7" data-bottom-col="13" data-row="1" data-order="13" scope="col" class="relative">
+                <div class="mid th-padding">
+                  Subject Matters
+                </div>
+                <span class="fa fa-times absolute" tabindex="0">
+                  <span class="usa-sr-only">Hide Column</span>
+                </span>
+              </th>
+            </tr>
+            <tr>
+              <th id="bank-header" data-bottom-col="1" data-row="2" data-partners="2,3,4" data-top-col="1" data-order="1" data-sort="101" class="relative">
+                <div class="bottom th-padding">
+                  Institution<br>(Bank Name)
+                </div>
+                <span class="fa fa-times absolute" tabindex="0"><span class="usa-sr-only">Hide Column</span></span>
+                <span class="fa fa-sort absolute sort-indicator" tabindex="0">
+                  <span class="usa-sr-only">Sort by Institution link. Press enter to sort.</span>
+                </span>
+              </th>
+              <th id="charter-header" data-bottom-col="2" data-row="2" data-partners="1,3,4" data-top-col="1" data-order="2" data-sort="2" class="relative">
+                <div class="bottom th-padding">
+                  Charter Number
+                </div>
+                <span class="fa fa-times absolute" tabindex="0"><span class="usa-sr-only">Hide Column</span></span>
+                <span class="fa fa-sort absolute sort-indicator" tabindex="0">
+                  <span class="usa-sr-only">Sort by Charter Number link. Press enter to sort.</span>
+                </span>
+              </th>
+              <th id="company-header" data-bottom-col="3" data-row="2" data-partners="1,2,4" data-top-col="1" data-order="3" data-sort="3" class="relative">
+                <div class="bottom th-padding">
+                  Company
+                </div>
+                <span class="fa fa-times absolute" tabindex="0"><span class="usa-sr-only">Hide Column</span></span>
+                <span class="fa fa-sort absolute sort-indicator" tabindex="0">
+                  <span class="usa-sr-only">Sort by Company link. Press enter to sort.</span>
+                </span>
+              </th>
+              <th id="lastname-header" data-bottom-col="4" data-row="2" data-partners="1,2,3" data-top-col="1" data-order="4" data-sort="4" class="relative">
+                <div class="bottom th-padding">
+                  Individual
+                </div>
+                <span class="fa fa-times absolute" tabindex="0"><span class="usa-sr-only">Hide Column</span></span>
+                <span class="fa fa-sort absolute sort-indicator" tabindex="0">
+                  <span class="usa-sr-only">Sort by Individual link. Press enter to sort.</span>
+                </span>
+              </th>
+              <th id="typecode-header" data-bottom-col="6" data-row="2" data-partners="7" data-top-col="3" data-order="5" data-sort="6" class="relative">
+                <div class="bottom th-padding">
+                  Type
+                </div>
+                <span class="fa fa-times absolute" tabindex="0"><span class="usa-sr-only">Hide Column</span></span>
+                <span class="fa fa-sort absolute sort-indicator" tabindex="0">
+                  <span class="usa-sr-only">Sort by Type link. Press enter to sort.</span>
+                </span>
+              </th>
+              <th id="amount-header" data-bottom-col="7" data-row="2" data-partners="6" data-top-col="3" data-order="6" data-sort="7" class="relative">
+                <div class="bottom th-padding">
+                  Amount
+                </div>
+                <span class="fa fa-times absolute" tabindex="0"><span class="usa-sr-only">Hide Column</span></span>
+                <span class="fa fa-sort absolute sort-indicator" tabindex="0">
+                  <span class="usa-sr-only">Sort by Amount link. Press enter to sort.</span>
+                </span>
+              </th>
+              <th id="startDate-header" data-bottom-col="8" data-row="2" data-partners="9" data-top-col="4" data-order="7" data-sort="8" class="relative">
+                <div class="bottom th-padding">
+                  Date
+                </div>
+                <span class="fa fa-times absolute" tabindex="0"><span class="usa-sr-only">Hide Column</span></span>
+                <span class="fa fa-sort absolute sort-indicator" tabindex="0">
+                  <span class="usa-sr-only">Sort by Start Date link. Press enter to sort.</span>
+                </span>
+              </th>
+              <th id="startDoc-header" data-bottom-col="9" data-row="2" data-partners="8" data-top-col="4" data-order="8" class="relative">
+                <div class="bottom th-padding">
+                  Doc
+                </div>
+                <span class="fa fa-times absolute" tabindex="0"><span class="usa-sr-only">Hide Column</span></span>
+              </th>
+              <th id="terminationDate-header" data-bottom-col="10" data-row="2" data-partners="11" data-top-col="5" data-order="9" data-sort="9" class="relative">
+                <div class="bottom th-padding">
+                  Date
+                </div>
+                <span class="fa fa-times absolute" tabindex="0"><span class="usa-sr-only">Hide Column</span></span>
+                <span class="fa fa-sort absolute sort-indicator" tabindex="0">
+                  <span class="usa-sr-only">Sort by Termination Date link. Press enter to sort.</span>
+                </span>
+              </th>
+              <th id="terminationDoc-header" data-bottom-col="11" data-row="2" data-partners="10" data-top-col="5" data-order="10" class="relative">
+                <div class="bottom th-padding">
+                  Doc
+                </div>
+                <span class="fa fa-times absolute" tabindex="0"><span class="usa-sr-only">Hide Column</span></span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr class="show-results">
+                <td headers="bank-header party-header" data-th="Institution">
+                  
+                  
+                  42 North Private Bank
+                  
+                </td>
+                <td class="cell-center" headers="charter-header party-header" data-th="Charter Number">
+                  713964
+                </td>
+                <td headers="company-header party-header" data-th="Company Name">
+                  
+                </td>
+                <td headers="lastname-header party-header" data-th="Individual">
+                  &nbsp;
+                </td>
+                <td headers="location-header" data-th="City, State">
+                  Canton, MA
+                </td>
+                <td class="cell-center" headers="typecode-header action-header" data-th="Type">
+                    <span title="Cease-and-Desist Order (C&amp;D) or Personal Cease-and-Desist Order (PC&amp;D)">
+                      C&amp;D
+                    </span>
+                </td>
+                <td class="cell-right" headers="amount-header action-header" data-th="Amount">
+                  $0
+                </td>
+                <td class="cell-center" headers="startDate-header start-header" data-th="Start Date">
+                  01/30/2025
+                </td>
+                <td class="cell-center" headers="startDoc-header start-header" data-th="Start Doc">
+                  <div><a href='https://occ.gov/static/enforcement-actions/eaAA-ENF-2024-110.pdf' target='_blank' rel='noopener noreferrer'>AA-ENF-2024-110</a></div>
+                </td>
+                <td class="cell-center" headers="terminationDate-header termination-header" data-th="Termination Date">
+                  &nbsp;
+                </td>
+                <td class="cell-center" headers="terminationDoc-header termination-header" data-th="Termination Doc">
+                  &nbsp;
+                </td>
+                <td class="cell-center" headers="docket-header" data-th="Docket Number">
+AA-ENF-2024-110                </td>
+                <td headers="ea-subject-matters-header" data-th="Subject Matters">
+                  
+                  <ul id='th_1' data-subject-matters='[{&quot;children&quot;:[],&quot;value&quot;:&quot;28&quot;,&quot;name&quot;:&quot;Board / Management Oversight&quot;,&quot;code&quot;:&quot;CAMELS-M&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;23&quot;,&quot;name&quot;:&quot;Capital&quot;,&quot;code&quot;:&quot;CAMELS-C&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;31&quot;,&quot;name&quot;:&quot;Earnings&quot;,&quot;code&quot;:&quot;CAMELS-E&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;32&quot;,&quot;name&quot;:&quot;Liquidity&quot;,&quot;code&quot;:&quot;CAMELS-L&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;82&quot;,&quot;name&quot;:&quot;Noncompliance with Enforcement Action&quot;,&quot;code&quot;:&quot;NONEA&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;33&quot;,&quot;name&quot;:&quot;Sensitivity to Market Risk&quot;,&quot;code&quot;:&quot;CAMELS-S&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;91&quot;,&quot;name&quot;:&quot;Strategic Planning&quot;,&quot;code&quot;:&quot;SP&quot;}]'></ul>
+                </td>
+              </tr>
+              <tr class="show-results">
+                <td headers="bank-header party-header" data-th="Institution">
+                  
+                  
+                  American Express National Bank
+                  
+                </td>
+                <td class="cell-center" headers="charter-header party-header" data-th="Charter Number">
+                  25151
+                </td>
+                <td headers="company-header party-header" data-th="Company Name">
+                  
+                </td>
+                <td headers="lastname-header party-header" data-th="Individual">
+                  &nbsp;
+                </td>
+                <td headers="location-header" data-th="City, State">
+                  Sandy, UT
+                </td>
+                <td class="cell-center" headers="typecode-header action-header" data-th="Type">
+                    <span title="Cease-and-Desist Order (C&amp;D) or Personal Cease-and-Desist Order (PC&amp;D)">
+                      C&amp;D
+                    </span>
+                </td>
+                <td class="cell-right" headers="amount-header action-header" data-th="Amount">
+                  $0
+                </td>
+                <td class="cell-center" headers="startDate-header start-header" data-th="Start Date">
+                  10/08/2026
+                </td>
+                <td class="cell-center" headers="startDoc-header start-header" data-th="Start Doc">
+                  <div><a href='https://occ.gov/static/enforcement-actions/eaAA-ENF-2026-46.pdf' target='_blank' rel='noopener noreferrer'>AA-ENF-2026-46</a></div>
+                </td>
+                <td class="cell-center" headers="terminationDate-header termination-header" data-th="Termination Date">
+                  &nbsp;
+                </td>
+                <td class="cell-center" headers="terminationDoc-header termination-header" data-th="Termination Doc">
+                  &nbsp;
+                </td>
+                <td class="cell-center" headers="docket-header" data-th="Docket Number">
+                 </td>
+                <td headers="ea-subject-matters-header" data-th="Subject Matters">
+                  
+                  <ul id='th_2' data-subject-matters='[{&quot;children&quot;:[{&quot;children&quot;:[],&quot;value&quot;:&quot;20&quot;,&quot;name&quot;:&quot;BSA Risk Assessment&quot;,&quot;code&quot;:&quot;BSA/AML-RA&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;17&quot;,&quot;name&quot;:&quot;BSA Training&quot;,&quot;code&quot;:&quot;BSA/AML-Train&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;9&quot;,&quot;name&quot;:&quot;Customer/Enhanced Due Diligence (CDD/EDD)&quot;,&quot;code&quot;:&quot;BSA/AML-CDD/EDD&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;16&quot;,&quot;name&quot;:&quot;BSA Independent Testing/Audit&quot;,&quot;code&quot;:&quot;BSA/AML-Pill/Test&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;14&quot;,&quot;name&quot;:&quot;BSA Internal Controls&quot;,&quot;code&quot;:&quot;BSA/AML-IntCon&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;21&quot;,&quot;name&quot;:&quot;SAR/CTR Monitoring/Filing Issue&quot;,&quot;code&quot;:&quot;BSA/AML-SAR/CTR&quot;},{&quot;children&quot;:[{&quot;children&quot;:[],&quot;value&quot;:&quot;13&quot;,&quot;name&quot;:&quot;BSA Pillar Violation / 12 CFR 21.21(d)&quot;,&quot;code&quot;:&quot;BSA/AML-V-Pill&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;11&quot;,&quot;name&quot;:&quot;BSA Program Violation / 12 CFR 21.21&quot;,&quot;code&quot;:&quot;BSA/AML-V-Prog&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;12&quot;,&quot;name&quot;:&quot;BSA SAR Violation / 12 CFR 21.11 or 163.180&quot;,&quot;code&quot;:&quot;BSA/AML-V-SAR&quot;}],&quot;value&quot;:&quot;10&quot;,&quot;name&quot;:&quot;BSA Violation Cited&quot;,&quot;code&quot;:&quot;BSA/AML-V&quot;}],&quot;value&quot;:&quot;8&quot;,&quot;name&quot;:&quot;BSA/AML&quot;,&quot;code&quot;:&quot;BSA/AML&quot;}]'></ul>
+                </td>
+              </tr>
+              <tr class="show-results">
+                <td headers="bank-header party-header" data-th="Institution">
+                  
+                  
+                  American Express National Bank
+                  
+                </td>
+                <td class="cell-center" headers="charter-header party-header" data-th="Charter Number">
+                  25151
+                </td>
+                <td headers="company-header party-header" data-th="Company Name">
+                  
+                </td>
+                <td headers="lastname-header party-header" data-th="Individual">
+                  &nbsp;
+                </td>
+                <td headers="location-header" data-th="City, State">
+                  Sandy, UT
+                </td>
+                <td class="cell-center" headers="typecode-header action-header" data-th="Type">
+                    <span title="Civil Money Penalty (CMP)">
+                      CMP
+                    </span>
+                </td>
+                <td class="cell-right" headers="amount-header action-header" data-th="Amount">
+                  $350,000,000
+                </td>
+                <td class="cell-center" headers="startDate-header start-header" data-th="Start Date">
+                  10/08/2026
+                </td>
+                <td class="cell-center" headers="startDoc-header start-header" data-th="Start Doc">
+                  <div><a href='https://occ.gov/static/enforcement-actions/eaAA-ENF-2026-47.pdf' target='_blank' rel='noopener noreferrer'>AA-ENF-2026-47</a></div>
+                </td>
+                <td class="cell-center" headers="terminationDate-header termination-header" data-th="Termination Date">
+                  N/A
+                </td>
+                <td class="cell-center" headers="terminationDoc-header termination-header" data-th="Termination Doc">
+                  N/A
+                </td>
+                <td class="cell-center" headers="docket-header" data-th="Docket Number">
+AA-ENF-2026-47                </td>
+                <td headers="ea-subject-matters-header" data-th="Subject Matters">
+                  
+                  <ul id='th_3' data-subject-matters='[{&quot;children&quot;:[{&quot;children&quot;:[],&quot;value&quot;:&quot;20&quot;,&quot;name&quot;:&quot;BSA Risk Assessment&quot;,&quot;code&quot;:&quot;BSA/AML-RA&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;17&quot;,&quot;name&quot;:&quot;BSA Training&quot;,&quot;code&quot;:&quot;BSA/AML-Train&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;9&quot;,&quot;name&quot;:&quot;Customer/Enhanced Due Diligence (CDD/EDD)&quot;,&quot;code&quot;:&quot;BSA/AML-CDD/EDD&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;16&quot;,&quot;name&quot;:&quot;BSA Independent Testing/Audit&quot;,&quot;code&quot;:&quot;BSA/AML-Pill/Test&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;14&quot;,&quot;name&quot;:&quot;BSA Internal Controls&quot;,&quot;code&quot;:&quot;BSA/AML-IntCon&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;21&quot;,&quot;name&quot;:&quot;SAR/CTR Monitoring/Filing Issue&quot;,&quot;code&quot;:&quot;BSA/AML-SAR/CTR&quot;},{&quot;children&quot;:[{&quot;children&quot;:[],&quot;value&quot;:&quot;13&quot;,&quot;name&quot;:&quot;BSA Pillar Violation / 12 CFR 21.21(d)&quot;,&quot;code&quot;:&quot;BSA/AML-V-Pill&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;11&quot;,&quot;name&quot;:&quot;BSA Program Violation / 12 CFR 21.21&quot;,&quot;code&quot;:&quot;BSA/AML-V-Prog&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;12&quot;,&quot;name&quot;:&quot;BSA SAR Violation / 12 CFR 21.11 or 163.180&quot;,&quot;code&quot;:&quot;BSA/AML-V-SAR&quot;}],&quot;value&quot;:&quot;10&quot;,&quot;name&quot;:&quot;BSA Violation Cited&quot;,&quot;code&quot;:&quot;BSA/AML-V&quot;}],&quot;value&quot;:&quot;8&quot;,&quot;name&quot;:&quot;BSA/AML&quot;,&quot;code&quot;:&quot;BSA/AML&quot;}]'></ul>
+                </td>
+              </tr>
+              <tr class="show-results">
+                <td headers="bank-header party-header" data-th="Institution">
+                  
+                  
+                  Bank of America, National Association
+                  
+                </td>
+                <td class="cell-center" headers="charter-header party-header" data-th="Charter Number">
+                  13044
+                </td>
+                <td headers="company-header party-header" data-th="Company Name">
+                  
+                </td>
+                <td headers="lastname-header party-header" data-th="Individual">
+                  &nbsp;
+                </td>
+                <td headers="location-header" data-th="City, State">
+                  Charlotte, NC
+                </td>
+                <td class="cell-center" headers="typecode-header action-header" data-th="Type">
+                    <span title="Civil Money Penalty (CMP)">
+                      CMP
+                    </span>
+                </td>
+                <td class="cell-right" headers="amount-header action-header" data-th="Amount">
+                  $750,000,000
+                </td>
+                <td class="cell-center" headers="startDate-header start-header" data-th="Start Date">
+                  10/13/2026
+                </td>
+                <td class="cell-center" headers="startDoc-header start-header" data-th="Start Doc">
+                  <div><a href='https://occ.gov/static/enforcement-actions/eaAA-ENF-2026-41.pdf' target='_blank' rel='noopener noreferrer'>AA-ENF-2026-41</a></div>
+                </td>
+                <td class="cell-center" headers="terminationDate-header termination-header" data-th="Termination Date">
+                  N/A
+                </td>
+                <td class="cell-center" headers="terminationDoc-header termination-header" data-th="Termination Doc">
+                  N/A
+                </td>
+                <td class="cell-center" headers="docket-header" data-th="Docket Number">
+AA-ENF-2026-41                </td>
+                <td headers="ea-subject-matters-header" data-th="Subject Matters">
+                  
+                  <ul id='th_4' data-subject-matters='[{&quot;children&quot;:[{&quot;children&quot;:[],&quot;value&quot;:&quot;15&quot;,&quot;name&quot;:&quot;BSA Officer&quot;,&quot;code&quot;:&quot;BSA/AML-Off&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;17&quot;,&quot;name&quot;:&quot;BSA Training&quot;,&quot;code&quot;:&quot;BSA/AML-Train&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;16&quot;,&quot;name&quot;:&quot;BSA Independent Testing/Audit&quot;,&quot;code&quot;:&quot;BSA/AML-Pill/Test&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;14&quot;,&quot;name&quot;:&quot;BSA Internal Controls&quot;,&quot;code&quot;:&quot;BSA/AML-IntCon&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;21&quot;,&quot;name&quot;:&quot;SAR/CTR Monitoring/Filing Issue&quot;,&quot;code&quot;:&quot;BSA/AML-SAR/CTR&quot;},{&quot;children&quot;:[{&quot;children&quot;:[],&quot;value&quot;:&quot;13&quot;,&quot;name&quot;:&quot;BSA Pillar Violation / 12 CFR 21.21(d)&quot;,&quot;code&quot;:&quot;BSA/AML-V-Pill&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;11&quot;,&quot;name&quot;:&quot;BSA Program Violation / 12 CFR 21.21&quot;,&quot;code&quot;:&quot;BSA/AML-V-Prog&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;12&quot;,&quot;name&quot;:&quot;BSA SAR Violation / 12 CFR 21.11 or 163.180&quot;,&quot;code&quot;:&quot;BSA/AML-V-SAR&quot;}],&quot;value&quot;:&quot;10&quot;,&quot;name&quot;:&quot;BSA Violation Cited&quot;,&quot;code&quot;:&quot;BSA/AML-V&quot;}],&quot;value&quot;:&quot;8&quot;,&quot;name&quot;:&quot;BSA/AML&quot;,&quot;code&quot;:&quot;BSA/AML&quot;}]'></ul>
+                </td>
+              </tr>
+              <tr class="show-results">
+                <td headers="bank-header party-header" data-th="Institution">
+                  
+                  
+                  Carver Federal Savings Bank
+                  
+                </td>
+                <td class="cell-center" headers="charter-header party-header" data-th="Charter Number">
+                  705273
+                </td>
+                <td headers="company-header party-header" data-th="Company Name">
+                  
+                </td>
+                <td headers="lastname-header party-header" data-th="Individual">
+                  &nbsp;
+                </td>
+                <td headers="location-header" data-th="City, State">
+                  New York, NY
+                </td>
+                <td class="cell-center" headers="typecode-header action-header" data-th="Type">
+                    <span title="Formal Agreement">
+                      FA
+                    </span>
+                </td>
+                <td class="cell-right" headers="amount-header action-header" data-th="Amount">
+                  $0
+                </td>
+                <td class="cell-center" headers="startDate-header start-header" data-th="Start Date">
+                  05/14/2025
+                </td>
+                <td class="cell-center" headers="startDoc-header start-header" data-th="Start Doc">
+                  <div><a href='https://occ.gov/static/enforcement-actions/eaAA-NE-2025-18.pdf' target='_blank' rel='noopener noreferrer'>AA-NE-2025-18</a></div>
+                </td>
+                <td class="cell-center" headers="terminationDate-header termination-header" data-th="Termination Date">
+                  &nbsp;
+                </td>
+                <td class="cell-center" headers="terminationDoc-header termination-header" data-th="Termination Doc">
+                  &nbsp;
+                </td>
+                <td class="cell-center" headers="docket-header" data-th="Docket Number">
+AA-NE-2025-18                </td>
+                <td headers="ea-subject-matters-header" data-th="Subject Matters">
+                  
+                  <ul id='th_5' data-subject-matters='[{&quot;children&quot;:[],&quot;value&quot;:&quot;28&quot;,&quot;name&quot;:&quot;Board / Management Oversight&quot;,&quot;code&quot;:&quot;CAMELS-M&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;31&quot;,&quot;name&quot;:&quot;Earnings&quot;,&quot;code&quot;:&quot;CAMELS-E&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;91&quot;,&quot;name&quot;:&quot;Strategic Planning&quot;,&quot;code&quot;:&quot;SP&quot;}]'></ul>
+                </td>
+              </tr>
+              <tr class="show-results">
+                <td headers="bank-header party-header" data-th="Institution">
+                  
+                  
+                  Community Federal Savings Bank
+                  
+                </td>
+                <td class="cell-center" headers="charter-header party-header" data-th="Charter Number">
+                  717528
+                </td>
+                <td headers="company-header party-header" data-th="Company Name">
+                  
+                </td>
+                <td headers="lastname-header party-header" data-th="Individual">
+                  &nbsp;
+                </td>
+                <td headers="location-header" data-th="City, State">
+                  Woodhaven, NY
+                </td>
+                <td class="cell-center" headers="typecode-header action-header" data-th="Type">
+                    <span title="Cease-and-Desist Order (C&amp;D) or Personal Cease-and-Desist Order (PC&amp;D)">
+                      C&amp;D
+                    </span>
+                </td>
+                <td class="cell-right" headers="amount-header action-header" data-th="Amount">
+                  $0
+                </td>
+                <td class="cell-center" headers="startDate-header start-header" data-th="Start Date">
+                  04/24/2026
+                </td>
+                <td class="cell-center" headers="startDoc-header start-header" data-th="Start Doc">
+                  <div><a href='https://occ.gov/static/enforcement-actions/eaAA-ENF-2025-21.pdf' target='_blank' rel='noopener noreferrer'>AA-ENF-2025-21</a></div>
+                </td>
+                <td class="cell-center" headers="terminationDate-header termination-header" data-th="Termination Date">
+                  &nbsp;
+                </td>
+                <td class="cell-center" headers="terminationDoc-header termination-header" data-th="Termination Doc">
+                  &nbsp;
+                </td>
+                <td class="cell-center" headers="docket-header" data-th="Docket Number">
+AA-ENF-2025-21                </td>
+                <td headers="ea-subject-matters-header" data-th="Subject Matters">
+                  
+                  <ul id='th_6' data-subject-matters='[{&quot;children&quot;:[{&quot;children&quot;:[],&quot;value&quot;:&quot;15&quot;,&quot;name&quot;:&quot;BSA Officer&quot;,&quot;code&quot;:&quot;BSA/AML-Off&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;20&quot;,&quot;name&quot;:&quot;BSA Risk Assessment&quot;,&quot;code&quot;:&quot;BSA/AML-RA&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;9&quot;,&quot;name&quot;:&quot;Customer/Enhanced Due Diligence (CDD/EDD)&quot;,&quot;code&quot;:&quot;BSA/AML-CDD/EDD&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;16&quot;,&quot;name&quot;:&quot;BSA Independent Testing/Audit&quot;,&quot;code&quot;:&quot;BSA/AML-Pill/Test&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;14&quot;,&quot;name&quot;:&quot;BSA Internal Controls&quot;,&quot;code&quot;:&quot;BSA/AML-IntCon&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;21&quot;,&quot;name&quot;:&quot;SAR/CTR Monitoring/Filing Issue&quot;,&quot;code&quot;:&quot;BSA/AML-SAR/CTR&quot;},{&quot;children&quot;:[{&quot;children&quot;:[],&quot;value&quot;:&quot;11&quot;,&quot;name&quot;:&quot;BSA Program Violation / 12 CFR 21.21&quot;,&quot;code&quot;:&quot;BSA/AML-V-Prog&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;12&quot;,&quot;name&quot;:&quot;BSA SAR Violation / 12 CFR 21.11 or 163.180&quot;,&quot;code&quot;:&quot;BSA/AML-V-SAR&quot;}],&quot;value&quot;:&quot;10&quot;,&quot;name&quot;:&quot;BSA Violation Cited&quot;,&quot;code&quot;:&quot;BSA/AML-V&quot;}],&quot;value&quot;:&quot;8&quot;,&quot;name&quot;:&quot;BSA/AML&quot;,&quot;code&quot;:&quot;BSA/AML&quot;}]'></ul>
+                </td>
+              </tr>
+              <tr class="show-results">
+                <td headers="bank-header party-header" data-th="Institution">
+                  
+                  
+                  Dearborn FSB
+                  
+                </td>
+                <td class="cell-center" headers="charter-header party-header" data-th="Charter Number">
+                  704241
+                </td>
+                <td headers="company-header party-header" data-th="Company Name">
+                  
+                </td>
+                <td headers="lastname-header party-header" data-th="Individual">
+                  &nbsp;
+                </td>
+                <td headers="location-header" data-th="City, State">
+                  Dearborn, MI
+                </td>
+                <td class="cell-center" headers="typecode-header action-header" data-th="Type">
+                    <span title="Formal Agreement">
+                      FA
+                    </span>
+                </td>
+                <td class="cell-right" headers="amount-header action-header" data-th="Amount">
+                  $0
+                </td>
+                <td class="cell-center" headers="startDate-header start-header" data-th="Start Date">
+                  01/16/2025
+                </td>
+                <td class="cell-center" headers="startDoc-header start-header" data-th="Start Doc">
+                  <div><a href='https://occ.gov/static/enforcement-actions/eaAA-CE-2025-02.pdf' target='_blank' rel='noopener noreferrer'>AA-CE-2025-02</a></div>
+                </td>
+                <td class="cell-center" headers="terminationDate-header termination-header" data-th="Termination Date">
+                  12/17/2025
+                </td>
+                <td class="cell-center" headers="terminationDoc-header termination-header" data-th="Termination Doc">
+                  <div><a href='https://occ.gov/static/enforcement-actions/eaAA-CE-2025-67.pdf' target='_blank' rel='noopener noreferrer'>AA-CE-2025-67</a></div>
+                </td>
+                <td class="cell-center" headers="docket-header" data-th="Docket Number">
+AA-CE-2025-02                </td>
+                <td headers="ea-subject-matters-header" data-th="Subject Matters">
+                  
+                  <ul id='th_7' data-subject-matters='[{&quot;children&quot;:[{&quot;children&quot;:[],&quot;value&quot;:&quot;3&quot;,&quot;name&quot;:&quot;Internal Audit&quot;,&quot;code&quot;:&quot;AD-IA&quot;}],&quot;value&quot;:&quot;1&quot;,&quot;name&quot;:&quot;Audit&quot;,&quot;code&quot;:&quot;AD&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;28&quot;,&quot;name&quot;:&quot;Board / Management Oversight&quot;,&quot;code&quot;:&quot;CAMELS-M&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;34&quot;,&quot;name&quot;:&quot;Compliance Risk Management&quot;,&quot;code&quot;:&quot;COMP-RM&quot;},{&quot;children&quot;:[{&quot;children&quot;:[],&quot;value&quot;:&quot;38&quot;,&quot;name&quot;:&quot;Fair Lending&quot;,&quot;code&quot;:&quot;CL-FL/FHA&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;42&quot;,&quot;name&quot;:&quot;TILA/RESPA&quot;,&quot;code&quot;:&quot;CL-TILA/RESPA&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;43&quot;,&quot;name&quot;:&quot;Unfair or Deceptive (UDAP)&quot;,&quot;code&quot;:&quot;CL-UDAP&quot;}],&quot;value&quot;:&quot;35&quot;,&quot;name&quot;:&quot;Consumer Law&quot;,&quot;code&quot;:&quot;CL&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;31&quot;,&quot;name&quot;:&quot;Earnings&quot;,&quot;code&quot;:&quot;CAMELS-E&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;47&quot;,&quot;name&quot;:&quot;Inaccurate / Incomplete / False Books and Records&quot;,&quot;code&quot;:&quot;BOOKS&quot;},{&quot;children&quot;:[{&quot;children&quot;:[],&quot;value&quot;:&quot;59&quot;,&quot;name&quot;:&quot;Compensation&quot;,&quot;code&quot;:&quot;IA-EC&quot;}],&quot;value&quot;:&quot;58&quot;,&quot;name&quot;:&quot;Insider Issues&quot;,&quot;code&quot;:&quot;IA&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;91&quot;,&quot;name&quot;:&quot;Strategic Planning&quot;,&quot;code&quot;:&quot;SP&quot;}]'></ul>
+                </td>
+              </tr>
+              <tr class="show-results">
+                <td headers="bank-header party-header" data-th="Institution">
+                  
+                  
+                  Eastern National Bank
+                  
+                </td>
+                <td class="cell-center" headers="charter-header party-header" data-th="Charter Number">
+                  15748
+                </td>
+                <td headers="company-header party-header" data-th="Company Name">
+                  
+                </td>
+                <td headers="lastname-header party-header" data-th="Individual">
+                  &nbsp;
+                </td>
+                <td headers="location-header" data-th="City, State">
+                  Miami, FL
+                </td>
+                <td class="cell-center" headers="typecode-header action-header" data-th="Type">
+                    <span title="Cease-and-Desist Order (C&amp;D) or Personal Cease-and-Desist Order (PC&amp;D)">
+                      C&amp;D
+                    </span>
+                </td>
+                <td class="cell-right" headers="amount-header action-header" data-th="Amount">
+                  $0
+                </td>
+                <td class="cell-center" headers="startDate-header start-header" data-th="Start Date">
+                  04/24/2025
+                </td>
+                <td class="cell-center" headers="startDoc-header start-header" data-th="Start Doc">
+                  <div><a href='https://occ.gov/static/enforcement-actions/eaAA-EC-2025-04.pdf' target='_blank' rel='noopener noreferrer'>AA-EC-2025-04</a></div>
+                </td>
+                <td class="cell-center" headers="terminationDate-header termination-header" data-th="Termination Date">
+                  &nbsp;
+                </td>
+                <td class="cell-center" headers="terminationDoc-header termination-header" data-th="Termination Doc">
+                  &nbsp;
+                </td>
+                <td class="cell-center" headers="docket-header" data-th="Docket Number">
+AA-EC-2025-04                </td>
+                <td headers="ea-subject-matters-header" data-th="Subject Matters">
+                  
+                  <ul id='th_8' data-subject-matters='[{&quot;children&quot;:[],&quot;value&quot;:&quot;27&quot;,&quot;name&quot;:&quot;Asset Quality&quot;,&quot;code&quot;:&quot;CAMELS-A&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;28&quot;,&quot;name&quot;:&quot;Board / Management Oversight&quot;,&quot;code&quot;:&quot;CAMELS-M&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;23&quot;,&quot;name&quot;:&quot;Capital&quot;,&quot;code&quot;:&quot;CAMELS-C&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;31&quot;,&quot;name&quot;:&quot;Earnings&quot;,&quot;code&quot;:&quot;CAMELS-E&quot;},{&quot;children&quot;:[{&quot;children&quot;:[],&quot;value&quot;:&quot;59&quot;,&quot;name&quot;:&quot;Compensation&quot;,&quot;code&quot;:&quot;IA-EC&quot;}],&quot;value&quot;:&quot;58&quot;,&quot;name&quot;:&quot;Insider Issues&quot;,&quot;code&quot;:&quot;IA&quot;},{&quot;children&quot;:[{&quot;children&quot;:[],&quot;value&quot;:&quot;67&quot;,&quot;name&quot;:&quot;Concentration Risk Management&quot;,&quot;code&quot;:&quot;LI-CRM&quot;}],&quot;value&quot;:&quot;64&quot;,&quot;name&quot;:&quot;Lending Issues&quot;,&quot;code&quot;:&quot;LI&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;32&quot;,&quot;name&quot;:&quot;Liquidity&quot;,&quot;code&quot;:&quot;CAMELS-L&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;82&quot;,&quot;name&quot;:&quot;Noncompliance with Enforcement Action&quot;,&quot;code&quot;:&quot;NONEA&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;33&quot;,&quot;name&quot;:&quot;Sensitivity to Market Risk&quot;,&quot;code&quot;:&quot;CAMELS-S&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;91&quot;,&quot;name&quot;:&quot;Strategic Planning&quot;,&quot;code&quot;:&quot;SP&quot;}]'></ul>
+                </td>
+              </tr>
+              <tr class="show-results">
+                <td headers="bank-header party-header" data-th="Institution">
+                  
+                  
+                  EH National Bank
+                  
+                </td>
+                <td class="cell-center" headers="charter-header party-header" data-th="Charter Number">
+                  24493
+                </td>
+                <td headers="company-header party-header" data-th="Company Name">
+                  
+                </td>
+                <td headers="lastname-header party-header" data-th="Individual">
+                  &nbsp;
+                </td>
+                <td headers="location-header" data-th="City, State">
+                  Beverly Hills, CA
+                </td>
+                <td class="cell-center" headers="typecode-header action-header" data-th="Type">
+                    <span title="Cease-and-Desist Order (C&amp;D) or Personal Cease-and-Desist Order (PC&amp;D)">
+                      C&amp;D
+                    </span>
+                </td>
+                <td class="cell-right" headers="amount-header action-header" data-th="Amount">
+                  $0
+                </td>
+                <td class="cell-center" headers="startDate-header start-header" data-th="Start Date">
+                  04/29/2025
+                </td>
+                <td class="cell-center" headers="startDoc-header start-header" data-th="Start Doc">
+                  <div><a href='https://occ.gov/static/enforcement-actions/eaAA-WE-2025-20.pdf' target='_blank' rel='noopener noreferrer'>AA-WE-2025-20</a></div>
+                </td>
+                <td class="cell-center" headers="terminationDate-header termination-header" data-th="Termination Date">
+                  06/13/2025
+                </td>
+                <td class="cell-center" headers="terminationDoc-header termination-header" data-th="Termination Doc">
+                  &nbsp;
+                </td>
+                <td class="cell-center" headers="docket-header" data-th="Docket Number">
+AA-WE-2025-20                </td>
+                <td headers="ea-subject-matters-header" data-th="Subject Matters">
+                  
+                  <ul id='th_9' data-subject-matters='[{&quot;children&quot;:[],&quot;value&quot;:&quot;28&quot;,&quot;name&quot;:&quot;Board / Management Oversight&quot;,&quot;code&quot;:&quot;CAMELS-M&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;23&quot;,&quot;name&quot;:&quot;Capital&quot;,&quot;code&quot;:&quot;CAMELS-C&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;32&quot;,&quot;name&quot;:&quot;Liquidity&quot;,&quot;code&quot;:&quot;CAMELS-L&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;91&quot;,&quot;name&quot;:&quot;Strategic Planning&quot;,&quot;code&quot;:&quot;SP&quot;}]'></ul>
+                </td>
+              </tr>
+              <tr class="show-results">
+                <td headers="bank-header party-header" data-th="Institution">
+                  
+                  
+                  First National Bank &amp; Trust Company
+                  
+                </td>
+                <td class="cell-center" headers="charter-header party-header" data-th="Charter Number">
+                  1926
+                </td>
+                <td headers="company-header party-header" data-th="Company Name">
+                  
+                </td>
+                <td headers="lastname-header party-header" data-th="Individual">
+                  &nbsp;
+                </td>
+                <td headers="location-header" data-th="City, State">
+                  Clinton, IL
+                </td>
+                <td class="cell-center" headers="typecode-header action-header" data-th="Type">
+                    <span title="Formal Agreement">
+                      FA
+                    </span>
+                </td>
+                <td class="cell-right" headers="amount-header action-header" data-th="Amount">
+                  $0
+                </td>
+                <td class="cell-center" headers="startDate-header start-header" data-th="Start Date">
+                  07/16/2025
+                </td>
+                <td class="cell-center" headers="startDoc-header start-header" data-th="Start Doc">
+                  <div><a href='https://occ.gov/static/enforcement-actions/eaAA-CE-2025-30.pdf' target='_blank' rel='noopener noreferrer'>AA-CE-2025-30</a></div>
+                </td>
+                <td class="cell-center" headers="terminationDate-header termination-header" data-th="Termination Date">
+                  &nbsp;
+                </td>
+                <td class="cell-center" headers="terminationDoc-header termination-header" data-th="Termination Doc">
+                  &nbsp;
+                </td>
+                <td class="cell-center" headers="docket-header" data-th="Docket Number">
+AA-CE-2025-30                </td>
+                <td headers="ea-subject-matters-header" data-th="Subject Matters">
+                  
+                  <ul id='th_10' data-subject-matters='[{&quot;children&quot;:[],&quot;value&quot;:&quot;89&quot;,&quot;name&quot;:&quot;Affiliate Transactions (incl. Reg W)&quot;,&quot;code&quot;:&quot;REGW/AFF&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;28&quot;,&quot;name&quot;:&quot;Board / Management Oversight&quot;,&quot;code&quot;:&quot;CAMELS-M&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;23&quot;,&quot;name&quot;:&quot;Capital&quot;,&quot;code&quot;:&quot;CAMELS-C&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;31&quot;,&quot;name&quot;:&quot;Earnings&quot;,&quot;code&quot;:&quot;CAMELS-E&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;103&quot;,&quot;name&quot;:&quot;Enterprise Governance / Internal Controls / General Risk Management&quot;,&quot;code&quot;:&quot;EG/IC/RM&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;32&quot;,&quot;name&quot;:&quot;Liquidity&quot;,&quot;code&quot;:&quot;CAMELS-L&quot;},{&quot;children&quot;:[],&quot;value&quot;:&quot;91&quot;,&quot;name&quot;:&quot;Strategic Planning&quot;,&quot;code&quot;:&quot;SP&quot;}]'></ul>
+                </td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+
+        <div class="disclaimer-1829 padding-top-3" style="display:none">
+    <span class="disclaimer-1829-title">* Disclaimer: 1829 - Prohibition Notifications: </span>Prohibition Notifications prior to December 23, 2022, do not appear on these lists due to statutory changes to <a href="https://uscode.house.gov/view.xhtml?req=(title:12%20section:1829%20edition:prelim)" target="_blank" rel="noopener noreferrer">12 USC § 1829</a> pursuant to the Fair Hiring in Banking Act.
+  </div>
+  <div class="grid-row grid-gap margin-top-3">
+    <div class="tablet-lg:grid-col-fill">
+      <div class="grid-row flex-justify-center tablet-lg:flex-justify-start">
+        <label for="exportData" aria-label="Save Result Set" class="usa-label display-inline margin-top-2 padding-right-05">
+          Save As:
+          
+        </label>
+        <select id="exportData" class="usa-select display-inline width-auto">
+            <option value="">Select format</option>
+            <option value="/Search/ExportToCsv">CSV (Excel)</option>
+            <option value="/Search/ExportToPdf">PDF (Adobe Reader)</option>
+            <option value="/Search/ExportToXML">XML</option>
+            <option value="/Search/ExportToJSON">JSON</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tablet-lg:grid-col-auto text-center">
+      <div class="pager" style="display:none"></div>
+      <div class="pager-placeholder">
+        <a href="#" class="disabled-page pager-anchor">First</a>
+        <a href="#" class="disabled-page pager-anchor">Previous</a>
+        <a href="#" class="pager-anchor">Next</a>
+        <a href="#" class="pager-anchor">Last</a>
+      </div>
+    </div>
+
+    <div class="tablet-lg:grid-col-fill margin-top-105 tablet-lg:margin-top-0">
+      <div class="grid-row flex-justify-center tablet-lg:flex-justify-end">
+        <label for="selectItemsPerPage" aria-label="Records per page" class="usa-label display-inline margin-top-2 padding-right-05">
+          <span aria-hidden="true">Page Size:</span>
+          
+        </label>
+
+        <select id="selectItemsPerPage" class="usa-select display-inline width-auto">
+            <option value="10">10</option>
+            <option value="25">25</option>
+            <option value="100">100</option>
+            <option value="250">250</option>
+            <option value="1000">1,000</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+
+    </div>
+</div>
+
+            <div class="footer-spacer">
+  <p class="margin-bottom-05">
+    <strong>January 2025 Update:</strong>
+  </p>
+  <p class="margin-top-0 margin-bottom-05">
+    Enforcement actions issued since 2012 now have subject matters. Use advanced search to filter by “Subject Matter.”
+  </p>
+
+  <p class="margin-bottom-05">
+    <strong>Quick Links:</strong>
+  </p>
+  <ul class="margin-top-0">
+    <li>
+      <a href="https://occ.gov/topics/laws-and-regulations/enforcement-actions/enforcement-action-types/index-enforcement-action-types.html">Enforcement actions types</a>
+    </li>
+    <li>
+      <a href="https://occ.gov/topics/laws-and-regulations/enforcement-actions/index-enforcement-actions.html">Enforcement actions information page</a>
+    </li>
+  </ul>
+
+  <p class="margin-top-4 margin-bottom-05">
+    <strong>The OCC supervises the following entities and has the statutory authority to take enforcement actions against them:</strong>
+  </p>
+  <ul class="margin-top-0">
+    <li>National banks and their subsidiaries</li>
+    <li>Federally chartered savings associations and their subsidiaries</li>
+    <li>Federal branches and agencies of foreign banks</li>
+    <li>
+      Institution-affiliated parties (IAPs), including:
+      <ul>
+        <li>Officers, directors, and employees</li>
+        <li>A bank's controlling stockholders, agents, and certain other individuals.</li>
+      </ul>
+    </li>
+  </ul>
+
+  <p class="margin-top-4 margin-bottom-05">
+    <strong>Notes:</strong>
+  </p>
+  <ul class="margin-top-0">
+    <li>
+      The names of the banking organizations accessed through the Enforcement Action Search reflect the institutions' identities when the enforcement documents became final.
+    </li>
+    <li>
+      The orders do not necessarily reflect the current status of the regulatory action against the institution or the institution-affiliated party. You should use the Search function to determine if an order or notice has been modified or terminated.
+    </li>
+    <li>
+      Please reference <a href="https://occ.gov/news-issuances/bulletins/2023/bulletin-2023-16.html" target="_blank" rel="noopener noreferrer">OCC Bulletin 2023-16</a> and the related Policies and Procedures Manuals (PPMs) for additional information on enforcement actions against institution-affiliated parties (IAPs), national banks, federal savings associations, and federal branches and agencies of foreign banks.
+    </li>
+  </ul>
+
+  <p class="margin-top-4 margin-bottom-05 padding-top-3 footer-content-spacer">
+    <strong>Disclaimer:</strong>
+  </p>
+  <ul class="margin-top-0">
+    <li>
+      1829 - Prohibition Notifications*: Prohibition Notifications prior to December 23, 2022, do not appear on these lists due to statutory changes to <a href="https://uscode.house.gov/view.xhtml?req=(title:12%20section:1829%20edition:prelim)" target="_blank" rel="noopener noreferrer">12 USC § 1829</a> pursuant to the Fair Hiring in Banking Act.
+    </li>
+    <li>
+      Enforcement actions taken against federally chartered savings associations prior to July 21, 2011, are only available in the
+      <a href="https://occ.gov/static/ots/enforcement/ots-enforcement-order-listing.xlsx" target="_blank" rel="noopener noreferrer">OTS Enforcement Order Archive</a> (XLS). For information about the data fields used in this spreadsheet, refer to the
+      <a href="https://occ.gov/static/ots/enforcement/enforcement-order-definitions.pdf" target="_blank" rel="noopener noreferrer">OTS Enforcement Order Listing Definitions</a> (PDF).
+    </li>
+    <li>
+      The Office of the Comptroller of the Currency expressly disclaims any responsibility for the acts of any individual or entity subject to an enforcement action, whether or not that individual or entity appears on these lists.
+    </li>
+    
+    <li>
+      These lists are NOT guaranteed to be comprehensive.
+    </li>
+  </ul>
+</div>
+
+          </main>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  
+
+
+
+  <script>
+    
+    console.log("version: " + '2.0.4.18349');
+  </script>
+
+  
+
+
+  <script src="/EASearch/js/site?v=WIeb6MzXdshyvNR6d1hl8bOBiCpjMIfDR0CKVv9qbMg1"></script>
+
+  <script src="/EASearch/js/site-validation?v=1_3DAs1dtFs5NTl65S4QxaALwBwdfmku3smRPXA7ZXc1"></script>
+
+</body>
+</html>
