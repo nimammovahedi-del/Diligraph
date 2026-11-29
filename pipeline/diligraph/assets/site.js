@@ -44,6 +44,37 @@
   }
   function getJSON(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }); }
 
+  /* ---- phone menu: the links stay in the page without JavaScript; with it they fold behind a button ---- */
+  var menuBtn = $('[data-menu-button]'), nav = menuBtn && menuBtn.closest('.nav');
+  if (menuBtn && nav) {
+    var menu = document.getElementById(menuBtn.getAttribute('aria-controls'));
+    var setMenu = function (open) { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    nav.classList.add('has-menu');
+    menuBtn.hidden = false;
+    menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+    });
+    document.addEventListener('click', function (ev) { if (nav.classList.contains('open') && !nav.contains(ev.target)) setMenu(false); });
+    if (menu) $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  }
+
+  /* ---- tables wider than the screen scroll inside their box; say so ---- */
+  var markWide = function () {
+    $$('.scroll').forEach(function (box) {
+      var wide = box.scrollWidth > box.clientWidth + 1, hint = box.previousElementSibling;
+      var has = hint && hint.classList.contains('scroll-hint');
+      box.classList.toggle('wide', wide);
+      if (wide && !has) box.parentNode.insertBefore(el('p', 'Scroll sideways to see every column.', null, 'scroll-hint small muted'), box);
+      else if (has) hint.hidden = !wide;
+    });
+  };
+  var wideTimer;
+  var markWideSoon = function () { clearTimeout(wideTimer); wideTimer = setTimeout(markWide, 150); };
+  markWide();
+  window.addEventListener('resize', markWideSoon);
+  document.addEventListener('click', markWideSoon);
+
   /* ---- search ---- */
   var manifest;
   function shardFor(q) {
@@ -336,7 +367,7 @@
         if (decades.length) { el('h3', 'Records by decade', col, 'tile-h cmp-h'); decadeChart(c.totals.by_decade, decades, col); }
         el('h3', 'Records by agency', col, 'tile-h cmp-h');
         var ul = el('ul', null, col, 'bd'), ag = Object.keys(c.totals.by_agency).sort(function (x, y) { return c.totals.by_agency[y].records - c.totals.by_agency[x].records; });
-        ag.slice(0, 5).forEach(function (k) { var li = el('li', null, ul); el('span', k, li, 'bd-name'); el('span', num(c.totals.by_agency[k].records), li, 'v'); });
+        ag.slice(0, 5).forEach(function (k) { var li = el('li', null, ul); el('span', k.indexOf('Multiple agencies') === 0 ? 'Employer summaries (several agencies)' : k, li, 'bd-name'); el('span', num(c.totals.by_agency[k].records), li, 'v'); });
         if (!ag.length) el('li', 'None', ul);
         var dated = c.records.filter(function (r) { return r.event_date; }), big = c.records.filter(function (r) { return r.penalty_usd && !r.summary_label; }).sort(function (x, y) { return y.penalty_usd - x.penalty_usd; })[0];
         el('h3', 'Dates and largest penalty', col, 'tile-h cmp-h');
