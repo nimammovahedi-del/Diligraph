@@ -7978,6 +7978,71 @@
  },
  {
   "case": {
+   "agency": "CPSC",
+   "amount_kind": null,
+   "event_date": "2001-05-15",
+   "official_url": "https://www.cpsc.gov/Recalls/2001/CPSC-Sears-Announce-Recall-of-Glue-Gun",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "cpsc_recalls",
+   "status": null,
+   "title": "CPSC, Sears Announce Recall of Glue Gun"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_b0b4h1q8w6",
+   "entity_kind": "company",
+   "hq_city": "HOFFMAN ESTATES",
+   "hq_state": "IL",
+   "identifiers": {
+    "cik": [
+     "0000319256"
+    ]
+   },
+   "jurisdiction": "US-NY",
+   "legal_name": "SEARS ROEBUCK & CO",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "SEARS ROEBUCK & CO",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 1,
+   "sic": "5311",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_b0b4h1q8w6",
+   "size": 1,
+   "slug": "sears-roebuck-and-co",
+   "top": "SEARS ROEBUCK & CO",
+   "top_entity_id": "de_b0b4h1q8w6"
+  },
+  "match": {
+   "confidence": 0.8,
+   "decided_by": "rule:v11",
+   "evidence": "one candidate family, distinctive name (SEARS ROEBUCK): legal name 'SEARS ROEBUCK & CO' of [de_b0b4h1q8w6]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_b0b4h1q8w6",
+    "name": "SEARS ROEBUCK & CO"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Sears Roebuck and Co.",
+  "party_role": "distributor",
+  "party_seq": 0,
+  "record_id": "cpsc_recalls:01153",
+  "stratum": "B:distinctive_name"
+ },
+ {
+  "case": {
    "agency": "EPA",
    "amount_kind": "penalty",
    "case_number": "09-1997-0092",
@@ -10380,71 +10445,6 @@
   "party_role": "manufacturer",
   "party_seq": 0,
   "record_id": "nhtsa_recalls:23V558000",
-  "stratum": "B:distinctive_name"
- },
- {
-  "case": {
-   "agency": "FDA",
-   "amount_kind": null,
-   "event_date": "2021-03-31",
-   "official_url": "https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-1476-2021%22",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "openfda_enforcement",
-   "status": "Terminated",
-   "title": "Class II recall Z-1476-2021: Manifold rotator (Component): a. 250 2 GANG MANIFOLD ROTATOR, OFF HANDLE, Model Number MX1232MR b. 250 3 GANG MANIFOLD ROTATOR, OFF HANDLE, ..."
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_1n6ynhnqvv",
-   "entity_kind": "company",
-   "hq_city": "Roseville",
-   "hq_state": "MN",
-   "identifiers": {
-    "lei": [
-     "549300S5JSO3WVZGMU77"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "SMITHS MEDICAL ASD, INC.",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "SMITHS MEDICAL ASD, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 1,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_1n6ynhnqvv",
-   "size": 1,
-   "slug": "smiths-medical-asd-inc",
-   "top": "SMITHS MEDICAL ASD, INC.",
-   "top_entity_id": "de_1n6ynhnqvv"
-  },
-  "match": {
-   "confidence": 0.8,
-   "decided_by": "rule:v11",
-   "evidence": "one candidate family, distinctive name (SMITHS ASD): legal name 'SMITHS MEDICAL ASD, INC.' of [de_1n6ynhnqvv]; no address or identifier corroboration; 1 same-named register entry in the same state, same legal form, treated as duplicates (de_nncj1wnew6)",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_1n6ynhnqvv",
-    "name": "SMITHS MEDICAL ASD, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Smiths Medical ASD Inc.",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "openfda_enforcement:Z-1476-2021",
   "stratum": "B:distinctive_name"
  },
  {
@@ -18099,6 +18099,111 @@
   "case": {
    "agency": "EPA",
    "amount_kind": "penalty",
+   "case_number": "06-2003-4381",
+   "enforcement_types": [
+    "CWA 311B6B1 AO For Class I Penalty - SPCC Expedited Settlement Program"
+   ],
+   "event_date": "2003-09-10",
+   "law_sections": [
+    "CWA 311J: SPCC and/or Federal Response Plan Violations"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=06-2003-4381",
+   "penalty_usd": 550.0,
+   "programs": [
+    "SPCC"
+   ],
+   "resolved_date": "2003-11-04",
+   "source": "epa_echo_cases",
+   "status": "Closed",
+   "statutes": [
+    "CWA"
+   ],
+   "title": "Darling International, Inc.",
+   "violation_types": [
+    "Failure To Have Adequate SPCC Plan"
+   ]
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_j8p1n43pf2",
+   "entity_kind": "company",
+   "hq_city": "Irving",
+   "hq_state": "TX",
+   "identifiers": {
+    "cik": [
+     "0000916540"
+    ],
+    "lei": [
+     "L1N0SPPKS7EXZYUMZ898"
+    ],
+    "ticker": [
+     "DAR"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "DARLING INGREDIENTS INC.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "DARLING INTERNATIONAL INC",
+     "valid_from": "1995-11-29",
+     "valid_to": "2014-03-31"
+    },
+    {
+     "kind": "legal",
+     "name": "DARLING INGREDIENTS INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "DARLING INGREDIENTS, INC.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": "2070",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "HOUSTON",
+    "name": "DARLING INTERNATIONAL, INC.",
+    "state": "TX"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_j8p1n43pf2",
+   "size": 26,
+   "slug": "darling-ingredients-inc",
+   "top": "DARLING INGREDIENTS INC.",
+   "top_entity_id": "de_j8p1n43pf2"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v11",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'DARLING INTERNATIONAL INC' (used 1995-11-29 to 2014-03-31; case dated 2003-09-10) of [de_j8p1n43pf2] (merged duplicate [de_cjr3bz83kt]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_j8p1n43pf2",
+    "name": "DARLING INGREDIENTS INC."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Darling International, Inc.",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:103044",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": "penalty",
    "case_number": "04-2002-3753",
    "enforcement_types": [
     "CERCLA 122G1A Agrmt For De Minimus Cr"
@@ -18869,6 +18974,111 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:50790",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": null,
+   "case_number": "05-2000-0663",
+   "enforcement_types": [
+    "CAA 113A Admin Compliance Order (Non-Penalty)"
+   ],
+   "event_date": "1999-12-03",
+   "law_sections": [
+    "CAA 110: Implementation Plan for National Primary and Secondary Ambient Air Quality Standards"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=05-2000-0663",
+   "penalty_usd": null,
+   "programs": [
+    "State Implementation Plan for National Primary and Secondary Ambient Air Quality Standards"
+   ],
+   "resolved_date": "1999-12-03",
+   "source": "epa_echo_cases",
+   "status": "Closed",
+   "statutes": [
+    "CAA"
+   ],
+   "title": "DARLING INT'L (FORMERLY AW STADLER)",
+   "violation_types": [
+    "Air Emissions Not Otherwise Specified"
+   ]
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_j8p1n43pf2",
+   "entity_kind": "company",
+   "hq_city": "Irving",
+   "hq_state": "TX",
+   "identifiers": {
+    "cik": [
+     "0000916540"
+    ],
+    "lei": [
+     "L1N0SPPKS7EXZYUMZ898"
+    ],
+    "ticker": [
+     "DAR"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "DARLING INGREDIENTS INC.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "DARLING INTERNATIONAL INC",
+     "valid_from": "1995-11-29",
+     "valid_to": "2014-03-31"
+    },
+    {
+     "kind": "legal",
+     "name": "DARLING INGREDIENTS INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "DARLING INGREDIENTS, INC.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": "2070",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "CLEVELAND",
+    "name": "DARLING INTERNATIONAL INCORPORATED",
+    "state": "OH"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_j8p1n43pf2",
+   "size": 26,
+   "slug": "darling-ingredients-inc",
+   "top": "DARLING INGREDIENTS INC.",
+   "top_entity_id": "de_j8p1n43pf2"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v11",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'DARLING INTERNATIONAL INC' (used 1995-11-29 to 2014-03-31; case dated 1999-12-03) of [de_j8p1n43pf2] (merged duplicate [de_cjr3bz83kt]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_j8p1n43pf2",
+    "name": "DARLING INGREDIENTS INC."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "DARLING INT'L (FORMERLY AW STADLER)",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:32656",
   "stratum": "B:former_name"
  },
  {
@@ -21207,6 +21417,107 @@
  },
  {
   "case": {
+   "agency": "CPSC",
+   "amount_kind": null,
+   "event_date": "2004-08-19",
+   "official_url": "https://www.cpsc.gov/Recalls/2004/CPSC-Apple-Announce-Recall-of-PowerBook-Computer-Batteries-",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "cpsc_recalls",
+   "status": null,
+   "title": "CPSC, Apple Announce Recall of PowerBook Computer Batteries"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_kshxce8b0p",
+   "entity_kind": "company",
+   "hq_city": "Cupertino",
+   "hq_state": "CA",
+   "identifiers": {
+    "cik": [
+     "0000320193"
+    ],
+    "lei": [
+     "HWUPKR0MPOU8FGXBT394"
+    ],
+    "ticker": [
+     "AAPL"
+    ]
+   },
+   "jurisdiction": "US-CA",
+   "legal_name": "Apple Inc.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "APPLE COMPUTER INC",
+     "valid_from": "1994-01-26",
+     "valid_to": "2007-01-04"
+    },
+    {
+     "kind": "former",
+     "name": "APPLE COMPUTER INC/ FA",
+     "valid_from": "1997-07-28",
+     "valid_to": "1997-07-28"
+    },
+    {
+     "kind": "former",
+     "name": "APPLE INC",
+     "valid_from": "2007-01-10",
+     "valid_to": "2019-08-05"
+    },
+    {
+     "kind": "former",
+     "name": "Apple Computer, Inc.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "APPLE INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "Apple Inc.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 6,
+   "sic": "3571",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_kshxce8b0p",
+   "size": 21,
+   "slug": "apple-inc",
+   "top": "Apple Inc.",
+   "top_entity_id": "de_kshxce8b0p"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v11",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'APPLE COMPUTER INC' (used 1994-01-26 to 2007-01-04; case dated 2004-08-19) of [de_kshxce8b0p] (merged duplicate [de_qdazy2ht6x]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_kshxce8b0p",
+    "name": "Apple Inc."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Apple Computer Inc.",
+  "party_role": "manufacturer",
+  "party_seq": 0,
+  "record_id": "cpsc_recalls:04201",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
    "agency": "EPA",
    "amount_kind": null,
    "case_number": "04-2007-9133",
@@ -21934,270 +22245,6 @@
   "party_role": "defendant",
   "party_seq": 5,
   "record_id": "epa_echo_cases:33104",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "03-2006-6047",
-   "enforcement_types": [
-    "EPCRA 325 Action For Penalty"
-   ],
-   "event_date": "2006-09-26",
-   "law_sections": [
-    "EPCRA 313: Toxic Chemical Release Reporting (TRI)"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=03-2006-6047",
-   "penalty_usd": null,
-   "programs": [
-    "Toxics Chemical Release Inventory (TRI)"
-   ],
-   "resolved_date": "2006-09-26",
-   "source": "epa_echo_cases",
-   "status": "Final Order Issued",
-   "statutes": [
-    "EPCRA"
-   ],
-   "title": "POLYONE CORPORATION"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_z6613p2dbt",
-   "entity_kind": "company",
-   "hq_city": "Avon Lake",
-   "hq_state": "OH",
-   "identifiers": {
-    "cik": [
-     "0001122976"
-    ],
-    "lei": [
-     "SM8L9RZYIB34LNTWO040"
-    ],
-    "ticker": [
-     "AVNT"
-    ]
-   },
-   "jurisdiction": "US-OH",
-   "legal_name": "AVIENT CORPORATION",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "POLYONE CORP",
-     "valid_from": "2000-09-06",
-     "valid_to": "2020-06-26"
-    },
-    {
-     "kind": "former",
-     "name": "POLYONE CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "AVIENT CORP",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "AVIENT CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "2821",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "BETHLEHEM",
-    "name": "POLYONE CORPORATION",
-    "state": "PA"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_z6613p2dbt",
-   "size": 5,
-   "slug": "avient-corporation",
-   "top": "AVIENT CORPORATION",
-   "top_entity_id": "de_z6613p2dbt"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v11",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'POLYONE CORP' (used 2000-09-06 to 2020-06-26; case dated 2006-09-26) of [de_z6613p2dbt] (merged duplicate [de_cpnhsh0c83]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_z6613p2dbt",
-    "name": "AVIENT CORPORATION"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "POLYONE CORPORATION",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:600012138",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "SEC",
-   "amount_kind": null,
-   "event_date": "2003-03-18",
-   "official_url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/34-47528",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "Household International, Inc."
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_hmqr7zq95e",
-   "entity_kind": "company",
-   "hq_city": "CHICAGO",
-   "hq_state": "IL",
-   "identifiers": {
-    "cik": [
-     "0000354964"
-    ],
-    "lei": [
-     "213800NQZ5NL1KSD7V45"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "HSBC FINANCE CORPORATION",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "HOUSEHOLD INTERNATIONAL INC",
-     "valid_from": "1994-02-01",
-     "valid_to": "2004-12-15"
-    },
-    {
-     "kind": "legal",
-     "name": "HSBC FINANCE CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "HSBC Finance Corp",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": "6141",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_hq9s8g41kt",
-   "size": 331,
-   "slug": "hsbc-holdings-plc",
-   "top": "HSBC HOLDINGS PLC",
-   "top_entity_id": "de_hq9s8g41kt"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v11",
-   "evidence": "[event predates recorded ownership: chain to top since 2014-03-11] one candidate family, matched through a former name in use or retired by the case date: former name 'HOUSEHOLD INTERNATIONAL INC' (used 1994-02-01 to 2004-12-15; case dated 2003-03-18) of [de_hmqr7zq95e] (merged duplicate [de_p32k3pz434]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_hq9s8g41kt",
-    "name": "HSBC HOLDINGS PLC"
-   },
-   "predates_recorded_ownership": true
-  },
-  "party_name": "Household International, Inc.",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "sec_enforcement:34-47528",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "SEC",
-   "amount_kind": null,
-   "event_date": "2011-12-08",
-   "official_url": "https://www.sec.gov/files/litigation/admin/2011/34-65919.pdf",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "Morgan Asset Management, Inc.; Morgan Keegan & Company, Inc. and others"
-  },
-  "co_defendants": [
-   "Morgan Keegan & Company, Inc."
-  ],
-  "co_defendants_total": 1,
-  "entity": {
-   "entity_id": "de_x8jjahjp48",
-   "entity_kind": "company",
-   "hq_city": "BIRMINGHAM",
-   "hq_state": "AL",
-   "identifiers": {
-    "cik": [
-     "0001082809"
-    ],
-    "lei": [
-     "2549002ZY9YR8SFUML86"
-    ]
-   },
-   "jurisdiction": "US-TN",
-   "legal_name": "REGIONS INVESTMENT MANAGEMENT, INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "MORGAN ASSET MANAGEMENT INC",
-     "valid_from": "1999-08-05",
-     "valid_to": "2009-05-11"
-    },
-    {
-     "kind": "legal",
-     "name": "REGIONS INVESTMENT MANAGEMENT, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 2,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_0wzdmecrbm",
-   "size": 5,
-   "slug": "regions-financial-corporation",
-   "top": "REGIONS FINANCIAL CORPORATION",
-   "top_entity_id": "de_0wzdmecrbm"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v11",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'MORGAN ASSET MANAGEMENT INC' (used 1999-08-05 to 2009-05-11; case dated 2011-12-08) of [de_x8jjahjp48] (merged duplicate [de_vr6gh1dcx9]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_0wzdmecrbm",
-    "name": "REGIONS FINANCIAL CORPORATION"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Morgan Asset Management, Inc.",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "sec_enforcement:34-65919",
   "stratum": "B:former_name"
  },
  {
