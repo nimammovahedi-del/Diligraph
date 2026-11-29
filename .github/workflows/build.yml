@@ -39,11 +39,16 @@ jobs:
           python-version: "3.12"
       - name: Unit tests
         run: python -m unittest discover -s tests
+      # build/cache holds the stores of the incremental sources and the last good copy of every
+      # other optional source. The newest cache is restored by prefix and a new one is saved under
+      # a run-specific key after every run that got to the collectors (not only after a green job:
+      # actions/cache saves only when the whole job succeeds, and the last step fails the job
+      # whenever a collector failed). The build report gives its size (cache_bytes; 10 GB limit).
       - name: Restore files of rate limited sources
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: build/cache
-          key: keyed-sources-${{ github.run_id }}
+          key: keyed-sources-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: keyed-sources-
       - name: Run collectors
         id: collect
@@ -55,6 +60,12 @@ jobs:
           COURTLISTENER_TOKEN: ${{ secrets.COURTLISTENER_TOKEN }}
           PYTHONPATH: pipeline
         run: python -m diligraph.build --db "$RUNNER_TEMP/diligraph.sqlite" --report build/build-report.json --tmp "$RUNNER_TEMP/dl" --cache build/cache --site build/site --audit build/audit/sample.json
+      - name: Save files of rate limited sources
+        if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
+        uses: actions/cache/save@v4
+        with:
+          path: build/cache
+          key: keyed-sources-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload the static site
         uses: actions/upload-artifact@v4
         with:

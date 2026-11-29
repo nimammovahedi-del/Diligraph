@@ -9,7 +9,9 @@ so a failure in one still lets the report be written (and fails the job).
 
 Collectors in ``OPTIONAL_COLLECTORS`` (the Aftermath export, a sister project's site that
 may be down or not yet built; the company registers; the agency sources) do not fail the job: their error is recorded in the report
-with ``"optional": true`` and the build goes on with what the other sources loaded.
+with ``"optional": true`` and the build goes on with what the other sources loaded. With
+``--cache``, an optional collector that keeps no store of its own loads its last good copy
+instead (``"from_cache": "stale"``, see ``LAST_GOOD_MAX_BYTES``), so its records stay on the site.
 
 The site is written but not deployed here.
 """
@@ -82,6 +84,17 @@ URL_CHECK_SOURCES = (leie.SOURCE_ID, violations.SOURCE_ID)   # one record each, 
 # source, and an older copy is used when the source refuses.
 CACHED_COLLECTORS = frozenset(("sam_exclusions",))   # dol_osha and dol_whd keep their own store
 CACHE_FRESH_HOURS = 20
+# Collectors that keep their own store under $DILIGRAPH_CACHE/<name>/ and add to it each build
+# (tests check this list against the source modules). The build leaves their directory alone.
+OWN_STORE_COLLECTORS = frozenset(("cftc_enforcement", "court_cases", "doj_press", "dol_osha", "dol_whd",
+                                  "eeoc_press", "ftc_cases", "nlrb_cases"))
+# Every other optional collector keeps a last good copy of what it fetched under <cache>/<name>/:
+# saved after a fetch and load that worked, loaded (at any age) when the source fails, so that
+# its records stay on the site. A copy over LAST_GOOD_MAX_BYTES is not saved (the big register
+# files), and a run that loaded fewer than KEEP_LARGER_RATIO of the records the copy held does
+# not replace it (the copy is loaded instead).
+LAST_GOOD_MAX_BYTES = 60 * 1024 * 1024
+KEEP_LARGER_RATIO = 0.5
 STEPS = ("resolve", "match", "families")
 OUTPUT_STEPS = ("export", "audit")   # run by run_steps only when given a site dir / audit path
 PAGE_FAMILIES = 500
@@ -462,7 +475,7 @@ def run_steps(con, report: dict, site_dir=None, audit_path=None, built_at: str |
         entry["seconds"] = round(time.monotonic() - start, 1)
         entry["peak_rss_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
         report["steps"][name] = entry
-        print(name, json.dumps({k: v for k, v in entry.items() if k != "stats"})[:600], file=sys.stderr)
+        print(name, json.dumps({k: v for k, v in entry.items() if k not in ("stats", "stats_new")})[:600], file=sys.stderr)
     return failed
 
 
@@ -487,6 +500,14 @@ def check_urls(con) -> list[dict]:
     return checks
 
 
+def _cache_index(cache: Path | None) -> dict | None:
+    try:
+        index = json.loads((cache / "index.json").read_text())
+        return index if isinstance(index, dict) else None
+    except (OSError, ValueError, TypeError):
+        return None
+
+
 def _cached(cache: Path | None, max_age_hours: float | None = None) -> dict | None:
     """Paths of a stored copy ({key: path}), or None when there is none (or it is too old)."""
     try:
@@ -499,14 +520,143 @@ def _cached(cache: Path | None, max_age_hours: float | None = None) -> dict | No
         return None
 
 
-def _store_cache(cache: Path, paths: dict) -> None:
-    shutil.rmtree(cache, ignore_errors=True)
-    cache.mkdir(parents=True, exist_ok=True)
+def _store_cache(cache: Path, paths: dict, root: Path | None = None, meta: dict | None = None) -> None:
+    """Store a copy of ``paths`` in ``cache`` (written beside it, then put in place). Without
+    ``root`` the files are numbered. With ``root`` (the collector's fetch directory) every file
+    under it is copied under ``files/`` with its path relative to ``root``, since loaders read
+    file names and manifests that list files beside them; a path outside ``root`` goes under
+    ``extra/``. ``meta`` is added to index.json."""
+    new = cache.with_name(cache.name + ".new")
+    shutil.rmtree(new, ignore_errors=True)
+    new.mkdir(parents=True)
     files = {}
-    for n, (key, src) in enumerate(sorted(paths.items())):
-        files[key] = f"{n:04d}{Path(src).suffix}"
-        shutil.copyfile(src, cache / files[key])
-    (cache / "index.json").write_text(json.dumps({"saved_at": time.time(), "files": files}))
+    if root is None:
+        for n, (key, src) in enumerate(sorted(paths.items())):
+            files[key] = f"{n:04d}{Path(src).suffix}"
+            shutil.copyfile(src, new / files[key])
+    else:
+        root = Path(root).resolve()
+        for src in sorted(p for p in root.rglob("*") if p.is_file()):
+            dest = new / "files" / src.relative_to(root)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dest)
+        for n, (key, src) in enumerate(sorted(paths.items())):
+            src = Path(src).resolve()
+            try:
+                files[key] = (Path("files") / src.relative_to(root)).as_posix()
+            except ValueError:
+                files[key] = f"extra/{n:04d}{src.suffix}"
+                (new / "extra").mkdir(exist_ok=True)
+                shutil.copyfile(src, new / files[key])
+    (new / "index.json").write_text(json.dumps({**(meta or {}), "saved_at": time.time(), "files": files}))
+    shutil.rmtree(cache, ignore_errors=True)
+    new.rename(cache)
+
+
+def _tree_bytes(path: Path) -> int:
+    try:
+        return sum(p.stat().st_size for p in Path(path).rglob("*") if p.is_file())
+    except OSError:
+        return 0
+
+
+def _copy_bytes(root: Path, paths: dict) -> int:
+    """Bytes a last good copy of ``paths`` fetched into ``root`` would take."""
+    root = Path(root).resolve()
+    outside = 0
+    for src in paths.values():
+        src = Path(src).resolve()
+        if root not in src.parents:
+            outside += src.stat().st_size
+    return _tree_bytes(root) + outside
+
+
+def _keeps_last_good(name: str) -> bool:
+    return name in OPTIONAL_COLLECTORS and name not in OWN_STORE_COLLECTORS and name not in CACHED_COLLECTORS
+
+
+def _records_loaded(stats) -> int | None:
+    n = stats.get("records_loaded") if isinstance(stats, dict) else None
+    return n if isinstance(n, int) and not isinstance(n, bool) else None
+
+
+def _load(con, module, paths: dict, entry: dict) -> None:
+    entry["files"] = {k: Path(v).stat().st_size for k, v in paths.items()}
+    start = time.monotonic()
+    entry["stats"] = module.load(con, paths)
+    con.commit()
+    entry["load_seconds"] = round(time.monotonic() - start, 1)
+
+
+def _load_last_good(con, module, keep: Path, entry: dict, how: str) -> None:
+    """Load the last good copy in place of what this build fetched (``how``: stale, kept_larger)."""
+    con.rollback()   # drop what the fresh files left uncommitted
+    index = _cache_index(keep) or {}
+    entry["from_cache"] = how
+    try:
+        entry["cache_age_hours"] = round((time.time() - float(index["saved_at"])) / 3600, 1)
+    except (KeyError, TypeError, ValueError):
+        entry["cache_age_hours"] = None
+    entry.pop("stats", None)
+    _load(con, module, _cached(keep), entry)
+
+
+def _collect(con, name: str, module, args, entry: dict) -> None:
+    """Fetch and load one collector into ``entry``; raises when it failed."""
+    keep = Path(args.cache) / name if args.cache and _keeps_last_good(name) else None
+    try:
+        start = time.monotonic()
+        cache = Path(args.cache) / name if args.cache and name in CACHED_COLLECTORS else None
+        paths = _cached(cache, max_age_hours=CACHE_FRESH_HOURS) if cache else None
+        if paths is not None:
+            entry["from_cache"] = "fresh"
+        else:
+            entry["failed_step"] = "fetch"
+            try:
+                paths = module.fetch(Path(args.tmp) / name)
+                if cache:
+                    _store_cache(cache, paths)
+            except Exception as err:  # noqa: BLE001 - a rate limited source falls back to its last good copy
+                paths = _cached(cache) if cache else None
+                if paths is None:
+                    raise
+                entry["from_cache"] = "after_failure"
+                entry["fetch_error"] = str(err)[:300]
+        entry["fetch_seconds"] = round(time.monotonic() - start, 1)
+        entry["files"] = {k: Path(v).stat().st_size for k, v in paths.items()}
+        entry["failed_step"] = "load"
+        start = time.monotonic()
+        stats = module.load(con, paths)
+        entry.pop("failed_step")
+    except Exception as err:  # noqa: BLE001 - an optional source falls back to its last good copy
+        if keep is None or _cached(keep) is None:
+            entry.pop("failed_step", None)
+            raise
+        entry["fetch_error"] = str(err)[:300]
+        _load_last_good(con, module, keep, entry, "stale")
+        return
+    if keep is not None:
+        kept = (_cache_index(keep) or {}).get("records_loaded")
+        new_n = _records_loaded(stats)
+        if (isinstance(kept, int) and new_n is not None and new_n < kept * KEEP_LARGER_RATIO
+                and _cached(keep) is not None):
+            entry["records_loaded_new"], entry["records_loaded_kept"] = new_n, kept
+            entry["stats_new"] = stats
+            _load_last_good(con, module, keep, entry, "kept_larger")
+            return
+    entry["stats"] = stats
+    con.commit()
+    entry["load_seconds"] = round(time.monotonic() - start, 1)
+    if keep is not None:
+        size = _copy_bytes(Path(args.tmp) / name, paths)
+        if size > LAST_GOOD_MAX_BYTES:
+            entry["last_good"] = {"saved": False, "bytes": size, "reason": f"over {LAST_GOOD_MAX_BYTES} bytes"}
+            return
+        try:
+            _store_cache(keep, paths, root=Path(args.tmp) / name, meta={"records_loaded": _records_loaded(stats)})
+            entry["last_good"] = {"saved": True, "bytes": _tree_bytes(keep)}
+        except OSError as err:
+            entry["last_good"] = {"saved": False, "bytes": size, "reason": str(err)[:300]}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -532,28 +682,7 @@ def main(argv: list[str] | None = None) -> int:
         module = COLLECTORS[name]
         entry: dict = {}
         try:
-            start = time.monotonic()
-            cache = Path(args.cache) / name if args.cache and name in CACHED_COLLECTORS else None
-            paths = _cached(cache, max_age_hours=CACHE_FRESH_HOURS) if cache else None
-            if paths is not None:
-                entry["from_cache"] = "fresh"
-            else:
-                try:
-                    paths = module.fetch(Path(args.tmp) / name)
-                    if cache:
-                        _store_cache(cache, paths)
-                except Exception as err:  # noqa: BLE001 - a rate limited source falls back to its last good copy
-                    paths = _cached(cache) if cache else None
-                    if paths is None:
-                        raise
-                    entry["from_cache"] = "after_failure"
-                    entry["fetch_error"] = str(err)[:300]
-            entry["fetch_seconds"] = round(time.monotonic() - start, 1)
-            entry["files"] = {k: Path(v).stat().st_size for k, v in paths.items()}
-            start = time.monotonic()
-            entry["stats"] = module.load(con, paths)
-            con.commit()
-            entry["load_seconds"] = round(time.monotonic() - start, 1)
+            _collect(con, name, module, args, entry)
         except Exception as err:  # noqa: BLE001 - report every collector, then fail the job
             if name in OPTIONAL_COLLECTORS:
                 entry["optional"] = True
@@ -563,8 +692,11 @@ def main(argv: list[str] | None = None) -> int:
             entry["trace"] = traceback.format_exc()[-3000:]
         entry["peak_rss_mb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
         report["collectors"][name] = entry
-        print(name, json.dumps({k: v for k, v in entry.items() if k != "stats"})[:600], file=sys.stderr)
+        print(name, json.dumps({k: v for k, v in entry.items() if k not in ("stats", "stats_new")})[:600], file=sys.stderr)
     con.rollback()   # drop anything a failed collector left uncommitted before the steps commit
+    if args.cache and Path(args.cache).is_dir():   # actions/cache allows 10 GB a repository
+        report["cache_bytes"] = _tree_bytes(Path(args.cache))
+        report["cache_copies"] = {p.name: _tree_bytes(p) for p in sorted(Path(args.cache).iterdir()) if p.is_dir()}
     if not args.no_steps:
         failed = run_steps(con, report, site_dir=args.site, audit_path=args.audit) or failed
     try:

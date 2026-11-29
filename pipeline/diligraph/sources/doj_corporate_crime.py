@@ -30,7 +30,10 @@ Names
 Fetch: the list page, then ``?page=1``, ``?page=2`` .. until a page shows no case card or the
 pager has no next link (cap ``MAX_PAGES``, ``PAGE_PAUSE`` seconds between pages). The site
 sometimes answers 400 or 403 to a runner: each page is tried ``RETRIES`` + 1 times, then the
-fetch fails with a clear error naming the status (the collector is optional). GUESS: the
+fetch fails with a clear error naming the status (the collector is optional). A refusal after
+the first page keeps the pages read when at least half of the pages the pager lists (its
+"Last page" link) were read; with fewer, the fetch fails too, so that the build loads its last
+good copy instead of a short list. GUESS: the
 pages after the first follow the pager's own ``?page=N`` links, which the sample shows, but a
 request for page 2 was refused (403) when the sample was taken, so no later page was seen.
 Withdrawal after a complete read (an empty page or no next link reached) only.
@@ -80,6 +83,7 @@ _COURT = re.compile(r'field_federal_court">(.*?)</div>', re.S)
 _DIVISION = re.compile(r'node-district-or-division">.*?<span class="field__item">(.*?)</span>', re.S)
 _NEXT = re.compile(r'usa-pagination__next-page"[^>]*aria-label="Next page"|aria-label="Next page"[^>]*'
                    r'usa-pagination__next-page')
+_PAGER_LINK = re.compile(r'href="\?page=(\d+)"')
 _OPENING = re.compile(r"^\s*On\s+((?:January|February|March|April|May|June|July|August|September|October|"
                       r"November|December)\s+\d{1,2},\s+\d{4})")
 _CAPTION = re.compile(r"^\s*(?:United States(?: of America)?|U\.\s?S\.(?: of America)?|USA)\s+v[s]?\.?\s+", re.I)
@@ -110,6 +114,12 @@ def parse_page(body: str) -> list[dict]:
 
 def has_next(body: str) -> bool:
     return bool(_NEXT.search(body))
+
+
+def pages_listed(body: str) -> int | None:
+    """Pages the pager lists (its highest ``?page=N`` link + 1, the "Last page" link), or None."""
+    found = [int(n) for n in _PAGER_LINK.findall(body)]
+    return max(found) + 1 if found else None
 
 
 def names(title: str) -> list[str]:
@@ -150,7 +160,7 @@ def fetch(tmp_dir) -> dict[str, Path]:
     out = Path(tmp_dir) / SOURCE_ID
     out.mkdir(parents=True, exist_ok=True)
     paths: dict[str, Path] = {}
-    log = {"pages": 0, "complete": False}
+    log = {"pages": 0, "complete": False, "pages_listed": None}
     for page in range(MAX_PAGES):
         if page:
             time.sleep(PAGE_PAUSE)
@@ -159,9 +169,17 @@ def fetch(tmp_dir) -> dict[str, Path]:
         except FetchError as err:
             if not paths:
                 raise
+            listed = log["pages_listed"]
+            if listed and log["pages"] * 2 < listed:
+                # a short read must not replace a fuller copy: fail, so the build loads its last good copy
+                raise FetchError(f"{err}; only {log['pages']} of the {listed} pages listed by the pager "
+                                 "were read") from None
             log["error"] = str(err)
             break
         text = body.decode("utf-8", errors="replace")
+        listed = pages_listed(text)
+        if listed and listed > (log["pages_listed"] or 0):
+            log["pages_listed"] = listed
         cards = parse_page(text)
         if not cards:
             log["complete"] = True
