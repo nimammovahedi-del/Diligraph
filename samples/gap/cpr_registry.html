@@ -1,0 +1,725 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta content="text/html; charset=utf-8" http-equiv="content-type"></meta>
+  <title>
+    Corporate Prosecution Registry &#124; Browse
+  </title>
+
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Open+Sans">
+  <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/list-view.css" rel="stylesheet" type="text/css"></link>
+  <link href="https://nightly.datatables.net/css/jquery.dataTables.css" rel="stylesheet" />
+  <link href="//code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css" rel="stylesheet" />
+  <style>
+
+    div#main_filter.dataTables_filter {
+        display: none;
+    }
+  
+    div#main_length.dataTables_length {
+      float: right;
+    }
+
+    div#main_info.dataTables_info {
+      display: none;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 200;
+      font-family: Open Sans,sans-serif;
+    }
+
+  </style>
+
+  <script src="//code.jquery.com/jquery-1.12.2.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+  <script src="http://code.jquery.com/jquery-1.11.3.min.js"></script>
+  <script src="https://nightly.datatables.net/js/jquery.dataTables.js"></script>
+  <script src="//code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+  <script>window.jQuery || document.write('<script src="/jquery-1.12.2.min.js"><\/script>');</script>
+  <script language="javascript" src="https://cdn.datatables.net/1.10.11/js/jquery.dataTables.min.js" type="text/javascript"></script>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-3160578-2', 'auto');
+  ga('send', 'pageview');
+  </script>
+  <script>
+
+  // filterning function for year slider
+    var val_range;
+
+    function removeOptions(selectbox){
+      var i;
+      for(i = selectbox.options.length - 1 ; i >= 0 ; i--){
+        selectbox.remove(i);
+      }
+    }
+
+
+    function ClearTable() {
+
+      document.getElementById('col0_filter').value = "";
+      document.getElementById('finemin').value = "";
+      document.getElementById('finemax').value = "";
+      removeOptions(document.getElementById('col1_filter'));
+      removeOptions(document.getElementById('col2_filter'));
+      removeOptions(document.getElementById('col5_filter'));
+      removeOptions(document.getElementById('col6_filter'));
+      var ele = document.getElementsByName('us_public_co');
+      for(var i=0;i<ele.length;i++)
+        ele[i].checked = false;
+      var table = $('#main').DataTable();
+      table.state.clear();
+      window.location.reload();
+    }
+
+    $.fn.dataTable.ext.search.push(
+      function( settings, data, dataIndex ) {
+        var min = parseFloat(val_range.slider( "values", 0 ));
+        var max = parseFloat(val_range.slider( "values", 1 ));
+        var col = parseFloat( data[9] ) || 0; // data[number] = column number
+        if ( ( isNaN( min ) && isNaN( max ) ) ||
+             ( isNaN( min ) && col <= max ) ||
+             ( min <= col   && isNaN( max ) ) ||
+             ( min <= col   && col <= max ) )
+        {
+          return true;
+        }
+        return false;
+      }
+    );
+
+
+    // Filtering function to search data in column i between two values */
+      function minMax (i) {
+        $.fn.dataTable.ext.search.push(
+            function( settings, data, dataIndex ) {
+                var min = parseInt( $('.minbt').val(), 10 );
+                var max = parseInt( $('.maxbt').val(), 10 );
+                var datum = parseFloat( data[i] ) || 0;
+                if ( ( isNaN( min ) && isNaN( max ) ) ||
+                     ( isNaN( min ) && datum <= max ) ||
+                     ( min <= datum   && isNaN( max ) ) ||
+                     ( min <= datum   && datum <= max ) )
+                {
+                    return true;
+
+                }
+                return false;
+            }
+        );
+        $('#main').DataTable().draw();
+        numrows();
+      }
+
+
+    // filter columns with search box
+      function searchboxFilterColumn (i) {
+        $('#main').DataTable().column(i).search($('#col'+i+'_filter').val()).draw();
+        numrows();
+      }
+
+    // filter columns with radio buttons
+      function radioFilterColumn (col_index, search_value) {
+        $('#main').DataTable().column(col_index).search(search_value).draw();
+        numrows();
+      }
+
+    // filter columns with dropdown
+      function dropdownFilterColumn (i) {
+        var $filter = "col"+i+"_filter"
+        var $sel_value = $('#'+$filter+' option:selected').text().trim();
+        if ($sel_value == 'All') {
+          $sel_value = '';
+        }
+        if ($sel_value == 'dism') {
+          $sel_value = 'dismissal';
+        }
+        $('#main').DataTable().column(i).search($sel_value).draw();
+        numrows();
+      }
+
+    // calculate number of rows displayed
+    function numrows () {
+      var table = $('#main').DataTable();
+      var info = table.page.info();
+
+      $('#results').html(
+        "Results: "+info.recordsDisplay
+      );
+    }
+
+    $(document).ready(function() {
+        $('#main').DataTable( {
+            // get data
+            "ajax": "/media/table-data.json",
+            // save state
+            stateSave: true,
+            // define model
+            "columns": [
+                /* 0 */  { "data" : "COMPANY" },
+                /* 1 */  { "data" : "PRIMARY_CRIME_CODE" },
+                /* 2 */  { "data" : "DISPOSITION_TYPE" },
+                /* 3 */  { "data" : "DATE" },
+                /* 4 */  { "data" : "SLUG" },
+                /* 5 */  { "data" : "JURISDICTION" },
+                /* 6 */  { "data" : "COUNTRY" },
+                /* 7 */  { "data" : "TOTAL_PAYMENT" },
+                /* 8 */  { "data" : "US_PUBLIC_CO" },
+                /* 9 */  { "data" : "AGMT_YEAR" },
+                /* 10 */ { "data" : "AGMT_URL" }
+            ],
+
+            "order": [[ 0, "asc" ]],
+            "deferRender": true,
+          
+
+           // remove table controls
+           // "sDom": 't',
+           // set length options
+           "lengthMenu": [[10, 100, 1000, -1], [10, 100, 1000, "All"]],
+           "paging":   true,
+           "bSortClasses": false,
+           "initComplete": function(settings, json) {
+              numrows();
+            },
+
+           // define columns to display
+           "columnDefs": [
+            {"targets": [ 0 ],
+             "render": function ( data, type, row ) {
+                return '<a href=/detail/'+row["SLUG"]+' class="table-link">'+data+'</a>';
+                }
+            },
+            {"targets": [ 1 ], "visible": true},
+            {"targets": [ 2 ],
+             "render": function ( data, type, row ) {
+                if (row["AGMT_URL"] != "") {
+                  return '<a href=/media/agreement/'+row["AGMT_URL"]+' class="table-link">'+data+'</a>';
+                } else {
+                  return data;
+                }
+              }
+            },
+
+            {"targets": [ 3 ], "visible": true},
+            
+            {"targets": [ 4, 5, 6, 7, 8, 9, 10 ], "visible": false}
+            ],
+
+        });
+
+      // dropdown filter
+      $('select.dropdown_filter').on( 'change', function () {
+        dropdownFilterColumn($(this).parents('div').parents('div').attr('data-column'));
+      });
+
+      // search box filter
+      $('input.search_filter').on( 'keyup click', function () {
+        searchboxFilterColumn( $(this).parents('div').parents('div').attr('data-column'));
+      });
+
+      // radio button filter
+      $('input[type="radio"]').on( 'click', function () {
+        if (this.checked) {
+        // grab column id and value and feed to function
+          var x = $(this).parents('div').parents('div').attr('data-column');
+          var y = $(this).val();
+          radioFilterColumn(x, y);
+        }
+
+      });
+
+
+      // min & max filter
+        $('input.minbt, input.maxbt').keyup( function() {
+          var x = $(this).parents('div').parents('div').attr('data-column');
+          minMax(x);
+        });
+
+
+      // year slider
+        val_range = $( "#val_range" );
+
+        var live_range_val = $( "#live_range_val" );
+        
+        val_range.slider({
+          range: true,
+          min: 1992,
+          max: 2026,
+          step: 1,
+          values: [ 1992, 2026 ],
+          slide: function( event, ui ) {
+            live_range_val.val( ui.values[ 0 ] + " - " + ui.values[ 1 ] );
+          },
+          stop: function( event, ui ) {
+            $('#main').DataTable().draw();
+            numrows();
+          }
+        });
+    
+        live_range_val.val(val_range.slider( "values", 0 ) + " - " + val_range.slider( "values", 1 ) );
+    
+
+      // calculate number of rows
+        numrows();
+
+    });
+
+  </script>
+  <noscript>Your browser does not support JavaScript!</noscript>
+</head>
+
+<body id="bootstrap-overrides">
+
+<div class="jumbotron-subpage text-center">
+  <div class="container">
+    <br/>
+    <h2 style="color:#b94c2f;">CORPORATE PROSECUTION REGISTRY</h2>
+  </div>
+</div>
+
+<nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <!-- Brand and toggle get grouped for better mobile display -->
+    <div class="navbar-collapse">
+      <ul class="nav navbar-nav">
+        <li><a href="/" class="navbar_item">HOME</a></li>
+        <li><a href="/about/" class="navbar_item">ABOUT</a></li>
+        <li><a href="/blog/" class="navbar_item">BLOG</a></li>
+        <li class="dropdown">
+          <a class="dropdown-toggle" data-toggle="dropdown" href="/browse/">DATA &amp; DOCUMENTS<span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="/browse/">BROWSE</a></li>
+            <li><a href="/downloads/">DOWNLOADS</a></li>
+            <li><a href="/resources/">RESOURCES</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="/visuals/" class="navbar_item">VISUALS</a>
+        </li>
+        <li>
+          <form class="navbar-form navbar-right">
+            <div class="customsearch">
+              <div class="input-group">
+              </div>
+            </div>
+    </div>
+    </form>
+    </li>
+    </ul>
+  </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+<div class="container">
+  <h3 class="page-title">DATA & DOCUMENTS</h3>
+</div>
+<div class="container">
+  <div class="row">
+    <div class="search-container">
+      <div class="col-md-3">
+        <br/><br/><br/><br/><br/><br/>
+        <p>Narrow results by:</p>
+        <br/>
+        <div data-column="0">
+          <div class="select_category">Company:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" class="search_filter" id="col0_filter"></div>
+        </div>
+
+        <br/>
+
+        <div data-column="1">
+          <div class="select_category">Crime:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <select class="dropdown_filter" id="col1_filter">
+              <option>All</option>
+              <option>Act to Prevent Pollution from Ships</option>
+              <option>Antitrust</option>
+              <option>Bank Secrecy Act</option>
+              <option>Bribery</option>
+              <option>Controlled substances / Drugs / Meth Act</option>
+              <option>Environmental</option>
+              <option>False Statements</option>
+              <option>FCPA</option>
+              <option>FDCA / Pharma</option>
+              <option>Food</option>
+              <option>Fraud</option>
+              <option>Fraud - Accounting</option>
+              <option>Fraud - General</option>
+              <option>Fraud - Health Care</option>
+              <option>Fraud - Securities</option>
+              <option>Fraud - Tax</option>
+              <option>Gambling</option>
+              <option>Immigration</option>
+              <option>Import / Export</option>
+              <option>Kickbacks</option>
+              <option>Money Laundering</option>
+              <option>Obstruction of Justice</option>
+              <option>OSHA / Workplace Safety / Mine Safety</option>
+              <option>Other</option>
+              <option>Wildlife</option>
+            </select>
+          </div>
+        </div>
+
+        <br/>
+
+        <div data-column="2">
+          <div class="select_category">Disposition Type:&nbsp;
+            <select class="dropdown_filter" id="col2_filter">
+              <option>All</option>
+              <option>acquittal</option>
+              <option>complaint dismissed</option>
+              <option>declination</option>
+              <option>dismissal</option>
+              <option>DPA</option>
+              <option>NPA</option>
+              <option>other</option>
+              <option>pardon</option>
+              <option>plea</option>
+              <option>trial conviction</option>
+            </select>
+          </div>
+        </div>
+
+        <br/>
+
+        <div data-column="5">
+          <div class="select_category">Jurisdiction:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <select class="dropdown_filter" id="col5_filter">
+              <option>All</option>
+              <option>Alabama - Middle District</option>
+              <option>Alabama - Northern District</option>
+              <option>Alabama - Southern District</option>
+              <option>Alaska</option>
+              <option>Arizona</option>
+              <option>Arkansas - Eastern District</option>
+              <option>Arkansas - Western District</option>
+              <option>California - Central District</option>
+              <option>California - Eastern District</option>
+              <option>California - Northern District</option>
+              <option>California - Southern District</option>
+              <option>Colorado</option>
+              <option>Connecticut</option>
+              <option>Delaware</option>
+              <option>District of Columbia</option>
+              <option>District of Columbia (Fraud and Public Corruption Section)</option>
+              <option>Florida - Middle District</option>
+              <option>Florida - Northern District</option>
+              <option>Florida - Southern District</option>
+              <option>Florida - Southern District (Financial Litigation Unit)</option>
+              <option>Georgia - Middle District</option>
+              <option>Georgia - Northern District</option>
+              <option>Georgia - Northern District (Economic Crime Section)</option>
+              <option>Georgia - Southern District</option>
+              <option>Guam & the Northern Mariana Islands</option>
+              <option>Hawaii</option>
+              <option>Idaho</option>
+              <option>Illinois - Central District</option>
+              <option>Illinois - Northern District</option>
+              <option>Illinois - Southern District</option>
+              <option>Indiana - Northern District</option>
+              <option>Indiana - Southern District</option>
+              <option>Iowa - Northern District</option>
+              <option>Iowa - Southern District</option>
+              <option>Kansas</option>
+              <option>Kentucky - Eastern District</option>
+              <option>Kentucky - Western District</option>
+              <option>Louisiana - Eastern District</option>
+              <option>Louisiana - Middle District</option>
+              <option>Louisiana - Western District</option>
+              <option>Maine</option>
+              <option>Maryland</option>
+              <option>Massachusetts</option>
+              <option>Michigan - Eastern District</option>
+              <option>Michigan - Western District</option>
+              <option>Minnesota</option>
+              <option>Mississippi - Northern District</option>
+              <option>Mississippi - Southern District</option>
+              <option>Missouri - Eastern District</option>
+              <option>Missouri - Western District</option>
+              <option>Montana</option>
+              <option>Nebraska</option>
+              <option>Nevada</option>
+              <option>New Hampshire</option>
+              <option>New Jersey</option>
+              <option>New Mexico</option>
+              <option>New York - Eastern District</option>
+              <option>New York - Northern District</option>
+              <option>New York - Southern District</option>
+              <option>New York - Western District</option>
+              <option>North Carolina - Eastern District</option>
+              <option>North Carolina - Middle District</option>
+              <option>North Carolina - Western District</option>
+              <option>North Dakota</option>
+              <option>Ohio - Northern District</option>
+              <option>Ohio - Southern District</option>
+              <option>Oklahoma - Eastern District</option>
+              <option>Oklahoma - Northern District</option>
+              <option>Oklahoma - Western District</option>
+              <option>Oregon</option>
+              <option>other gov't</option>
+              <option>Pennsylvania - Eastern District</option>
+              <option>Pennsylvania - Middle District</option>
+              <option>Pennsylvania - Western District</option>
+              <option>Puerto Rico</option>
+              <option>Rhode Island</option>
+              <option>South Carolina</option>
+              <option>South Dakota</option>
+              <option>Tennessee - Eastern District</option>
+              <option>Tennessee - Middle District</option>
+              <option>Tennessee - Western District</option>
+              <option>Texas - Eastern District</option>
+              <option>Texas - Northern District</option>
+              <option>Texas - Southern District</option>
+              <option>Texas - Southern District (Financial Litigation)</option>
+              <option>Texas - Western District</option>
+              <option>USDOJ</option>
+              <option>USDOJ - Antitrust Division</option>
+              <option>USDOJ - Antitrust Division (Atlanta)</option>
+              <option>USDOJ - Antitrust Division (Chicago)</option>
+              <option>USDOJ - Antitrust Division (Cleveland)</option>
+              <option>USDOJ - Antitrust Division (Dallas)</option>
+              <option>USDOJ - Antitrust Division (New York)</option>
+              <option>USDOJ - Antitrust Division (Philadelphia)</option>
+              <option>USDOJ - Antitrust Division (San Francisco)</option>
+              <option>USDOJ - Antitrust Division (Washington D.C.)</option>
+              <option>USDOJ - Antitrust Division - National Criminal Enforcement Section</option>
+              <option>USDOJ - Assistant Attorney General - National Security Divison</option>
+              <option>USDOJ - Civil Division</option>
+              <option>USDOJ - Civil Division - Commercial Litigation Branch</option>
+              <option>USDOJ - Civil Division - Consumer Protection Branch</option>
+              <option>USDOJ - Civil Division - Office of Consumer Litigation</option>
+              <option>USDOJ - Civil Division - Torts Branch</option>
+              <option>USDOJ - Consumer Protection Branch</option>
+              <option>USDOJ - Criminal Division</option>
+              <option>USDOJ - Criminal Division (California - Central District)</option>
+              <option>USDOJ - Criminal Division (California - Southern District)</option>
+              <option>USDOJ - Criminal Division (District of Columbia)</option>
+              <option>USDOJ - Criminal Division (New York - Southern District)</option>
+              <option>USDOJ - Criminal Division - Asset Forfeiture & Money Laundering Section</option>
+              <option>USDOJ - Criminal Division - Complex Frauds Unit (New York - Southern District)</option>
+              <option>USDOJ - Criminal Division - Computer Crime & Intellectual Property Section</option>
+              <option>USDOJ - Criminal Division - Fraud Section</option>
+              <option>USDOJ - Criminal Division - Internal Security Section</option>
+              <option>USDOJ - Criminal Division - Obscenity Prosecution Task Force</option>
+              <option>USDOJ - Criminal Division - Public Integrity Section</option>
+              <option>USDOJ - Criminal Fraud Section</option>
+              <option>USDOJ - Enron Task Force</option>
+              <option>USDOJ - Environment & Natural Resources Division</option>
+              <option>USDOJ - Environment & Natural Resources Division - Environmental Crimes Section</option>
+              <option>USDOJ - Environment & Natural Resources Division - Environmental Defense Section</option>
+              <option>USDOJ - Environment & Natural Resources Division - Wildlife & Marine Resources Section</option>
+              <option>USDOJ - Environmental and Natural Resources Section</option>
+              <option>USDOJ - Environmental Division</option>
+              <option>USDOJ - Environmental Enforcement Section</option>
+              <option>USDOJ - Major Frauds Section</option>
+              <option>USDOJ - Major Frauds Section (California - Central District)</option>
+              <option>USDOJ - Major Frauds Section (California - Southern District)</option>
+              <option>USDOJ - National Criminal Enforcement Section</option>
+              <option>USDOJ - National Security Division</option>
+              <option>USDOJ - National Security Section</option>
+              <option>USDOJ - Office of Consumer Litigation</option>
+              <option>USDOJ - Organized Crime Strike Force</option>
+              <option>USDOJ - Organized Crime Strike Force (California - Northern District)</option>
+              <option>USDOJ - Public Corruption & Gov't Fraud Section (California - Central District)</option>
+              <option>USDOJ - Security & Emergency Planning Staff</option>
+              <option>USDOJ - Special Litigation</option>
+              <option>USDOJ - Tax Division</option>
+              <option>USDOJ - Wildlife & Marine Resources Section</option>
+              <option>Utah</option>
+              <option>Vermont</option>
+              <option>Virgin Islands</option>
+              <option>Virginia - Eastern District</option>
+              <option>Virginia - Western District</option>
+              <option>Washington - Eastern District</option>
+              <option>Washington - Western District</option>
+              <option>West Virginia - Northern District</option>
+              <option>West Virginia - Southern District</option>
+              <option>Wisconsin - Eastern District</option>
+              <option>Wisconsin - Western District</option>
+              <option>Wyoming</option>
+            </select>
+          </div>
+        </div>
+
+        <br/>
+
+        <div data-column="6">
+          <div class="select_category">Country:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <select class="dropdown_filter" id="col6_filter">
+              <option>All</option>
+              <option>Argentina</option>
+              <option>Bahamas</option>
+              <option>Bahrain</option>
+              <option>Bangladesh</option>
+              <option>Belgium</option>
+              <option>Brazil</option>
+              <option>Canada</option>
+              <option>Chile</option>
+              <option>China</option>
+              <option>Costa Rica</option>
+              <option>Cyprus</option>
+              <option>Denmark</option>
+              <option>Egypt</option>
+              <option>France</option>
+              <option>Germany</option>
+              <option>Greece</option>
+              <option>Hong Kong</option>
+              <option>Hungary</option>
+              <option>India</option>
+              <option>Israel</option>
+              <option>Italy</option>
+              <option>Japan</option>
+              <option>Kyrgyzstan</option>
+              <option>Lebanon</option>
+              <option>Liberia</option>
+              <option>Luxembourg</option>
+              <option>Malta</option>
+              <option>Marshall Islands</option>
+              <option>Mexico</option>
+              <option>Netherlands</option>
+              <option>Netherlands-Antilles</option>
+              <option>New Zealand</option>
+              <option>non - U.S.</option>
+              <option>Norway</option>
+              <option>Panama</option>
+              <option>Philippines</option>
+              <option>Portugal</option>
+              <option>Puerto Rico</option>
+              <option>Russia</option>
+              <option>St. Kitts and Nevis</option>
+              <option>Saudi Arabia</option>
+              <option>Singapore</option>
+              <option>South Korea</option>
+              <option>Spain</option>
+              <option>Sweden</option>
+              <option>Switzerland</option>
+              <option>Taiwan</option>
+              <option>Turkey</option>
+              <option>Ukraine</option>
+              <option>United Arab Emirates</option>
+              <option>United Kingdom</option>
+              <option>United Kingdom (Bermuda)</option>
+              <option>United Kingdom (British Virgin Islands)</option>
+              <option>United Kingdom (Cayman Islands)</option>
+              <option>United Kingdom (Gibraltar)</option>
+              <option>United States</option>
+              <option>Uruguay</option>
+              <option>Venezuela</option>
+              <option>Vietnam</option>
+            </select>
+          </div>
+        </div>
+
+        <br/>
+
+        <div data-column="7">
+          <div class="select_category">Total fines:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Min:&nbsp;&nbsp;
+            <input type="text" class="minbt" maxlength="10" placeholder="0" size="12" id="finemin"/><br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Max:&nbsp;&nbsp;
+            <input type="text" class="maxbt" maxlength="10" placeholder="4,486,800,400" size="12" id="finemax"/>
+          </div>
+        </div>
+
+        <br/>
+
+        <div data-column="9">
+          <div class="select_category">
+
+            <label>Year:&nbsp;&nbsp;&nbsp;</label><input type="text" id="live_range_val" readonly style="border:0;">
+            <br/><br/>
+            <div id="val_range" style="width:200px; margin-left: 40px;"></div>
+          </div>
+        </div>
+
+        <br/>
+
+        <div data-column="8">
+          <div class="select_category">U.S. Public Company?
+            <form>
+              <input type="radio" name="us_public_co" value="Yes" class="radiobutton"> Yes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <input type="radio" name="us_public_co" value="No" class="radiobutton"> No&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <input type="radio" name="us_public_co" value="" class="radiobutton"> All
+            </form>
+          </div>
+        </div>
+
+        <div style="text-align: center;">
+          <br/>
+          <input type="button" value="RESET" id="browse-reset" onclick="ClearTable();" />
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col-md-9">
+      <div id="results_container">
+        <br/>
+        <p>Select one or more filters to automatically update the table.  Links to more detailed information on each
+          agreement can be found by clicking on the company.  Links to the agreement, if available, can be found in
+          the "TYPE" field.  All data is available for download on the
+          <a href="/downloads/" class="table-link">Downloads</a> page, where you can also find the
+          <a href="/data-dictionary/" class="table-link">data dictionary</a>.</p>
+        <br/>
+        <div id="results"></div>
+        <table id="main" class="display" cellspacing="0" width="100%">
+          <thead>
+          <tr>
+            <th style="width: 350px;">COMPANY</th>
+            <th style="width: 200px;">CRIME</th>
+            <th style="width: 150px;">TYPE</th>
+            <th style="width: 100px;">DATE</th>
+          </tr>
+          </thead>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<br/>
+<br/>
+<br/>
+<br/>
+  <footer class="footer">
+    <div class="container">
+      <br/>
+      <br/>
+       <div class="row">
+          <div class="col-lg-2 col-md-2"></div>
+          <div class="col-lg-3 col-md-3 col-sm-12 col-xs-12">
+            <a href="https://law.duke.edu/"><img src="/media/img/duke-logo.png" ALIGN="center"></a><br/><br/>
+          </div>
+
+          <div class="col-lg-7 col-md-7 col-sm-12 col-xs-12">
+            <a href="http://legaldatalab.law.virginia.edu/"><img src="/media/img/legal-data-lab-logo.png" ALIGN="center" style="position: relative; top:-12px;"></a>
+          </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-2"></div>
+        <div class="col-lg-8">
+          <div class="footer_info">
+            A joint project between <a href="https://law.duke.edu/" class="footer-link">Duke University School of Law</a>, the Univ. of Virginia's Darden School of Business, and the <a href="http://legaldatalab.law.virginia.edu/" class="footer-link">Legal Data Lab</a> at the <a href="https://www.law.virginia.edu/library" class="footer-link">University of Virginia Arthur J. Morris Law Library</a>.
+            <br/><br/>
+            Questions?  Contact either <a href="mailto:bgarrett@law.duke.edu" class="footer-link">Prof. Brandon Garrett</a> or <a href="mailto:ashleyj@darden.virginia.edu" class="footer-link">Jon Ashley</a> for more information.
+            <br/>
+            &copy; 2026 by the Rector &amp; Visitors of the University of Virginia.  Maintained by <a href="mailto:ashleyj@darden.virginia.edu" class="footer-link">Jon Ashley</a>.</div>
+          </div>
+        </div>
+        <div class="col-lg-2"></div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
