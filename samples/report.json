@@ -1,93 +1,65 @@
 {
  "dol": {
-  "dol_try_osha_inspection_meta": {
+  "dol_f_osha_violation_penalty_gt": {
    "status": 200,
-   "bytes": 36428,
-   "seconds": 0.5,
+   "bytes": 3376,
+   "seconds": 3.8,
    "retry_after": null,
    "rate_headers": {}
   },
-  "dol_try_osha_inspection_5": {
+  "dol_f_osha_inspection_in": {
    "status": 200,
-   "bytes": 4489,
-   "seconds": 3.2,
+   "bytes": 1773,
+   "seconds": 2.8,
    "retry_after": null,
    "rate_headers": {}
   },
-  "dol_try_osha_inspection_sorted": {
+  "dol_f_osha_inspection_eq": {
    "status": 502,
    "bytes": 36,
    "seconds": 0.2,
    "retry_after": null,
    "rate_headers": {}
   },
-  "dol_try_osha_inspection_200": {
+  "dol_f_whd_cmp_gt": {
    "status": 200,
-   "bytes": 180034,
-   "seconds": 2.9,
+   "bytes": 13880,
+   "seconds": 3.3,
    "retry_after": null,
    "rate_headers": {}
   },
-  "dol_try_osha_violation_5": {
+  "dol_f_osha_violation_5000": {
    "status": 200,
-   "bytes": 3333,
+   "bytes": 300000,
+   "seconds": 3.8,
+   "retry_after": null,
+   "rate_headers": {}
+  },
+  "dol_f_osha_violation_10000": {
+   "status": 413,
+   "bytes": 141,
+   "seconds": 4.5,
+   "retry_after": null,
+   "rate_headers": {}
+  },
+  "dol_f_whd_offset": {
+   "status": 200,
+   "bytes": 13936,
+   "seconds": 4.3,
+   "retry_after": null,
+   "rate_headers": {}
+  },
+  "dol_f_osha_inspection_sorted_nr": {
+   "status": 200,
+   "bytes": 4528,
+   "seconds": 2.8,
+   "retry_after": null,
+   "rate_headers": {}
+  },
+  "dol_f_osha_inspection_sorted_close": {
+   "status": 200,
+   "bytes": 4521,
    "seconds": 3.1,
-   "retry_after": null,
-   "rate_headers": {}
-  },
-  "dol_try_osha_violation_sorted": {
-   "status": 200,
-   "bytes": 3326,
-   "seconds": 3.6,
-   "retry_after": null,
-   "rate_headers": {}
-  },
-  "dol_try_osha_violation_1000": {
-   "status": 200,
-   "bytes": 300000,
-   "seconds": 3.5,
-   "retry_after": null,
-   "rate_headers": {}
-  },
-  "dol_try_whd_meta": {
-   "status": 200,
-   "bytes": 112384,
-   "seconds": 0.6,
-   "retry_after": null,
-   "rate_headers": {}
-  },
-  "dol_try_whd_5": {
-   "status": 200,
-   "bytes": 14005,
-   "seconds": 2.8,
-   "retry_after": null,
-   "rate_headers": {}
-  },
-  "dol_try_whd_sorted": {
-   "status": 200,
-   "bytes": 13827,
-   "seconds": 2.8,
-   "retry_after": null,
-   "rate_headers": {}
-  },
-  "dol_try_whd_1000": {
-   "status": 200,
-   "bytes": 300000,
-   "seconds": 3.5,
-   "retry_after": null,
-   "rate_headers": {}
-  },
-  "dol_try_msha_violation_5": {
-   "status": 429,
-   "bytes": 0,
-   "seconds": 0.2,
-   "retry_after": null,
-   "rate_headers": {}
-  },
-  "dol_try_ebsa_ocats_5": {
-   "status": 429,
-   "bytes": 0,
-   "seconds": 0.2,
    "retry_after": null,
    "rate_headers": {}
   }
