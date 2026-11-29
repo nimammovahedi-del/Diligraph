@@ -74,7 +74,7 @@ URL_CHECK_SOURCES = (leie.SOURCE_ID, violations.SOURCE_ID)   # one record each, 
 # Keyed APIs with small daily allowances (SAM allows about ten requests a day). Their raw files
 # are kept between builds: a copy younger than CACHE_FRESH_HOURS is used without asking the
 # source, and an older copy is used when the source refuses.
-CACHED_COLLECTORS = frozenset(("sam_exclusions", "dol_osha", "dol_whd"))
+CACHED_COLLECTORS = frozenset(("sam_exclusions",))   # dol_osha and dol_whd keep their own store
 CACHE_FRESH_HOURS = 20
 STEPS = ("resolve", "match", "families")
 OUTPUT_STEPS = ("export", "audit")   # run by run_steps only when given a site dir / audit path
