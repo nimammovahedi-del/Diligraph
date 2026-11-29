@@ -14218,6 +14218,95 @@
  },
  {
   "case": {
+   "agency": "FTC",
+   "amount_kind": null,
+   "event_date": "2026-10-26",
+   "official_url": "https://www.courtlistener.com/docket/75021054/federal-trade-commission-v-dollar-general-corporation/",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "court_cases",
+   "status": "open",
+   "title": "Federal Trade Commission v. Dollar General Corporation (M.D. Tenn., No. 3:26-cv-01693)"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_5nwkx3fc27",
+   "entity_kind": "company",
+   "hq_city": "Goodlettsville",
+   "hq_state": "TN",
+   "identifiers": {
+    "cik": [
+     "0000029534"
+    ],
+    "lei": [
+     "OPX52SQVOZI8IVSWYU66"
+    ],
+    "ticker": [
+     "DG"
+    ]
+   },
+   "jurisdiction": "US-TN",
+   "legal_name": "DOLLAR GENERAL CORPORATION",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "DOLLAR GENERAL CORPORATION-TN",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "DOLLAR GENERAL CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "DOLLAR GENERAL CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "trading",
+     "name": "Dollar General Store",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "5331",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_5nwkx3fc27",
+   "size": 1,
+   "slug": "dollar-general-corporation",
+   "top": "DOLLAR GENERAL CORPORATION",
+   "top_entity_id": "de_5nwkx3fc27"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v8",
+   "evidence": "one candidate family, established name: no other family carries the key 'DOLLAR GENERAL', and ticker DG: legal name 'DOLLAR GENERAL CORP' of [de_5nwkx3fc27] (merged duplicate [de_zmhkfdea8v]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_5nwkx3fc27",
+    "name": "DOLLAR GENERAL CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Dollar General Corporation",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "court_cases:tnmd:3:26-cv-01693",
+  "stratum": "B:established_name"
+ },
+ {
+  "case": {
    "agency": "EPA",
    "amount_kind": null,
    "case_number": "06-2010-9202",
@@ -14431,95 +14520,6 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:12777",
-  "stratum": "B:established_name"
- },
- {
-  "case": {
-   "agency": "FDA",
-   "amount_kind": null,
-   "event_date": "2026-06-02",
-   "official_url": "https://api.fda.gov/drug/enforcement.json?search=recall_number:%22D-0619-2026%22",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "openfda_enforcement",
-   "status": "Ongoing",
-   "title": "Class III recall D-0619-2026: hydrOXYzine Hydrochloride Oral Solution, USP, 10 mg/5 mL, 473 mL (1 Pint), Rx only, Distributed by: ANI Pharmaceuticals, Inc., Baudette, MN ..."
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_nanmy27tr7",
-   "entity_kind": "company",
-   "hq_city": "WILMINGTON",
-   "hq_state": "DE",
-   "identifiers": {
-    "cik": [
-     "0001023024"
-    ],
-    "lei": [
-     "5493000T6CXTND40YH31"
-    ],
-    "ticker": [
-     "ANIP"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "ANI PHARMACEUTICALS, INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "BEN ABRAHAM TECHNOLOGIES INC",
-     "valid_from": "1999-12-23",
-     "valid_to": "1999-12-23"
-    },
-    {
-     "kind": "former",
-     "name": "BIOSANTE PHARMACEUTICALS INC",
-     "valid_from": "2000-03-24",
-     "valid_to": "2013-07-18"
-    },
-    {
-     "kind": "legal",
-     "name": "ANI PHARMACEUTICALS INC",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "ANI PHARMACEUTICALS, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "2834",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_nanmy27tr7",
-   "size": 1,
-   "slug": "ani-pharmaceuticals-inc",
-   "top": "ANI PHARMACEUTICALS, INC.",
-   "top_entity_id": "de_nanmy27tr7"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v8",
-   "evidence": "one candidate family, established name: no other family carries the key 'ANI PHARMACEUTICALS', and ticker ANIP: legal name 'ANI PHARMACEUTICALS INC' of [de_nanmy27tr7] (merged duplicate [de_a068jqcgq2]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_nanmy27tr7",
-    "name": "ANI PHARMACEUTICALS, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "ANI Pharmaceuticals, Inc.",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "openfda_enforcement:D-0619-2026",
   "stratum": "B:established_name"
  },
  {
@@ -16247,6 +16247,83 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "doj_press:be1cdef2-3f0f-44b8-98ec-78ea9ba96375",
+  "stratum": "B:established_single"
+ },
+ {
+  "case": {
+   "agency": "FDA",
+   "amount_kind": null,
+   "event_date": "2025-05-21",
+   "official_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0024-2025%22",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "openfda_enforcement",
+   "status": "Terminated",
+   "title": "Class I recall H-0024-2025: KITGREEKPASTA5 1/5# EAST COAST FRESH PC-Greek Pasta Salad Kit 1/5lb W/Pasta ALL LOT CODES KITGREEKPASTA5 1/5# EAST COAST FRESH PC-Greek ..."
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_h3gd8c9fm1",
+   "entity_kind": "company",
+   "hq_city": "Houston",
+   "hq_state": "TX",
+   "identifiers": {
+    "cik": [
+     "0000096021"
+    ],
+    "lei": [
+     "5RGWIFLMGH3YS7KWI652"
+    ],
+    "ticker": [
+     "SYY"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "SYSCO CORPORATION",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "SYSCO CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "SYSCO CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 2,
+   "sic": "5140",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_h3gd8c9fm1",
+   "size": 8,
+   "slug": "sysco-corporation",
+   "top": "SYSCO CORPORATION",
+   "top_entity_id": "de_h3gd8c9fm1"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v8",
+   "evidence": "one candidate family, established single-word name: no other family carries the key 'SYSCO', and ticker SYY: legal name 'SYSCO CORP' of [de_h3gd8c9fm1] (merged duplicate [de_kr2t5nmn3v]); party's own address Houston, TX 77077-2025 = HQ of Sysco Holdings Corp [de_35s2ayc3cw] HOUSTON, TX 77077; 1 same-named register entry at the same HQ treated as duplicates (de_08s5jzr9wh)",
+   "grade": "B",
+   "method": "name_address",
+   "owner_at_event": {
+    "entity_id": "de_h3gd8c9fm1",
+    "name": "SYSCO CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Sysco Corporation",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "openfda_enforcement:H-0024-2025",
   "stratum": "B:established_single"
  },
  {
@@ -18149,111 +18226,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "openfda_enforcement:Z-0901-2020",
-  "stratum": "B:established_single"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "05-1997-0451",
-   "enforcement_types": [
-    "CERCLA 122h Agrmt For Cost Recovery"
-   ],
-   "event_date": "1997-09-30",
-   "law_sections": [
-    "CERCLA 107: Superfund"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=05-1997-0451",
-   "penalty_usd": null,
-   "programs": [
-    "To Support Conversion"
-   ],
-   "resolved_date": null,
-   "source": "epa_echo_cases",
-   "status": "Complaint Filed/AO Issued",
-   "statutes": [
-    "CERCLA"
-   ],
-   "title": "AA WASTE OIL SITE"
-  },
-  "co_defendants": [
-   "AA WASTE OIL SITE",
-   "ABC RAIL PRODUCTS CORP",
-   "A.Y. MCDONALD MFG. CO",
-   "BRIDGESTONE/FIRESTONE, INC.",
-   "BUTLER MANUFACTURING CO",
-   "CASE CORPORATION",
-   "COMMONWEALTH EDISON CO",
-   "COOPER INDUSTRIES"
-  ],
-  "co_defendants_total": 9,
-  "entity": {
-   "entity_id": "de_dxaz0yya4w",
-   "entity_kind": "company",
-   "hq_city": "Moline",
-   "hq_state": "IL",
-   "identifiers": {
-    "cik": [
-     "0000315189"
-    ],
-    "lei": [
-     "PWFTNG3EI0Y73OXWDH08"
-    ],
-    "ticker": [
-     "DE"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "DEERE & COMPANY",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "DEERE & CO",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "DEERE & COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 2,
-   "sic": "3523",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "ROCK ISLAND",
-    "name": "AA WASTE OIL SERVICE INCORPORATION",
-    "state": "IL"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_dxaz0yya4w",
-   "size": 30,
-   "slug": "deere-and-company",
-   "top": "DEERE & COMPANY",
-   "top_entity_id": "de_dxaz0yya4w"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v8",
-   "evidence": "one candidate family, established single-word name: no other family carries the key 'DEERE', and ticker DE: legal name 'DEERE & CO' of [de_dxaz0yya4w] (merged duplicate [de_sj5jbcg7zk]); no address or identifier corroboration; 3 same-named register entries at the same HQ treated as duplicates (de_mpr3pfvk57, de_q2e6z4x6z8, de_wtypx1btqs)",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_dxaz0yya4w",
-    "name": "DEERE & COMPANY"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "DEERE & CO",
-  "party_role": "defendant",
-  "party_seq": 8,
-  "record_id": "epa_echo_cases:30375",
   "stratum": "B:established_single"
  },
  {
