@@ -80,7 +80,12 @@ PROBE_NAMES = (           # natural spellings; the keys come from normalize.name
     "Tyson Foods, Inc.", "The Boeing Company", "Wells Fargo & Company", "PPG Industries, Inc.",
     "Koch Industries, Inc.", "ConocoPhillips", "International Paper Company", "Georgia-Pacific LLC",
     "Union Pacific Railroad Company", "CSX Transportation, Inc.", "Atlantic Richfield Company", "DuPont",
+    "Syngenta Crop Protection, LLC", "FMC Corporation", "Bank of America, N.A.", "JPMorgan Chase Bank, N.A.",
+    "Pfizer Inc.", "Johnson & Johnson", "Amazon.com Services LLC", "Meta Platforms, Inc.", "Tesla, Inc.",
+    "Goodyear Tire & Rubber Company", "Hercules Incorporated", "Citibank, N.A.",
 )
+PROBE_C_PREFIXES = 4          # most frequent evidence prefixes of a probe's C matches
+PROBE_C_PREFIX_CHARS = 90
 PROBE_ENTITIES = 8
 
 
@@ -294,7 +299,9 @@ def family_checks(con, own, names) -> list[dict]:
 
 def probes(con, own=None, names=None) -> dict:
     """For each probe name key: every entity carrying it (one line each, at most
-    PROBE_ENTITIES), and the defendant/respondent rows carrying it by best grade.
+    PROBE_ENTITIES), the defendant/respondent rows carrying it by best grade, and the
+    PROBE_C_PREFIXES most frequent evidence prefixes (first PROBE_C_PREFIX_CHARS characters,
+    with counts) of its grade C matches (``c_evidence_top``).
     Needs temp.canon (match_report builds it); uses temp.resolve_outcome when resolve ran on
     this connection."""
     own = own or families.Ownership(con)
@@ -344,8 +351,13 @@ def probes(con, own=None, names=None) -> dict:
                 where p.name_norm = ? and p.role in ('defendant', 'respondent')
                 group by p.record_id, p.party_seq""", (key,)):
             grades[g] = grades.get(g, 0) + 1
+        c_prefixes = [{"evidence": ev, "matches": n} for ev, n in con.execute("""
+                select substr(m.evidence, 1, ?) ev, count(*) n from record_party p
+                join record_match m on m.record_id = p.record_id and m.party_seq = p.party_seq
+                where p.name_norm = ? and p.role in ('defendant', 'respondent') and m.grade = 'C'
+                group by 1 order by 2 desc, 1 limit ?""", (PROBE_C_PREFIX_CHARS, key, PROBE_C_PREFIXES))]
         out[key] = {"entities_total": len(ents), "entities": lines, "parties": sum(grades.values()),
-                    "parties_by_best_grade": dict(sorted(grades.items()))}
+                    "parties_by_best_grade": dict(sorted(grades.items())), "c_evidence_top": c_prefixes}
     return out
 
 
