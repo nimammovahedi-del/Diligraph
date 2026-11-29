@@ -44,6 +44,37 @@
   }
   function getJSON(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }); }
 
+  /* ---- phone menu: the links stay in the page without JavaScript; with it they fold behind a button ---- */
+  var menuBtn = $('[data-menu-button]'), nav = menuBtn && menuBtn.closest('.nav');
+  if (menuBtn && nav) {
+    var menu = document.getElementById(menuBtn.getAttribute('aria-controls'));
+    var setMenu = function (open) { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    nav.classList.add('has-menu');
+    menuBtn.hidden = false;
+    menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+    });
+    document.addEventListener('click', function (ev) { if (nav.classList.contains('open') && !nav.contains(ev.target)) setMenu(false); });
+    if (menu) $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  }
+
+  /* ---- tables wider than the screen scroll inside their box; say so ---- */
+  var markWide = function () {
+    $$('.scroll').forEach(function (box) {
+      var wide = box.scrollWidth > box.clientWidth + 1, hint = box.previousElementSibling;
+      var has = hint && hint.classList.contains('scroll-hint');
+      box.classList.toggle('wide', wide);
+      if (wide && !has) box.parentNode.insertBefore(el('p', 'Scroll sideways to see every column.', null, 'scroll-hint small muted'), box);
+      else if (has) hint.hidden = !wide;
+    });
+  };
+  var wideTimer;
+  var markWideSoon = function () { clearTimeout(wideTimer); wideTimer = setTimeout(markWide, 150); };
+  markWide();
+  window.addEventListener('resize', markWideSoon);
+  document.addEventListener('click', markWideSoon);
+
   /* ---- search ---- */
   var manifest;
   function shardFor(q) {
