@@ -1,0 +1,275 @@
+[
+ {
+  "accessLevel": "public",
+  "landingPage": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+  "bureauCode": [
+   "009:38"
+  ],
+  "issued": "2025-01-08",
+  "@type": "dcat:Dataset",
+  "modified": "2026-10-26",
+  "released": "2026-11-12",
+  "keyword": [
+   {
+    "identifier": "d03021cc-311c-5181-8eb6-7ccf7e76fc53",
+    "data": "General Information"
+   },
+   {
+    "identifier": "203355e5-2454-505d-b356-08de15938ab9",
+    "data": "Address"
+   },
+   {
+    "identifier": "869a3401-ab12-5d5b-899b-5ac4938011fb",
+    "data": "Overall Hospital Rating"
+   }
+  ],
+  "contactPoint": {
+   "@type": "vcard:Contact",
+   "fn": "Hospital Compare",
+   "hasEmail": "cmsqualitysupport@servicenowservices.com",
+   "hasURL": "https://cmsqualitysupport.servicenowservices.com/qnet_qa"
+  },
+  "publisher": {
+   "identifier": "4c1de1c4-f083-5877-8968-7ddc04756c49",
+   "data": {
+    "@type": "org:Organization",
+    "name": "Centers for Medicare & Medicaid Services (CMS)"
+   }
+  },
+  "identifier": "xubh-q36u",
+  "description": "A list of all hospitals that have been registered with Medicare. The list includes addresses, phone numbers, hospital type, and overall hospital rating.",
+  "title": "Hospital General Information",
+  "programCode": [
+   "009:000"
+  ],
+  "distribution": [
+   {
+    "identifier": "af9369a8-f9c7-53d6-8d77-dbd4bdfef5ab",
+    "data": {
+     "@type": "dcat:Distribution",
+     "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+     "mediaType": "text/csv",
+     "%Ref:downloadURL": [
+      {
+       "identifier": "d3bf87c5505155f549d603688414f3c6__1793059553__source",
+       "data": {
+        "filePath": "s3://211125755750-pdc-prod-hos-data/Hospital_General_Information_2.csv",
+        "identifier": "d3bf87c5505155f549d603688414f3c6",
+        "mimeType": "text/csv",
+        "perspective": "source",
+        "version": "1793059553",
+        "checksum": null
+       }
+      },
+      {
+       "identifier": "d3bf87c5505155f549d603688414f3c6__1793059553__local_url",
+       "data": {
+        "filePath": "https://h-o.st/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+        "identifier": "d3bf87c5505155f549d603688414f3c6",
+        "mimeType": "text/csv",
+        "perspective": "local_url",
+        "version": "1793059553",
+        "checksum": null
+       }
+      }
+     ],
+     "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/hospital/HOSPITAL_Data_Dictionary.pdf",
+     "describedByType": "application/pdf"
+    }
+   }
+  ],
+  "theme": [
+   {
+    "identifier": "5628a6e0-bae4-5da6-8546-8bb13705c1d5",
+    "data": "Hospitals"
+   }
+  ],
+  "%modified": "2026-11-12T00:40:38-0500"
+ },
+ {
+  "accessLevel": "public",
+  "landingPage": "https://data.cms.gov/provider-data/dataset/g6vv-u9sr",
+  "bureauCode": [
+   "009:38"
+  ],
+  "issued": "2026-06-01",
+  "@type": "dcat:Dataset",
+  "modified": "2026-10-01",
+  "released": "2026-10-28",
+  "nextUpdateDate": "2026-12-02",
+  "keyword": [
+   {
+    "identifier": "35df7004-e437-5a8a-a96b-1bda5456ccca",
+    "data": "Penalties"
+   }
+  ],
+  "contactPoint": {
+   "@type": "vcard:Contact",
+   "fn": "Nursing homes including rehab services",
+   "hasEmail": "mailto:BetterCare@cms.hhs.gov"
+  },
+  "publisher": {
+   "identifier": "4c1de1c4-f083-5877-8968-7ddc04756c49",
+   "data": {
+    "@type": "org:Organization",
+    "name": "Centers for Medicare & Medicaid Services (CMS)"
+   }
+  },
+  "identifier": "g6vv-u9sr",
+  "description": "A list of the fines and payment denials received by nursing homes in the last three years.",
+  "title": "Penalties",
+  "programCode": [
+   "009:000"
+  ],
+  "distribution": [
+   {
+    "identifier": "6092f6eb-3a6b-50d0-b47e-257ab49a5d4c",
+    "data": {
+     "@type": "dcat:Distribution",
+     "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/4d0e526b8cf3d0b78294803291483073_1792181741/NH_Penalties_Oct2026.csv",
+     "mediaType": "text/csv",
+     "%Ref:downloadURL": [
+      {
+       "identifier": "4d0e526b8cf3d0b78294803291483073__1792181741__source",
+       "data": {
+        "filePath": "s3://211125755750-pdc-prod-nh-data/NH_Penalties_Oct2026.csv",
+        "identifier": "4d0e526b8cf3d0b78294803291483073",
+        "mimeType": "text/csv",
+        "perspective": "source",
+        "version": "1792181741",
+        "checksum": null
+       }
+      },
+      {
+       "identifier": "4d0e526b8cf3d0b78294803291483073__1792181741__local_url",
+       "data": {
+        "filePath": "https://h-o.st/provider-data/sites/default/files/resources/4d0e526b8cf3d0b78294803291483073_1792181741/NH_Penalties_Oct2026.csv",
+        "identifier": "4d0e526b8cf3d0b78294803291483073",
+        "mimeType": "text/csv",
+        "perspective": "local_url",
+        "version": "1792181741",
+        "checksum": null
+       }
+      }
+     ],
+     "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
+     "describedByType": "application/pdf"
+    }
+   }
+  ],
+  "theme": [
+   {
+    "identifier": "fd81c516-c2be-5fc3-81f2-8232d8b2b07b",
+    "data": "Nursing homes including rehab services"
+   }
+  ],
+  "%modified": "2026-10-28T02:10:55-0400"
+ },
+ {
+  "accessLevel": "public",
+  "landingPage": "https://data.cms.gov/provider-data/dataset/4pq5-n9py",
+  "bureauCode": [
+   "009:38"
+  ],
+  "issued": "2026-09-01",
+  "@type": "dcat:Dataset",
+  "modified": "2026-10-01",
+  "released": "2026-10-28",
+  "nextUpdateDate": "2026-12-02",
+  "keyword": [
+   {
+    "identifier": "d03021cc-311c-5181-8eb6-7ccf7e76fc53",
+    "data": "General Information"
+   },
+   {
+    "identifier": "203355e5-2454-505d-b356-08de15938ab9",
+    "data": "Address"
+   },
+   {
+    "identifier": "c59e48c7-3cc5-5a09-adec-a49493db72f6",
+    "data": "Location"
+   },
+   {
+    "identifier": "70a212e5-bf1b-5cad-9ecd-150dab2bacf9",
+    "data": "Ratings"
+   },
+   {
+    "identifier": "107b8826-e90b-5db3-ac30-ecdb99c73db6",
+    "data": "Beds"
+   },
+   {
+    "identifier": "5692b1a6-1c82-55c4-9698-c7441733b985",
+    "data": "Quality"
+   },
+   {
+    "identifier": "a6f7b7c6-d26e-5f59-8a5b-c151bacb9907",
+    "data": "Staffing"
+   },
+   {
+    "identifier": "35df7004-e437-5a8a-a96b-1bda5456ccca",
+    "data": "Penalties"
+   }
+  ],
+  "contactPoint": {
+   "@type": "vcard:Contact",
+   "fn": "Nursing homes including rehab services",
+   "hasEmail": "mailto:BetterCare@cms.hhs.gov"
+  },
+  "publisher": {
+   "identifier": "4c1de1c4-f083-5877-8968-7ddc04756c49",
+   "data": {
+    "@type": "org:Organization",
+    "name": "Centers for Medicare & Medicaid Services (CMS)"
+   }
+  },
+  "identifier": "4pq5-n9py",
+  "description": "General information on currently active nursing homes, including number of certified beds, quality measure scores, staffing and other information used in the Five-Star Rating System. Data are presented as one row per nursing home.",
+  "title": "Provider Information",
+  "programCode": [
+   "009:000"
+  ],
+  "distribution": [
+   {
+    "identifier": "ebfb50d6-1ee9-55cf-844c-97782e28f696",
+    "data": {
+     "@type": "dcat:Distribution",
+     "downloadURL": "https://data.cms.gov/provider-data/sites/default/files/resources/0970c657767e40f8521187d02ba8d0ed_1792181744/NH_ProviderInfo_Oct2026.csv",
+     "mediaType": "text/csv",
+     "%Ref:downloadURL": [
+      {
+       "identifier": "0970c657767e40f8521187d02ba8d0ed__1792181744__source",
+       "data": {
+        "filePath": "s3://211125755750-pdc-prod-nh-data/NH_ProviderInfo_Oct2026.csv",
+        "identifier": "0970c657767e40f8521187d02ba8d0ed",
+        "mimeType": "text/csv",
+        "perspective": "source",
+        "version": "1792181744",
+        "checksum": null
+       }
+      },
+      {
+       "identifier": "0970c657767e40f8521187d02ba8d0ed__1792181744__local_url",
+       "data": {
+        "filePath": "https://h-o.st/provider-data/sites/default/files/resources/0970c657767e40f8521187d02ba8d0ed_1792181744/NH_ProviderInfo_Oct2026.csv",
+        "identifier": "0970c657767e40f8521187d02ba8d0ed",
+        "mimeType": "text/csv",
+        "perspective": "local_url",
+        "version": "1792181744",
+        "checksum": null
+       }
+      }
+     ],
+     "describedBy": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
+     "describedByType": "application/pdf"
+    }
+   }
+  ],
+  "theme": [
+   {
+    "identifier": "fd81c516-c2be-5fc3-81f2-8232d8b2b07b",
+    "data": "Nursing homes including rehab services"
+   }
+  ],
+  "%modified": "2026-10-28T02:10:57-0400"
+ }
+]
