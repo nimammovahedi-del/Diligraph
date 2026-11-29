@@ -6,6 +6,7 @@ actual columns and values. Writes header + first rows + row counts per file.
 from __future__ import annotations
 
 import argparse
+import time
 import csv
 import io
 import json
@@ -624,6 +625,34 @@ def routes(out: Path, tmp: Path) -> dict:
     return report
 
 
+def routes2(out: Path, tmp: Path) -> dict:
+    """First 600 KB of the second-round routes (org lists only: stored on a public branch)."""
+    from . import probe
+    from .routes import SAMPLE_ROUTES_2
+    rows = {probe_id: (url, headers, body) for probe_id, _, url, headers, body in probe.PROBES}
+    dest = out / "routes2"
+    dest.mkdir(parents=True, exist_ok=True)
+    report = {}
+    for name, url in SAMPLE_ROUTES_2:
+        headers, body, probe_id = {}, None, name
+        if url.startswith("PROBE:"):
+            probe_id = url[6:]
+            url, headers, body = rows[probe_id]
+            headers = {k: v for k, v in headers.items() if k.lower() != "range"}
+        try:
+            resp = probe.fetch_probe(probe_id, url, headers, body, timeout=120, max_bytes=600_000)
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            ext = (".json" if "json" in ctype else ".xml" if "xml" in ctype or "rss" in ctype
+                   else ".csv" if "csv" in ctype else ".html" if "html" in ctype else ".bin")
+            (dest / (name + ext)).write_bytes(resp.body)
+            report[name] = {"url": url, "status": resp.status, "bytes": len(resp.body),
+                            "content_type": resp.headers.get("Content-Type"), "final_url": resp.url}
+        except Exception as err:  # noqa: BLE001
+            report[name] = {"url": url, "error": str(err)[:300]}
+        time.sleep(4)
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="build/samples")
@@ -635,7 +664,7 @@ def main(argv: list[str] | None = None) -> int:
     report = {}
     for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec), ("agencies", agencies), ("keyed", keyed),
                      ("registers", registers), ("courts", courts), ("gap", gap), ("gap2", gap2), ("dol", dol), ("gap5", gap5),
-                     ("routes", routes)):
+                     ("routes", routes), ("routes2", routes2)):
         if name not in args.only:
             continue
         try:

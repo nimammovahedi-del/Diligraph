@@ -370,3 +370,26 @@ SAMPLE_ROUTES = [
     "r_wb_cms_hpt", "r_wb_fsa_actions", "r_wb_bsee_penalties", "r_bsee_rawdata", "r_wb_fsis_qer",
     "r_wb_ams_paca", "r_fra_report_fy2025", "r_osha_news_rss", "r_cdx_dot_airconsumer",
 ]
+
+
+# Second round (2026-11-29): bigger samples the collector builders asked for. Each is (id, url).
+# Public branch: organisation lists only. Saved by `sample.py --only routes2` (first 600 KB).
+SAMPLE_ROUTES_2 = [
+    ("s2_ferc_penalties_2025", "https://web.archive.org/web/2026id_/https://www.ferc.gov/civil-penalties/all-civil-penalty-actions-2025"),
+    ("s2_ferc_penalties_2026", "https://web.archive.org/web/2026id_/https://www.ferc.gov/civil-penalties/all-civil-penalty-actions-2026"),
+    ("s2_ferc_penalties_all", "https://web.archive.org/web/2026id_/https://www.ferc.gov/enforcement-legal/enforcement/civil-penalties/all-civil-penalty-actions"),
+    ("s2_ferc_cdx", "https://web.archive.org/cdx/search/cdx?url=www.ferc.gov/civil-penalties*&output=json&limit=80&filter=statuscode:200&collapse=urlkey"),
+    ("s2_bsee_incs_zip", "https://www.data.bsee.gov/Company/Files/INCSRawData.zip"),
+    ("s2_bsee_incs_page", "https://www.data.bsee.gov/Company/INCs/Default.aspx"),
+    ("s2_ca_privacy", "https://oag.ca.gov/privacy/privacy-enforcement-actions"),
+    ("s2_ca_feed", "https://oag.ca.gov/news/feed"),
+    ("s2_pa_feed", "https://www.attorneygeneral.gov/feed/"),
+    ("s2_oh_news", "https://www.ohioattorneygeneral.gov/Media/News-Releases"),
+    ("s2_faa_cdx", "https://web.archive.org/cdx/search/cdx?url=www.faa.gov/newsroom/faa-proposes*&output=json&limit=50&filter=statuscode:200&collapse=urlkey"),
+    ("s2_dol_rss", "https://www.dol.gov/rss/releases.xml"),
+    ("s2_osha_news_wb", "https://web.archive.org/web/2026id_/https://www.osha.gov/news/newsreleases"),
+    ("s2_cms_hpt", "https://data.cms.gov/data-api/v1/slug?path=/provider-characteristics/hospitals-and-other-facilities/hospital-price-transparency-enforcement-activities-and-outcomes"),
+    ("s2_phmsa_closed", "PROBE:r_phmsa_pd_closed"),
+    ("s2_nhtsa_inv", "PROBE:r_nhtsa_inv_flat"),
+    ("s2_occ_export", "PROBE:r_occ_export_q"),
+]
