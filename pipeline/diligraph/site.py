@@ -570,7 +570,7 @@ def _title_class(name: str) -> str:
 def rows_html(rows: list[dict], top: str, table_id: str) -> str:
     out = [f'<div class="scroll"><table class="recs" id="{table_id}">\n<thead><tr><th scope="col">Date</th>'
            '<th scope="col">Agency</th><th scope="col">Record</th><th scope="col">Status</th>'
-           '<th scope="col" class="r">Penalty</th><th scope="col">Named party</th>'
+           '<th scope="col" class="r">Amount</th><th scope="col">Named party</th>'
            '<th scope="col">Match</th></tr></thead>\n<tbody>\n']
     for r in rows:
         party = e(r["party_name"])
@@ -597,7 +597,7 @@ def rows_html(rows: list[dict], top: str, table_id: str) -> str:
                    f'<td data-h="Agency">{e(r["agency"])}</td>'
                    f'<td data-h="Record">{title}</td>'
                    f'<td data-h="Status">{e(r["status"])}</td>'
-                   f'<td data-h="Penalty" class="r">{e(money(pen)) if pen is not None else ""}</td>'
+                   f'<td data-h="Amount" class="r">{e(money(pen)) if pen is not None else ""}</td>'
                    f'<td data-h="Named party">{party}</td>'
                    f'<td data-h="Match"><span class="pill g-{grade.lower()}" title="{e(GRADE_TEXT.get(r["grade"], ""))}">'
                    f"{grade}</span></td></tr>\n")
