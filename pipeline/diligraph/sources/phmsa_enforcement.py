@@ -5,24 +5,22 @@ Source: the data behind PHMSA's enforcement data site (a Gatsby site on primis.p
 (Last-Modified 2026-11-03 when checked) holding ``result.data.postgres.sc_cases``, a list of
 cases. The old pages (``/comm/reports/enforce/...``) refuse the runners; this file answered.
 
-What the sample shows (the first 400 bytes only; the route check did not save the file): per case
-``enforceId`` (number), ``caseType`` ("NOPV"), ``caseStatus`` ("OPEN"), ``openedDt`` and
-``closedDt`` (YYYY-MM-DD or null), ``cpfNum`` ("32026022NOPV"), ``operatorId`` (PHMSA operator
-id), ``operatorName`` ("ENLINK PROCESSING SERVICES, LLC"), ``region`` ("Central"),
-``openedYear``, ``closedYear``, ``finalOrderDt``, then a field starting "conse" where the sample
-ends. The list holds open cases too (the first one is OPEN), so ``status`` is the case's own
-status. This collector is built defensively from that head: fields after ``finalOrderDt`` are not
-known, so every other plain field of a case is copied into extra_json as it came, and a penalty
-is read only from a field whose name says it is the assessed (or final) penalty (``_amount``,
-a GUESS at the names; with no such field the amount stays NULL). ``fetch`` fails when the file
-has no ``sc_cases`` list, so a change of shape shows up in the build report.
+What the sample shows (second round: the first 600 KB, 1,689 complete cases of about 7,000;
+every case has the same 16 fields): ``enforceId``, ``caseType`` (NOPV 581, WL 540, NOA 503, CAO 42,
+PSO 23), ``caseStatus`` (CLOSED / OPEN), ``openedDt``, ``closedDt``, ``finalOrderDt``,
+``consentOrderDt`` (YYYY-MM-DD or null), ``cpfNum`` ("32026022NOPV"), ``operatorId``,
+``operatorName`` ("NORTHERN NATURAL GAS CO"), ``region``, ``openedYear``, ``closedYear``,
+``proposedPenalties``, ``assessedPenalties`` and ``collected`` (whole dollars, 0 when none). The list
+holds open cases too, so ``status`` is the case's own status. The file and the site's pages carry
+no per-case address, so each record links to the case list. ``fetch`` fails when the file has no
+``sc_cases`` list, so a change of shape shows up in the build report.
 
 What is stored
     One `record` per case (record_type ``pipeline_enforcement_case``, agency ``PHMSA``):
     native_id the CPF number (else ``enforceId``); title "<case type> <CPF number>: <operator>";
-    event_date ``openedDt``; resolved_date ``closedDt``; status ``caseStatus``; official_url the
-    enforcement data site's case list (the site has no per-case address that the sample shows;
-    extra_json says ``official_url_kind`` 'list_page' and carries the CPF number to look it up).
+    event_date ``openedDt``; resolved_date ``closedDt``; status ``caseStatus``; amount_usd
+    ``assessedPenalties`` when above 0 (amount_kind "assessed penalty"; proposed and collected amounts stay in extra_json); official_url the enforcement data
+    site's case list (extra_json ``official_url_kind`` 'list_page', with the CPF number).
     One party per case: the operator (role ``respondent``, identifier ``phmsa_operator_id``),
     when it passes the organisation test for a register field (``_notices`` 'register': legal
     forms and business words such as PIPELINE, GAS, ENERGY); cities, counties and other public
@@ -57,14 +55,14 @@ SOURCE = {
                       "orders), open and closed, one row per case with the operator. A notice of probable violation "
                       "states what PHMSA alleges; the final order, when there is one, decides it."),
     "known_gaps": ("Read from the data file behind PHMSA's enforcement data site, not from the case pages, so each row "
-                   "links to the case list rather than to the case itself. Penalty amounts are loaded only when the "
-                   "file names a field as the assessed penalty. Hazardous materials (non-pipeline) cases are not in "
+                   "links to the case list rather than to the case itself (the site has no page per case). The amount "
+                   "shown is the penalty PHMSA assessed; proposed amounts are kept apart. Hazardous materials (non-pipeline) cases are not in "
                    "this file. Operators that are cities or other public bodies are not loaded as parties."),
 }
 
 CASE_TYPES = {"NOPV": "Notice of probable violation", "NOA": "Notice of amendment", "WL": "Warning letter",
               "CAO": "Corrective action order", "SO": "Safety order", "NOPSO": "Notice of proposed safety order",
-              "NOPVCO": "Notice of probable violation and compliance order"}
+              "NOPVCO": "Notice of probable violation and compliance order", "PSO": "Proposed safety order"}
 KNOWN = ("enforceId", "caseType", "caseStatus", "openedDt", "closedDt", "cpfNum", "operatorId", "operatorName",
          "region", "openedYear", "closedYear")
 
@@ -108,18 +106,11 @@ def _iso(value) -> str | None:
 
 
 def _amount(case: dict) -> tuple[float | None, str | None]:
-    """The assessed penalty when one field name says so (GUESS: the sample ends before any)."""
-    hits = []
-    for key, value in case.items():
-        low = key.lower()
-        if "penalt" in low and ("assess" in low or "final" in low or "collect" in low) and "propos" not in low:
-            if isinstance(value, (int, float)) and not isinstance(value, bool):
-                hits.append((key, float(value)))
-            elif isinstance(value, str) and value.replace(".", "", 1).isdigit():
-                hits.append((key, float(value)))
-    if len(hits) != 1:
-        return None, None
-    return hits[0][1], "assessed penalty" if "assess" in hits[0][0].lower() else "final penalty"
+    """``assessedPenalties`` when it is a number above 0."""
+    value = case.get("assessedPenalties")
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0:
+        return float(value), "assessed penalty"
+    return None, None
 
 
 def build(case, stats: dict):
