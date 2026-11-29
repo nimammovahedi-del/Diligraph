@@ -29,6 +29,7 @@ from pathlib import Path
 from . import audit_export, db, export, families, http, match, normalize, resolve
 from .sources import cftc_enforcement, fedreg_consent_decrees, nlrb_cases, nydfs_enforcement, uk_fca_fines
 from .sources import court_cases
+from .sources import eeoc_press, ftc_cases
 from .sources import cms_nursing_penalties, hhs_oig_enforcement, nhtsa_recalls, openfda_enforcement
 from .sources import (aftermath, cfpb_enforcement, cms_providers, cpsc_recalls, doj_press, dol_osha, dol_whd, echo,
                       edgar, fdic, fda_warning_letters, fmcsa_census, form5500, frb_enforcement, gleif, irs_eo, leie,
@@ -58,6 +59,10 @@ AGENCY_COLLECTORS.update({"cms_nursing_penalties": cms_nursing_penalties, "openf
 # Added 2026-11-29: federal court cases brought by the United States or an agency against a
 # company (CourtListener search, keyed, 40 requests a build; keeps its own store in DILIGRAPH_CACHE).
 AGENCY_COLLECTORS["court_cases"] = court_cases
+# Added 2026-11-29: the FTC's cases and proceedings list and EEOC press releases on suits and
+# settlements (HTML lists read newest first; each keeps its own store in DILIGRAPH_CACHE and
+# fills in the older pages over several builds).
+AGENCY_COLLECTORS.update({"ftc_cases": ftc_cases, "eeoc_press": eeoc_press})
 COLLECTORS.update(AGENCY_COLLECTORS)
 OPTIONAL_COLLECTORS = frozenset(("aftermath", *REGISTER_COLLECTORS, *AGENCY_COLLECTORS))   # a failure is reported, the job does not fail
 URL_CHECK_SOURCES = (leie.SOURCE_ID, violations.SOURCE_ID)   # one record each, after the ECHO three
