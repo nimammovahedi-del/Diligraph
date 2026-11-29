@@ -1,84 +1,16 @@
 {
  "names": [
   {
-   "key": "ZIMMER BIOMET",
-   "hidden_rows": 879,
-   "as_written": "Zimmer Biomet, Inc.",
-   "entities_total": 2,
-   "entities": [
-    "de_avgpr947zn | ZIMMER BIOMET HOLDINGS, INC. | sec_edgar | merged->de_zwb7hmq28a | US-DE | WARSAW, IN | cik:0001136869,ticker:ZBH | names:trading | family df_zwb7hmq28a top de_zwb7hmq28a size 5 | resolve:merged:name",
-    "de_rb8ras3jmx | zimmer biomet | gleif_lei | active | BE | Warsaw, - | lei:8945006RQIKJKSW0AF49 | names:legal | family df_zwb7hmq28a top de_zwb7hmq28a size 5 | resolve:- | chain: ultimate_parent: zimmer biomet [de_rb8ras3jmx] -> ZIMMER BIOMET HOLDINGS, INC. [de_zwb7hmq28a] 2025-10-29..open conf 0.95 gleif_rr"
-   ],
-   "parties": 879,
-   "parties_by_best_grade": {
-    "C": 879
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, but name matches a non-US affiliate (entity form none, party form in",
-     "matches": 876
-    },
-    {
-     "evidence": "one candidate family, but name matches a non-US affiliate (entity form none, party form no",
-     "matches": 3
-    }
-   ]
-  },
-  {
-   "key": "MEDLINE INDUSTRIES LP NORTHFIELD",
-   "hidden_rows": 822,
-   "as_written": "MEDLINE INDUSTRIES, LP - Northfield",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 822,
-   "parties_by_best_grade": {
-    "none": 822
-   },
-   "c_evidence_top": []
-  },
-  {
    "key": "US POSTAL SERVICE",
-   "hidden_rows": 799,
+   "hidden_rows": 802,
    "as_written": "US. POSTAL SERVICE",
    "entities_total": 0,
    "entities": [],
-   "parties": 799,
+   "parties": 802,
    "parties_by_best_grade": {
-    "none": 799
+    "none": 802
    },
    "c_evidence_top": []
-  },
-  {
-   "key": "MEDLINE INDUSTRIES",
-   "hidden_rows": 781,
-   "as_written": "Medline Industries, LP",
-   "entities_total": 2,
-   "entities": [
-    "de_qvjng3wbc3 | MEDLINE INDUSTRIES,LP | dol_form5500 | active | - | NORTHFIELD, IL | - | names:legal | family df_qvjng3wbc3 top de_qvjng3wbc3 size 1 | resolve:-",
-    "de_v4bf8ff5vm | MEDLINE INDUSTRIES, INC. | gleif_lei | active | US-IL | Northfield, IL | lei:BFU6OK7LIKHO5ZXU3397 | names:legal | family df_v4bf8ff5vm top de_v4bf8ff5vm size 2 | resolve:-"
-   ],
-   "parties": 781,
-   "parties_by_best_grade": {
-    "C": 781
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'MEDLINE INDUSTRIES, INC.' of [de_v4bf8ff5vm]; party's ow",
-     "matches": 748
-    },
-    {
-     "evidence": "2 candidate families: legal name 'MEDLINE INDUSTRIES,LP' of [de_qvjng3wbc3]; party's own a",
-     "matches": 748
-    },
-    {
-     "evidence": "2 candidate families: legal name 'MEDLINE INDUSTRIES, INC.' of [de_v4bf8ff5vm]; no address",
-     "matches": 22
-    },
-    {
-     "evidence": "2 candidate families: legal name 'MEDLINE INDUSTRIES,LP' of [de_qvjng3wbc3]; no address or",
-     "matches": 22
-    }
-   ]
   },
   {
    "key": "LEGAL BUSINESS NAME NOT AVAILABLE",
@@ -91,30 +23,6 @@
     "none": 693
    },
    "c_evidence_top": []
-  },
-  {
-   "key": "NEWLY WEDS FOODS",
-   "hidden_rows": 668,
-   "as_written": "Newly Weds Foods, Inc.",
-   "entities_total": 2,
-   "entities": [
-    "de_8jn0n5v9d2 | NEWLY WEDS FOODS, LLC | gleif_lei | active | US-DE | WILMINGTON, - | lei:549300W1NZ5SVUKC3665 | names:legal,former | family df_8jn0n5v9d2 top de_8jn0n5v9d2 size 2 | resolve:-",
-    "de_hjvj65tr0d | NEWLY WEDS FOODS LIMITED | gleif_lei | active | GB | OSSETT, GB-WKF | lei:549300VSTD920W6JOR18 | names:legal | family df_hjvj65tr0d top de_hjvj65tr0d size 1 | resolve:- | chain: - ; ignored stale: ultimate_parent: NEWLY WEDS FOODS LIMITED [de_hjvj65tr0d] -> NEWLY WEDS FOODS, LLC [de_8jn0n5v9d2] 2018-09-24..open conf 0.3 gleif_rr"
-   ],
-   "parties": 668,
-   "parties_by_best_grade": {
-    "C": 668
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'NEWLY WEDS FOODS LIMITED' of [de_hjvj65tr0d]; no address",
-     "matches": 668
-    },
-    {
-     "evidence": "2 candidate families: legal name 'NEWLY WEDS FOODS, LLC' of [de_8jn0n5v9d2]; no address or",
-     "matches": 668
-    }
-   ]
   },
   {
    "key": "ARROW INTERNATIONAL",
@@ -255,147 +163,16 @@
    "c_evidence_top": []
   },
   {
-   "key": "BIOMERIEUX",
-   "hidden_rows": 393,
-   "as_written": "bioMerieux, Inc.",
-   "entities_total": 4,
-   "entities": [
-    "de_60fr4h701k | bioMerieux/ADR | sec_edgar | merged->de_r3gvhty7be | - | MARCY L'ETOILE, - | cik:0001653191 | names:legal | family df_tz65eg0eje top de_tz65eg0eje size 9 | resolve:merged:unique_name | chain: ultimate_parent: BIOMERIEUX, INC. [de_r3gvhty7be] -> BIOMERIEUX SA [de_tz65eg0eje] 2023-03-24..open conf 0.95 gleif_rr",
-    "de_m3s2h3js7k | BIOMERIEUX, INC. | dol_form5500 | active | - | DURHAM, NC | - | names:legal | family df_m3s2h3js7k top de_m3s2h3js7k size 1 | resolve:-",
-    "de_r3gvhty7be | BIOMERIEUX, INC. | gleif_lei | active | US-MO | Durham, NC | lei:5493006EQP18TFXY6J36 | names:legal | family df_tz65eg0eje top de_tz65eg0eje size 9 | resolve:survivor of de_60fr4h701k | chain: ultimate_parent: BIOMERIEUX, INC. [de_r3gvhty7be] -> BIOMERIEUX SA [de_tz65eg0eje] 2023-03-24..open conf 0.95 gleif_rr",
-    "de_tz65eg0eje | BIOMERIEUX SA | gleif_lei | active | FR | MARCY-L'ETOILE, FR-69 | lei:549300AK8Y0LBIQ4T071 | names:legal | family df_tz65eg0eje top de_tz65eg0eje size 9 | resolve:-"
-   ],
-   "parties": 393,
-   "parties_by_best_grade": {
-    "C": 393
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'BIOMERIEUX, INC.' of [de_m3s2h3js7k]; no address or iden",
-     "matches": 350
-    },
-    {
-     "evidence": "2 candidate families: legal name 'BIOMERIEUX, INC.' of [de_r3gvhty7be]; no address or iden",
-     "matches": 311
-    },
-    {
-     "evidence": "one candidate family, single-word name: legal name 'BIOMERIEUX, INC.' of [de_r3gvhty7be]; ",
-     "matches": 43
-    },
-    {
-     "evidence": "2 candidate families: legal name 'BIOMERIEUX SA' of [de_tz65eg0eje]; no address or identif",
-     "matches": 39
-    }
-   ]
-  },
-  {
    "key": "UNITED STATES POSTAL SERVICE",
-   "hidden_rows": 380,
+   "hidden_rows": 382,
    "as_written": "United States Postal service",
    "entities_total": 0,
    "entities": [],
-   "parties": 380,
+   "parties": 382,
    "parties_by_best_grade": {
-    "none": 380
+    "none": 382
    },
    "c_evidence_top": []
-  },
-  {
-   "key": "GE HEALTHCARE",
-   "hidden_rows": 354,
-   "as_written": "GE Healthcare, LLC",
-   "entities_total": 4,
-   "entities": [
-    "de_0ch1mf4rjm | GE HEALTHCARE LIMITED | gleif_lei | active | GB | NIGHTINGALES LANE, GB-BKM | lei:VRA3J77FZVM3XWZYY091 | names:legal | family df_x25bt3j7pd top de_x25bt3j7pd size 58 | resolve:- | chain: ultimate_parent: GE HEALTHCARE LIMITED [de_0ch1mf4rjm] -> GENERAL ELECTRIC COMPANY [de_x25bt3j7pd] 2018-02-07..open conf 0.95 gleif_rr",
-    "de_aekezf89tc | GE Healthcare Inc. | gleif_lei | active | US-DE | Wilmington, DE | lei:MESVVMK28W96MOVF7R93 | names:legal | family df_aekezf89tc top de_aekezf89tc size 1 | resolve:-",
-    "de_mh0c1wp330 | Integenx Acquisition Corp. | gleif_lei | active | US-DE | Wilmington, DE | lei:549300DY4UQO6MO8UB94 | names:former | family df_mh0c1wp330 top de_mh0c1wp330 size 1 | resolve:-",
-    "de_s9x8apwvyp | GE HEALTHCARE (AB) | gleif_lei | active | GB | LONDON, GB-WSM | lei:ING1ULJWIE8J0C6T7Z30 | names:legal | family df_dfn4vv8588 top de_dfn4vv8588 size 8 | resolve:- | chain: ultimate_parent: GE HEALTHCARE (AB) [de_s9x8apwvyp] -> GE HEALTHCARE TECHNOLOGIES INC. [de_dfn4vv8588] 2018-02-02..open conf 0.95 gleif_rr"
-   ],
-   "parties": 354,
-   "parties_by_best_grade": {
-    "C": 354
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "4 candidate families: legal name 'GE HEALTHCARE (AB)' of [de_s9x8apwvyp]; no address or id",
-     "matches": 354
-    },
-    {
-     "evidence": "4 candidate families: legal name 'GE HEALTHCARE LIMITED' of [de_0ch1mf4rjm]; no address or",
-     "matches": 354
-    },
-    {
-     "evidence": "4 candidate families: legal name 'GE Healthcare Inc.' of [de_aekezf89tc]; no address or id",
-     "matches": 354
-    },
-    {
-     "evidence": "4 candidate families: former name 'GE Healthcare (SV) Corp.' (used ? to ?; case dated 2021",
-     "matches": 85
-    }
-   ]
-  },
-  {
-   "key": "C AND S WHOLESALE GROCERS",
-   "hidden_rows": 344,
-   "as_written": "C&S Wholesale Grocers",
-   "entities_total": 2,
-   "entities": [
-    "de_szqsts7p05 | C&S WHOLESALE GROCERS, LLC | dol_form5500 | active | - | KEENE, NH | - | names:legal | family df_szqsts7p05 top de_szqsts7p05 size 1 | resolve:-",
-    "de_w1vws532mw | C&S WHOLESALE GROCERS, LLC | gleif_lei | active | US-DE | KEENE, NH | lei:54930093F8X1FEZBGJ91 | names:legal,former | family df_w1vws532mw top de_w1vws532mw size 1 | resolve:-"
-   ],
-   "parties": 360,
-   "parties_by_best_grade": {
-    "A": 9,
-    "B": 7,
-    "C": 344
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'C&S WHOLESALE GROCERS, LLC' of [de_szqsts7p05]; no addre",
-     "matches": 344
-    },
-    {
-     "evidence": "2 candidate families: legal name 'C&S WHOLESALE GROCERS, LLC' of [de_w1vws532mw]; no addre",
-     "matches": 344
-    }
-   ]
-  },
-  {
-   "key": "UNITED PARCEL SERVICE",
-   "hidden_rows": 343,
-   "as_written": "United Parcel Service, Inc.",
-   "entities_total": 5,
-   "entities": [
-    "de_1scsvy2my3 | UNITED PARCEL SERVICE CO. | gleif_lei | active | US-DE | Louisville, KY | lei:5493002BDYXHS3G9PU61 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:- | chain: ultimate_parent: UNITED PARCEL SERVICE CO. [de_1scsvy2my3] -> UNITED PARCEL SERVICE, INC. [de_9dpsx7e1nk] 2020-04-12..open conf 0.95 gleif_rr",
-    "de_2zf31mzcj5 | UNITED PARCEL SERVICE COMPANY | dol_form5500 | active | - | LOUISVILLE, KY | - | names:legal | family df_2zf31mzcj5 top de_2zf31mzcj5 size 1 | resolve:-",
-    "de_37fnzvzqzv | UNITED PARCEL SERVICE INC | fmcsa_census | active | - | ATLANTA, GA | - | names:legal | family df_37fnzvzqzv top de_37fnzvzqzv size 1 | resolve:-",
-    "de_9dpsx7e1nk | UNITED PARCEL SERVICE, INC. | gleif_lei | active | US-DE | Wilmington, DE | lei:D01LMJZU09ULLNCY6Z23 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:survivor of de_v2t328vq1v",
-    "de_v2t328vq1v | UNITED PARCEL SERVICE INC | sec_edgar | merged->de_9dpsx7e1nk | US-DE | ATLANTA, GA | cik:0001090727,ticker:UPS | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:merged:name"
-   ],
-   "parties": 431,
-   "parties_by_best_grade": {
-    "A": 6,
-    "B": 82,
-    "C": 343
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "[compiled employer list: name-only match held as possible] 3 candidate families, one subst",
-     "matches": 331
-    },
-    {
-     "evidence": "[compiled employer list: name-only match held as possible] 2 candidate families, one subst",
-     "matches": 7
-    },
-    {
-     "evidence": "3 candidate families: legal name 'UNITED PARCEL SERVICE INC' of [de_37fnzvzqzv]; no addres",
-     "matches": 4
-    },
-    {
-     "evidence": "3 candidate families: legal name 'UNITED PARCEL SERVICE CO.' of [de_1scsvy2my3]; facility ",
-     "matches": 2
-    }
-   ]
   },
   {
    "key": "COOK",
@@ -431,37 +208,27 @@
    ]
   },
   {
-   "key": "COVIDIEN",
-   "hidden_rows": 335,
-   "as_written": "Covidien, PLC",
+   "key": "UNITED PARCEL SERVICE",
+   "hidden_rows": 340,
+   "as_written": "United Parcel Service (UPS)",
    "entities_total": 5,
    "entities": [
-    "de_5gjgey5jfk | Covidien Ltd | sec_edgar | active | - | MANSFIELD, MA | cik:0001494396 | names:legal | family df_5gjgey5jfk top de_5gjgey5jfk size 1 | resolve:refused:key_on_several_sec (gleif de_v6d6zvx78k)",
-    "de_5x0gzkga2t | COVIDIEN LP | dol_form5500 | active | - | MANSFIELD, MA | - | names:legal | family df_5x0gzkga2t top de_5x0gzkga2t size 1 | resolve:-",
-    "de_c5hs6kpr36 | COVIDIEN AG | gleif_lei | active | CH | NEUHAUSEN AM RHEINFALL, CH-SH | lei:549300PFVUMQ1MLBKJ64 | names:legal | family df_jbrs1bavkv top de_jbrs1bavkv size 28 | resolve:- | chain: ultimate_parent: COVIDIEN AG [de_c5hs6kpr36] -> MEDTRONIC PUBLIC LIMITED COMPANY [de_jbrs1bavkv] 2017-08-04..open conf 0.95 gleif_rr",
-    "de_n3c5hdtdh8 | Covidien plc | sec_edgar | active | - | DUBLIN, - | cik:0001385187 | names:legal,former | family df_n3c5hdtdh8 top de_n3c5hdtdh8 size 1 | resolve:refused:key_on_several_sec (gleif de_v6d6zvx78k)",
-    "de_v6d6zvx78k | COVIDIEN LP | gleif_lei | active | US-DE | Mansfield, MA | lei:549300ML9DGF4XBXDF83 | names:legal | family df_v6d6zvx78k top de_v6d6zvx78k size 1 | resolve:- | chain: - ; ignored stale: direct_parent: COVIDIEN LP [de_v6d6zvx78k] -> MEDTRONIC PUBLIC LIMITED COMPANY [de_jbrs1bavkv] 2021-11-03..open conf 0.3 gleif_rr ; ultimate_parent: COVIDIEN LP [de_v6d6zvx78k] -> MEDTRONIC PUBLIC LIMITED COMPANY [de_jbrs1bavkv] 2021-05-26..open conf 0.3 gleif_rr"
+    "de_1scsvy2my3 | UNITED PARCEL SERVICE CO. | gleif_lei | active | US-DE | Louisville, KY | lei:5493002BDYXHS3G9PU61 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:- | chain: ultimate_parent: UNITED PARCEL SERVICE CO. [de_1scsvy2my3] -> UNITED PARCEL SERVICE, INC. [de_9dpsx7e1nk] 2020-04-12..open conf 0.95 gleif_rr",
+    "de_2zf31mzcj5 | UNITED PARCEL SERVICE COMPANY | dol_form5500 | active | - | LOUISVILLE, KY | - | names:legal | no family row (standalone) | resolve:-",
+    "de_37fnzvzqzv | UNITED PARCEL SERVICE INC | fmcsa_census | active | - | ATLANTA, GA | - | names:legal | no family row (standalone) | resolve:-",
+    "de_9dpsx7e1nk | UNITED PARCEL SERVICE, INC. | gleif_lei | active | US-DE | Wilmington, DE | lei:D01LMJZU09ULLNCY6Z23 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:survivor of de_v2t328vq1v",
+    "de_v2t328vq1v | UNITED PARCEL SERVICE INC | sec_edgar | merged->de_9dpsx7e1nk | US-DE | ATLANTA, GA | cik:0001090727,ticker:UPS | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:merged:name"
    ],
-   "parties": 335,
+   "parties": 433,
    "parties_by_best_grade": {
-    "C": 335
+    "A": 6,
+    "B": 87,
+    "C": 340
    },
    "c_evidence_top": [
     {
-     "evidence": "5 candidate families: legal name 'COVIDIEN AG' of [de_c5hs6kpr36]; no address or identifie",
-     "matches": 217
-    },
-    {
-     "evidence": "5 candidate families: legal name 'COVIDIEN LP' of [de_5x0gzkga2t]; no address or identifie",
-     "matches": 217
-    },
-    {
-     "evidence": "5 candidate families: legal name 'COVIDIEN LP' of [de_v6d6zvx78k]; no address or identifie",
-     "matches": 217
-    },
-    {
-     "evidence": "5 candidate families: legal name 'Covidien Ltd' of [de_5gjgey5jfk]; no address or identifi",
-     "matches": 217
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: United Parcel",
+     "matches": 340
     }
    ]
   },
@@ -476,25 +243,6 @@
     "none": 335
    },
    "c_evidence_top": []
-  },
-  {
-   "key": "CARDINAL HEALTH 200",
-   "hidden_rows": 318,
-   "as_written": "Cardinal Health 200, LLC",
-   "entities_total": 1,
-   "entities": [
-    "de_t38jvvrknp | Cardinal Health 200, LLC | gleif_lei | active | US-DE | WILMINGTON, DE | lei:5493008FGLV025KJOS48 | names:legal | family df_t38jvvrknp top de_t38jvvrknp size 1 | resolve:-"
-   ],
-   "parties": 318,
-   "parties_by_best_grade": {
-    "C": 318
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, name not distinctive (significant: CARDINAL): legal name 'Cardinal H",
-     "matches": 318
-    }
-   ]
   },
   {
    "key": "CENTRAL ADMIXTURE PHARMACY SERVICES",
@@ -589,66 +337,6 @@
    "c_evidence_top": []
   },
   {
-   "key": "CARDINAL HEALTH",
-   "hidden_rows": 255,
-   "as_written": "Cardinal Health, Inc",
-   "entities_total": 4,
-   "entities": [
-    "de_4egszcem9z | CARDINAL HEALTH, INC. | dol_form5500 | merged->de_pbc0qac06y | - | DUBLIN, OH | - | names:legal | family df_pbc0qac06y top de_pbc0qac06y size 1 | resolve:merged:ein",
-    "de_73gh9y7zq0 | CARDINAL HEALTH INC | sec_edgar | merged->de_pbc0qac06y | US-OH | DUBLIN, OH | cik:0000721371,ticker:CAH | names:legal,former | family df_pbc0qac06y top de_pbc0qac06y size 1 | resolve:merged:name",
-    "de_b5zw7mrmk9 | CARDINAL HEALTH 414 LLC | fmcsa_census | active | - | DUBLIN, OH | - | names:trading | family df_b5zw7mrmk9 top de_b5zw7mrmk9 size 1 | resolve:-",
-    "de_pbc0qac06y | CARDINAL HEALTH, INC. | gleif_lei | active | US-OH | Dublin, OH | lei:CCU46N3GJMF4OK4N7U60 | names:legal | family df_pbc0qac06y top de_pbc0qac06y size 1 | resolve:survivor of de_4egszcem9z,de_73gh9y7zq0"
-   ],
-   "parties": 327,
-   "parties_by_best_grade": {
-    "B": 72,
-    "C": 255
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'CARDINAL HEALTH INC' of [de_pbc0qac06y] (merged duplicat",
-     "matches": 242
-    },
-    {
-     "evidence": "2 candidate families: trading name 'CARDINAL HEALTH' of [de_b5zw7mrmk9]; party's own addre",
-     "matches": 241
-    },
-    {
-     "evidence": "[compiled employer list: name-only match held as possible] 2 candidate families, one subst",
-     "matches": 13
-    },
-    {
-     "evidence": "2 candidate families: trading name 'CARDINAL HEALTH' of [de_b5zw7mrmk9]; facility 'CARDINA",
-     "matches": 1
-    }
-   ]
-  },
-  {
-   "key": "HOWMEDICA OSTEONICS",
-   "hidden_rows": 248,
-   "as_written": "Howmedica Osteonics Corp.",
-   "entities_total": 2,
-   "entities": [
-    "de_3bqtwb9z3w | HOWMEDICA OSTEONICS CORP. | gleif_lei | active | US-NJ | Portage, MI | lei:54930010GIZU5F2KVE47 | names:legal | family df_3bqtwb9z3w top de_3bqtwb9z3w size 1 | resolve:-",
-    "de_z4dxaq0n9c | HOWMEDICA OSTEONICS CORPORATION D/B/A STRYKER ORTHOPAEDICS | dol_form5500 | active | - | PORTAGE, MI | - | names:legal | family df_z4dxaq0n9c top de_z4dxaq0n9c size 1 | resolve:-"
-   ],
-   "parties": 249,
-   "parties_by_best_grade": {
-    "B": 1,
-    "C": 248
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'HOWMEDICA OSTEONICS CORP.' of [de_3bqtwb9z3w]; no addres",
-     "matches": 248
-    },
-    {
-     "evidence": "2 candidate families: legal name 'HOWMEDICA OSTEONICS CORPORATION D/B/A STRYKER ORTHOPAEDI",
-     "matches": 248
-    }
-   ]
-  },
-  {
    "key": "MAQUET CARDIOVASCULAR",
    "hidden_rows": 247,
    "as_written": "Maquet Cardiovascular, LLC",
@@ -661,45 +349,6 @@
    "c_evidence_top": []
   },
   {
-   "key": "BASF",
-   "hidden_rows": 236,
-   "as_written": "BASF, INC",
-   "entities_total": 10,
-   "entities": [
-    "de_2m52e23ybs | BASF CORP | sec_edgar | merged->de_cvv1t0mwjd | US-DE | MT OLIVE, NJ | cik:0001097259 | names:legal | family df_cvv1t0mwjd top de_cvv1t0mwjd size 4 | resolve:merged:name",
-    "de_4jt1gafz7f | B A S F SRL | gleif_lei | active | RO | Bucharest, RO-B | lei:5299002QMMDVQVKTYZ73 | names:former | family df_tahhs2nxtc top de_tahhs2nxtc size 94 | resolve:- | chain: ultimate_parent: B A S F SRL [de_4jt1gafz7f] -> BASF SE [de_tahhs2nxtc] 1993-11-30..open conf 0.95 gleif_rr",
-    "de_6wyqjyxxjh | BASF\u30fb\u30e1\u30bf\u30eb\u30ba\u30fb\u30b8\u30e3\u30d1\u30f3\u682a\u5f0f\u4f1a\u793e | gleif_lei | active | JP | MINATO KU, JP-13 | lei:549300KX9P0SWVCLPC14 | names:legal | family df_tahhs2nxtc top de_tahhs2nxtc size 94 | resolve:- | chain: ultimate_parent: BASF\u30fb\u30e1\u30bf\u30eb\u30ba\u30fb\u30b8\u30e3\u30d1\u30f3\u682a\u5f0f\u4f1a\u793e [de_6wyqjyxxjh] -> BASF SE [de_tahhs2nxtc] 2017-10-02..open conf 0.7 gleif_rr",
-    "de_bfmfj804gg | BASF CORPORATION | dol_form5500 | active | - | FLORHAM PARK, NJ | - | names:legal | no family row (standalone) | resolve:-",
-    "de_bge8pg0n9x | \uff22\uff21\uff33\uff26\u6238\u7530\u30d0\u30c3\u30c6\u30ea\u30fc\u30de\u30c6\u30ea\u30a2\u30eb\u30ba\u5408\u540c\u4f1a\u793e | gleif_lei | active | JP | \u6771\u4eac\u90fd, JP-13 | lei:529900KNIJONFXOPH052 | names:legal | family df_bge8pg0n9x top de_bge8pg0n9x size 1 | resolve:- | chain: - ; ignored stale: direct_parent: \uff22\uff21\uff33\uff26\u6238\u7530\u30d0\u30c3\u30c6\u30ea\u30fc\u30de\u30c6\u30ea\u30a2\u30eb\u30ba\u5408\u540c\u4f1a\u793e [de_bge8pg0n9x] -> BASF SE [de_tahhs2nxtc] 2018-05-08..open conf 0.3 gleif_rr ; ultimate_parent: \uff22\uff21\uff33\uff26\u6238\u7530\u30d0\u30c3\u30c6\u30ea\u30fc\u30de\u30c6\u30ea\u30a2\u30eb\u30ba\u5408\u540c\u4f1a\u793e [de_bge8pg0n9x] -> BASF SE [de_tahhs2nxtc] 2018-05-08..open conf 0.3 gleif_rr",
-    "de_cvv1t0mwjd | BASF CORPORATION | gleif_lei | active | US-DE | Florham Park, NJ | lei:549300HKQQ9XYFEUZM13 | names:legal | family df_cvv1t0mwjd top de_cvv1t0mwjd size 4 | resolve:survivor of de_2m52e23ybs",
-    "de_f3ehyqft38 | BASF SE/ADR | sec_edgar | active | - | NEW YORK, NY | cik:0001717557 | names:legal | family df_f3ehyqft38 top de_f3ehyqft38 size 1 | resolve:refused:hq_state_conflict (gleif de_cvv1t0mwjd)",
-    "de_mt62s9jyqr | \u0411\u0410\u0421\u0424 | gleif_lei | active | BG | Sofia, BG-22 | lei:529900K55B2CX0TF4D27 | names:legal | family df_mt62s9jyqr top de_mt62s9jyqr size 1 | resolve:- | chain: - ; ignored stale: direct_parent: \u0411\u0410\u0421\u0424 [de_mt62s9jyqr] -> BASF SE [de_tahhs2nxtc] 2022-12-09..open conf 0.3 gleif_rr ; ultimate_parent: \u0411\u0410\u0421\u0424 [de_mt62s9jyqr] -> BASF SE [de_tahhs2nxtc] 2022-12-09..open conf 0.3 gleif_rr"
-   ],
-   "parties": 236,
-   "parties_by_best_grade": {
-    "C": 217,
-    "none": 19
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "5 candidate families: legal name 'BASF CORP' of [de_cvv1t0mwjd] (merged duplicate [de_2m52",
-     "matches": 217
-    },
-    {
-     "evidence": "5 candidate families: legal name 'BASF SE/ADR' of [de_f3ehyqft38]; no address or identifie",
-     "matches": 217
-    },
-    {
-     "evidence": "5 candidate families: legal name 'BASF' of [de_mt62s9jyqr]; no address or identifier corro",
-     "matches": 217
-    },
-    {
-     "evidence": "5 candidate families: legal name '\uff22\uff21\uff33\uff26\u6238\u7530\u30d0\u30c3\u30c6\u30ea\u30fc\u30de\u30c6\u30ea\u30a2\u30eb\u30ba\u5408\u540c\u4f1a\u793e' of [de_bge8pg0n9x]; no address or",
-     "matches": 217
-    }
-   ]
-  },
-  {
    "key": "DOLE FRESH VEGETABLES",
    "hidden_rows": 234,
    "as_written": "Dole Fresh Vegetables, Inc.",
@@ -710,43 +359,6 @@
     "none": 234
    },
    "c_evidence_top": []
-  },
-  {
-   "key": "SMITH AND NEPHEW",
-   "hidden_rows": 223,
-   "as_written": "Smith & Nephew, Inc.",
-   "entities_total": 7,
-   "entities": [
-    "de_03hgjnsyng | SMITH & NEPHEW INC | sec_edgar | active | US-DE | MEMPHIS, TN | cik:0001090875 | names:legal | family df_03hgjnsyng top de_03hgjnsyng size 1 | resolve:survivor of de_dxe99ambnz",
-    "de_cs63dgeya9 | SMITH & NEPHEW PLC | gleif_lei | active | GB | WATFORD, GB-HRT | lei:213800ZTMDN8S67S1H61 | names:legal | family df_cs63dgeya9 top de_cs63dgeya9 size 11 | resolve:-",
-    "de_dxe99ambnz | SMITH AND NEPHEW, INC. | dol_form5500 | merged->de_03hgjnsyng | - | MEMPHIS, TN | - | names:legal | family df_03hgjnsyng top de_03hgjnsyng size 1 | resolve:merged:ein",
-    "de_pn8zrp2xex | SMITH & NEPHEW, INC. | gleif_lei | active | US-DE | WILMINGTON, DE | lei:213800ZESW2WUP3N5W63 | names:legal | family df_cs63dgeya9 top de_cs63dgeya9 size 11 | resolve:- | chain: ultimate_parent: SMITH & NEPHEW, INC. [de_pn8zrp2xex] -> SMITH & NEPHEW PLC [de_cs63dgeya9] 2025-01-24..open conf 0.7 gleif_rr",
-    "de_rh2a6qmp1s | SMITH & NEPHEW PLC | sec_edgar | active | - | WATFORD, HERTFORDSHIRE, - | cik:0000845982,ticker:SNN,ticker:SNNUF | names:legal | family df_rh2a6qmp1s top de_rh2a6qmp1s size 1 | resolve:refused:key_on_several_sec (gleif de_cs63dgeya9)",
-    "de_txz3pfhcr8 | Smith & Nephew, Inc. | gleif_lei | inactive | US | Memphis, TN | lei:549300OHJSGF076FLS61 | names:legal | family df_txz3pfhcr8 top de_txz3pfhcr8 size 1 | resolve:-",
-    "de_wecddygkqd | SMITH & NEPHEW, INC. | dol_form5500 | active | - | SAN JUAN, PR | - | names:legal | family df_wecddygkqd top de_wecddygkqd size 1 | resolve:-"
-   ],
-   "parties": 223,
-   "parties_by_best_grade": {
-    "C": 223
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "5 candidate families: legal name 'SMITH & NEPHEW PLC' of [de_rh2a6qmp1s]; no address or id",
-     "matches": 223
-    },
-    {
-     "evidence": "5 candidate families: legal name 'SMITH & NEPHEW, INC.' of [de_wecddygkqd]; no address or ",
-     "matches": 223
-    },
-    {
-     "evidence": "5 candidate families: legal name 'SMITH & NEPHEW, INC.' of [de_pn8zrp2xex]; no address or ",
-     "matches": 222
-    },
-    {
-     "evidence": "5 candidate families: legal name 'SMITH & NEPHEW INC' of [de_03hgjnsyng]; party's own addr",
-     "matches": 143
-    }
-   ]
   },
   {
    "key": "PHILIPS MEDICAL SYSTEMS NEDERLAND",
@@ -785,52 +397,6 @@
    "c_evidence_top": []
   },
   {
-   "key": "MEDTRONIC INC CARDIAC RHYTHM AND HEART FAILURE",
-   "hidden_rows": 208,
-   "as_written": "Medtronic Inc., Cardiac Rhythm and Heart Failure (CRHF)",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 208,
-   "parties_by_best_grade": {
-    "none": 208
-   },
-   "c_evidence_top": []
-  },
-  {
-   "key": "INTEGRA LIFESCIENCES",
-   "hidden_rows": 205,
-   "as_written": "Integra LifeSciences Corporation",
-   "entities_total": 4,
-   "entities": [
-    "de_bajmfnrkvg | INTEGRA LIFESCIENCES CORPORATION | dol_form5500 | active | - | PRINCETON, NJ | - | names:legal | family df_bajmfnrkvg top de_bajmfnrkvg size 1 | resolve:-",
-    "de_de1q99gss9 | INTEGRA LIFESCIENCES HOLDINGS CORP | sec_edgar | merged->de_fngyvx0dkg | US-DE | PRINCETON, NJ | cik:0000917520,ticker:IART | names:former | family df_fngyvx0dkg top de_fngyvx0dkg size 1 | resolve:merged:name",
-    "de_ja7vwbncvw | Integra LifeSciences Corporation | gleif_lei | active | US-DE | Wilmington, DE | lei:549300077SZ875KME511 | names:legal | family df_ja7vwbncvw top de_ja7vwbncvw size 1 | resolve:-",
-    "de_xnbpys2xsp | SURGICAL INNOVATION ASSOCIATES | dol_form5500 | active | - | PRINCETON, NJ | - | names:trading | family df_xnbpys2xsp top de_xnbpys2xsp size 1 | resolve:refused:ein_hq_state_conflict (gleif de_dybtwva1pd)"
-   ],
-   "parties": 205,
-   "parties_by_best_grade": {
-    "C": 205
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "4 candidate families: former name 'INTEGRA LIFESCIENCES CORP' (used 1996-11-14 to 1999-03-",
-     "matches": 205
-    },
-    {
-     "evidence": "4 candidate families: legal name 'Integra LifeSciences Corporation' of [de_ja7vwbncvw]; no",
-     "matches": 205
-    },
-    {
-     "evidence": "4 candidate families: legal name 'INTEGRA LIFESCIENCES CORPORATION' of [de_bajmfnrkvg]; pa",
-     "matches": 103
-    },
-    {
-     "evidence": "4 candidate families: trading name 'INTEGRA LIFESCIENCES' of [de_xnbpys2xsp]; party's own ",
-     "matches": 103
-    }
-   ]
-  },
-  {
    "key": "WALMART",
    "hidden_rows": 200,
    "as_written": "Walmart, Inc.",
@@ -840,77 +406,15 @@
     "de_tvpzah41sj | WALMART INC. | dol_form5500 | merged->de_dn8j5yf25m | - | BENTONVILLE, AR | - | names:legal | family df_dn8j5yf25m top de_dn8j5yf25m size 10 | resolve:merged:ein",
     "de_xdhc5zxjyg | Walmart Inc. | sec_edgar | merged->de_dn8j5yf25m | US-DE | BENTONVILLE, AR | cik:0000104169,ticker:WMT | names:legal,former | family df_dn8j5yf25m top de_dn8j5yf25m size 10 | resolve:merged:name"
    ],
-   "parties": 252,
+   "parties": 254,
    "parties_by_best_grade": {
-    "B": 52,
+    "B": 54,
     "C": 200
    },
    "c_evidence_top": [
     {
      "evidence": "[compiled employer list: name-only match held as possible] one candidate family, establish",
      "matches": 200
-    }
-   ]
-  },
-  {
-   "key": "FRESH EXPRESS",
-   "hidden_rows": 194,
-   "as_written": "Fresh Express, Inc.",
-   "entities_total": 3,
-   "entities": [
-    "de_g54sts674v | Fresh Express Inc | sec_edgar | active | US-DE | CHARLOTTE, NC | cik:0001590353 | names:legal | family df_g54sts674v top de_g54sts674v size 1 | resolve:refused:hq_state_conflict (gleif de_ym4377vsqd)",
-    "de_hatrqkevvc | FRESH EXPRESS, INCORPORATED | dol_form5500 | active | - | WINDERMERE, FL | - | names:legal | family df_hatrqkevvc top de_hatrqkevvc size 1 | resolve:refused:ein_hq_state_conflict (gleif de_g54sts674v)",
-    "de_ym4377vsqd | Fresh Express Incorporated | gleif_lei | active | US-DE | Orlando, FL | lei:549300WW2XHQZ1HG3H30 | names:legal | family df_ym4377vsqd top de_ym4377vsqd size 1 | resolve:-"
-   ],
-   "parties": 194,
-   "parties_by_best_grade": {
-    "C": 194
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'Fresh Express Inc' of [de_g54sts674v]; no address or ide",
-     "matches": 97
-    },
-    {
-     "evidence": "3 candidate families: legal name 'FRESH EXPRESS, INCORPORATED' of [de_hatrqkevvc]; no addr",
-     "matches": 97
-    },
-    {
-     "evidence": "3 candidate families: legal name 'Fresh Express Inc' of [de_g54sts674v]; no address or ide",
-     "matches": 97
-    },
-    {
-     "evidence": "3 candidate families: legal name 'Fresh Express Incorporated' of [de_ym4377vsqd]; no addre",
-     "matches": 97
-    }
-   ]
-  },
-  {
-   "key": "HIGH LINER FOODS",
-   "hidden_rows": 192,
-   "as_written": "High Liner Foods, Inc.",
-   "entities_total": 3,
-   "entities": [
-    "de_9n5sy5hy2h | HIGH LINER FOODS INCORPORATED | gleif_lei | active | CA-NS | Lunenburg, CA-NS | lei:5493003THCPUJ8LV6J59 | names:legal | family df_9n5sy5hy2h top de_9n5sy5hy2h size 2 | resolve:-",
-    "de_tsrgnh81x5 | HIGH LINER FOODS (USA), INCORPORATED | gleif_lei | active | US-DE | Lunenburg, CA-NS | lei:549300P8IYFFT6MJSL66 | names:legal | family df_9n5sy5hy2h top de_9n5sy5hy2h size 2 | resolve:- | chain: ultimate_parent: HIGH LINER FOODS (USA), INCORPORATED [de_tsrgnh81x5] -> HIGH LINER FOODS INCORPORATED [de_9n5sy5hy2h] 2018-09-27..open conf 0.95 gleif_rr",
-    "de_yqxh3605xd | HIGH LINER FOODS (USA), INCORPORATED | dol_form5500 | active | - | PORTSMOUTH, NH | - | names:legal | family df_yqxh3605xd top de_yqxh3605xd size 1 | resolve:-"
-   ],
-   "parties": 192,
-   "parties_by_best_grade": {
-    "C": 192
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'HIGH LINER FOODS (USA), INCORPORATED' of [de_yqxh3605xd]",
-     "matches": 192
-    },
-    {
-     "evidence": "2 candidate families: legal name 'HIGH LINER FOODS INCORPORATED' of [de_9n5sy5hy2h]; no ad",
-     "matches": 191
-    },
-    {
-     "evidence": "2 candidate families: legal name 'HIGH LINER FOODS (USA), INCORPORATED' of [de_tsrgnh81x5]",
-     "matches": 1
     }
    ]
   },
@@ -958,58 +462,6 @@
    ]
   },
   {
-   "key": "EXACTECH",
-   "hidden_rows": 185,
-   "as_written": "Exactech, Inc.",
-   "entities_total": 3,
-   "entities": [
-    "de_5frdkj9zne | EXACTECH, INC. | dol_form5500 | merged->de_z0t43c7qv5 | - | GAINESVILLE, FL | - | names:legal | family df_z0t43c7qv5 top de_z0t43c7qv5 size 2 | resolve:merged:ein",
-    "de_pbbcmnsnce | EXACTECH INC | sec_edgar | merged->de_z0t43c7qv5 | US-FL | GAINSVILLE, FL | cik:0000913165 | names:legal | family df_z0t43c7qv5 top de_z0t43c7qv5 size 2 | resolve:merged:name",
-    "de_z0t43c7qv5 | EXACTECH, INC. | gleif_lei | active | US-FL | GAINESVILLE, FL | lei:549300B1BI1XN672F813 | names:legal | family df_z0t43c7qv5 top de_z0t43c7qv5 size 2 | resolve:survivor of de_5frdkj9zne,de_pbbcmnsnce"
-   ],
-   "parties": 185,
-   "parties_by_best_grade": {
-    "C": 185
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, single-word name: legal name 'EXACTECH INC' of [de_z0t43c7qv5] (merg",
-     "matches": 185
-    }
-   ]
-  },
-  {
-   "key": "SYNGENTA CROP PROTECTION",
-   "hidden_rows": 185,
-   "as_written": "Syngenta Crop Protection, LLC.",
-   "entities_total": 8,
-   "entities": [
-    "de_2v5jj4kvtk | SYNGENTA CROP PROTECTION | gleif_lei | active | BE | BRUSSELS, BE-BRU | lei:549300V1FSUCQYN5S373 | names:legal | no family row (standalone) | resolve:- | chain: - ; ignored stale: direct_parent: SYNGENTA CROP PROTECTION [de_2v5jj4kvtk] -> SYNGENTA AG [de_0acd0t2v9c] 2017-11-07..open conf 0.3 gleif_rr",
-    "de_6dxhz38p7s | SYNGENTA CROP PROTECTION LIMITED | gleif_lei | active | NZ | AUCKLAND, NZ-AUK | lei:549300VQGWHF2E3VFM57 | names:legal | no family row (standalone) | resolve:- | chain: - ; ignored stale: direct_parent: SYNGENTA CROP PROTECTION LIMITED [de_6dxhz38p7s] -> SYNGENTA AG [de_0acd0t2v9c] 2022-05-27..open conf 0.3 gleif_rr",
-    "de_gkmcg33t68 | SYNGENTA CROP PROTECTION LLC | fmcsa_census | active | - | GREENSBORO, NC | - | names:legal | family df_gkmcg33t68 top de_gkmcg33t68 size 1 | resolve:-",
-    "de_m7pta5bf59 | SYNGENTA CROP PROTECTION, INC. | dol_form5500 | active | - | GREENSBORO, NC | - | names:legal | family df_m7pta5bf59 top de_m7pta5bf59 size 1 | resolve:-",
-    "de_nwzmtt1cgc | SYNGENTA CROP PROTECTION AG | gleif_lei | active | CH | BASEL, CH-BS | lei:549300EQETUY86IPEU37 | names:legal | family df_0acd0t2v9c top de_0acd0t2v9c size 27 | resolve:- | chain: direct_parent: SYNGENTA CROP PROTECTION AG [de_nwzmtt1cgc] -> SYNGENTA AG [de_0acd0t2v9c] 2021-09-29..open conf 0.95 gleif_rr",
-    "de_qmcj15h4sy | SYNGENTA CROP PROTECTION, LLC | gleif_lei | active | US-DE | Wilmington, DE | lei:549300V1GFKLSE5T3887 | names:legal | family df_0acd0t2v9c top de_0acd0t2v9c size 27 | resolve:- | chain: direct_parent: SYNGENTA CROP PROTECTION, LLC [de_qmcj15h4sy] -> SYNGENTA AG [de_0acd0t2v9c] 2018-10-18..open conf 0.95 gleif_rr",
-    "de_s4bhnm4mgb | SYNGENTA CROP PROTECTION B.V. | gleif_lei | active | NL | BERGEN OP ZOOM, NL-NB | lei:549300IFPL3TCRWX6W03 | names:legal | no family row (standalone) | resolve:- | chain: - ; ignored stale: direct_parent: SYNGENTA CROP PROTECTION B.V. [de_s4bhnm4mgb] -> SYNGENTA AG [de_0acd0t2v9c] 2017-11-08..open conf 0.3 gleif_rr",
-    "de_z7gv9srwee | SYNGENTA CROP PROTECTION S.A. | gleif_lei | active | PA | Panama City, PA-8 | lei:549300DOW9CPEOPGKX19 | names:legal | no family row (standalone) | resolve:- | chain: - ; ignored stale: direct_parent: SYNGENTA CROP PROTECTION S.A. [de_z7gv9srwee] -> SYNGENTA AG [de_0acd0t2v9c] 2017-11-07..open conf 0.3 gleif_rr"
-   ],
-   "parties": 205,
-   "parties_by_best_grade": {
-    "B": 20,
-    "C": 185
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "7 candidate families: legal name 'SYNGENTA CROP PROTECTION LLC' of [de_gkmcg33t68]; facili",
-     "matches": 185
-    },
-    {
-     "evidence": "7 candidate families: legal name 'SYNGENTA CROP PROTECTION, INC.' of [de_m7pta5bf59]; faci",
-     "matches": 185
-    }
-   ]
-  },
-  {
    "key": "WORKING COW HOMEMADE",
    "hidden_rows": 175,
    "as_written": "Working Cow Homemade Inc.",
@@ -1034,77 +486,6 @@
    "c_evidence_top": []
   },
   {
-   "key": "BIOMET",
-   "hidden_rows": 171,
-   "as_written": "Biomet, Inc.",
-   "entities_total": 3,
-   "entities": [
-    "de_avgpr947zn | ZIMMER BIOMET HOLDINGS, INC. | sec_edgar | merged->de_zwb7hmq28a | US-DE | WARSAW, IN | cik:0001136869,ticker:ZBH | names:trading | family df_zwb7hmq28a top de_zwb7hmq28a size 5 | resolve:merged:name",
-    "de_rf5gm4v8h1 | Biomet, Inc. | gleif_lei | active | US-IN | Warsaw, IN | lei:549300Z9LETKSOF29C38 | names:legal | family df_rf5gm4v8h1 top de_rf5gm4v8h1 size 1 | resolve:survivor of de_wmxdp521se",
-    "de_wmxdp521se | BIOMET INC | sec_edgar | merged->de_rf5gm4v8h1 | US-IN | WARSAW, IN | cik:0000351346 | names:legal | family df_rf5gm4v8h1 top de_rf5gm4v8h1 size 1 | resolve:merged:name"
-   ],
-   "parties": 171,
-   "parties_by_best_grade": {
-    "C": 171
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, single-word name: legal name 'BIOMET INC' of [de_rf5gm4v8h1] (merged",
-     "matches": 171
-    }
-   ]
-  },
-  {
-   "key": "SAFEWAY",
-   "hidden_rows": 170,
-   "as_written": "Safeway, Inc.",
-   "entities_total": 4,
-   "entities": [
-    "de_385y2p8jtb | Safeway Inc. | gleif_lei | active | US-DE | Pleasanton, CA | lei:549300NKZ6VCN5P3K723 | names:legal | family df_385y2p8jtb top de_385y2p8jtb size 1 | resolve:survivor of de_74bq0ce90m,de_q5d355tdhp",
-    "de_74bq0ce90m | SAFEWAY INC | sec_edgar | merged->de_385y2p8jtb | US-DE | PLEASANTON, CA | cik:0000086144 | names:legal | family df_385y2p8jtb top de_385y2p8jtb size 1 | resolve:merged:name",
-    "de_m0hfd0tjvr | SAFEWAY INC | fmcsa_census | active | - | BOISE, ID | - | names:legal | family df_m0hfd0tjvr top de_m0hfd0tjvr size 1 | resolve:-",
-    "de_q5d355tdhp | SAFEWAY INC. | dol_form5500 | merged->de_385y2p8jtb | - | PLEASANTON, CA | - | names:legal | family df_385y2p8jtb top de_385y2p8jtb size 1 | resolve:merged:ein"
-   ],
-   "parties": 170,
-   "parties_by_best_grade": {
-    "C": 170
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'SAFEWAY INC' of [de_385y2p8jtb] (merged duplicate [de_74",
-     "matches": 170
-    },
-    {
-     "evidence": "2 candidate families: legal name 'SAFEWAY INC' of [de_m0hfd0tjvr]; no address or identifie",
-     "matches": 168
-    },
-    {
-     "evidence": "2 candidate families: legal name 'SAFEWAY INC' of [de_m0hfd0tjvr]; party's own address Boi",
-     "matches": 2
-    }
-   ]
-  },
-  {
-   "key": "ATLANTIC RICHFIELD",
-   "hidden_rows": 169,
-   "as_written": "The Atlantic Richfield Company .",
-   "entities_total": 1,
-   "entities": [
-    "de_4s573y5vyk | ATLANTIC RICHFIELD CO /DE | sec_edgar | active | US-DE | LOS ANGELES, CA | cik:0000775483 | names:legal | family df_4s573y5vyk top de_4s573y5vyk size 1 | resolve:-"
-   ],
-   "parties": 172,
-   "parties_by_best_grade": {
-    "A": 3,
-    "C": 169
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, name not distinctive (significant: RICHFIELD): legal name 'ATLANTIC ",
-     "matches": 169
-    }
-   ]
-  },
-  {
    "key": "GE MEDICAL SYSTEMS",
    "hidden_rows": 169,
    "as_written": "GE Medical Systems, LLC",
@@ -1125,42 +506,6 @@
     {
      "evidence": "2 candidate families: legal name 'GE Medical Systems, Inc.' of [de_jd4wa44a8f]; no address",
      "matches": 169
-    }
-   ]
-  },
-  {
-   "key": "PACIFIC GAS AND ELECTRIC",
-   "hidden_rows": 168,
-   "as_written": "Pacific Gas and Electric Company",
-   "entities_total": 5,
-   "entities": [
-    "de_8q3d7tbkx1 | PACIFIC GAS AND ELECTRIC COMPANY | gleif_lei | active | US-CA | OAKLAND, CA | lei:1HNPXZSMMB7HMBMVBS46 | names:legal | family df_keyekxa2tk top de_keyekxa2tk size 2 | resolve:survivor of de_azgad86dar,de_es5fxr9fj7 | chain: ultimate_parent: PACIFIC GAS AND ELECTRIC COMPANY [de_8q3d7tbkx1] -> PG&E CORPORATION [de_keyekxa2tk] 2017-05-31..open conf 0.95 gleif_rr",
-    "de_99fdzgdxqd | PACIFIC GAS AND ELECTRIC COMPANY | dol_form5500 | active | - | OAKLAND, CA | - | names:legal | family df_99fdzgdxqd top de_99fdzgdxqd size 1 | resolve:refused:ein_name_differs (gleif de_keyekxa2tk)",
-    "de_azgad86dar | PACIFIC GAS AND ELECTRIC COMPANY | dol_form5500 | merged->de_8q3d7tbkx1 | - | OAKLAND, CA | - | names:legal | family df_keyekxa2tk top de_keyekxa2tk size 2 | resolve:merged:ein | chain: ultimate_parent: PACIFIC GAS AND ELECTRIC COMPANY [de_8q3d7tbkx1] -> PG&E CORPORATION [de_keyekxa2tk] 2017-05-31..open conf 0.95 gleif_rr",
-    "de_es5fxr9fj7 | PACIFIC GAS & ELECTRIC Co | sec_edgar | merged->de_8q3d7tbkx1 | US-CA | OAKLAND, CA | cik:0000075488 | names:legal | family df_keyekxa2tk top de_keyekxa2tk size 2 | resolve:merged:name | chain: ultimate_parent: PACIFIC GAS AND ELECTRIC COMPANY [de_8q3d7tbkx1] -> PG&E CORPORATION [de_keyekxa2tk] 2017-05-31..open conf 0.95 gleif_rr",
-    "de_g3sf0rfm0q | PACIFIC GAS AND ELECTRIC COMPANY | fmcsa_census | active | - | DAVIS, CA | - | names:legal | no family row (standalone) | resolve:-"
-   ],
-   "parties": 176,
-   "parties_by_best_grade": {
-    "B": 8,
-    "C": 168
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "[compiled employer list: name-only match held as possible] 2 candidate families, one subst",
-     "matches": 160
-    },
-    {
-     "evidence": "2 candidate families: legal name 'PACIFIC GAS & ELECTRIC Co' of [de_8q3d7tbkx1] (merged du",
-     "matches": 8
-    },
-    {
-     "evidence": "2 candidate families: legal name 'PACIFIC GAS AND ELECTRIC COMPANY' of [de_99fdzgdxqd]; pa",
-     "matches": 6
-    },
-    {
-     "evidence": "2 candidate families: legal name 'PACIFIC GAS AND ELECTRIC COMPANY' of [de_99fdzgdxqd]; fa",
-     "matches": 2
     }
    ]
   },
@@ -1196,8 +541,32 @@
    ]
   },
   {
+   "key": "PACIFIC GAS AND ELECTRIC",
+   "hidden_rows": 166,
+   "as_written": "Pacific Gas & Electric (PG&E)",
+   "entities_total": 5,
+   "entities": [
+    "de_8q3d7tbkx1 | PACIFIC GAS AND ELECTRIC COMPANY | gleif_lei | active | US-CA | OAKLAND, CA | lei:1HNPXZSMMB7HMBMVBS46 | names:legal | family df_keyekxa2tk top de_keyekxa2tk size 2 | resolve:survivor of de_azgad86dar,de_es5fxr9fj7 | chain: ultimate_parent: PACIFIC GAS AND ELECTRIC COMPANY [de_8q3d7tbkx1] -> PG&E CORPORATION [de_keyekxa2tk] 2017-05-31..open conf 0.95 gleif_rr",
+    "de_99fdzgdxqd | PACIFIC GAS AND ELECTRIC COMPANY | dol_form5500 | active | - | OAKLAND, CA | - | names:legal | no family row (standalone) | resolve:refused:ein_name_differs (gleif de_keyekxa2tk)",
+    "de_azgad86dar | PACIFIC GAS AND ELECTRIC COMPANY | dol_form5500 | merged->de_8q3d7tbkx1 | - | OAKLAND, CA | - | names:legal | family df_keyekxa2tk top de_keyekxa2tk size 2 | resolve:merged:ein | chain: ultimate_parent: PACIFIC GAS AND ELECTRIC COMPANY [de_8q3d7tbkx1] -> PG&E CORPORATION [de_keyekxa2tk] 2017-05-31..open conf 0.95 gleif_rr",
+    "de_es5fxr9fj7 | PACIFIC GAS & ELECTRIC Co | sec_edgar | merged->de_8q3d7tbkx1 | US-CA | OAKLAND, CA | cik:0000075488 | names:legal | family df_keyekxa2tk top de_keyekxa2tk size 2 | resolve:merged:name | chain: ultimate_parent: PACIFIC GAS AND ELECTRIC COMPANY [de_8q3d7tbkx1] -> PG&E CORPORATION [de_keyekxa2tk] 2017-05-31..open conf 0.95 gleif_rr",
+    "de_g3sf0rfm0q | PACIFIC GAS AND ELECTRIC COMPANY | fmcsa_census | active | - | DAVIS, CA | - | names:legal | no family row (standalone) | resolve:-"
+   ],
+   "parties": 177,
+   "parties_by_best_grade": {
+    "B": 11,
+    "C": 166
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Pacific Gas a",
+     "matches": 166
+    }
+   ]
+  },
+  {
    "key": "AT AND T",
-   "hidden_rows": 163,
+   "hidden_rows": 164,
    "as_written": "AT&T, Inc.",
    "entities_total": 9,
    "entities": [
@@ -1210,10 +579,10 @@
     "de_pc7a1nhh0w | CINGULAR WIRELESS LLC | fmcsa_census | active | - | SAINT LOUIS, MO | - | names:trading | family df_pc7a1nhh0w top de_pc7a1nhh0w size 1 | resolve:-",
     "de_r9dg8te765 | AT&T CORPORATION | fmcsa_census | active | - | SAINT LOUIS, MO | - | names:legal | no family row (standalone) | resolve:-"
    ],
-   "parties": 163,
+   "parties": 164,
    "parties_by_best_grade": {
     "C": 8,
-    "none": 155
+    "none": 156
    },
    "c_evidence_top": [
     {
@@ -1279,9 +648,9 @@
     "de_t3cwe67nj2 | Target Corporation | gleif_lei | active | US-MN | Minneapolis, MN | lei:8WDDFXB5T1Z6J0XC1L66 | names:legal | family df_t3cwe67nj2 top de_t3cwe67nj2 size 3 | resolve:survivor of de_nzjss8bnfn,de_v6yj5b1gep",
     "de_v6yj5b1gep | TARGET CORPORATION | dol_form5500 | merged->de_t3cwe67nj2 | - | BROOKLYN PARK, MN | - | names:legal | family df_t3cwe67nj2 top de_t3cwe67nj2 size 3 | resolve:merged:ein"
    ],
-   "parties": 381,
+   "parties": 385,
    "parties_by_best_grade": {
-    "B": 223,
+    "B": 227,
     "C": 158
    },
    "c_evidence_top": [
@@ -1359,105 +728,25 @@
    "c_evidence_top": []
   },
   {
-   "key": "CHEVRON US",
-   "hidden_rows": 147,
-   "as_written": "chevron USA",
+   "key": "SAFEWAY",
+   "hidden_rows": 146,
+   "as_written": "Safeway, Inc.",
    "entities_total": 4,
    "entities": [
-    "de_0ssypxry7e | CHEVRON USA INC | sec_edgar | merged->de_qzpva7n69p | US-PA | SAN RAMON, CA | cik:0000109899 | names:legal | family df_qzpva7n69p top de_qzpva7n69p size 1 | resolve:merged:name",
-    "de_dfqne25740 | CHEVRON USA INCORPORATED | fmcsa_census | active | - | SAN RAMON, CA | - | names:legal | family df_dfqne25740 top de_dfqne25740 size 1 | resolve:-",
-    "de_qzpva7n69p | Chevron U.S.A. Inc. | gleif_lei | active | US-PA | San Ramon, CA | lei:VA8TZDWPEZYU430RZ444 | names:legal | family df_qzpva7n69p top de_qzpva7n69p size 1 | resolve:survivor of de_0ssypxry7e,de_rxvscnp7gh",
-    "de_rxvscnp7gh | Chevron USA Inc | sec_edgar | merged->de_qzpva7n69p | - | SAN RAMON, CA | cik:0001336862 | names:legal | family df_qzpva7n69p top de_qzpva7n69p size 1 | resolve:merged:same_filer_duplicate"
+    "de_385y2p8jtb | Safeway Inc. | gleif_lei | active | US-DE | Pleasanton, CA | lei:549300NKZ6VCN5P3K723 | names:legal | family df_385y2p8jtb top de_385y2p8jtb size 1 | resolve:survivor of de_74bq0ce90m,de_q5d355tdhp",
+    "de_74bq0ce90m | SAFEWAY INC | sec_edgar | merged->de_385y2p8jtb | US-DE | PLEASANTON, CA | cik:0000086144 | names:legal | family df_385y2p8jtb top de_385y2p8jtb size 1 | resolve:merged:name",
+    "de_m0hfd0tjvr | SAFEWAY INC | fmcsa_census | active | - | BOISE, ID | - | names:legal | no family row (standalone) | resolve:-",
+    "de_q5d355tdhp | SAFEWAY INC. | dol_form5500 | merged->de_385y2p8jtb | - | PLEASANTON, CA | - | names:legal | family df_385y2p8jtb top de_385y2p8jtb size 1 | resolve:merged:ein"
    ],
-   "parties": 158,
+   "parties": 171,
    "parties_by_best_grade": {
-    "A": 11,
-    "C": 140,
-    "none": 7
+    "B": 25,
+    "C": 146
    },
    "c_evidence_top": [
     {
-     "evidence": "one candidate family, name not distinctive (significant: CHEVRON): legal name 'CHEVRON USA",
-     "matches": 139
-    },
-    {
-     "evidence": "2 candidate families: legal name 'CHEVRON USA INC' of [de_qzpva7n69p] (merged duplicate [d",
-     "matches": 1
-    },
-    {
-     "evidence": "2 candidate families: legal name 'CHEVRON USA INCORPORATED' of [de_dfqne25740]; no address",
-     "matches": 1
-    }
-   ]
-  },
-  {
-   "key": "JOHNSON CONTROLS",
-   "hidden_rows": 147,
-   "as_written": "Johnson Controls, Inc. f/k/a Globe Union",
-   "entities_total": 6,
-   "entities": [
-    "de_10bzhwwq6r | JOHNSON CONTROLS INC | fmcsa_census | active | - | MILWAUKEE, WI | - | names:legal | family df_10bzhwwq6r top de_10bzhwwq6r size 1 | resolve:-",
-    "de_2nwfsjd2jg | Johnson Controls International plc | sec_edgar | active | - | CORK, - | cik:0000833444,ticker:JCI | names:trading | family df_2nwfsjd2jg top de_2nwfsjd2jg size 1 | resolve:-",
-    "de_5b9hx51ajc | JOHNSON CONTROLS, INC. | dol_form5500 | merged->de_z8h33s560q | - | MILWAUKEE, WI | - | names:legal | family df_a2k1jfrqcw top de_a2k1jfrqcw size 3 | resolve:merged:ein | chain: ultimate_parent: JOHNSON CONTROLS, INC. [de_z8h33s560q] -> JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026 [de_a2k1jfrqcw] 2012-06-27..open conf 0.95 gleif_rr",
-    "de_663bg02n21 | JOHNSON CONTROLS L.L.C. | gleif_lei | active | US-DE | GLENDALE, MN | lei:2138007EEYRGP54M3S87 | names:legal | family df_663bg02n21 top de_663bg02n21 size 1 | resolve:-",
-    "de_ss617kybf9 | JOHNSON CONTROLS INC | sec_edgar | merged->de_z8h33s560q | US-WI | MILWAUKEE, WI | cik:0000053669 | names:legal | family df_a2k1jfrqcw top de_a2k1jfrqcw size 3 | resolve:merged:name | chain: ultimate_parent: JOHNSON CONTROLS, INC. [de_z8h33s560q] -> JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026 [de_a2k1jfrqcw] 2012-06-27..open conf 0.95 gleif_rr",
-    "de_z8h33s560q | JOHNSON CONTROLS, INC. | gleif_lei | active | US-WI | MILWAUKEE, WI | lei:3LB2NG8VUULSCV2NO430 | names:legal | family df_a2k1jfrqcw top de_a2k1jfrqcw size 3 | resolve:survivor of de_5b9hx51ajc,de_ss617kybf9 | chain: ultimate_parent: JOHNSON CONTROLS, INC. [de_z8h33s560q] -> JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026 [de_a2k1jfrqcw] 2012-06-27..open conf 0.95 gleif_rr"
-   ],
-   "parties": 147,
-   "parties_by_best_grade": {
-    "C": 147
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "3 candidate families: legal name 'JOHNSON CONTROLS INC' of [de_10bzhwwq6r]; no address or ",
-     "matches": 92
-    },
-    {
-     "evidence": "3 candidate families: legal name 'JOHNSON CONTROLS INC' of [de_z8h33s560q] (merged duplica",
-     "matches": 92
-    },
-    {
-     "evidence": "3 candidate families: legal name 'JOHNSON CONTROLS L.L.C.' of [de_663bg02n21]; no address ",
-     "matches": 92
-    },
-    {
-     "evidence": "2 candidate families: legal name 'JOHNSON CONTROLS INC' of [de_z8h33s560q] (merged duplica",
-     "matches": 55
-    }
-   ]
-  },
-  {
-   "key": "UNION PACIFIC RAILROAD",
-   "hidden_rows": 145,
-   "as_written": "Union Pacific Railroad Inc",
-   "entities_total": 5,
-   "entities": [
-    "de_974zbn55nd | UNION PACIFIC RAILROAD COMPANY | fmcsa_census | active | - | OMAHA, NE | - | names:legal | family df_974zbn55nd top de_974zbn55nd size 1 | resolve:-",
-    "de_kb0pwsmjer | UNION PACIFIC RAILROAD CO | sec_edgar | active | US-UT | OMAHA, NE | cik:0000100889 | names:legal | family df_kb0pwsmjer top de_kb0pwsmjer size 1 | resolve:refused:jurisdiction_differs (gleif de_yg718cpbnv)",
-    "de_s8abcr3ddq | UNION PACIFIC RAILROAD CO/DE | sec_edgar | merged->de_yg718cpbnv | US-DE | OMAHA, NE | cik:0000092259 | names:legal | family df_4e3k9nf898 top de_4e3k9nf898 size 2 | resolve:merged:name | chain: ultimate_parent: UNION PACIFIC RAILROAD COMPANY [de_yg718cpbnv] -> UNION PACIFIC CORPORATION [de_4e3k9nf898] 2023-07-07..open conf 0.95 gleif_rr",
-    "de_x77kejfxs2 | UNION PACIFIC RAILROAD COMPANY | dol_form5500 | merged->de_yg718cpbnv | - | OMAHA, NE | - | names:legal | family df_4e3k9nf898 top de_4e3k9nf898 size 2 | resolve:merged:ein | chain: ultimate_parent: UNION PACIFIC RAILROAD COMPANY [de_yg718cpbnv] -> UNION PACIFIC CORPORATION [de_4e3k9nf898] 2023-07-07..open conf 0.95 gleif_rr",
-    "de_yg718cpbnv | UNION PACIFIC RAILROAD COMPANY | gleif_lei | active | US-DE | Omaha, NE | lei:549300E5Y4M86FFRWP82 | names:legal | family df_4e3k9nf898 top de_4e3k9nf898 size 2 | resolve:survivor of de_s8abcr3ddq,de_x77kejfxs2 | chain: ultimate_parent: UNION PACIFIC RAILROAD COMPANY [de_yg718cpbnv] -> UNION PACIFIC CORPORATION [de_4e3k9nf898] 2023-07-07..open conf 0.95 gleif_rr"
-   ],
-   "parties": 145,
-   "parties_by_best_grade": {
-    "C": 145
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'UNION PACIFIC RAILROAD CO/DE' of [de_yg718cpbnv] (merged",
-     "matches": 101
-    },
-    {
-     "evidence": "2 candidate families: legal name 'UNION PACIFIC RAILROAD CO' of [de_kb0pwsmjer]; no addres",
-     "matches": 96
-    },
-    {
-     "evidence": "3 candidate families: legal name 'UNION PACIFIC RAILROAD CO' of [de_kb0pwsmjer]; no addres",
-     "matches": 44
-    },
-    {
-     "evidence": "3 candidate families: legal name 'UNION PACIFIC RAILROAD CO/DE' of [de_yg718cpbnv] (merged",
-     "matches": 44
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Safeway, Inc.",
+     "matches": 146
     }
    ]
   },
@@ -1484,9 +773,9 @@
     "de_j8547yzq6f | HEALTHCARE SERVICES GROUP, INC. | dol_form5500 | merged->de_22hkmfph8c | - | BENSALEM, PA | - | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:merged:ein",
     "de_nedy0z3awm | HOSPITAL SERVICES GROUP, INC. | dol_form5500 | active | - | JEFFERSON CITY, MO | - | names:trading | family df_nedy0z3awm top de_nedy0z3awm size 1 | resolve:-"
    ],
-   "parties": 144,
+   "parties": 145,
    "parties_by_best_grade": {
-    "A": 1,
+    "A": 2,
     "C": 143
    },
    "c_evidence_top": [
@@ -1497,40 +786,6 @@
     {
      "evidence": "2 candidate families: trading name 'HEALTHCARE SERVICES GROUP' of [de_nedy0z3awm]; no addr",
      "matches": 143
-    }
-   ]
-  },
-  {
-   "key": "GEORGIA PACIFIC",
-   "hidden_rows": 142,
-   "as_written": "Georgia-Pacific,LLC",
-   "entities_total": 4,
-   "entities": [
-    "de_6en8kz6wr4 | GEORGIA-PACIFIC LLC | dol_form5500 | active | - | ATLANTA, GA | - | names:legal | family df_6en8kz6wr4 top de_6en8kz6wr4 size 1 | resolve:refused:ein_on_several_sec",
-    "de_cc6677hsb3 | Georgia-Pacific LLC | sec_edgar | merged->de_tawrcppq81 | US-DE | ATLANTA, GA | cik:0001574362 | names:legal | family df_tawrcppq81 top de_tawrcppq81 size 1 | resolve:merged:name",
-    "de_jf8t16gqx3 | GEORGIA PACIFIC CORP | sec_edgar | active | US-GA | ATLANTA, GA | cik:0000041077 | names:legal | family df_jf8t16gqx3 top de_jf8t16gqx3 size 1 | resolve:refused:jurisdiction_differs (gleif de_tawrcppq81)",
-    "de_tawrcppq81 | Georgia-Pacific LLC | gleif_lei | active | US-DE | Atlanta, GA | lei:L2EVHWFHVAQK72TMH265 | names:legal,former | family df_tawrcppq81 top de_tawrcppq81 size 1 | resolve:survivor of de_cc6677hsb3"
-   ],
-   "parties": 142,
-   "parties_by_best_grade": {
-    "C": 142
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'Georgia-Pacific LLC' of [de_tawrcppq81] (merged duplicat",
-     "matches": 104
-    },
-    {
-     "evidence": "2 candidate families: legal name 'GEORGIA PACIFIC CORP' of [de_jf8t16gqx3]; no address or ",
-     "matches": 100
-    },
-    {
-     "evidence": "3 candidate families: legal name 'GEORGIA PACIFIC CORP' of [de_jf8t16gqx3]; no address or ",
-     "matches": 38
-    },
-    {
-     "evidence": "3 candidate families: legal name 'GEORGIA-PACIFIC LLC' of [de_6en8kz6wr4]; no address or i",
-     "matches": 38
     }
    ]
   },
@@ -1625,25 +880,6 @@
    "c_evidence_top": []
   },
   {
-   "key": "DATASCOPE",
-   "hidden_rows": 138,
-   "as_written": "Datascope Corporation",
-   "entities_total": 1,
-   "entities": [
-    "de_ccrrnmd27d | DATASCOPE CORP | sec_edgar | active | US-DE | MONTVALE, NJ | cik:0000027096 | names:legal | family df_ccrrnmd27d top de_ccrrnmd27d size 1 | resolve:-"
-   ],
-   "parties": 138,
-   "parties_by_best_grade": {
-    "C": 138
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, single-word name: legal name 'DATASCOPE CORP' of [de_ccrrnmd27d]; no",
-     "matches": 138
-    }
-   ]
-  },
-  {
    "key": "GENERAL MOTORS",
    "hidden_rows": 137,
    "as_written": "General Motors, LLC",
@@ -1703,41 +939,6 @@
     "none": 135
    },
    "c_evidence_top": []
-  },
-  {
-   "key": "MEDTRONIC",
-   "hidden_rows": 131,
-   "as_written": "Medtronic, PLC",
-   "entities_total": 5,
-   "entities": [
-    "de_g656yv4kh0 | MEDTRONIC, INC. | dol_form5500 | merged->de_hxg788abnk | - | MINNEAPOLIS, MN | - | names:legal | family df_hxg788abnk top de_hxg788abnk size 1 | resolve:merged:ein",
-    "de_hxg788abnk | Medtronic, Inc. | gleif_lei | active | US-MN | MINNEAPOLIS, MN | lei:D56MRZY2INAN94ZONZ37 | names:legal | family df_hxg788abnk top de_hxg788abnk size 1 | resolve:survivor of de_g656yv4kh0,de_r6kqw7w1gb",
-    "de_jbrs1bavkv | MEDTRONIC PUBLIC LIMITED COMPANY | gleif_lei | active | IE | DUBLIN, IE-D | lei:549300GX3ZBSQWUXY261 | names:former | family df_jbrs1bavkv top de_jbrs1bavkv size 28 | resolve:-",
-    "de_r6kqw7w1gb | MEDTRONIC INC | sec_edgar | merged->de_hxg788abnk | US-MN | MINNEAPOLIS, MN | cik:0000064670 | names:legal | family df_hxg788abnk top de_hxg788abnk size 1 | resolve:merged:name",
-    "de_ywr3y5vde0 | Medtronic plc | sec_edgar | active | - | GALWAY, - | cik:0001613103,ticker:MDT | names:legal,former | family df_ywr3y5vde0 top de_ywr3y5vde0 size 1 | resolve:refused:key_on_several_sec (gleif de_hxg788abnk)"
-   ],
-   "parties": 131,
-   "parties_by_best_grade": {
-    "C": 131
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "3 candidate families: legal name 'MEDTRONIC INC' of [de_hxg788abnk] (merged duplicate [de_",
-     "matches": 131
-    },
-    {
-     "evidence": "3 candidate families: legal name 'Medtronic plc' of [de_ywr3y5vde0]; no address or identif",
-     "matches": 131
-    },
-    {
-     "evidence": "3 candidate families: former name 'MEDTRONIC LIMITED' (used ? to ?; case dated 2024-04-16)",
-     "matches": 23
-    },
-    {
-     "evidence": "3 candidate families: former name 'MEDTRONIC LIMITED' (used ? to ?; case dated 2021-02-26)",
-     "matches": 20
-    }
-   ]
   },
   {
    "key": "MONSANTO",
@@ -1811,10 +1012,10 @@
     "de_6wfkh84dcc | DOLLAR GENERAL CORPORATION | dol_form5500 | merged->de_5nwkx3fc27 | - | GOODLETTSVILLE, TN | - | names:legal | family df_5nwkx3fc27 top de_5nwkx3fc27 size 1 | resolve:merged:ein",
     "de_zmhkfdea8v | DOLLAR GENERAL CORP | sec_edgar | merged->de_5nwkx3fc27 | US-TN | GOODLETTSVILLE, TN | cik:0000029534,ticker:DG | names:legal | family df_5nwkx3fc27 top de_5nwkx3fc27 size 1 | resolve:merged:name"
    ],
-   "parties": 172,
+   "parties": 187,
    "parties_by_best_grade": {
     "A": 31,
-    "B": 16,
+    "B": 31,
     "C": 125
    },
    "c_evidence_top": [
@@ -1861,25 +1062,6 @@
    ]
   },
   {
-   "key": "TELEFLEX MEDICAL",
-   "hidden_rows": 118,
-   "as_written": "Teleflex Medical",
-   "entities_total": 1,
-   "entities": [
-    "de_sg0nd621t6 | Teleflex Medical Inc | sec_edgar | active | US-CA | LIMERICK, PA | cik:0001519267 | names:legal | family df_sg0nd621t6 top de_sg0nd621t6 size 1 | resolve:-"
-   ],
-   "parties": 118,
-   "parties_by_best_grade": {
-    "C": 118
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, name not distinctive (significant: TELEFLEX): legal name 'Teleflex M",
-     "matches": 118
-    }
-   ]
-  },
-  {
    "key": "WINNIE STOWELL HOSPITAL DISTRICT",
    "hidden_rows": 118,
    "as_written": "WINNIE-STOWELL HOSPITAL DISTRICT",
@@ -1901,33 +1083,6 @@
    "c_evidence_top": []
   },
   {
-   "key": "CEMEX",
-   "hidden_rows": 117,
-   "as_written": "Cemex, Inc.",
-   "entities_total": 8,
-   "entities": [
-    "de_2jaagcjc9k | CEMEX CONSTRUCTION MATERIALS SOUTH LLC | fmcsa_census | active | - | SCOTTSDALE, AZ | - | names:trading | family df_2jaagcjc9k top de_2jaagcjc9k size 1 | resolve:-",
-    "de_8gkntqqd4v | CEMEX, Inc. | gleif_lei | active | US-LA | Houston, TX | lei:549300JHGUF0VVA38719 | names:legal | family df_8gkntqqd4v top de_8gkntqqd4v size 1 | resolve:-",
-    "de_bfprgfawm8 | CEMEX CONSTRUCTION MATERIALS HOUSTON LLC | fmcsa_census | active | - | JERSEY VILLAGE, TX | - | names:trading | no family row (standalone) | resolve:-",
-    "de_g7jafa91m3 | CEMEX, INC. | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | no family row (standalone) | resolve:refused:ein_name_differs (gleif de_kscrvfty3z)",
-    "de_hy2zqqtde1 | CEMEX INC | fmcsa_census | active | - | HOUSTON, TX | - | names:legal | no family row (standalone) | resolve:-",
-    "de_nrrhp0nens | CEMEX Corp. | sec_edgar | active | US-DE | NEW YORK, NY | cik:0002135346 | names:legal | no family row (standalone) | resolve:refused:jurisdiction_differs (gleif de_8gkntqqd4v)",
-    "de_wtc6gr2pp4 | CEMEX CONSTRUCTION MATERIALS FLORIDA LLC | fmcsa_census | active | - | WEST PALM BEACH, FL | - | names:trading | family df_wtc6gr2pp4 top de_wtc6gr2pp4 size 1 | resolve:-",
-    "de_z7mrhk7mq7 | CEMEX CONSTRUCTION MATERIALS PACIFIC LLC | fmcsa_census | active | - | ONTARIO, CA | - | names:trading | family df_z7mrhk7mq7 top de_z7mrhk7mq7 size 1 | resolve:-"
-   ],
-   "parties": 117,
-   "parties_by_best_grade": {
-    "C": 2,
-    "none": 115
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "6 candidate families: legal name 'CEMEX, Inc.' of [de_8gkntqqd4v]; party's own address Hou",
-     "matches": 2
-    }
-   ]
-  },
-  {
    "key": "INTERNATIONAL PAPER",
    "hidden_rows": 116,
    "as_written": "International Paper Company",
@@ -1939,9 +1094,9 @@
     "de_p9b3v2chas | INTERNATIONAL PAPER COMPANY | dol_form5500 | merged->de_3t7es9cszf | - | MEMPHIS, TN | - | names:legal | family df_3t7es9cszf top de_3t7es9cszf size 4 | resolve:merged:ein",
     "de_qztz32ah8a | INTERNATIONAL PAPER CO | sec_edgar | active | - | -, - | cik:0001283246 | names:legal | no family row (standalone) | resolve:refused:key_on_several_sec (gleif de_3t7es9cszf)"
    ],
-   "parties": 254,
+   "parties": 257,
    "parties_by_best_grade": {
-    "B": 138,
+    "B": 141,
     "C": 116
    },
    "c_evidence_top": [
@@ -2014,9 +1169,9 @@
     "de_qzzcqzbbgq | KROGER CO | sec_edgar | merged->de_wb8h38vjhm | US-OH | CINCINNATI, OH | cik:0000056873,ticker:KR | names:legal | family df_wb8h38vjhm top de_wb8h38vjhm size 1 | resolve:merged:name",
     "de_wb8h38vjhm | THE KROGER CO. | gleif_lei | active | US-OH | Cincinnati, OH | lei:6CPEOKI6OYJ13Q6O7870 | names:legal | family df_wb8h38vjhm top de_wb8h38vjhm size 1 | resolve:survivor of de_8cb6qdh9bd,de_qzzcqzbbgq"
    ],
-   "parties": 220,
+   "parties": 221,
    "parties_by_best_grade": {
-    "B": 107,
+    "B": 108,
     "C": 113
    },
    "c_evidence_top": [
@@ -2063,45 +1218,6 @@
    ]
   },
   {
-   "key": "PERRIGO",
-   "hidden_rows": 111,
-   "as_written": "Perrigo Company PLC",
-   "entities_total": 9,
-   "entities": [
-    "de_0xjd0c51g7 | PERRIGO INC | dol_form5500 | active | - | MILFORD, CT | - | names:legal | no family row (standalone) | resolve:-",
-    "de_6jzp4x6qty | PERRIGO CORP LTD. | sec_edgar | active | - | DUBLIN, - | cik:0000737186 | names:legal | family df_6jzp4x6qty top de_6jzp4x6qty size 1 | resolve:refused:key_on_several_sec (gleif de_q8s3sdd318)",
-    "de_c53a3yd9vp | WRAFTON LABORATORIES LIMITED | gleif_lei | active | GB | BRAUNTON, GB-DEV | lei:213800KVIAMVFVSPP466 | names:trading | family df_t13b9gf54w top de_t13b9gf54w size 7 | resolve:survivor of de_055y5pjqpy | chain: ultimate_parent: WRAFTON LABORATORIES LIMITED [de_c53a3yd9vp] -> PERRIGO COMPANY PUBLIC LIMITED COMPANY [de_t13b9gf54w] 2014-02-17..open conf 0.95 gleif_rr",
-    "de_dy33qwsr3k | PERRIGO COMPANY | dol_form5500 | active | - | ALLEGAN, MI | - | names:legal | no family row (standalone) | resolve:refused:ein_name_differs (gleif de_cy982e85wy)",
-    "de_egj9rwrdn6 | PERRIGO COMPANY | dol_form5500 | active | - | ALLEGAN, MI | - | names:legal | no family row (standalone) | resolve:-",
-    "de_kahf13rzt7 | PERRIGO COMPANY PLC | dol_form5500 | active | - | ALLEGAN, MI | - | names:legal | family df_kahf13rzt7 top de_kahf13rzt7 size 1 | resolve:-",
-    "de_n2nb2s8zzb | PERRIGO CO | sec_edgar | active | - | ALLEGAN, MI | cik:0000820096 | names:legal | family df_n2nb2s8zzb top de_n2nb2s8zzb size 1 | resolve:refused:key_on_several_sec (gleif de_q8s3sdd318)",
-    "de_q8s3sdd318 | PERRIGO COMPANY | gleif_lei | active | US-MI | LANSING, MI | lei:6UBEZRWZ2YF7GIBY6C92 | names:legal | no family row (standalone) | resolve:-"
-   ],
-   "parties": 111,
-   "parties_by_best_grade": {
-    "C": 107,
-    "none": 4
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "7 candidate families: legal name 'PERRIGO COMPANY PLC' of [de_kahf13rzt7]; party's own add",
-     "matches": 106
-    },
-    {
-     "evidence": "7 candidate families: legal name 'PERRIGO CO' of [de_n2nb2s8zzb]; party's own address Alle",
-     "matches": 105
-    },
-    {
-     "evidence": "7 candidate families: legal name 'PERRIGO CO' of [de_n2nb2s8zzb]; facility 'PERRIGO COMPAN",
-     "matches": 1
-    },
-    {
-     "evidence": "7 candidate families: legal name 'PERRIGO CO' of [de_n2nb2s8zzb]; party's own address ALLE",
-     "matches": 1
-    }
-   ]
-  },
-  {
    "key": "PHARMAKON PHARMACEUTICALS",
    "hidden_rows": 111,
    "as_written": "Pharmakon Pharmaceuticals, Inc.",
@@ -2114,20 +1230,8 @@
    "c_evidence_top": []
   },
   {
-   "key": "MEDTRONIC PERFUSION SYSTEMS",
-   "hidden_rows": 110,
-   "as_written": "Medtronic Perfusion Systems",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 110,
-   "parties_by_best_grade": {
-    "none": 110
-   },
-   "c_evidence_top": []
-  },
-  {
    "key": "ALBERTSONS",
-   "hidden_rows": 108,
+   "hidden_rows": 109,
    "as_written": "Albertsons Llc",
    "entities_total": 7,
    "entities": [
@@ -2139,9 +1243,9 @@
     "de_tp218kms9m | Albertson's LLC | gleif_lei | active | US-DE | Boise, ID | lei:549300MBYHQDK18CKL60 | names:legal | family df_tp218kms9m top de_tp218kms9m size 1 | resolve:survivor of de_m1rk2p3ze7",
     "de_xkd9eb8tf5 | ALBERTSON'S LLC | fmcsa_census | active | - | BOISE, ID | - | names:legal | family df_xkd9eb8tf5 top de_xkd9eb8tf5 size 1 | resolve:-"
    ],
-   "parties": 108,
+   "parties": 109,
    "parties_by_best_grade": {
-    "C": 108
+    "C": 109
    },
    "c_evidence_top": [
     {
@@ -2219,45 +1323,21 @@
   },
   {
    "key": "WAL MART STORES",
-   "hidden_rows": 107,
+   "hidden_rows": 105,
    "as_written": "Wal-Mart Stores, Inc.",
    "entities_total": 1,
    "entities": [
     "de_xdhc5zxjyg | Walmart Inc. | sec_edgar | merged->de_dn8j5yf25m | US-DE | BENTONVILLE, AR | cik:0000104169,ticker:WMT | names:former | family df_dn8j5yf25m top de_dn8j5yf25m size 10 | resolve:merged:name"
    ],
-   "parties": 150,
+   "parties": 152,
    "parties_by_best_grade": {
-    "B": 43,
-    "C": 107
+    "B": 47,
+    "C": 105
    },
    "c_evidence_top": [
     {
-     "evidence": "one candidate family, former name not in use at the case date (or undated): former name 'W",
-     "matches": 107
-    }
-   ]
-  },
-  {
-   "key": "LYONS MAGNUS",
-   "hidden_rows": 106,
-   "as_written": "Lyons Magnus, Inc",
-   "entities_total": 2,
-   "entities": [
-    "de_j23epxd6rw | Lyons Magnus, Inc | gleif_lei | active | US-CA | Fresno, CA | lei:549300LWRDZDK19KPJ65 | names:legal | family df_j23epxd6rw top de_j23epxd6rw size 1 | resolve:-",
-    "de_vngafngf0z | LYONS MAGNUS, LLC | dol_form5500 | active | - | FRESNO, CA | - | names:legal | family df_vngafngf0z top de_vngafngf0z size 1 | resolve:-"
-   ],
-   "parties": 106,
-   "parties_by_best_grade": {
-    "C": 106
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'LYONS MAGNUS, LLC' of [de_vngafngf0z]; party's own addre",
-     "matches": 106
-    },
-    {
-     "evidence": "2 candidate families: legal name 'Lyons Magnus, Inc' of [de_j23epxd6rw]; party's own addre",
-     "matches": 106
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Wal-Mart Stor",
+     "matches": 105
     }
    ]
   },
@@ -2344,43 +1424,6 @@
    "c_evidence_top": []
   },
   {
-   "key": "STERIS",
-   "hidden_rows": 104,
-   "as_written": "Steris Corporation",
-   "entities_total": 7,
-   "entities": [
-    "de_1z3hr27t5g | STERIS LIMITED | gleif_lei | active | GB | BASINGSTOKE, GB-HAM | lei:549300F1857N5E6G6T48 | names:legal,former | family df_1z3hr27t5g top de_1z3hr27t5g size 1 | resolve:-",
-    "de_45vddrh7gr | STERIS Ltd | sec_edgar | active | - | DERBY, - | cik:0001624899 | names:legal,former | family df_45vddrh7gr top de_45vddrh7gr size 1 | resolve:refused:key_on_several_sec (gleif de_1z3hr27t5g)",
-    "de_bxrade3yn8 | STERIS plc | sec_edgar | active | - | DUBLIN, - | cik:0001757898,ticker:STE | names:legal,former | family df_bxrade3yn8 top de_bxrade3yn8 size 1 | resolve:refused:key_on_several_sec (gleif de_c9cr4exjbg)",
-    "de_c9cr4exjbg | STERIS CORPORATION | gleif_lei | active | US-OH | COLUMBUS, OH | lei:549300AFNA4MU5267137 | names:legal | family df_c9cr4exjbg top de_c9cr4exjbg size 1 | resolve:survivor of de_fq4d2w5djg,de_x45ckfx9m8",
-    "de_fq4d2w5djg | STERIS CORPORATION | dol_form5500 | merged->de_c9cr4exjbg | - | MENTOR, OH | - | names:legal | family df_c9cr4exjbg top de_c9cr4exjbg size 1 | resolve:merged:ein",
-    "de_x45ckfx9m8 | STERIS CORP | sec_edgar | merged->de_c9cr4exjbg | US-OH | MENTOR, OH | cik:0000815065 | names:legal | family df_c9cr4exjbg top de_c9cr4exjbg size 1 | resolve:merged:name",
-    "de_xsccxm58tz | STERIS INSTRUMENT MANAGEMENT SERVICES INC | fmcsa_census | active | - | BIRMINGHAM, AL | - | names:trading | family df_xsccxm58tz top de_xsccxm58tz size 1 | resolve:-"
-   ],
-   "parties": 104,
-   "parties_by_best_grade": {
-    "C": 104
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "5 candidate families: legal name 'STERIS CORP' of [de_c9cr4exjbg] (merged duplicate [de_x4",
-     "matches": 104
-    },
-    {
-     "evidence": "5 candidate families: legal name 'STERIS LIMITED' of [de_1z3hr27t5g]; no address or identi",
-     "matches": 104
-    },
-    {
-     "evidence": "5 candidate families: legal name 'STERIS Ltd' of [de_45vddrh7gr]; no address or identifier",
-     "matches": 104
-    },
-    {
-     "evidence": "5 candidate families: legal name 'STERIS plc' of [de_bxrade3yn8]; no address or identifier",
-     "matches": 104
-    }
-   ]
-  },
-  {
    "key": "RAYSEARCH LABORATORIES AB",
    "hidden_rows": 102,
    "as_written": "RAYSEARCH LABORATORIES AB",
@@ -2391,37 +1434,6 @@
     "none": 102
    },
    "c_evidence_top": []
-  },
-  {
-   "key": "UPS",
-   "hidden_rows": 102,
-   "as_written": "UPS, INCORPORATED",
-   "entities_total": 1,
-   "entities": [
-    "de_37fnzvzqzv | UNITED PARCEL SERVICE INC | fmcsa_census | active | - | ATLANTA, GA | - | names:trading | family df_37fnzvzqzv top de_37fnzvzqzv size 1 | resolve:-"
-   ],
-   "parties": 102,
-   "parties_by_best_grade": {
-    "C": 102
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, but register entity HQ in GA, party's own address in CA: trading nam",
-     "matches": 18
-    },
-    {
-     "evidence": "one candidate family, but register entity HQ in GA, party's own address in TX: trading nam",
-     "matches": 9
-    },
-    {
-     "evidence": "one candidate family, but register entity HQ in GA, party's own address in NY: trading nam",
-     "matches": 8
-    },
-    {
-     "evidence": "one candidate family, but register entity HQ in GA, party's own address in IL: trading nam",
-     "matches": 7
-    }
-   ]
   },
   {
    "key": "BURGER KING",
@@ -2448,6 +1460,18 @@
      "matches": 101
     }
    ]
+  },
+  {
+   "key": "ALCON RESEARCH",
+   "hidden_rows": 100,
+   "as_written": "Alcon Research, Ltd.",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 100,
+   "parties_by_best_grade": {
+    "none": 100
+   },
+   "c_evidence_top": []
   },
   {
    "key": "CUSTOMED",
@@ -2517,58 +1541,6 @@
    "c_evidence_top": []
   },
   {
-   "key": "ALCON RESEARCH",
-   "hidden_rows": 99,
-   "as_written": "Alcon Research, Ltd.",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 99,
-   "parties_by_best_grade": {
-    "none": 99
-   },
-   "c_evidence_top": []
-  },
-  {
-   "key": "ASARCO",
-   "hidden_rows": 99,
-   "as_written": "Asarco, LLC",
-   "entities_total": 2,
-   "entities": [
-    "de_fm020vcz7e | ASARCO INC | sec_edgar | active | US-DE | NEW YORK, NY | cik:0000007649 | names:legal | family df_fm020vcz7e top de_fm020vcz7e size 1 | resolve:-",
-    "de_zcdmbwdgja | ASARCO LLC | dol_form5500 | active | - | SAHUARITA, AZ | - | names:legal | family df_zcdmbwdgja top de_zcdmbwdgja size 1 | resolve:-"
-   ],
-   "parties": 99,
-   "parties_by_best_grade": {
-    "C": 99
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'ASARCO INC' of [de_fm020vcz7e]; no address or identifier",
-     "matches": 99
-    },
-    {
-     "evidence": "2 candidate families: legal name 'ASARCO LLC' of [de_zcdmbwdgja]; no address or identifier",
-     "matches": 98
-    },
-    {
-     "evidence": "2 candidate families: legal name 'ASARCO LLC' of [de_zcdmbwdgja]; facility 'ASARCO MISSION",
-     "matches": 1
-    }
-   ]
-  },
-  {
-   "key": "WAL MART",
-   "hidden_rows": 99,
-   "as_written": "Wal-mart",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 99,
-   "parties_by_best_grade": {
-    "none": 99
-   },
-   "c_evidence_top": []
-  },
-  {
    "key": "RANDOX LABORATORIES",
    "hidden_rows": 98,
    "as_written": "Randox Laboratories, Limited",
@@ -2618,6 +1590,44 @@
    ]
   },
   {
+   "key": "UPS",
+   "hidden_rows": 97,
+   "as_written": "UPS, INCORPORATED",
+   "entities_total": 1,
+   "entities": [
+    "de_37fnzvzqzv | UNITED PARCEL SERVICE INC | fmcsa_census | active | - | ATLANTA, GA | - | names:trading | no family row (standalone) | resolve:-"
+   ],
+   "parties": 102,
+   "parties_by_best_grade": {
+    "B": 5,
+    "C": 97
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: UPS is the pa",
+     "matches": 97
+    }
+   ]
+  },
+  {
+   "key": "WAL MART",
+   "hidden_rows": 96,
+   "as_written": "Wal-mart",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 99,
+   "parties_by_best_grade": {
+    "B": 3,
+    "C": 96
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Wal-Mart is t",
+     "matches": 96
+    }
+   ]
+  },
+  {
    "key": "WATTS REGULATOR",
    "hidden_rows": 95,
    "as_written": "Watts Regulator Company",
@@ -2628,6 +1638,31 @@
     "none": 95
    },
    "c_evidence_top": []
+  },
+  {
+   "key": "JOHNSON CONTROLS",
+   "hidden_rows": 94,
+   "as_written": "Johnson Controls, Inc.",
+   "entities_total": 6,
+   "entities": [
+    "de_10bzhwwq6r | JOHNSON CONTROLS INC | fmcsa_census | active | - | MILWAUKEE, WI | - | names:legal | no family row (standalone) | resolve:-",
+    "de_2nwfsjd2jg | Johnson Controls International plc | sec_edgar | active | - | CORK, - | cik:0000833444,ticker:JCI | names:trading | family df_2nwfsjd2jg top de_2nwfsjd2jg size 1 | resolve:-",
+    "de_5b9hx51ajc | JOHNSON CONTROLS, INC. | dol_form5500 | merged->de_z8h33s560q | - | MILWAUKEE, WI | - | names:legal | family df_a2k1jfrqcw top de_a2k1jfrqcw size 3 | resolve:merged:ein | chain: ultimate_parent: JOHNSON CONTROLS, INC. [de_z8h33s560q] -> JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026 [de_a2k1jfrqcw] 2012-06-27..open conf 0.95 gleif_rr",
+    "de_663bg02n21 | JOHNSON CONTROLS L.L.C. | gleif_lei | active | US-DE | GLENDALE, MN | lei:2138007EEYRGP54M3S87 | names:legal | no family row (standalone) | resolve:-",
+    "de_ss617kybf9 | JOHNSON CONTROLS INC | sec_edgar | merged->de_z8h33s560q | US-WI | MILWAUKEE, WI | cik:0000053669 | names:legal | family df_a2k1jfrqcw top de_a2k1jfrqcw size 3 | resolve:merged:name | chain: ultimate_parent: JOHNSON CONTROLS, INC. [de_z8h33s560q] -> JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026 [de_a2k1jfrqcw] 2012-06-27..open conf 0.95 gleif_rr",
+    "de_z8h33s560q | JOHNSON CONTROLS, INC. | gleif_lei | active | US-WI | MILWAUKEE, WI | lei:3LB2NG8VUULSCV2NO430 | names:legal | family df_a2k1jfrqcw top de_a2k1jfrqcw size 3 | resolve:survivor of de_5b9hx51ajc,de_ss617kybf9 | chain: ultimate_parent: JOHNSON CONTROLS, INC. [de_z8h33s560q] -> JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026 [de_a2k1jfrqcw] 2012-06-27..open conf 0.95 gleif_rr"
+   ],
+   "parties": 148,
+   "parties_by_best_grade": {
+    "B": 54,
+    "C": 94
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Johnson Contr",
+     "matches": 94
+    }
+   ]
   },
   {
    "key": "OLYMPIA COMPOUNDING PHARMACY",
@@ -2720,62 +1755,16 @@
    "c_evidence_top": []
   },
   {
-   "key": "TEXACO",
+   "key": "SECURITAS SECURITY SERVICES US",
    "hidden_rows": 92,
-   "as_written": "Texaco, Inc.",
-   "entities_total": 1,
-   "entities": [
-    "de_b0jmh34s7v | TEXACO INC | sec_edgar | active | US-DE | WHITE PLAINS, NY | cik:0000097349 | names:legal | family df_b0jmh34s7v top de_b0jmh34s7v size 1 | resolve:-"
-   ],
+   "as_written": "Securitas Security Services, USA",
+   "entities_total": 0,
+   "entities": [],
    "parties": 92,
    "parties_by_best_grade": {
-    "C": 92
+    "none": 92
    },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, single-word name: legal name 'TEXACO INC' of [de_b0jmh34s7v]; no add",
-     "matches": 91
-    },
-    {
-     "evidence": "one candidate family, single-word name: legal name 'TEXACO INC' of [de_b0jmh34s7v]; facili",
-     "matches": 1
-    }
-   ]
-  },
-  {
-   "key": "WASTE MANAGEMENT",
-   "hidden_rows": 92,
-   "as_written": "Waste Management, Inc.",
-   "entities_total": 10,
-   "entities": [
-    "de_3h4hk37wyn | WASTE MANAGEMENT, INC. | gleif_lei | active | US-DE | HOUSTON, TX | lei:549300YX8JIID70NFS41 | names:legal | family df_3h4hk37wyn top de_3h4hk37wyn size 5 | resolve:survivor of de_s1502djhk8,de_vsn5yhk4zr",
-    "de_aysf7zh8qc | WASTE MANAGEMENT OF MICHIGAN INC | fmcsa_census | active | - | PLYMOUTH, MI | - | names:trading | family df_aysf7zh8qc top de_aysf7zh8qc size 1 | resolve:-",
-    "de_jrrvp490fz | WASTE MANAGEMENT | fmcsa_census | active | - | MARQUETTE, MI | - | names:legal | family df_jrrvp490fz top de_jrrvp490fz size 1 | resolve:-",
-    "de_mhrdm4pjv3 | WASTE MANAGEMENT HOLDINGS INC | sec_edgar | active | US-DE | HOUSTON, TX | cik:0000104938 | names:former | family df_mhrdm4pjv3 top de_mhrdm4pjv3 size 1 | resolve:survivor of de_azfsyqaytg",
-    "de_ptjw9nx46a | WASTE MANAGEMENT OF WEST VIRGINIA INC | fmcsa_census | active | - | BRIDGEPORT, WV | - | names:trading | family df_ptjw9nx46a top de_ptjw9nx46a size 1 | resolve:-",
-    "de_s1502djhk8 | WASTE MANAGEMENT INC | sec_edgar | merged->de_3h4hk37wyn | US-DE | HOUSTON, TX | cik:0000823768,ticker:WM | names:legal | family df_3h4hk37wyn top de_3h4hk37wyn size 5 | resolve:merged:name",
-    "de_vsn5yhk4zr | WASTE MANAGEMENT, INC. | dol_form5500 | merged->de_3h4hk37wyn | - | HOUSTON, TX | - | names:legal | family df_3h4hk37wyn top de_3h4hk37wyn size 5 | resolve:merged:ein",
-    "de_yx5m8kwemj | WASTE MANAGEMENT INC OF TENNESSEE | fmcsa_census | active | - | NASHVILLE, TN | - | names:trading | family df_yx5m8kwemj top de_yx5m8kwemj size 1 | resolve:-"
-   ],
-   "parties": 92,
-   "parties_by_best_grade": {
-    "C": 5,
-    "none": 87
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "8 candidate families: legal name 'WASTE MANAGEMENT INC' of [de_3h4hk37wyn] (merged duplica",
-     "matches": 4
-    },
-    {
-     "evidence": "8 candidate families: former name 'WASTE MANAGEMENT INC /DE/' (used 1997-10-24 to 1998-07-",
-     "matches": 2
-    },
-    {
-     "evidence": "8 candidate families: legal name 'WASTE MANAGEMENT' of [de_jrrvp490fz]; party's own addres",
-     "matches": 1
-    }
-   ]
+   "c_evidence_top": []
   },
   {
    "key": "ASP GLOBAL",
@@ -2837,7 +1826,7 @@
   },
   {
    "key": "KERRY",
-   "hidden_rows": 90,
+   "hidden_rows": 91,
    "as_written": "Kerry, Inc.",
    "entities_total": 3,
    "entities": [
@@ -2845,9 +1834,9 @@
     "de_fnjnr5xjxz | KERRY INC. | gleif_lei | active | US-DE | BELOIT, WI | lei:254900WC09LFTFJ6YC87 | names:legal | family df_0g0npj85zt top de_0g0npj85zt size 9 | resolve:- | chain: ultimate_parent: KERRY INC. [de_fnjnr5xjxz] -> KERRY GROUP PUBLIC LIMITED COMPANY [de_0g0npj85zt] 1983-10-05..open conf 0.95 gleif_rr",
     "de_t5wr4xckmf | THE KERRY COMPANY, INC. | dol_form5500 | active | - | ALLISON PARK, PA | - | names:legal | family df_t5wr4xckmf top de_t5wr4xckmf size 1 | resolve:-"
    ],
-   "parties": 90,
+   "parties": 91,
    "parties_by_best_grade": {
-    "C": 90
+    "C": 91
    },
    "c_evidence_top": [
     {
@@ -2864,21 +1853,36 @@
     },
     {
      "evidence": "3 candidate families: legal name 'KERRY INC.' of [de_57rw0wxqyq]; no address or identifier",
-     "matches": 8
+     "matches": 9
     }
    ]
   },
   {
-   "key": "SECURITAS SECURITY SERVICES US",
+   "key": "CEMEX",
    "hidden_rows": 90,
-   "as_written": "Securitas Security Services, USA",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 90,
+   "as_written": "Cemex, Inc.",
+   "entities_total": 8,
+   "entities": [
+    "de_2jaagcjc9k | CEMEX CONSTRUCTION MATERIALS SOUTH LLC | fmcsa_census | active | - | SCOTTSDALE, AZ | - | names:trading | family df_2jaagcjc9k top de_2jaagcjc9k size 1 | resolve:-",
+    "de_8gkntqqd4v | CEMEX, Inc. | gleif_lei | active | US-LA | Houston, TX | lei:549300JHGUF0VVA38719 | names:legal | family df_8gkntqqd4v top de_8gkntqqd4v size 1 | resolve:-",
+    "de_bfprgfawm8 | CEMEX CONSTRUCTION MATERIALS HOUSTON LLC | fmcsa_census | active | - | JERSEY VILLAGE, TX | - | names:trading | no family row (standalone) | resolve:-",
+    "de_g7jafa91m3 | CEMEX, INC. | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | no family row (standalone) | resolve:refused:ein_name_differs (gleif de_kscrvfty3z)",
+    "de_hy2zqqtde1 | CEMEX INC | fmcsa_census | active | - | HOUSTON, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_nrrhp0nens | CEMEX Corp. | sec_edgar | active | US-DE | NEW YORK, NY | cik:0002135346 | names:legal | no family row (standalone) | resolve:refused:jurisdiction_differs (gleif de_8gkntqqd4v)",
+    "de_wtc6gr2pp4 | CEMEX CONSTRUCTION MATERIALS FLORIDA LLC | fmcsa_census | active | - | WEST PALM BEACH, FL | - | names:trading | family df_wtc6gr2pp4 top de_wtc6gr2pp4 size 1 | resolve:-",
+    "de_z7mrhk7mq7 | CEMEX CONSTRUCTION MATERIALS PACIFIC LLC | fmcsa_census | active | - | ONTARIO, CA | - | names:trading | family df_z7mrhk7mq7 top de_z7mrhk7mq7 size 1 | resolve:-"
+   ],
+   "parties": 118,
    "parties_by_best_grade": {
-    "none": 90
+    "B": 28,
+    "C": 90
    },
-   "c_evidence_top": []
+   "c_evidence_top": [
+    {
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Cemex in US a",
+     "matches": 90
+    }
+   ]
   },
   {
    "key": "WACO",
@@ -3026,9 +2030,14 @@
    ],
    "parties": 88,
    "parties_by_best_grade": {
-    "none": 88
+    "C": 88
    },
-   "c_evidence_top": []
+   "c_evidence_top": [
+    {
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Verizon is th",
+     "matches": 88
+    }
+   ]
   },
   {
    "key": "ASHERS CHOCOLATES LEWISTOWN",
@@ -3076,57 +2085,6 @@
    "c_evidence_top": []
   },
   {
-   "key": "ZIMMER MANUFACTURING",
-   "hidden_rows": 87,
-   "as_written": "Zimmer Manufacturing B.V.",
-   "entities_total": 1,
-   "entities": [
-    "de_ep2fw3x31s | ZIMMER MANUFACTURING B.V. | gleif_lei | active | NL | WARSAW, IN | lei:549300COK3C3NV5NFO30 | names:legal | family df_ep2fw3x31s top de_ep2fw3x31s size 1 | resolve:- | chain: - ; ignored stale: ultimate_parent: ZIMMER MANUFACTURING B.V. [de_ep2fw3x31s] -> ZIMMER BIOMET HOLDINGS, INC. [de_zwb7hmq28a] 2017-12-12..open conf 0.3 gleif_rr"
-   ],
-   "parties": 87,
-   "parties_by_best_grade": {
-    "C": 87
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, name not distinctive (significant: ZIMMER): legal name 'ZIMMER MANUF",
-     "matches": 87
-    }
-   ]
-  },
-  {
-   "key": "AMERICAN CYANAMID",
-   "hidden_rows": 86,
-   "as_written": "American Cyanamid Company",
-   "entities_total": 2,
-   "entities": [
-    "de_jcprvjr0tp | WYETH HOLDINGS LLC | gleif_lei | active | US-ME | NEW YORK, NY | lei:549300W27KKL8IC3ON54 | names:former | family df_nb8yr7qpsw top de_nb8yr7qpsw size 91 | resolve:- | chain: ultimate_parent: WYETH HOLDINGS LLC [de_jcprvjr0tp] -> PFIZER INC. [de_nb8yr7qpsw] 2024-01-31..open conf 0.95 gleif_rr",
-    "de_wphsse8qah | AMERICAN CYANAMID CO | sec_edgar | active | US-ME | WAYNE, NJ | cik:0000004829 | names:legal,former | family df_wphsse8qah top de_wphsse8qah size 1 | resolve:refused:hq_state_conflict (gleif de_jcprvjr0tp)"
-   ],
-   "parties": 86,
-   "parties_by_best_grade": {
-    "C": 86
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'AMERICAN CYANAMID CO' of [de_wphsse8qah]; no address or ",
-     "matches": 86
-    },
-    {
-     "evidence": "2 candidate families: former name 'American Cyanamid Company' (used ? to ?; case dated 199",
-     "matches": 42
-    },
-    {
-     "evidence": "2 candidate families: former name 'American Cyanamid Company' (used ? to ?; case dated 198",
-     "matches": 24
-    },
-    {
-     "evidence": "2 candidate families: former name 'American Cyanamid Company' (used ? to ?; case dated 200",
-     "matches": 11
-    }
-   ]
-  },
-  {
    "key": "ROI CPS",
    "hidden_rows": 86,
    "as_written": "ROi CPS LLC",
@@ -3168,26 +2126,6 @@
     {
      "evidence": "2 candidate families: legal name 'Torrent Pharmaceuticals Ltd/ADR' of [de_qehn14w2wj]; no ",
      "matches": 37
-    }
-   ]
-  },
-  {
-   "key": "BETHLEHEM STEEL",
-   "hidden_rows": 85,
-   "as_written": "Bethlehem Steel Corporation",
-   "entities_total": 1,
-   "entities": [
-    "de_vd4z6yvr6y | BETHLEHEM STEEL CORP /DE/ | sec_edgar | active | US-DE | BETHLEHEM, PA | cik:0000011860 | names:legal | family df_vd4z6yvr6y top de_vd4z6yvr6y size 1 | resolve:-"
-   ],
-   "parties": 93,
-   "parties_by_best_grade": {
-    "A": 8,
-    "C": 85
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, name not distinctive (significant: BETHLEHEM): legal name 'BETHLEHEM",
-     "matches": 85
     }
    ]
   },
@@ -3257,31 +2195,6 @@
     "none": 82
    },
    "c_evidence_top": []
-  },
-  {
-   "key": "TEVA PHARMACEUTICALS US",
-   "hidden_rows": 82,
-   "as_written": "Teva Pharmaceuticals USA, Inc.",
-   "entities_total": 2,
-   "entities": [
-    "de_1syxc7v0f2 | TEVA PHARMACEUTICALS USA, INC. | gleif_lei | active | US-NJ | WILMINGTON, DE | lei:54930009E6JHZUIRO925 | names:legal | family df_1syxc7v0f2 top de_1syxc7v0f2 size 1 | resolve:- | chain: - ; ignored stale: ultimate_parent: TEVA PHARMACEUTICALS USA, INC. [de_1syxc7v0f2] -> \u05d8\u05d1\u05e2 \u05ea\u05e2\u05e9\u05d9\u05d5\u05ea \u05e4\u05e8\u05de\u05e6\u05d1\u05d8\u05d9\u05d5\u05ea \u05d1\u05e2\"\u05de [de_q09v5m9adt] 2023-03-20..open conf 0.3 gleif_rr",
-    "de_2ra29g1js6 | TEVA PHARMACEUTICALS USA, INC. | dol_form5500 | active | - | PARSIPPANY, NJ | - | names:legal | family df_2ra29g1js6 top de_2ra29g1js6 size 1 | resolve:refused:ein_on_several_sec"
-   ],
-   "parties": 219,
-   "parties_by_best_grade": {
-    "A": 137,
-    "C": 82
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'TEVA PHARMACEUTICALS USA, INC.' of [de_1syxc7v0f2]; no a",
-     "matches": 82
-    },
-    {
-     "evidence": "2 candidate families: legal name 'TEVA PHARMACEUTICALS USA, INC.' of [de_2ra29g1js6]; no a",
-     "matches": 82
-    }
-   ]
   },
   {
    "key": "U S POSTAL SERVICE",
@@ -3520,36 +2433,6 @@
    "c_evidence_top": []
   },
   {
-   "key": "CSX TRANSPORTATION",
-   "hidden_rows": 78,
-   "as_written": "CSX Transportation, Inc.",
-   "entities_total": 3,
-   "entities": [
-    "de_1zh0qqspb4 | CSX TRANSPORTATION, INC. | dol_form5500 | merged->de_26733mdrd0 | - | JACKSONVILLE, FL | - | names:legal | family df_26733mdrd0 top de_26733mdrd0 size 1 | resolve:merged:ein",
-    "de_26733mdrd0 | CSX TRANSPORTATION INC | sec_edgar | active | US-VA | JACKSONVILLE, FL | cik:0000088128 | names:legal | family df_26733mdrd0 top de_26733mdrd0 size 1 | resolve:survivor of de_1zh0qqspb4",
-    "de_t4pw854fe8 | CSX TRANSPORTATION INC | fmcsa_census | active | - | JACKSONVILLE, FL | - | names:legal | family df_t4pw854fe8 top de_t4pw854fe8 size 1 | resolve:-"
-   ],
-   "parties": 93,
-   "parties_by_best_grade": {
-    "A": 15,
-    "C": 78
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, name not distinctive (significant: CSX): legal name 'CSX TRANSPORTAT",
-     "matches": 72
-    },
-    {
-     "evidence": "2 candidate families: legal name 'CSX TRANSPORTATION INC' of [de_26733mdrd0]; no address o",
-     "matches": 6
-    },
-    {
-     "evidence": "2 candidate families: legal name 'CSX TRANSPORTATION INC' of [de_t4pw854fe8]; no address o",
-     "matches": 6
-    }
-   ]
-  },
-  {
    "key": "HARVARD DRUG GROUP",
    "hidden_rows": 77,
    "as_written": "The Harvard Drug Group LLC dba Major Pharmaceuticals and Rugby Laboratories",
@@ -3744,43 +2627,6 @@
    ]
   },
   {
-   "key": "CATERPILLAR",
-   "hidden_rows": 74,
-   "as_written": "Caterpillar, Inc.",
-   "entities_total": 7,
-   "entities": [
-    "de_8w3fjvpsm1 | \u0e1a\u0e23\u0e34\u0e29\u0e31\u0e17 \u0e41\u0e04\u0e17\u0e40\u0e18\u0e2d\u0e23\u0e4c\u0e1e\u0e34\u0e25\u0e25\u0e32\u0e23\u0e4c (\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e44\u0e17\u0e22) \u0e08\u0e33\u0e01\u0e31\u0e14 | gleif_lei | active | TH | \u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23, TH-21 | lei:254900YQ1JD2R2V8MN81 | names:legal | family df_qvy5heph0m top de_qvy5heph0m size 39 | resolve:- | chain: ultimate_parent: \u0e1a\u0e23\u0e34\u0e29\u0e31\u0e17 \u0e41\u0e04\u0e17\u0e40\u0e18\u0e2d\u0e23\u0e4c\u0e1e\u0e34\u0e25\u0e25\u0e32\u0e23\u0e4c (\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e44\u0e17\u0e22) \u0e08\u0e33\u0e01\u0e31\u0e14 [de_8w3fjvpsm1] -> CATERPILLAR INC. [de_qvy5heph0m] 1998-04-01..open conf 0.95 gleif_rr",
-    "de_9tvqck9xff | CATERPILLAR SARL | gleif_lei | active | CH | GENEVA, CH-GE | lei:549300RKYD0ZR06GUW38 | names:legal | family df_qvy5heph0m top de_qvy5heph0m size 39 | resolve:- | chain: ultimate_parent: CATERPILLAR SARL [de_9tvqck9xff] -> CATERPILLAR INC. [de_qvy5heph0m] 2017-11-23..open conf 0.95 gleif_rr",
-    "de_9wr7hwxch1 | Caterpillar Inc | sec_edgar | active | - | Peoria, IL | cik:0001368591 | names:legal | family df_9wr7hwxch1 top de_9wr7hwxch1 size 1 | resolve:refused:hq_state_conflict (gleif de_qvy5heph0m)",
-    "de_ksygpfg5wb | CATERPILLAR INC. | dol_form5500 | merged->de_qvy5heph0m | - | IRVING, TX | - | names:legal | family df_qvy5heph0m top de_qvy5heph0m size 39 | resolve:merged:ein",
-    "de_qvy5heph0m | CATERPILLAR INC. | gleif_lei | active | US-DE | Irving, TX | lei:WRJR7GS4GTRECRRTVX92 | names:legal | family df_qvy5heph0m top de_qvy5heph0m size 39 | resolve:survivor of de_ksygpfg5wb,de_wyaxaxkhe1",
-    "de_wyaxaxkhe1 | CATERPILLAR INC | sec_edgar | merged->de_qvy5heph0m | US-DE | IRVING, TX | cik:0000018230,ticker:CAT | names:legal | family df_qvy5heph0m top de_qvy5heph0m size 39 | resolve:merged:name",
-    "de_y9wzx4v396 | CATERPILLAR INC | fmcsa_census | active | - | PEORIA, IL | - | names:legal | family df_y9wzx4v396 top de_y9wzx4v396 size 1 | resolve:-"
-   ],
-   "parties": 74,
-   "parties_by_best_grade": {
-    "C": 74
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'CATERPILLAR INC' of [de_qvy5heph0m] (merged duplicate [d",
-     "matches": 57
-    },
-    {
-     "evidence": "2 candidate families: legal name 'Caterpillar Inc' of [de_9wr7hwxch1]; no address or ident",
-     "matches": 53
-    },
-    {
-     "evidence": "3 candidate families: legal name 'CATERPILLAR INC' of [de_qvy5heph0m] (merged duplicate [d",
-     "matches": 17
-    },
-    {
-     "evidence": "3 candidate families: legal name 'CATERPILLAR INC' of [de_y9wzx4v396]; no address or ident",
-     "matches": 17
-    }
-   ]
-  },
-  {
    "key": "COSTCO WHOLESALE",
    "hidden_rows": 74,
    "as_written": "Costco Wholesale",
@@ -3788,7 +2634,7 @@
    "entities": [
     "de_20cjwbq77z | Costco Wholesale CORP | sec_edgar | merged->de_w2wq4t5mya | US-WA | ISSAQUAH, WA | cik:0001393231 | names:legal | family df_w2wq4t5mya top de_w2wq4t5mya size 28 | resolve:merged:same_filer_duplicate",
     "de_9r92gqex0g | COSTCO WHOLESALE CORP /NEW | sec_edgar | merged->de_w2wq4t5mya | US-WA | ISSAQUAH, WA | cik:0000909832,ticker:COST | names:legal | family df_w2wq4t5mya top de_w2wq4t5mya size 28 | resolve:merged:name",
-    "de_rqt9e4mgvr | COSTCO WHOLESALE CORPORATION | fmcsa_census | active | - | ISSAQUAH, WA | - | names:legal | family df_rqt9e4mgvr top de_rqt9e4mgvr size 1 | resolve:-",
+    "de_rqt9e4mgvr | COSTCO WHOLESALE CORPORATION | fmcsa_census | active | - | ISSAQUAH, WA | - | names:legal | no family row (standalone) | resolve:-",
     "de_w2wq4t5mya | COSTCO WHOLESALE CORPORATION | gleif_lei | active | US-WA | Issaquah, WA | lei:29DX7H14B9S6O3FD6V18 | names:legal | family df_w2wq4t5mya top de_w2wq4t5mya size 28 | resolve:survivor of de_20cjwbq77z,de_9r92gqex0g",
     "de_xykq6x589f | COSTCO CO INC | sec_edgar | active | US-WA | KIRKLAND, WA | cik:0000734198 | names:former | family df_xykq6x589f top de_xykq6x589f size 1 | resolve:-"
    ],
@@ -3799,20 +2645,8 @@
    },
    "c_evidence_top": [
     {
-     "evidence": "3 candidate families: former name 'COSTCO WHOLESALE CORP' (used 1995-06-30 to 1999-06-22; ",
-     "matches": 72
-    },
-    {
-     "evidence": "3 candidate families: legal name 'COSTCO WHOLESALE CORP /NEW' of [de_w2wq4t5mya] (merged d",
-     "matches": 72
-    },
-    {
-     "evidence": "3 candidate families: legal name 'COSTCO WHOLESALE CORPORATION' of [de_rqt9e4mgvr]; no add",
-     "matches": 72
-    },
-    {
-     "evidence": "2 candidate families: former name 'COSTCO WHOLESALE CORP' (used 1995-06-30 to 1999-06-22; ",
-     "matches": 2
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Costco Wholes",
+     "matches": 74
     }
    ]
   },
@@ -3918,25 +2752,6 @@
     "none": 72
    },
    "c_evidence_top": []
-  },
-  {
-   "key": "SAGE PRODUCTS",
-   "hidden_rows": 72,
-   "as_written": "Sage Products, LLC",
-   "entities_total": 1,
-   "entities": [
-    "de_se7073kd2w | Sage Products, LLC | gleif_lei | active | US-DE | Dover, DE | lei:5493003BRC7KXUPIHK89 | names:legal | family df_se7073kd2w top de_se7073kd2w size 1 | resolve:-"
-   ],
-   "parties": 72,
-   "parties_by_best_grade": {
-    "C": 72
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, name not distinctive (significant: SAGE): legal name 'Sage Products,",
-     "matches": 72
-    }
-   ]
   },
   {
    "key": "TOSOH BIOSCIENCE",
@@ -4101,44 +2916,6 @@
    "c_evidence_top": []
   },
   {
-   "key": "ARAMARK",
-   "hidden_rows": 69,
-   "as_written": "Aramark, Inc.",
-   "entities_total": 9,
-   "entities": [
-    "de_09070eesrx | ARAMARK FLEET SERVICES, LLC | fmcsa_census | active | - | PHILADELPHIA, PA | - | names:trading | family df_09070eesrx top de_09070eesrx size 1 | resolve:-",
-    "de_52yggsdf7w | Aramark | sec_edgar | merged->de_ccbr95tfwj | US-DE | PHILADELPHIA, PA | cik:0001584509,ticker:ARMK | names:legal | family df_ccbr95tfwj top de_ccbr95tfwj size 2 | resolve:merged:same_filer_duplicate",
-    "de_a83575x62q | Aramark Services, Inc. | sec_edgar | merged->de_r5d1yache7 | US-DE | PHILADELPHIA, PA | cik:0000007032 | names:former | family df_r5d1yache7 top de_r5d1yache7 size 1 | resolve:merged:name",
-    "de_ccbr95tfwj | ARAMARK | gleif_lei | active | US-DE | Philadelphia, PA | lei:549300MR6PG2DWZUIL39 | names:legal | family df_ccbr95tfwj top de_ccbr95tfwj size 2 | resolve:survivor of de_52yggsdf7w,de_nwam6fg1yk,de_vqp24t011q",
-    "de_nwam6fg1yk | ARAMARK CORP | sec_edgar | merged->de_ccbr95tfwj | US-DE | PHILADELPHIA, PA | cik:0000757523 | names:legal | family df_ccbr95tfwj top de_ccbr95tfwj size 2 | resolve:merged:same_filer_duplicate",
-    "de_nwskv97d7v | ARAMARK FOOD AND SUPPORT SERVICES GROUP INC | fmcsa_census | active | - | PHILADELPHIA, PA | - | names:trading | family df_nwskv97d7v top de_nwskv97d7v size 1 | resolve:-",
-    "de_r5d1yache7 | ARAMARK SERVICES, INC. | gleif_lei | active | US-DE | Philadelphia, PA | lei:42YMHYH0XMHJEXDUB065 | names:former | family df_r5d1yache7 top de_r5d1yache7 size 1 | resolve:survivor of de_a83575x62q",
-    "de_vqp24t011q | ARAMARK CORP/DE | sec_edgar | merged->de_ccbr95tfwj | US-DE | PHILADELPHIA, PA | cik:0001144528 | names:legal | family df_ccbr95tfwj top de_ccbr95tfwj size 2 | resolve:merged:same_filer_duplicate"
-   ],
-   "parties": 69,
-   "parties_by_best_grade": {
-    "C": 69
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "4 candidate families: former name 'ARAMARK CORP' (used 2007-05-09 to 2014-05-09; case date",
-     "matches": 69
-    },
-    {
-     "evidence": "4 candidate families: legal name 'ARAMARK' of [de_ccbr95tfwj]; no address or identifier co",
-     "matches": 65
-    },
-    {
-     "evidence": "4 candidate families: trading name 'ARAMARK' of [de_09070eesrx]; no address or identifier ",
-     "matches": 65
-    },
-    {
-     "evidence": "4 candidate families: trading name 'ARAMARK' of [de_nwskv97d7v]; no address or identifier ",
-     "matches": 65
-    }
-   ]
-  },
-  {
    "key": "BEAZER EAST",
    "hidden_rows": 69,
    "as_written": "Beazer East, Inc.",
@@ -4223,42 +3000,6 @@
    ]
   },
   {
-   "key": "PENSKE TRUCK LEASING",
-   "hidden_rows": 68,
-   "as_written": "Penske Truck Leasing LP",
-   "entities_total": 6,
-   "entities": [
-    "de_932j2q15y0 | PENSKE TRUCK LEASING CO., LP | dol_form5500 | merged->de_b382rce40t | - | READING, PA | - | names:legal | family df_b382rce40t top de_b382rce40t size 1 | resolve:merged:ein",
-    "de_b382rce40t | PENSKE TRUCK LEASING CO., L.P. | gleif_lei | active | US-DE | Reading, PA | lei:549300ZX07JYMI8GHQ39 | names:legal | family df_b382rce40t top de_b382rce40t size 1 | resolve:survivor of de_932j2q15y0,de_xj5cc4tf3x",
-    "de_eccbpv8pke | PENSKE TRUCK LEASING CO LP | fmcsa_census | active | - | READING, PA | - | names:legal | family df_eccbpv8pke top de_eccbpv8pke size 1 | resolve:-",
-    "de_gz30abyqc2 | PENSKE TRUCK LEASING CO., L.P. | dol_form5500 | active | - | READING, PA | - | names:legal | family df_gz30abyqc2 top de_gz30abyqc2 size 1 | resolve:-",
-    "de_xj5cc4tf3x | PENSKE TRUCK LEASING CO LP | sec_edgar | merged->de_b382rce40t | - | READING, PA | cik:0000921086 | names:legal | family df_b382rce40t top de_b382rce40t size 1 | resolve:merged:unique_name",
-    "de_yxzkf3pz4f | PENSKE TRUCK LEASING CO., L.P. | dol_form5500 | active | - | READING, PA | - | names:legal | family df_yxzkf3pz4f top de_yxzkf3pz4f size 1 | resolve:-"
-   ],
-   "parties": 68,
-   "parties_by_best_grade": {
-    "C": 68
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "4 candidate families: legal name 'PENSKE TRUCK LEASING CO LP' of [de_b382rce40t] (merged d",
-     "matches": 42
-    },
-    {
-     "evidence": "4 candidate families: legal name 'PENSKE TRUCK LEASING CO LP' of [de_eccbpv8pke]; no addre",
-     "matches": 42
-    },
-    {
-     "evidence": "4 candidate families: legal name 'PENSKE TRUCK LEASING CO., L.P.' of [de_gz30abyqc2]; no a",
-     "matches": 42
-    },
-    {
-     "evidence": "4 candidate families: legal name 'PENSKE TRUCK LEASING CO., L.P.' of [de_yxzkf3pz4f]; no a",
-     "matches": 42
-    }
-   ]
-  },
-  {
    "key": "SUNDIAL HERBAL PRODUCTS",
    "hidden_rows": 68,
    "as_written": "Sundial Herbal Products",
@@ -4307,32 +3048,40 @@
    ]
   },
   {
-   "key": "HOME DEPOT US",
+   "key": "AEROTEK",
    "hidden_rows": 67,
-   "as_written": "The Home Depot USA",
-   "entities_total": 3,
-   "entities": [
-    "de_83kq17c0bg | HOME DEPOT USA INC | fmcsa_census | active | - | ATLANTA, GA | - | names:legal | family df_83kq17c0bg top de_83kq17c0bg size 1 | resolve:-",
-    "de_a5hr6phh4a | HOME DEPOT U.S.A., INC. | gleif_lei | active | US-DE | Atlanta, GA | lei:549300FEMQDH6Q0NT330 | names:legal | family df_a5hr6phh4a top de_a5hr6phh4a size 1 | resolve:-",
-    "de_vaabp9ck84 | HOME DEPOT USA, INC. | dol_form5500 | active | - | ATLANTA, GA | - | names:legal | family df_vaabp9ck84 top de_vaabp9ck84 size 1 | resolve:-"
-   ],
-   "parties": 75,
+   "as_written": "Aerotek, Inc.",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 67,
    "parties_by_best_grade": {
-    "A": 3,
-    "B": 5,
+    "none": 67
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "ARAMARK",
+   "hidden_rows": 67,
+   "as_written": "Aramark, Inc.",
+   "entities_total": 9,
+   "entities": [
+    "de_09070eesrx | ARAMARK FLEET SERVICES, LLC | fmcsa_census | active | - | PHILADELPHIA, PA | - | names:trading | no family row (standalone) | resolve:-",
+    "de_52yggsdf7w | Aramark | sec_edgar | merged->de_ccbr95tfwj | US-DE | PHILADELPHIA, PA | cik:0001584509,ticker:ARMK | names:legal | family df_ccbr95tfwj top de_ccbr95tfwj size 2 | resolve:merged:same_filer_duplicate",
+    "de_a83575x62q | Aramark Services, Inc. | sec_edgar | merged->de_r5d1yache7 | US-DE | PHILADELPHIA, PA | cik:0000007032 | names:former | family df_r5d1yache7 top de_r5d1yache7 size 1 | resolve:merged:name",
+    "de_ccbr95tfwj | ARAMARK | gleif_lei | active | US-DE | Philadelphia, PA | lei:549300MR6PG2DWZUIL39 | names:legal | family df_ccbr95tfwj top de_ccbr95tfwj size 2 | resolve:survivor of de_52yggsdf7w,de_nwam6fg1yk,de_vqp24t011q",
+    "de_nwam6fg1yk | ARAMARK CORP | sec_edgar | merged->de_ccbr95tfwj | US-DE | PHILADELPHIA, PA | cik:0000757523 | names:legal | family df_ccbr95tfwj top de_ccbr95tfwj size 2 | resolve:merged:same_filer_duplicate",
+    "de_nwskv97d7v | ARAMARK FOOD AND SUPPORT SERVICES GROUP INC | fmcsa_census | active | - | PHILADELPHIA, PA | - | names:trading | no family row (standalone) | resolve:-",
+    "de_r5d1yache7 | ARAMARK SERVICES, INC. | gleif_lei | active | US-DE | Philadelphia, PA | lei:42YMHYH0XMHJEXDUB065 | names:former | family df_r5d1yache7 top de_r5d1yache7 size 1 | resolve:survivor of de_a83575x62q",
+    "de_vqp24t011q | ARAMARK CORP/DE | sec_edgar | merged->de_ccbr95tfwj | US-DE | PHILADELPHIA, PA | cik:0001144528 | names:legal | family df_ccbr95tfwj top de_ccbr95tfwj size 2 | resolve:merged:same_filer_duplicate"
+   ],
+   "parties": 70,
+   "parties_by_best_grade": {
+    "B": 3,
     "C": 67
    },
    "c_evidence_top": [
     {
-     "evidence": "3 candidate families: legal name 'HOME DEPOT U.S.A., INC.' of [de_a5hr6phh4a]; no address ",
-     "matches": 67
-    },
-    {
-     "evidence": "3 candidate families: legal name 'HOME DEPOT USA INC' of [de_83kq17c0bg]; no address or id",
-     "matches": 67
-    },
-    {
-     "evidence": "3 candidate families: legal name 'HOME DEPOT USA, INC.' of [de_vaabp9ck84]; no address or ",
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Aramark is th",
      "matches": 67
     }
    ]
@@ -4373,55 +3122,25 @@
    "c_evidence_top": []
   },
   {
-   "key": "COOPERSURGICAL",
+   "key": "HOME DEPOT US",
    "hidden_rows": 66,
-   "as_written": "CooperSurgical, Inc.",
-   "entities_total": 2,
-   "entities": [
-    "de_5v162e2h5t | CooperSurgical, Inc. | sec_edgar | merged->de_704wqewcah | US-DE | TRUMBULL, CT | cik:0001400407 | names:legal | family df_704wqewcah top de_704wqewcah size 1 | resolve:merged:name",
-    "de_704wqewcah | COOPERSURGICAL, INC. | gleif_lei | active | US-DE | TRUMBULL, CT | lei:BQF43NCHH90B8RLNU115 | names:legal | family df_704wqewcah top de_704wqewcah size 1 | resolve:survivor of de_5v162e2h5t"
-   ],
-   "parties": 66,
-   "parties_by_best_grade": {
-    "C": 66
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, single-word name: legal name 'COOPERSURGICAL, INC.' of [de_704wqewca",
-     "matches": 66
-    }
-   ]
-  },
-  {
-   "key": "MEIJER",
-   "hidden_rows": 66,
-   "as_written": "Meijer, Inc.",
+   "as_written": "HOME DEPOT USA, INCORPORATED",
    "entities_total": 3,
    "entities": [
-    "de_4mmjn9743f | MEIJER LOGISTICS LLC | fmcsa_census | active | - | GRAND RAPIDS, MI | - | names:trading | family df_4mmjn9743f top de_4mmjn9743f size 1 | resolve:-",
-    "de_rezd2jz9ws | MEIJER, INC. | gleif_lei | active | US-MI | Walker, MI | lei:5493006OTW6EEO3VHT97 | names:legal | family df_rezd2jz9ws top de_rezd2jz9ws size 1 | resolve:-",
-    "de_vst9kr2949 | MEIJER, INC. | dol_form5500 | active | - | GRAND RAPIDS, MI | - | names:legal | family df_vst9kr2949 top de_vst9kr2949 size 1 | resolve:-"
+    "de_83kq17c0bg | HOME DEPOT USA INC | fmcsa_census | active | - | ATLANTA, GA | - | names:legal | family df_83kq17c0bg top de_83kq17c0bg size 1 | resolve:-",
+    "de_a5hr6phh4a | HOME DEPOT U.S.A., INC. | gleif_lei | active | US-DE | Atlanta, GA | lei:549300FEMQDH6Q0NT330 | names:legal | family df_a5hr6phh4a top de_a5hr6phh4a size 1 | resolve:-",
+    "de_vaabp9ck84 | HOME DEPOT USA, INC. | dol_form5500 | active | - | ATLANTA, GA | - | names:legal | no family row (standalone) | resolve:-"
    ],
-   "parties": 66,
+   "parties": 75,
    "parties_by_best_grade": {
+    "A": 3,
+    "B": 6,
     "C": 66
    },
    "c_evidence_top": [
     {
-     "evidence": "2 candidate families: legal name 'MEIJER, INC.' of [de_rezd2jz9ws]; party's own address Gr",
-     "matches": 25
-    },
-    {
-     "evidence": "2 candidate families: trading name 'MEIJER' of [de_4mmjn9743f]; party's own address Grand ",
-     "matches": 25
-    },
-    {
-     "evidence": "2 candidate families: legal name 'MEIJER, INC.' of [de_rezd2jz9ws]; no address or identifi",
-     "matches": 18
-    },
-    {
-     "evidence": "2 candidate families: trading name 'MEIJER' of [de_4mmjn9743f]; no address or identifier c",
-     "matches": 18
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Home Depot U.",
+     "matches": 66
     }
    ]
   },
@@ -4511,49 +3230,6 @@
     "none": 66
    },
    "c_evidence_top": []
-  },
-  {
-   "key": "AEROTEK",
-   "hidden_rows": 65,
-   "as_written": "Aerotek, Inc.",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 65,
-   "parties_by_best_grade": {
-    "none": 65
-   },
-   "c_evidence_top": []
-  },
-  {
-   "key": "EDWARDS LIFESCIENCES",
-   "hidden_rows": 65,
-   "as_written": "Edwards Lifesciences, LLC",
-   "entities_total": 5,
-   "entities": [
-    "de_11a88sbgn1 | EDWARDS LIFESCIENCES LLC | gleif_lei | active | US-DE | IRVINE, CA | lei:984500A1TE2C8H67G109 | names:legal | family df_11a88sbgn1 top de_11a88sbgn1 size 2 | resolve:-",
-    "de_6adz0a7hjx | EDWARDS LIFESCIENCES CORP. | dol_form5500 | merged->de_gcwzwjk9nd | - | IRVINE, CA | - | names:legal | family df_gcwzwjk9nd top de_gcwzwjk9nd size 4 | resolve:merged:ein",
-    "de_a1qts0ac1c | Edwards Lifesciences S\u00e0rl | gleif_lei | active | CH | Nyon, CH-VD | lei:Y1XU8P3OGY3IUBFSHQ74 | names:legal | family df_gcwzwjk9nd top de_gcwzwjk9nd size 4 | resolve:- | chain: ultimate_parent: Edwards Lifesciences S\u00e0rl [de_a1qts0ac1c] -> EDWARDS LIFESCIENCES CORPORATION [de_gcwzwjk9nd] 2019-02-28..open conf 0.95 gleif_rr",
-    "de_gcwzwjk9nd | EDWARDS LIFESCIENCES CORPORATION | gleif_lei | active | US-DE | WILMINGTON, DE | lei:YA13X31F3V31L8TMPR58 | names:legal | family df_gcwzwjk9nd top de_gcwzwjk9nd size 4 | resolve:survivor of de_6adz0a7hjx,de_qhbvxamq6p",
-    "de_qhbvxamq6p | Edwards Lifesciences Corp | sec_edgar | merged->de_gcwzwjk9nd | US-DE | IRVINE, CA | cik:0001099800,ticker:EW | names:legal | family df_gcwzwjk9nd top de_gcwzwjk9nd size 4 | resolve:merged:name"
-   ],
-   "parties": 65,
-   "parties_by_best_grade": {
-    "C": 65
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'EDWARDS LIFESCIENCES CORP.' of [de_gcwzwjk9nd] (merged d",
-     "matches": 65
-    },
-    {
-     "evidence": "2 candidate families: legal name 'EDWARDS LIFESCIENCES LLC' of [de_11a88sbgn1]; party's ow",
-     "matches": 56
-    },
-    {
-     "evidence": "2 candidate families: legal name 'EDWARDS LIFESCIENCES LLC' of [de_11a88sbgn1]; no address",
-     "matches": 9
-    }
-   ]
   },
   {
    "key": "STRYKER SUSTAINABILITY SOLUTIONS",
@@ -4669,8 +3345,8 @@
    "as_written": "Asplundh Tree Expert Company",
    "entities_total": 3,
    "entities": [
-    "de_69wy0sy8b9 | ASPLUNDH TREE EXPERT LLC | fmcsa_census | active | - | HORSHAM, PA | - | names:legal | family df_69wy0sy8b9 top de_69wy0sy8b9 size 1 | resolve:-",
-    "de_9txerx85xk | ASPLUNDH TREE EXPERT, LLC | dol_form5500 | active | - | WILLOW GROVE, PA | - | names:legal | family df_9txerx85xk top de_9txerx85xk size 1 | resolve:-",
+    "de_69wy0sy8b9 | ASPLUNDH TREE EXPERT LLC | fmcsa_census | active | - | HORSHAM, PA | - | names:legal | no family row (standalone) | resolve:-",
+    "de_9txerx85xk | ASPLUNDH TREE EXPERT, LLC | dol_form5500 | active | - | WILLOW GROVE, PA | - | names:legal | no family row (standalone) | resolve:-",
     "de_zy4b2m5c3z | Asplundh Tree Expert, LLC | gleif_lei | active | US-PA | Philadelphia, PA | lei:549300R0YQTCFHYAL481 | names:legal,former | family df_zy4b2m5c3z top de_zy4b2m5c3z size 1 | resolve:-"
    ],
    "parties": 72,
@@ -4681,20 +3357,8 @@
    },
    "c_evidence_top": [
     {
-     "evidence": "3 candidate families: legal name 'ASPLUNDH TREE EXPERT LLC' of [de_69wy0sy8b9]; no address",
-     "matches": 53
-    },
-    {
-     "evidence": "3 candidate families: legal name 'ASPLUNDH TREE EXPERT, LLC' of [de_9txerx85xk]; no addres",
-     "matches": 53
-    },
-    {
-     "evidence": "3 candidate families: legal name 'Asplundh Tree Expert, LLC' of [de_zy4b2m5c3z]; no addres",
-     "matches": 53
-    },
-    {
-     "evidence": "[compiled employer list: name-only match held as possible] one candidate family, distincti",
-     "matches": 10
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Asplundh Tree",
+     "matches": 63
     }
    ]
   },
@@ -4711,38 +3375,15 @@
    "c_evidence_top": []
   },
   {
-   "key": "EXXON",
+   "key": "CITGO PETROLEUM",
    "hidden_rows": 63,
-   "as_written": "Exxon Corporation",
-   "entities_total": 1,
-   "entities": [
-    "de_r0f8jkkgw4 | EXXON MOBIL CORP | sec_edgar | merged->de_bkva3rzwx9 | US-NJ | SPRING, TX | cik:0000034088 | names:former | family df_bkva3rzwx9 top de_bkva3rzwx9 size 13 | resolve:merged:name"
-   ],
-   "parties": 63,
-   "parties_by_best_grade": {
-    "C": 63
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, former name, but the name is not distinctive: former name 'EXXON COR",
-     "matches": 36
-    },
-    {
-     "evidence": "one candidate family, former name not in use at the case date (or undated): former name 'E",
-     "matches": 27
-    }
-   ]
-  },
-  {
-   "key": "PACKAGING CORPORATION OF AMERICA",
-   "hidden_rows": 63,
-   "as_written": "Packaging Corporation of America",
+   "as_written": "Citgo Petroleum Corporation",
    "entities_total": 4,
    "entities": [
-    "de_3sznn2kee9 | Packaging Corporation of America | gleif_lei | active | US-DE | Lake Forest, IL | lei:549300XZP8MFZFY8TJ84 | names:legal | family df_3sznn2kee9 top de_3sznn2kee9 size 1 | resolve:-",
-    "de_58z0h709zb | PACKAGING CORP OF AMERICA | sec_edgar | active | - | LAKE FOREST, IL | cik:0000075677,ticker:PKG | names:trading | family df_58z0h709zb top de_58z0h709zb size 1 | resolve:-",
-    "de_gn04w6v0s9 | PACKAGING CORPORATION OF AMERICA | dol_form5500 | active | - | LAKE FOREST, IL | - | names:legal | family df_gn04w6v0s9 top de_gn04w6v0s9 size 1 | resolve:refused:ein_name_differs (gleif de_58z0h709zb)",
-    "de_psk61xc26m | PACKAGING CORPORATION OF AMERICA | fmcsa_census | active | - | BOISE, ID | - | names:legal | family df_psk61xc26m top de_psk61xc26m size 1 | resolve:-"
+    "de_3t9m3em9v7 | CITGO PETROLEUM CORPORATION | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | family df_3t9m3em9v7 top de_3t9m3em9v7 size 1 | resolve:refused:ein_hq_state_conflict (gleif de_m2hccxxrkt)",
+    "de_akys5156fb | CITGO PETROLEUM CORPORATION | gleif_lei | active | US-DE | HOUSTON, TX | lei:YX52P86PXMLYDOTUQ225 | names:legal | family df_6hx7kgbws0 top de_6hx7kgbws0 size 2 | resolve:- | chain: ultimate_parent: CITGO PETROLEUM CORPORATION [de_akys5156fb] -> CITGO HOLDING, INC. [de_6hx7kgbws0] 2022-03-09..open conf 0.95 gleif_rr",
+    "de_m2hccxxrkt | CITGO PETROLEUM CORP | sec_edgar | active | US-DE | TULSA, OK | cik:0001011746 | names:legal | family df_m2hccxxrkt top de_m2hccxxrkt size 1 | resolve:refused:hq_state_conflict (gleif de_akys5156fb)",
+    "de_p38pnej5zm | CITGO PETROLEUM CORPORATION | fmcsa_census | active | - | HOUSTON, TX | - | names:legal | family df_p38pnej5zm top de_p38pnej5zm size 1 | resolve:-"
    ],
    "parties": 63,
    "parties_by_best_grade": {
@@ -4750,82 +3391,20 @@
    },
    "c_evidence_top": [
     {
-     "evidence": "3 candidate families: legal name 'PACKAGING CORPORATION OF AMERICA' of [de_gn04w6v0s9]; no",
-     "matches": 53
+     "evidence": "2 candidate families: legal name 'CITGO PETROLEUM CORP' of [de_m2hccxxrkt]; no address or ",
+     "matches": 54
     },
     {
-     "evidence": "3 candidate families: legal name 'PACKAGING CORPORATION OF AMERICA' of [de_psk61xc26m]; no",
-     "matches": 53
+     "evidence": "2 candidate families: legal name 'CITGO PETROLEUM CORPORATION' of [de_akys5156fb]; no addr",
+     "matches": 46
     },
     {
-     "evidence": "3 candidate families: legal name 'Packaging Corporation of America' of [de_3sznn2kee9]; no",
-     "matches": 53
-    },
-    {
-     "evidence": "2 candidate families: legal name 'PACKAGING CORPORATION OF AMERICA' of [de_psk61xc26m]; no",
-     "matches": 10
-    }
-   ]
-  },
-  {
-   "key": "REYNOLDS METALS",
-   "hidden_rows": 63,
-   "as_written": "Reynolds Metals Company, LLC",
-   "entities_total": 2,
-   "entities": [
-    "de_hmqbax7nsg | REYNOLDS METALS CO | sec_edgar | active | US-DE | RICHMOND, VA | cik:0000083604 | names:legal | family df_hmqbax7nsg top de_hmqbax7nsg size 1 | resolve:refused:hq_state_conflict (gleif de_qgbtrnznax)",
-    "de_qgbtrnznax | REYNOLDS METALS COMPANY, LLC | gleif_lei | active | US-DE | Pittsburgh, PA | lei:549300MELFWP2VZQH709 | names:legal | family df_qgbtrnznax top de_qgbtrnznax size 1 | resolve:- | chain: - ; ignored stale: direct_parent: REYNOLDS METALS COMPANY, LLC [de_qgbtrnznax] -> ALCOA CORPORATION [de_w23an546ra] 2018-05-31..open conf 0.3 gleif_rr ; ultimate_parent: REYNOLDS METALS COMPANY, LLC [de_qgbtrnznax] -> ALCOA CORPORATION [de_w23an546ra] 2018-05-31..open conf 0.3 gleif_rr"
-   ],
-   "parties": 63,
-   "parties_by_best_grade": {
-    "C": 63
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'REYNOLDS METALS COMPANY, LLC' of [de_qgbtrnznax]; no add",
-     "matches": 63
-    },
-    {
-     "evidence": "2 candidate families: legal name 'REYNOLDS METALS CO' of [de_hmqbax7nsg]; no address or id",
-     "matches": 60
-    },
-    {
-     "evidence": "2 candidate families: legal name 'REYNOLDS METALS CO' of [de_hmqbax7nsg]; facility 'C & R ",
-     "matches": 3
-    }
-   ]
-  },
-  {
-   "key": "ALCOA",
-   "hidden_rows": 62,
-   "as_written": "Alcoa, Inc.",
-   "entities_total": 4,
-   "entities": [
-    "de_e92dwsq702 | Howmet Aerospace Inc. | sec_edgar | merged->de_x2h72xhnew | US-DE | PITTSBURGH, PA | cik:0000004281,ticker:HWM | names:former | family df_x2h72xhnew top de_x2h72xhnew size 7 | resolve:merged:name",
-    "de_ep22713cmt | Arconic Inc. | gleif_lei | inactive | US | New York, NY | lei:ABPN11VOHLHX6QR7XQ48 | names:former | family df_ep22713cmt top de_ep22713cmt size 1 | resolve:-",
-    "de_p98qbcbnwr | Alcoa Corp | sec_edgar | merged->de_w23an546ra | US-DE | PITTSBURGH, PA | cik:0001675149,ticker:AA | names:legal | family df_w23an546ra top de_w23an546ra size 10 | resolve:merged:name",
-    "de_w23an546ra | ALCOA CORPORATION | gleif_lei | active | US-DE | PITTSBURGH, PA | lei:549300T12EZ1F6PWWU29 | names:legal | family df_w23an546ra top de_w23an546ra size 10 | resolve:survivor of de_p98qbcbnwr"
-   ],
-   "parties": 62,
-   "parties_by_best_grade": {
-    "C": 62
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "3 candidate families: former name 'ALCOA INC.' (used 1999-02-10 to 2016-10-27; case dated ",
-     "matches": 62
-    },
-    {
-     "evidence": "3 candidate families: legal name 'ALCOA CORPORATION' of [de_w23an546ra]; no address or ide",
-     "matches": 62
-    },
-    {
-     "evidence": "3 candidate families: former name 'Alcoa Inc.' (used ? to ?; case dated ?) of [de_ep22713c",
+     "evidence": "2 candidate families: legal name 'CITGO PETROLEUM CORPORATION' of [de_akys5156fb]; facilit",
      "matches": 10
     },
     {
-     "evidence": "3 candidate families: former name 'Alcoa Inc.' (used ? to ?; case dated 2014-01-09) of [de",
-     "matches": 2
+     "evidence": "4 candidate families: legal name 'CITGO PETROLEUM CORP' of [de_m2hccxxrkt]; no address or ",
+     "matches": 7
     }
    ]
   },
@@ -4840,6 +3419,1075 @@
     "none": 62
    },
    "c_evidence_top": []
+  },
+  {
+   "key": "ST JUDE MEDICAL",
+   "hidden_rows": 62,
+   "as_written": "St. Jude Medical, Inc.",
+   "entities_total": 4,
+   "entities": [
+    "de_21eb545egv | ST JUDE MEDICAL, LLC | sec_edgar | active | US-DE | ST PAUL, MN | cik:0000203077 | names:legal,former | family df_21eb545egv top de_21eb545egv size 1 | resolve:refused:hq_state_conflict (gleif de_ze59dfdv1m)",
+    "de_a7tfy7mm7p | Abbott Medical (Schweiz) AG | gleif_lei | active | CH | ZURICH, CH-ZH | lei:549300YUTYN4ZBKJ4A98 | names:former | family df_h9c36ygv5y top de_h9c36ygv5y size 137 | resolve:- | chain: ultimate_parent: Abbott Medical (Schweiz) AG [de_a7tfy7mm7p] -> ABBOTT LABORATORIES [de_h9c36ygv5y] 2005-06-09..open conf 0.95 gleif_rr",
+    "de_wng8yctpz7 | St. Jude Medical, Inc. | gleif_lei | inactive | US | St. Paul, MN | lei:549300IBJ0QJU1E0GW56 | names:legal | family df_wng8yctpz7 top de_wng8yctpz7 size 1 | resolve:-",
+    "de_ze59dfdv1m | ST. JUDE MEDICAL, LLC | gleif_lei | active | US-DE | GREEN OAKS, IL | lei:549300WON3KBWRTDLX44 | names:legal | family df_h9c36ygv5y top de_h9c36ygv5y size 137 | resolve:- | chain: ultimate_parent: ST. JUDE MEDICAL, LLC [de_ze59dfdv1m] -> ABBOTT LABORATORIES [de_h9c36ygv5y] 2016-04-26..open conf 0.95 gleif_rr"
+   ],
+   "parties": 62,
+   "parties_by_best_grade": {
+    "C": 62
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "3 candidate families: legal name 'ST. JUDE MEDICAL, LLC' of [de_ze59dfdv1m]; no address or",
+     "matches": 62
+    },
+    {
+     "evidence": "3 candidate families: legal name 'ST JUDE MEDICAL, LLC' of [de_21eb545egv]; no address or ",
+     "matches": 61
+    },
+    {
+     "evidence": "3 candidate families: legal name 'St. Jude Medical, Inc.' of [de_wng8yctpz7]; no address o",
+     "matches": 61
+    },
+    {
+     "evidence": "3 candidate families: legal name 'ST JUDE MEDICAL, LLC' of [de_21eb545egv]; party's own ad",
+     "matches": 1
+    }
+   ]
+  },
+  {
+   "key": "CIBA GEIGY",
+   "hidden_rows": 61,
+   "as_written": "Ciba-Geigy Corporation",
+   "entities_total": 2,
+   "entities": [
+    "de_6vxrytgnhk | CIBA GEIGY LTD | sec_edgar | active | - | NEW YORK, NY | cik:0000868073 | names:legal | family df_6vxrytgnhk top de_6vxrytgnhk size 1 | resolve:-",
+    "de_ewhptteya3 | CIBA GEIGY CORP | sec_edgar | active | US-NY | ARDSLEY, NY | cik:0000923610 | names:legal | family df_ewhptteya3 top de_ewhptteya3 size 1 | resolve:-"
+   ],
+   "parties": 61,
+   "parties_by_best_grade": {
+    "C": 61
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'CIBA GEIGY LTD' of [de_6vxrytgnhk]; no address or identi",
+     "matches": 61
+    },
+    {
+     "evidence": "2 candidate families: legal name 'CIBA GEIGY CORP' of [de_ewhptteya3]; no address or ident",
+     "matches": 60
+    },
+    {
+     "evidence": "2 candidate families: legal name 'CIBA GEIGY CORP' of [de_ewhptteya3]; facility 'CIBA GEIG",
+     "matches": 1
+    }
+   ]
+  },
+  {
+   "key": "EL RUISENOR DE MEXICO",
+   "hidden_rows": 61,
+   "as_written": "El Ruisenor De Mexico, Inc.",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 61,
+   "parties_by_best_grade": {
+    "none": 61
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "HEARTWARE",
+   "hidden_rows": 61,
+   "as_written": "Heartware, Inc.",
+   "entities_total": 3,
+   "entities": [
+    "de_3bzct1szwn | HEARTWARE LTD | sec_edgar | active | - | SYDNEY, - | cik:0001317246 | names:legal | family df_3bzct1szwn top de_3bzct1szwn size 1 | resolve:-",
+    "de_v80g8geeky | HeartWare International, Inc. | sec_edgar | merged->de_6mc3gvmfqr | US-DE | FRAMINGHAM, MA | cik:0001389072 | names:former | family df_6mc3gvmfqr top de_6mc3gvmfqr size 1 | resolve:merged:name",
+    "de_z99ab1eyy3 | HeartWare LTD | sec_edgar | active | - | Sydney NSW 2000, - | cik:0001367533 | names:legal | family df_z99ab1eyy3 top de_z99ab1eyy3 size 1 | resolve:-"
+   ],
+   "parties": 61,
+   "parties_by_best_grade": {
+    "C": 61
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "3 candidate families: former name 'HeartWare LTD' (used 2007-04-30 to 2008-11-12; case dat",
+     "matches": 61
+    },
+    {
+     "evidence": "3 candidate families: legal name 'HEARTWARE LTD' of [de_3bzct1szwn]; no address or identif",
+     "matches": 61
+    },
+    {
+     "evidence": "3 candidate families: legal name 'HeartWare LTD' of [de_z99ab1eyy3]; no address or identif",
+     "matches": 61
+    }
+   ]
+  },
+  {
+   "key": "STRYKER INSTRUMENTS DIV OF STRYKER",
+   "hidden_rows": 61,
+   "as_written": "Stryker Instruments Div. of Stryker Corporation",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 61,
+   "parties_by_best_grade": {
+    "none": 61
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "UVALDE COUNTY HOSPITAL AUTHORITY",
+   "hidden_rows": 61,
+   "as_written": "UVALDE COUNTY HOSPITAL AUTHORITY",
+   "entities_total": 38,
+   "entities": [
+    "de_18tta5x4rg | UVALDE COUNTY HOSPITAL AUTHORITY | cms_providers | active | - | Wimberley, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_21p827a9q0 | UVALDE COUNTY HOSPITAL AUTHORITY | cms_providers | active | - | SAN ANTONIO, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_34w2jdf8g0 | UVALDE COUNTY HOSPITAL AUTHORITY | cms_providers | active | - | Kingwood, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_3r7jwrpr14 | UVALDE COUNTY HOSPITAL AUTHORITY | cms_providers | active | - | Laredo, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_6bpy9pvgps | UVALDE COUNTY HOSPITAL AUTHORITY | cms_providers | active | - | KERRVILLE, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_7qpy2wwj7d | UVALDE COUNTY HOSPITAL AUTHORITY | cms_providers | active | - | SPRING BRANCH, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_869rp6ap50 | UVALDE COUNTY HOSPITAL AUTHORITY | cms_providers | active | - | ALAMO, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_a3zkcc8pbr | UVALDE COUNTY HOSPITAL AUTHORITY | cms_providers | active | - | BOERNE, TX | - | names:legal | no family row (standalone) | resolve:-"
+   ],
+   "parties": 61,
+   "parties_by_best_grade": {
+    "none": 61
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "CORRECTIONAL INDUSTRIES FOOD FACTORY",
+   "hidden_rows": 60,
+   "as_written": "Correctional Industries Food Factory",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 60,
+   "parties_by_best_grade": {
+    "none": 60
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "FGF",
+   "hidden_rows": 60,
+   "as_written": "FGF, LLC",
+   "entities_total": 2,
+   "entities": [
+    "de_42t16gdytk | FGF,LLC | dol_form5500 | active | - | SAN ANTONIO, TX | - | names:legal | family df_42t16gdytk top de_42t16gdytk size 1 | resolve:-",
+    "de_jfh4btm3hq | KIDSCO, LLC | gleif_lei | active | US-NC | Chapel Hill, NC | lei:549300CGWW6QPFP9I888 | names:former | family df_jfh4btm3hq top de_jfh4btm3hq size 1 | resolve:-"
+   ],
+   "parties": 60,
+   "parties_by_best_grade": {
+    "C": 60
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: former name 'FGF, LLC' (used ? to ?; case dated 2025-01-07) of [de_j",
+     "matches": 60
+    },
+    {
+     "evidence": "2 candidate families: legal name 'FGF,LLC' of [de_42t16gdytk]; no address or identifier co",
+     "matches": 60
+    }
+   ]
+  },
+  {
+   "key": "GETINGE US SALES",
+   "hidden_rows": 60,
+   "as_written": "Getinge Usa Sales Inc",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 60,
+   "parties_by_best_grade": {
+    "none": 60
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "MAXIM CRANE WORKS",
+   "hidden_rows": 60,
+   "as_written": "MAXIM CRANE WORKS, LP",
+   "entities_total": 3,
+   "entities": [
+    "de_38vqhhx8zt | MAXIM CRANE WORKS LP | fmcsa_census | active | - | CANONSBURG, PA | - | names:legal | family df_38vqhhx8zt top de_38vqhhx8zt size 1 | resolve:-",
+    "de_kbsj1z2ygg | MAXIM CRANE WORKS, L.P. | gleif_lei | active | US-PA | Bridgeville, PA | lei:549300KV4512VJVQLW38 | names:legal | family df_kbsj1z2ygg top de_kbsj1z2ygg size 1 | resolve:survivor of de_cs6emqdw4r,de_szrcd32qf3",
+    "de_szrcd32qf3 | MAXIM CRANE WORKS, LP | dol_form5500 | merged->de_kbsj1z2ygg | - | CANONSBURG, PA | - | names:legal | family df_kbsj1z2ygg top de_kbsj1z2ygg size 1 | resolve:merged:ein"
+   ],
+   "parties": 61,
+   "parties_by_best_grade": {
+    "A": 1,
+    "C": 60
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'MAXIM CRANE WORKS LP' of [de_38vqhhx8zt]; no address or ",
+     "matches": 52
+    },
+    {
+     "evidence": "2 candidate families: legal name 'MAXIM CRANE WORKS, L.P.' of [de_kbsj1z2ygg]; no address ",
+     "matches": 52
+    },
+    {
+     "evidence": "[compiled employer list: name-only match held as possible] one candidate family, distincti",
+     "matches": 8
+    }
+   ]
+  },
+  {
+   "key": "SODEXO",
+   "hidden_rows": 60,
+   "as_written": "Sodexo, Inc.",
+   "entities_total": 3,
+   "entities": [
+    "de_dyaq3cz0wv | SODEXO, INC. | gleif_lei | active | US-DE | NORTH BETHESDA, MD | lei:549300WSZGQGJQXRFU84 | names:legal | family df_dyaq3cz0wv top de_dyaq3cz0wv size 1 | resolve:survivor of de_q1k5v9kdnh",
+    "de_gez71v9wkw | SODEXO, INC | dol_form5500 | active | - | NORTH BETHESDA, MD | - | names:legal | family df_gez71v9wkw top de_gez71v9wkw size 1 | resolve:-",
+    "de_q1k5v9kdnh | Sodexo S.A. | sec_edgar | merged->de_dyaq3cz0wv | - | BRETONNEUX, - | cik:0001169715 | names:legal | family df_dyaq3cz0wv top de_dyaq3cz0wv size 1 | resolve:merged:unique_name"
+   ],
+   "parties": 60,
+   "parties_by_best_grade": {
+    "C": 60
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'SODEXO, INC' of [de_gez71v9wkw]; no address or identifie",
+     "matches": 56
+    },
+    {
+     "evidence": "2 candidate families: legal name 'SODEXO, INC.' of [de_dyaq3cz0wv]; no address or identifi",
+     "matches": 56
+    },
+    {
+     "evidence": "one candidate family, single-word name: legal name 'SODEXO, INC.' of [de_dyaq3cz0wv]; no a",
+     "matches": 4
+    }
+   ]
+  },
+  {
+   "key": "STRYKER MEDICAL DIVISION OF STRYKER",
+   "hidden_rows": 60,
+   "as_written": "Stryker Medical Division of Stryker Corporation",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 60,
+   "parties_by_best_grade": {
+    "none": 60
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "AESCULAP IMPLANT SYSTEMS",
+   "hidden_rows": 59,
+   "as_written": "Aesculap Implant Systems LLC (Aesculap)",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 59,
+   "parties_by_best_grade": {
+    "none": 59
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "FRIO HOSPITAL DISTRICT",
+   "hidden_rows": 59,
+   "as_written": "FRIO HOSPITAL DISTRICT",
+   "entities_total": 24,
+   "entities": [
+    "de_0vfpp98nye | FRIO HOSPITAL DISTRICT | cms_providers | active | - | Houston, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_26a4tm5vz7 | FRIO HOSPITAL DISTRICT | cms_providers | active | - | Beaumont, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_3b0w6gysrv | FRIO HOSPITAL DISTRICT | cms_providers | active | - | Houston, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_3ecekbvshs | FRIO HOSPITAL DISTRICT | cms_providers | active | - | HENDERSON, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_5abjzd30gh | FRIO HOSPITAL DISTRICT | cms_providers | active | - | Brookshire, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_5b4nz24mg7 | FRIO HOSPITAL DISTRICT | cms_providers | active | - | Fort Worth, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_5x6whjx6e7 | FRIO HOSPITAL DISTRICT | cms_providers | active | - | El Paso, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_656t73e7cq | FRIO HOSPITAL DISTRICT | cms_providers | active | - | Houston, TX | - | names:legal | no family row (standalone) | resolve:-"
+   ],
+   "parties": 59,
+   "parties_by_best_grade": {
+    "none": 59
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "ORTHOFIX",
+   "hidden_rows": 59,
+   "as_written": "Orthofix, Inc",
+   "entities_total": 1,
+   "entities": [
+    "de_0be4ct3njy | ORTHOFIX INC. | dol_form5500 | active | - | LEWISVILLE, TX | - | names:legal | family df_0be4ct3njy top de_0be4ct3njy size 1 | resolve:-"
+   ],
+   "parties": 59,
+   "parties_by_best_grade": {
+    "C": 59
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "one candidate family, single-word name: legal name 'ORTHOFIX INC.' of [de_0be4ct3njy]; no ",
+     "matches": 34
+    },
+    {
+     "evidence": "one candidate family, single-word name: legal name 'ORTHOFIX INC.' of [de_0be4ct3njy]; par",
+     "matches": 25
+    }
+   ]
+  },
+  {
+   "key": "PHARMACY INNOVATIONS",
+   "hidden_rows": 59,
+   "as_written": "Pharmacy Innovations",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 59,
+   "parties_by_best_grade": {
+    "none": 59
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "WENDYS",
+   "hidden_rows": 59,
+   "as_written": "Wendys",
+   "entities_total": 3,
+   "entities": [
+    "de_4jk94h8rj6 | THE WENDY'S COMPANY | dol_form5500 | active | - | DUBLIN, OH | - | names:legal | no family row (standalone) | resolve:refused:ein_on_several_sec",
+    "de_h3m91gbb7e | Wendy's Co | sec_edgar | merged->de_knhka05059 | US-DE | DUBLIN, OH | cik:0000030697,ticker:WEN | names:legal | family df_knhka05059 top de_knhka05059 size 3 | resolve:merged:name",
+    "de_knhka05059 | THE WENDY'S COMPANY | gleif_lei | active | US-DE | Dublin, OH | lei:529900M0JIUCMWVKHG76 | names:legal | family df_knhka05059 top de_knhka05059 size 3 | resolve:survivor of de_h3m91gbb7e"
+   ],
+   "parties": 59,
+   "parties_by_best_grade": {
+    "C": 59
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "[compiled employer list: name-only match held as possible] 2 candidate families, one subst",
+     "matches": 59
+    }
+   ]
+  },
+  {
+   "key": "7 ELEVEN",
+   "hidden_rows": 58,
+   "as_written": "7/Eleven Inc",
+   "entities_total": 4,
+   "entities": [
+    "de_4crnw4gken | RESORT RETAILERS, INC. | dol_form5500 | active | - | PARK CITY, UT | - | names:trading | family df_4crnw4gken top de_4crnw4gken size 1 | resolve:-",
+    "de_j88zwk2h0p | 7 ELEVEN INC | sec_edgar | merged->de_vmsdeszyq3 | US-TX | DALLAS, TX | cik:0000092344 | names:legal | family df_vmsdeszyq3 top de_vmsdeszyq3 size 1 | resolve:merged:name",
+    "de_t9p40j12hs | 7-ELEVEN, INC. | dol_form5500 | active | - | ENON, OH | - | names:legal | family df_t9p40j12hs top de_t9p40j12hs size 1 | resolve:refused:ein_hq_state_conflict (gleif de_vmsdeszyq3)",
+    "de_vmsdeszyq3 | 7-Eleven, Inc. | gleif_lei | active | US-TX | Irving, TX | lei:549300K23JPL0SS3LB18 | names:legal | family df_vmsdeszyq3 top de_vmsdeszyq3 size 1 | resolve:survivor of de_j88zwk2h0p"
+   ],
+   "parties": 64,
+   "parties_by_best_grade": {
+    "A": 6,
+    "C": 58
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "3 candidate families: legal name '7 ELEVEN INC' of [de_vmsdeszyq3] (merged duplicate [de_j",
+     "matches": 58
+    },
+    {
+     "evidence": "3 candidate families: legal name '7-ELEVEN, INC.' of [de_t9p40j12hs]; no address or identi",
+     "matches": 58
+    },
+    {
+     "evidence": "3 candidate families: trading name '7-ELEVEN' of [de_4crnw4gken]; no address or identifier",
+     "matches": 58
+    }
+   ]
+  },
+  {
+   "key": "CHEMICAL WASTE MANAGEMENT",
+   "hidden_rows": 58,
+   "as_written": "Chemical Waste Management, Inc.",
+   "entities_total": 2,
+   "entities": [
+    "de_adyam1mk56 | CHEMICAL WASTE MANAGEMENT INC | sec_edgar | active | US-DE | OAK BROOK, IL | cik:0000800287 | names:legal | family df_adyam1mk56 top de_adyam1mk56 size 1 | resolve:-",
+    "de_r3kqvky34p | CHEMICAL WASTE MANAGEMENT INC | fmcsa_census | active | - | EMELLE, AL | - | names:legal | family df_r3kqvky34p top de_r3kqvky34p size 1 | resolve:-"
+   ],
+   "parties": 58,
+   "parties_by_best_grade": {
+    "C": 58
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'CHEMICAL WASTE MANAGEMENT INC' of [de_adyam1mk56]; no ad",
+     "matches": 57
+    },
+    {
+     "evidence": "2 candidate families: legal name 'CHEMICAL WASTE MANAGEMENT INC' of [de_r3kqvky34p]; no ad",
+     "matches": 52
+    },
+    {
+     "evidence": "2 candidate families: legal name 'CHEMICAL WASTE MANAGEMENT INC' of [de_r3kqvky34p]; facil",
+     "matches": 6
+    },
+    {
+     "evidence": "2 candidate families: legal name 'CHEMICAL WASTE MANAGEMENT INC' of [de_adyam1mk56]; facil",
+     "matches": 1
+    }
+   ]
+  },
+  {
+   "key": "CYTEC INDUSTRIES",
+   "hidden_rows": 58,
+   "as_written": "Cytec Industries, Inc.",
+   "entities_total": 4,
+   "entities": [
+    "de_mcr9qy53xa | CYTEC INDUSTRIES INC. | dol_form5500 | merged->de_s9xb5aydt1 | - | PRINCETON, NJ | - | names:legal | family df_s9xb5aydt1 top de_s9xb5aydt1 size 1 | resolve:merged:ein",
+    "de_s9xb5aydt1 | CYTEC INDUSTRIES INC. | gleif_lei | active | US-DE | WOODLAND PARK, NJ | lei:549300CC16G1Y2NHCH33 | names:legal | family df_s9xb5aydt1 top de_s9xb5aydt1 size 1 | resolve:survivor of de_mcr9qy53xa,de_ykz09jxj2g",
+    "de_ykz09jxj2g | CYTEC INDUSTRIES INC/DE/ | sec_edgar | merged->de_s9xb5aydt1 | US-DE | WOODLAND PARK, NJ | cik:0000912513 | names:legal | family df_s9xb5aydt1 top de_s9xb5aydt1 size 1 | resolve:merged:name",
+    "de_z5w1k6th1g | Cytec Industries B.V. | gleif_lei | active | NL | Rotterdam, - | lei:724500HDUKVWVTHXGC18 | names:legal | family df_z5w1k6th1g top de_z5w1k6th1g size 1 | resolve:- | chain: - ; ignored stale: direct_parent: Cytec Industries B.V. [de_z5w1k6th1g] -> SOLVAY [de_b4ezxcbp68] 2015-12-31..open conf 0.3 gleif_rr ; ultimate_parent: Cytec Industries B.V. [de_z5w1k6th1g] -> SOLVAY [de_b4ezxcbp68] 2015-12-31..open conf 0.3 gleif_rr"
+   ],
+   "parties": 58,
+   "parties_by_best_grade": {
+    "C": 58
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'CYTEC INDUSTRIES INC.' of [de_s9xb5aydt1] (merged duplic",
+     "matches": 58
+    },
+    {
+     "evidence": "2 candidate families: legal name 'Cytec Industries B.V.' of [de_z5w1k6th1g]; no address or",
+     "matches": 58
+    }
+   ]
+  },
+  {
+   "key": "FAMILY DOLLAR",
+   "hidden_rows": 58,
+   "as_written": "Family Dollar",
+   "entities_total": 1,
+   "entities": [
+    "de_6375q9jkp1 | Family Dollar, Inc. | sec_edgar | active | US-NC | MATTHEWS, NC | cik:0001672323 | names:legal | family df_6375q9jkp1 top de_6375q9jkp1 size 1 | resolve:-"
+   ],
+   "parties": 60,
+   "parties_by_best_grade": {
+    "B": 2,
+    "C": 58
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "[compiled employer list: name-only match held as possible] one candidate family, distincti",
+     "matches": 58
+    }
+   ]
+  },
+  {
+   "key": "MEDTRONIC NAVIGATION",
+   "hidden_rows": 58,
+   "as_written": "Medtronic Navigation, Inc.",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 58,
+   "parties_by_best_grade": {
+    "none": 58
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "TYSON FOODS",
+   "hidden_rows": 58,
+   "as_written": "Tyson Foods",
+   "entities_total": 4,
+   "entities": [
+    "de_6zgfnavqbz | TYSON FOODS INC | fmcsa_census | active | - | SPRINGDALE, AR | - | names:legal | no family row (standalone) | resolve:-",
+    "de_cfqjgypybd | TYSON FOODS, INC. | sec_edgar | merged->de_gk0725wjvc | US-DE | SPRINGDALE, AR | cik:0000100493,ticker:TSN | names:legal,former | family df_gk0725wjvc top de_gk0725wjvc size 6 | resolve:merged:name",
+    "de_gk0725wjvc | TYSON FOODS, INC. | gleif_lei | active | US-DE | Springdale, AR | lei:WD6L6041MNRW1JE49D58 | names:legal | family df_gk0725wjvc top de_gk0725wjvc size 6 | resolve:survivor of de_cfqjgypybd",
+    "de_hzn95ewa1n | TYSON FOODS, INC. | dol_form5500 | active | - | SPRINGDALE, AR | - | names:legal | no family row (standalone) | resolve:refused:ein_on_several_sec"
+   ],
+   "parties": 114,
+   "parties_by_best_grade": {
+    "A": 4,
+    "B": 52,
+    "C": 58
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "[compiled employer list: name-only match held as possible] 3 candidate families, one subst",
+     "matches": 46
+    },
+    {
+     "evidence": "[compiled employer list: name-only match held as possible] one candidate family, establish",
+     "matches": 12
+    }
+   ]
+  },
+  {
+   "key": "VELVET ICE CREAM",
+   "hidden_rows": 58,
+   "as_written": "Velvet Ice Cream Company",
+   "entities_total": 3,
+   "entities": [
+    "de_2kcyp4nrv7 | VELVET ICE CREAM COMPANY | gleif_lei | active | US-OH | Utica, OH | lei:549300UN3UBZZZYTZT37 | names:legal | family df_2kcyp4nrv7 top de_2kcyp4nrv7 size 1 | resolve:-",
+    "de_9fwntqzrx0 | VELVET ICE CREAM COMPANY, INC. | dol_form5500 | active | - | UTICA, OH | - | names:legal | family df_9fwntqzrx0 top de_9fwntqzrx0 size 1 | resolve:-",
+    "de_yvwxg064jf | VELVET ICE CREAM COMPANY | fmcsa_census | active | - | UTICA, OH | - | names:legal | no family row (standalone) | resolve:-"
+   ],
+   "parties": 58,
+   "parties_by_best_grade": {
+    "C": 58
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'VELVET ICE CREAM COMPANY' of [de_2kcyp4nrv7]; party's ow",
+     "matches": 57
+    },
+    {
+     "evidence": "2 candidate families: legal name 'VELVET ICE CREAM COMPANY, INC.' of [de_9fwntqzrx0]; part",
+     "matches": 57
+    },
+    {
+     "evidence": "2 candidate families: legal name 'VELVET ICE CREAM COMPANY' of [de_2kcyp4nrv7]; no address",
+     "matches": 1
+    },
+    {
+     "evidence": "2 candidate families: legal name 'VELVET ICE CREAM COMPANY, INC.' of [de_9fwntqzrx0]; no a",
+     "matches": 1
+    }
+   ]
+  },
+  {
+   "key": "GENOGENIX",
+   "hidden_rows": 57,
+   "as_written": "GenoGenix LLC",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 57,
+   "parties_by_best_grade": {
+    "none": 57
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "PREFERRED PHARMACEUTICALS",
+   "hidden_rows": 57,
+   "as_written": "Preferred Pharmaceuticals, Inc.",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 57,
+   "parties_by_best_grade": {
+    "none": 57
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "US FOODS",
+   "hidden_rows": 57,
+   "as_written": "US Foods, Inc.",
+   "entities_total": 5,
+   "entities": [
+    "de_29g1mvdmja | TRANS-PORTE INC | fmcsa_census | active | - | ROSEMONT, IL | - | names:trading | family df_29g1mvdmja top de_29g1mvdmja size 1 | resolve:-",
+    "de_8vdj725gc4 | US FOODS, INC. | gleif_lei | active | US-DE | WILMINGTON, DE | lei:5493000JOOFAOUY1JZ87 | names:legal | family df_7mwfpvdggw top de_7mwfpvdggw size 2 | resolve:survivor of de_bfg998z7mx,de_by719agfge | chain: ultimate_parent: US FOODS, INC. [de_8vdj725gc4] -> US FOODS HOLDING CORP. [de_7mwfpvdggw] 2017-10-26..open conf 0.95 gleif_rr",
+    "de_bfg998z7mx | US FOODS, INC. | sec_edgar | merged->de_8vdj725gc4 | US-DE | ROSEMONT, IL | cik:0001561951 | names:legal | family df_7mwfpvdggw top de_7mwfpvdggw size 2 | resolve:merged:name | chain: ultimate_parent: US FOODS, INC. [de_8vdj725gc4] -> US FOODS HOLDING CORP. [de_7mwfpvdggw] 2017-10-26..open conf 0.95 gleif_rr",
+    "de_by719agfge | US FOODS, INC. | dol_form5500 | merged->de_8vdj725gc4 | - | ROSEMONT, IL | - | names:legal | family df_7mwfpvdggw top de_7mwfpvdggw size 2 | resolve:merged:ein | chain: ultimate_parent: US FOODS, INC. [de_8vdj725gc4] -> US FOODS HOLDING CORP. [de_7mwfpvdggw] 2017-10-26..open conf 0.95 gleif_rr",
+    "de_wdgvzkc9ac | US FOODS INC | fmcsa_census | active | - | ROSEMONT, IL | - | names:legal | family df_wdgvzkc9ac top de_wdgvzkc9ac size 1 | resolve:-"
+   ],
+   "parties": 57,
+   "parties_by_best_grade": {
+    "C": 57
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "3 candidate families: legal name 'US FOODS INC' of [de_wdgvzkc9ac]; no address or identifi",
+     "matches": 40
+    },
+    {
+     "evidence": "3 candidate families: legal name 'US FOODS, INC.' of [de_8vdj725gc4]; no address or identi",
+     "matches": 40
+    },
+    {
+     "evidence": "3 candidate families: trading name 'US FOODS' of [de_29g1mvdmja]; no address or identifier",
+     "matches": 40
+    },
+    {
+     "evidence": "2 candidate families: legal name 'US FOODS, INC.' of [de_8vdj725gc4]; no address or identi",
+     "matches": 16
+    }
+   ]
+  },
+  {
+   "key": "USX",
+   "hidden_rows": 57,
+   "as_written": "USX Corporation",
+   "entities_total": 2,
+   "entities": [
+    "de_qwmk4rggk0 | MARATHON OIL CORP | sec_edgar | merged->de_k4jadn2b7g | US-DE | HOUSTON, TX | cik:0000101778 | names:former | family df_k4jadn2b7g top de_k4jadn2b7g size 2 | resolve:merged:name",
+    "de_xdt9wysm1n | USX CORP                                                /TA | sec_edgar | active | - | PITTSBURGH, PA | cik:0000734882 | names:legal | family df_xdt9wysm1n top de_xdt9wysm1n size 1 | resolve:-"
+   ],
+   "parties": 57,
+   "parties_by_best_grade": {
+    "C": 57
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'USX CORP                                                ",
+     "matches": 57
+    },
+    {
+     "evidence": "2 candidate families: former name 'USX CORP' (used 1994-08-29 to 2002-01-09; case dated 19",
+     "matches": 48
+    },
+    {
+     "evidence": "2 candidate families: former name 'USX CORP' (used 1994-08-29 to 2002-01-09; case dated 20",
+     "matches": 9
+    }
+   ]
+  },
+  {
+   "key": "BRIDGESTONE FIRESTONE",
+   "hidden_rows": 56,
+   "as_written": "Bridgestone/Firestone, Inc.",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 56,
+   "parties_by_best_grade": {
+    "none": 56
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "DOMINOS PIZZA",
+   "hidden_rows": 56,
+   "as_written": "Dominos Pizza",
+   "entities_total": 6,
+   "entities": [
+    "de_2exw9ygca8 | Domino's Pizza, Inc. | gleif_lei | active | US-DE | Ann Arbor, MI | lei:25490005ZWM1IF9UXU57 | names:legal | family df_2exw9ygca8 top de_2exw9ygca8 size 2 | resolve:survivor of de_p2cerh1e40",
+    "de_2mf80pv55q | EPSI, INC. | dol_form5500 | active | - | DESOTO, TX | - | names:trading | family df_2mf80pv55q top de_2mf80pv55q size 1 | resolve:-",
+    "de_gw8d2d18xz | DOMINOS PIZZA LLC | sec_edgar | active | US-DE | ANN ARBOR, MI | cik:0001079459 | names:legal,former | family df_gw8d2d18xz top de_gw8d2d18xz size 1 | resolve:refused:jurisdiction_differs (gleif de_wdqkb6022x)",
+    "de_p2cerh1e40 | DOMINOS PIZZA INC | sec_edgar | merged->de_2exw9ygca8 | US-DE | ANN ARBOR, MI | cik:0001286681,ticker:DPZ | names:legal | family df_2exw9ygca8 top de_2exw9ygca8 size 2 | resolve:merged:name",
+    "de_rmazv80f6t | DOMINO'S PIZZA LLC | dol_form5500 | active | - | ANN ARBOR, MI | - | names:legal | family df_rmazv80f6t top de_rmazv80f6t size 1 | resolve:-",
+    "de_wdqkb6022x | Domino's Pizza LLC | gleif_lei | active | US-MI | Ann Arbor, MI | lei:254900BIRZMWFO44TO04 | names:legal | family df_2exw9ygca8 top de_2exw9ygca8 size 2 | resolve:- | chain: ultimate_parent: Domino's Pizza LLC [de_wdqkb6022x] -> Domino's Pizza, Inc. [de_2exw9ygca8] 1999-10-27..open conf 0.95 gleif_rr"
+   ],
+   "parties": 56,
+   "parties_by_best_grade": {
+    "C": 56
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "4 candidate families: legal name 'DOMINOS PIZZA INC' of [de_2exw9ygca8] (merged duplicate ",
+     "matches": 56
+    },
+    {
+     "evidence": "4 candidate families: trading name 'DOMINO'S PIZZA' of [de_2mf80pv55q]; no address or iden",
+     "matches": 56
+    },
+    {
+     "evidence": "4 candidate families: legal name 'DOMINO'S PIZZA LLC' of [de_rmazv80f6t]; no address or id",
+     "matches": 55
+    },
+    {
+     "evidence": "4 candidate families: legal name 'DOMINOS PIZZA LLC' of [de_gw8d2d18xz]; no address or ide",
+     "matches": 55
+    }
+   ]
+  },
+  {
+   "key": "J RANCK ELECTRIC",
+   "hidden_rows": 56,
+   "as_written": "J. RANCK ELECTRIC, INC.",
+   "entities_total": 3,
+   "entities": [
+    "de_0wrhbq7adk | J. RANCK ELECTRIC, INC. | gleif_lei | active | US-MI | Mount Pleasant, MI | lei:549300ULOFDIZ5QO7G75 | names:legal | family df_0wrhbq7adk top de_0wrhbq7adk size 1 | resolve:-",
+    "de_80t5we5z3h | J RANCK ELECTRIC, INC. | dol_form5500 | active | - | MT. PLEASANT, MI | - | names:legal | no family row (standalone) | resolve:-",
+    "de_txj1z67pyc | J RANCK ELECTRIC INC | fmcsa_census | active | - | MTPLEASANT, MI | - | names:legal | no family row (standalone) | resolve:-"
+   ],
+   "parties": 57,
+   "parties_by_best_grade": {
+    "A": 1,
+    "C": 56
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "one candidate family, name not distinctive (significant: RANCK): legal name 'J. RANCK ELEC",
+     "matches": 56
+    }
+   ]
+  },
+  {
+   "key": "LAFARGE NORTH AMERICA",
+   "hidden_rows": 56,
+   "as_written": "Lafarge North America, Inc.",
+   "entities_total": 3,
+   "entities": [
+    "de_dyfx53jewd | LAFARGE NORTH AMERICA INC | sec_edgar | active | US-MD | HERNDON, VA | cik:0000716783 | names:legal | family df_dyfx53jewd top de_dyfx53jewd size 1 | resolve:refused:hq_state_conflict (gleif de_v69n33jtge)",
+    "de_v69n33jtge | Lafarge North America Inc | gleif_lei | inactive (gleif successor de_y4hrhwd64d) | US | Chicago, IL | lei:549300HG8P317IA7F175 | names:legal | family df_v69n33jtge top de_v69n33jtge size 1 | resolve:-",
+    "de_y4hrhwd64d | HOLCIM CANADA HOLDINGS LLC | gleif_lei | active | US-MD | Chicago, IL | lei:7R9QKO8TK2N6TJKN3G37 | names:former | family df_y4hrhwd64d top de_y4hrhwd64d size 1 | resolve:-"
+   ],
+   "parties": 56,
+   "parties_by_best_grade": {
+    "C": 56
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "3 candidate families: legal name 'LAFARGE NORTH AMERICA INC' of [de_dyfx53jewd]; no addres",
+     "matches": 56
+    },
+    {
+     "evidence": "3 candidate families: legal name 'Lafarge North America Inc' of [de_v69n33jtge]; no addres",
+     "matches": 56
+    },
+    {
+     "evidence": "3 candidate families: former name 'Lafarge North America Inc' (used ? to ?; case dated 201",
+     "matches": 23
+    },
+    {
+     "evidence": "3 candidate families: former name 'Lafarge North America Inc' (used ? to ?; case dated 200",
+     "matches": 17
+    }
+   ]
+  },
+  {
+   "key": "O AND G INDUSTRIES",
+   "hidden_rows": 56,
+   "as_written": "O&G INDUSTRIES, INC.",
+   "entities_total": 4,
+   "entities": [
+    "de_d4608zgxtc | O & G INDUSTRIES INC | sec_edgar | merged->de_gav3gpwh5b | US-CT | TORRINGTON, CT | cik:0001106061 | names:legal | family df_gav3gpwh5b top de_gav3gpwh5b size 1 | resolve:merged:name",
+    "de_gav3gpwh5b | O&G Industries, Inc. | gleif_lei | active | US-CT | Torrington, - | lei:894500L7JSCEPYWH9X26 | names:legal | family df_gav3gpwh5b top de_gav3gpwh5b size 1 | resolve:survivor of de_d4608zgxtc,de_wnv04rcsjv",
+    "de_gfr5adv2ga | O & G INDUSTRIES INC | fmcsa_census | active | - | TORRINGTON, CT | - | names:legal | family df_gfr5adv2ga top de_gfr5adv2ga size 1 | resolve:-",
+    "de_wnv04rcsjv | O & G INDUSTRIES, INC. | dol_form5500 | merged->de_gav3gpwh5b | - | TORRINGTON, CT | - | names:legal | family df_gav3gpwh5b top de_gav3gpwh5b size 1 | resolve:merged:ein"
+   ],
+   "parties": 58,
+   "parties_by_best_grade": {
+    "A": 2,
+    "C": 56
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "one candidate family, name not distinctive (significant: none): legal name 'O & G INDUSTRI",
+     "matches": 55
+    },
+    {
+     "evidence": "2 candidate families: legal name 'O & G INDUSTRIES INC' of [de_gav3gpwh5b] (merged duplica",
+     "matches": 1
+    },
+    {
+     "evidence": "2 candidate families: legal name 'O & G INDUSTRIES INC' of [de_gfr5adv2ga]; no address or ",
+     "matches": 1
+    }
+   ]
+  },
+  {
+   "key": "PHARMACY PLUS",
+   "hidden_rows": 56,
+   "as_written": "Pharmacy Plus, Inc. dba Vital Care Compounder",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 56,
+   "parties_by_best_grade": {
+    "none": 56
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "WASTE MANAGEMENT",
+   "hidden_rows": 56,
+   "as_written": "Waste Management, Inc.",
+   "entities_total": 10,
+   "entities": [
+    "de_3h4hk37wyn | WASTE MANAGEMENT, INC. | gleif_lei | active | US-DE | HOUSTON, TX | lei:549300YX8JIID70NFS41 | names:legal | family df_3h4hk37wyn top de_3h4hk37wyn size 5 | resolve:survivor of de_s1502djhk8,de_vsn5yhk4zr",
+    "de_aysf7zh8qc | WASTE MANAGEMENT OF MICHIGAN INC | fmcsa_census | active | - | PLYMOUTH, MI | - | names:trading | family df_aysf7zh8qc top de_aysf7zh8qc size 1 | resolve:-",
+    "de_jrrvp490fz | WASTE MANAGEMENT | fmcsa_census | active | - | MARQUETTE, MI | - | names:legal | no family row (standalone) | resolve:-",
+    "de_mhrdm4pjv3 | WASTE MANAGEMENT HOLDINGS INC | sec_edgar | active | US-DE | HOUSTON, TX | cik:0000104938 | names:former | family df_mhrdm4pjv3 top de_mhrdm4pjv3 size 1 | resolve:survivor of de_azfsyqaytg",
+    "de_ptjw9nx46a | WASTE MANAGEMENT OF WEST VIRGINIA INC | fmcsa_census | active | - | BRIDGEPORT, WV | - | names:trading | family df_ptjw9nx46a top de_ptjw9nx46a size 1 | resolve:-",
+    "de_s1502djhk8 | WASTE MANAGEMENT INC | sec_edgar | merged->de_3h4hk37wyn | US-DE | HOUSTON, TX | cik:0000823768,ticker:WM | names:legal | family df_3h4hk37wyn top de_3h4hk37wyn size 5 | resolve:merged:name",
+    "de_vsn5yhk4zr | WASTE MANAGEMENT, INC. | dol_form5500 | merged->de_3h4hk37wyn | - | HOUSTON, TX | - | names:legal | family df_3h4hk37wyn top de_3h4hk37wyn size 5 | resolve:merged:ein",
+    "de_yx5m8kwemj | WASTE MANAGEMENT INC OF TENNESSEE | fmcsa_census | active | - | NASHVILLE, TN | - | names:trading | family df_yx5m8kwemj top de_yx5m8kwemj size 1 | resolve:-"
+   ],
+   "parties": 93,
+   "parties_by_best_grade": {
+    "B": 37,
+    "C": 56
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Waste Managem",
+     "matches": 56
+    }
+   ]
+  },
+  {
+   "key": "CALMAT",
+   "hidden_rows": 55,
+   "as_written": "Calmat Company",
+   "entities_total": 2,
+   "entities": [
+    "de_rtw5he1hdm | CALMAT CO | sec_edgar | active | US-DE | LOS ANGELES, CA | cik:0000023533 | names:legal | family df_rtw5he1hdm top de_rtw5he1hdm size 1 | resolve:-",
+    "de_xfa20bty08 | CALMAT CO | fmcsa_census | active | - | VESTAVIA, AL | - | names:legal | family df_xfa20bty08 top de_xfa20bty08 size 1 | resolve:-"
+   ],
+   "parties": 55,
+   "parties_by_best_grade": {
+    "C": 55
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'CALMAT CO' of [de_xfa20bty08]; no address or identifier ",
+     "matches": 55
+    },
+    {
+     "evidence": "2 candidate families: legal name 'CALMAT CO' of [de_rtw5he1hdm]; no address or identifier ",
+     "matches": 54
+    },
+    {
+     "evidence": "2 candidate families: legal name 'CALMAT CO' of [de_rtw5he1hdm]; party's own address Los A",
+     "matches": 1
+    }
+   ]
+  },
+  {
+   "key": "CRF FROZEN FOODS",
+   "hidden_rows": 55,
+   "as_written": "CRF Frozen Foods, LLC",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 55,
+   "parties_by_best_grade": {
+    "none": 55
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "HENKELS AND MCCOY",
+   "hidden_rows": 55,
+   "as_written": "Henkels & McCoy, Inc.",
+   "entities_total": 2,
+   "entities": [
+    "de_adzxrcgh1g | HENKELS & MCCOY INC | fmcsa_census | active | - | BLUE BELL, PA | - | names:legal | family df_adzxrcgh1g top de_adzxrcgh1g size 1 | resolve:-",
+    "de_k49q8ef2ys | PRECISION TRANSPORT COMPANY LLC | fmcsa_census | active | - | EAU CLAIRE, WI | - | names:trading | family df_k49q8ef2ys top de_k49q8ef2ys size 1 | resolve:-"
+   ],
+   "parties": 55,
+   "parties_by_best_grade": {
+    "C": 55
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'HENKELS & MCCOY INC' of [de_adzxrcgh1g]; no address or i",
+     "matches": 55
+    },
+    {
+     "evidence": "2 candidate families: trading name 'HENKELS & MCCOY' of [de_k49q8ef2ys]; no address or ide",
+     "matches": 55
+    }
+   ]
+  },
+  {
+   "key": "INSTRUMENTATION LABORATORY",
+   "hidden_rows": 55,
+   "as_written": "Instrumentation Laboratory Co.",
+   "entities_total": 2,
+   "entities": [
+    "de_7de9heppgv | INSTRUMENTATION LABORATORY SPA | sec_edgar | active | - | ITALY, - | cik:0001023950 | names:legal | family df_7de9heppgv top de_7de9heppgv size 1 | resolve:-",
+    "de_ksys00209m | INSTRUMENTATION LABORATORY COMPANY | dol_form5500 | active | - | BEDFORD, MA | - | names:legal | family df_ksys00209m top de_ksys00209m size 1 | resolve:-"
+   ],
+   "parties": 55,
+   "parties_by_best_grade": {
+    "C": 55
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'INSTRUMENTATION LABORATORY COMPANY' of [de_ksys00209m]; ",
+     "matches": 55
+    },
+    {
+     "evidence": "2 candidate families: legal name 'INSTRUMENTATION LABORATORY SPA' of [de_7de9heppgv]; no a",
+     "matches": 55
+    }
+   ]
+  },
+  {
+   "key": "MEDICINE SHOPPE PHARMACY",
+   "hidden_rows": 55,
+   "as_written": "The Medicine Shoppe Pharmacy",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 55,
+   "parties_by_best_grade": {
+    "none": 55
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "REPUBLIC SERVICES",
+   "hidden_rows": 55,
+   "as_written": "Republic Services, Inc.",
+   "entities_total": 13,
+   "entities": [
+    "de_3gx2db9cc9 | REPUBLIC SERVICES, INC. | dol_form5500 | merged->de_4n0q13chef | - | PHOENIX, AZ | - | names:legal | family df_4n0q13chef top de_4n0q13chef size 2 | resolve:merged:ein",
+    "de_43tes8sfeg | MONTANA WASTE SYSTEMS INC | fmcsa_census | active | - | PHOENIX, AZ | - | names:trading | family df_43tes8sfeg top de_43tes8sfeg size 1 | resolve:-",
+    "de_4n0q13chef | REPUBLIC SERVICES, INC. | gleif_lei | active | US-DE | Phoenix, AZ | lei:NKNQHM6BLECKVOQP7O46 | names:legal | family df_4n0q13chef top de_4n0q13chef size 2 | resolve:survivor of de_3gx2db9cc9,de_w6v7s68ena",
+    "de_d28yr622nq | ALLIED WASTE SYSTEMS INC | fmcsa_census | active | - | PHOENIX, AZ | - | names:trading | no family row (standalone) | resolve:-",
+    "de_dn2r3j81eq | REPUBLIC WASTE SERVICES OF TEXAS LTD | fmcsa_census | active | - | PHOENIX, AZ | - | names:trading | no family row (standalone) | resolve:-",
+    "de_evdswfpkwh | REPUBLIC SERVICES | fmcsa_census | active | - | APOPKA, FL | - | names:legal | no family row (standalone) | resolve:-",
+    "de_ewsqg696as | REPUBLIC SERVICES, INC. | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | family df_ewsqg696as top de_ewsqg696as size 1 | resolve:-",
+    "de_g7fedt14yv | CENTRAL TEXAS REFUSE LLC | fmcsa_census | active | - | PHOENIX, AZ | - | names:trading | no family row (standalone) | resolve:-"
+   ],
+   "parties": 55,
+   "parties_by_best_grade": {
+    "C": 1,
+    "none": 54
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "11 candidate families: legal name 'REPUBLIC SERVICES, INC.' of [de_ewsqg696as]; party's ow",
+     "matches": 1
+    }
+   ]
+  },
+  {
+   "key": "ROCKWELL INTERNATIONAL",
+   "hidden_rows": 55,
+   "as_written": "Rockwell International Corporation",
+   "entities_total": 2,
+   "entities": [
+    "de_bkmncf3qwp | ROCKWELL INTERNATIONAL CORP /PRED/ | sec_edgar | active | US-DE | COSTA MESA, CA | cik:0000084636 | names:former | family df_bkmncf3qwp top de_bkmncf3qwp size 1 | resolve:-",
+    "de_raaak0823r | ROCKWELL AUTOMATION, INC | sec_edgar | merged->de_j82c26j8xx | US-DE | MILWAUKEE, WI | cik:0001024478,ticker:ROK | names:former | family df_j82c26j8xx top de_j82c26j8xx size 8 | resolve:merged:name"
+   ],
+   "parties": 55,
+   "parties_by_best_grade": {
+    "C": 55
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: former name 'ROCKWELL INTERNATIONAL CORP' (used 1997-06-30 to 2002-0",
+     "matches": 55
+    },
+    {
+     "evidence": "2 candidate families: former name 'ROCKWELL INTERNATIONAL CORP/' (used 1994-02-10 to 1997-",
+     "matches": 55
+    }
+   ]
+  },
+  {
+   "key": "ARKEMA",
+   "hidden_rows": 54,
+   "as_written": "Arkema, Inc.",
+   "entities_total": 3,
+   "entities": [
+    "de_hb7km8z3f9 | ARKEMA | sec_edgar | merged->de_p6edphw08p | - | PUTEAUX, - | cik:0001361053 | names:legal | family df_p6edphw08p top de_p6edphw08p size 1 | resolve:merged:unique_name",
+    "de_p6edphw08p | ARKEMA INC. | gleif_lei | active | US-PA | King of Prussia, PA | lei:549300ZTRFU7I7RF3P41 | names:legal | family df_p6edphw08p top de_p6edphw08p size 1 | resolve:survivor of de_hb7km8z3f9",
+    "de_rbdhmfvzkh | ARKEMA INC. | dol_form5500 | active | - | KING OF PRUSSIA, PA | - | names:legal | family df_rbdhmfvzkh top de_rbdhmfvzkh size 1 | resolve:-"
+   ],
+   "parties": 54,
+   "parties_by_best_grade": {
+    "C": 54
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "one candidate family, single-word name: legal name 'ARKEMA' of [de_p6edphw08p] (merged dup",
+     "matches": 47
+    },
+    {
+     "evidence": "2 candidate families: legal name 'ARKEMA INC.' of [de_rbdhmfvzkh]; no address or identifie",
+     "matches": 7
+    },
+    {
+     "evidence": "2 candidate families: legal name 'ARKEMA' of [de_p6edphw08p] (merged duplicate [de_hb7km8z",
+     "matches": 7
+    }
+   ]
+  },
+  {
+   "key": "CANON MEDICAL SYSTEM US",
+   "hidden_rows": 54,
+   "as_written": "Canon Medical System, USA, INC.",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 54,
+   "parties_by_best_grade": {
+    "none": 54
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "CARGILL",
+   "hidden_rows": 54,
+   "as_written": "Cargill, Incorporated",
+   "entities_total": 9,
+   "entities": [
+    "de_1bssavk201 | CARGILL B.V. | gleif_lei | active | NL | AMSTERDAM, NL-NH | lei:60JPPD3G1GUIPIJAI202 | names:legal | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:- | chain: ultimate_parent: CARGILL B.V. [de_1bssavk201] -> CARGILL, INCORPORATED [de_vxk508hcy4] 2018-04-19..open conf 0.95 gleif_rr",
+    "de_2cdx4nmj5x | CARGILL GMBH | gleif_lei | active | DE | SALZGITTER, DE-NI | lei:549300DFYDW3H1J5BO07 | names:legal | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:- | chain: ultimate_parent: CARGILL GMBH [de_2cdx4nmj5x] -> CARGILL, INCORPORATED [de_vxk508hcy4] 2018-02-14..open conf 0.95 gleif_rr",
+    "de_7sh5pfmp9d | CARGILL LIMITED | gleif_lei | active | CA-MB | WINNIPEG, CA-MB | lei:549300P106XO5XQU2A71 | names:legal | no family row (standalone) | resolve:-",
+    "de_b3srsqa83f | CARGILL, INCORPORATED | dol_form5500 | merged->de_vxk508hcy4 | - | MINNEAPOLIS, MN | - | names:legal | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:merged:ein",
+    "de_ef3h09mknb | CARGILL PLC | gleif_lei | active | GB | LONDON, GB-LND | lei:5493001SR77TEYBNLO51 | names:legal | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:- | chain: ultimate_parent: CARGILL PLC [de_ef3h09mknb] -> CARGILL, INCORPORATED [de_vxk508hcy4] 2018-02-14..open conf 0.95 gleif_rr",
+    "de_ksskw00hrz | CARGILL S.R.L. | gleif_lei | active | IT | MILANO, IT-MI | lei:549300HT11AQFBNZAO69 | names:legal | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:- | chain: ultimate_parent: CARGILL S.R.L. [de_ksskw00hrz] -> CARGILL, INCORPORATED [de_vxk508hcy4] 2018-02-12..open conf 0.95 gleif_rr",
+    "de_s214pkxmft | Cargill, Inc | sec_edgar | merged->de_vxk508hcy4 | US-DE | MINNETONKA, MN | cik:0000884100 | names:legal,former | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:merged:name",
+    "de_vxk508hcy4 | CARGILL, INCORPORATED | gleif_lei | active | US-DE | WILMINGTON, DE | lei:QXZYQNMR4JZ5RIRN4T31 | names:legal | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:survivor of de_b3srsqa83f,de_s214pkxmft"
+   ],
+   "parties": 121,
+   "parties_by_best_grade": {
+    "B": 67,
+    "C": 54
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "[compiled employer list: name-only match held as possible] 2 candidate families, one subst",
+     "matches": 54
+    }
+   ]
+  },
+  {
+   "key": "CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO 1",
+   "hidden_rows": 54,
+   "as_written": "CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1",
+   "entities_total": 19,
+   "entities": [
+    "de_12jcpha5cf | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | Webster, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_1e5yac0f9z | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | Pasadena, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_35rzfd5kqa | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | Beaumont, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_6b077rav4c | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | Austin, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_88zqjh22yr | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | Lufkin, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_9v3cawqw1k | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | Houston, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_be1n53kssg | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | BARTLETT, TX | - | names:legal | no family row (standalone) | resolve:-",
+    "de_c7p21wfvcv | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | League City, TX | - | names:legal | no family row (standalone) | resolve:-"
+   ],
+   "parties": 54,
+   "parties_by_best_grade": {
+    "none": 54
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "COOK MEDICAL",
+   "hidden_rows": 54,
+   "as_written": "Cook Medical Llc",
+   "entities_total": 1,
+   "entities": [
+    "de_w7xzmb625k | Cook Medical LLC | gleif_lei | active | US-IN | Indianapolis, IN | lei:549300PN5J0XMSE46D08 | names:legal,former | family df_w7xzmb625k top de_w7xzmb625k size 1 | resolve:-"
+   ],
+   "parties": 54,
+   "parties_by_best_grade": {
+    "C": 54
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "one candidate family, name not distinctive (significant: COOK): legal name 'Cook Medical L",
+     "matches": 54
+    }
+   ]
+  },
+  {
+   "key": "DAIRY QUEEN",
+   "hidden_rows": 54,
+   "as_written": "Dairy Queen",
+   "entities_total": 2,
+   "entities": [
+    "de_pmfcyzhg8c | VG FAM LLC DBA DAIRY QUEEN | dol_form5500 | active | - | STORY CITY, IA | - | names:trading | family df_pmfcyzhg8c top de_pmfcyzhg8c size 1 | resolve:-",
+    "de_teefvd0mr4 | TENYAKS DQ INC | dol_form5500 | active | - | BARBERTON, OH | - | names:trading | family df_teefvd0mr4 top de_teefvd0mr4 size 1 | resolve:-"
+   ],
+   "parties": 54,
+   "parties_by_best_grade": {
+    "C": 54
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: trading name 'DAIRY QUEEN' of [de_pmfcyzhg8c]; no address or identif",
+     "matches": 54
+    },
+    {
+     "evidence": "2 candidate families: trading name 'DAIRY QUEEN' of [de_teefvd0mr4]; no address or identif",
+     "matches": 54
+    }
+   ]
   }
  ]
 }
