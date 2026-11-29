@@ -29,14 +29,17 @@ from pathlib import Path
 from . import audit_export, db, export, families, http, match, normalize, resolve
 from .sources import cftc_enforcement, fedreg_consent_decrees, nlrb_cases, nydfs_enforcement, uk_fca_fines
 from .sources import cms_nursing_penalties, hhs_oig_enforcement, nhtsa_recalls, openfda_enforcement
-from .sources import (aftermath, cfpb_enforcement, cpsc_recalls, doj_press, dol_osha, dol_whd, echo, edgar, fdic,
-                      fda_warning_letters, form5500, frb_enforcement, gleif, irs_eo, leie, msha_assessed,
-                      ofac_enforcement, sam_exclusions, sec_enforcement, violations)
+from .sources import (aftermath, cfpb_enforcement, cms_providers, cpsc_recalls, doj_press, dol_osha, dol_whd, echo,
+                      edgar, fdic, fda_warning_letters, fmcsa_census, form5500, frb_enforcement, gleif, irs_eo, leie,
+                      msha_assessed, ofac_enforcement, sam_exclusions, sec_enforcement, violations, wikidata_brands)
 
 # Company registers added 2026-11-29 (Form 5500 sponsors, IRS exempt organisations, FDIC
 # institutions): entity rows only, read after EDGAR. Optional: a failure is reported and the
 # build goes on with the entities already in the database.
-REGISTER_COLLECTORS = {"form5500": form5500, "irs_eo": irs_eo, "fdic": fdic}
+# Added 2026-11-29 too: CMS hospitals and nursing homes, FMCSA motor carriers with 20+ power
+# units, and Wikidata brand aliases (names only, on SEC entities: it runs after EDGAR).
+REGISTER_COLLECTORS = {"form5500": form5500, "irs_eo": irs_eo, "fdic": fdic, "cms_providers": cms_providers,
+                       "fmcsa_census": fmcsa_census, "wikidata_brands": wikidata_brands}
 COLLECTORS = {"echo": echo, "gleif": gleif, "edgar": edgar, **REGISTER_COLLECTORS, "leie": leie,
               "violations": violations, "aftermath": aftermath}
 # Agency sources added 2026-11-28. Each reads an agency page, file or keyed API that can change
