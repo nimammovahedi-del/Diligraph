@@ -27,6 +27,7 @@ import traceback
 from pathlib import Path
 
 from . import audit_export, db, export, families, http, match, normalize, resolve
+from .sources import cftc_enforcement, fedreg_consent_decrees, nlrb_cases, nydfs_enforcement, uk_fca_fines
 from .sources import cms_nursing_penalties, hhs_oig_enforcement, nhtsa_recalls, openfda_enforcement
 from .sources import (aftermath, cfpb_enforcement, cpsc_recalls, doj_press, dol_osha, dol_whd, echo, edgar, fdic,
                       fda_warning_letters, form5500, frb_enforcement, gleif, irs_eo, leie, msha_assessed,
@@ -46,7 +47,10 @@ AGENCY_COLLECTORS = {"msha_assessed": msha_assessed, "fda_warning_letters": fda_
                      "doj_press": doj_press, "sec_enforcement": sec_enforcement,
                      "frb_enforcement": frb_enforcement, "cfpb_enforcement": cfpb_enforcement}
 AGENCY_COLLECTORS.update({"cms_nursing_penalties": cms_nursing_penalties, "openfda_enforcement": openfda_enforcement,
-                          "hhs_oig_enforcement": hhs_oig_enforcement, "nhtsa_recalls": nhtsa_recalls})
+                          "hhs_oig_enforcement": hhs_oig_enforcement, "nhtsa_recalls": nhtsa_recalls,
+                          "fedreg_consent_decrees": fedreg_consent_decrees, "cftc_enforcement": cftc_enforcement,
+                          "nlrb_cases": nlrb_cases, "nydfs_enforcement": nydfs_enforcement,
+                          "uk_fca_fines": uk_fca_fines})
 COLLECTORS.update(AGENCY_COLLECTORS)
 OPTIONAL_COLLECTORS = frozenset(("aftermath", *REGISTER_COLLECTORS, *AGENCY_COLLECTORS))   # a failure is reported, the job does not fail
 URL_CHECK_SOURCES = (leie.SOURCE_ID, violations.SOURCE_ID)   # one record each, after the ECHO three

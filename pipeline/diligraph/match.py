@@ -211,7 +211,7 @@ REGISTER_RANK = {"fdic_institutions": 0, "irs_eo_bmf": 1, "dol_form5500": 2}
 # corroborates like a facility of the record (leie: HHS-OIG LEIE; violations: FastDOL summaries).
 OWN_ADDRESS_SOURCES = ("hhs_oig_leie", "fastdol_cross_agency", "dol_osha", "dol_whd", "sam_exclusions",
                        "msha_assessed", "frb_enforcement",
-                       "cms_nursing_penalties", "openfda_enforcement", "hhs_oig_enforcement")
+                       "cms_nursing_penalties", "openfda_enforcement", "hhs_oig_enforcement", "nlrb_cases")
 # Roles that name the company a record is about. CPSC recalls name the recalling firm by its
 # part in the supply chain.
 PARTY_ROLES = ("defendant", "respondent", "manufacturer", "importer", "distributor", "retailer")
