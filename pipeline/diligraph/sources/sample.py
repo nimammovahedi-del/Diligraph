@@ -235,6 +235,60 @@ AGENCY_PAGES = [
 ]
 
 
+REGISTER_PAGES = [
+    ("usaspending_recipients.json", "https://api.usaspending.gov/api/v2/recipient/", b'{"limit":25,"page":1,"order":"desc","sort":"amount"}'),
+    ("usaspending_recipient_search.json", "https://api.usaspending.gov/api/v2/recipient/", b'{"limit":10,"page":1,"keyword":"lockheed"}'),
+    ("usaspending_bulk_listing.json", "https://api.usaspending.gov/api/v2/bulk_download/list_monthly_files/", b'{"agency":"all","fiscal_year":2026,"type":"contracts"}'),
+    ("fdic_institutions.json", "https://banks.data.fdic.gov/api/institutions?limit=25&offset=0&sort_by=ASSET&sort_order=DESC", None),
+    ("fdic_institutions_csv.csv", "https://banks.data.fdic.gov/api/institutions?limit=25&format=csv&fields=NAME,CERT,FED_RSSD,ADDRESS,CITY,STALP,ZIP,ACTIVE,RSSDHCR,NAMEHCR,CITYHCR,STALPHCR,ESTYMD,ENDEFYMD", None),
+    ("fmcsa_census.json", "https://data.transportation.gov/resource/az4n-8mr2.json?$limit=25&$where=legal_name%20like%20%27%25%20INC%27", None),
+    ("fmcsa_census_count.json", "https://data.transportation.gov/resource/az4n-8mr2.json?$select=count(*)", None),
+    ("irs_eo1_head.csv", "https://www.irs.gov/pub/irs-soi/eo1.csv", None),
+    ("irs_eo_page.html", "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf", None),
+    ("cms_nursing_penalties.json", "https://data.cms.gov/provider-data/api/1/datastore/query/g6vv-u9sr/0?limit=25", None),
+    ("cms_nursing_providers.json", "https://data.cms.gov/provider-data/api/1/datastore/query/4pq5-n9py/0?limit=5", None),
+    ("wikidata_cik_brands.json", "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fc%20%3FcLabel%20%3Fcik%20%3Falt%20WHERE%20%7B%3Fc%20wdt%3AP5531%20%3Fcik.%20OPTIONAL%20%7B%3Fc%20skos%3AaltLabel%20%3Falt.%20FILTER(LANG(%3Falt)%3D%22en%22)%7D%20SERVICE%20wikibase%3Alabel%20%7Bbd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%7D%7D%20LIMIT%2060", None),
+    ("openfda_drug_enforcement.json", "https://api.fda.gov/drug/enforcement.json?limit=10&sort=report_date:desc", None),
+    ("hhs_oig_cmp.html", "https://oig.hhs.gov/fraud/enforcement/?type=cmp-and-affirmative-exclusions", None),
+    ("cftc_enf_rss.xml", "https://www.cftc.gov/RSS/RSSENF/rssenf.xml", None),
+]
+
+
+def registers(out: Path, tmp: Path) -> dict:
+    """First rows of the company registers and clean agency feeds found in the 2026-11-28 probe."""
+    dest = out / "registers"
+    dest.mkdir(parents=True, exist_ok=True)
+    report = {}
+    for name, url, body in REGISTER_PAGES:
+        try:
+            headers = {"Content-Type": "application/json"} if body else {}
+            if name == "irs_eo1_head.csv":
+                headers["Range"] = "bytes=0-20000"
+            resp = http.fetch(url, timeout=60, retries=1, max_bytes=400_000, headers=headers, data=body)
+            (dest / name).write_bytes(resp.body[:400_000])
+            report[name] = {"url": url, "status": resp.status, "bytes": len(resp.body),
+                            "content_type": resp.headers.get("Content-Type"),
+                            "content_range": resp.headers.get("Content-Range")}
+        except Exception as err:  # noqa: BLE001
+            report[name] = {"url": url, "error": str(err)[:300]}
+    url = "https://www.askebsa.dol.gov/FOIA%20Files/2023/Latest/F_5500_2023_Latest.zip"
+    try:
+        http.download(url, tmp / "f5500.zip")
+        with zipfile.ZipFile(tmp / "f5500.zip") as archive:
+            for info in archive.infolist():
+                with archive.open(info) as handle:
+                    lines, total = [], 0
+                    for raw in handle:
+                        total += 1
+                        if total <= 40:
+                            lines.append(raw)
+                (dest / f"f5500_{Path(info.filename).name}").write_bytes(b"".join(lines))
+                report[f"f5500_{info.filename}"] = {"url": url, "rows": total, "bytes": info.file_size}
+    except Exception as err:  # noqa: BLE001
+        report["f5500"] = {"url": url, "error": str(err)[:300]}
+    return report
+
+
 def agencies(out: Path, tmp: Path) -> dict:
     """Raw first bytes of each candidate agency source, plus the head of each MSHA open-data file."""
     dest = out / "agencies"
@@ -315,7 +369,8 @@ def main(argv: list[str] | None = None) -> int:
     out, tmp = Path(args.out), Path(args.tmp)
     out.mkdir(parents=True, exist_ok=True)
     report = {}
-    for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec), ("agencies", agencies), ("keyed", keyed)):
+    for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec), ("agencies", agencies), ("keyed", keyed),
+                     ("registers", registers)):
         if name not in args.only:
             continue
         try:

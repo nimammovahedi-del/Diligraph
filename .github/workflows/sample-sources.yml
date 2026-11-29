@@ -32,7 +32,7 @@ jobs:
           DOL_API_KEY: ${{ secrets.DOL_API_KEY }}
           SAM_API_KEY: ${{ secrets.SAM_API_KEY }}
           PYTHONPATH: pipeline
-        run: python -m diligraph.sources.sample --out build/samples --tmp "$RUNNER_TEMP/dl" --only ${{ inputs.only || 'agencies keyed' }}
+        run: python -m diligraph.sources.sample --out build/samples --tmp "$RUNNER_TEMP/dl" --only ${{ inputs.only || 'registers' }}
       - name: Store samples on the reports branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
