@@ -472,6 +472,44 @@ def gap(out: Path, tmp: Path) -> dict:
     return report
 
 
+def gap2(out: Path, tmp: Path) -> dict:
+    """DOL API dataset list (all pages, to find the OSHA and WHD table names) and a second
+    try at the DOJ corporate crime case database. The DOL key is cut out of saved bodies."""
+    import os
+    dest = out / "gap"
+    dest.mkdir(parents=True, exist_ok=True)
+    report = {}
+    key = os.environ.get("DOL_API_KEY", "").strip()
+    for page in range(1, 6):
+        name = f"dol_datasets_p{page}.json"
+        if not key:
+            report[name] = {"error": "DOL_API_KEY is not set"}
+            continue
+        try:
+            resp = http.fetch(f"https://apiprod.dol.gov/v4/datasets?page={page}&X-API-KEY={key}", timeout=90, retries=1,
+                              max_bytes=900_000)
+            body = resp.body.replace(key.encode(), b"REDACTED")
+            (dest / name).write_bytes(body)
+            report[name] = {"status": resp.status, "bytes": len(body)}
+        except Exception as err:  # noqa: BLE001
+            report[name] = {"error": str(err).replace(key, "REDACTED")[:300]}
+    pages = [("doj_corporate_crime_db.html", "https://www.justice.gov/corporate-crime/corporate-crime-case-database", {}),
+             ("doj_corporate_crime_db_b.html", "https://www.justice.gov/corporate-crime/corporate-crime-case-database",
+              {"Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9"}),
+             ("doj_corporate_crime_home.html", "https://www.justice.gov/corporate-crime", {}),
+             ("doj_atr_cases.html", "https://www.justice.gov/atr/antitrust-case-filings-alpha", {"Accept": "text/html"}),
+             ("occ_easearch_all.html", "https://apps.occ.gov/EASearch/?Search=bank&Category=&ItemsPerPage=50&Sort=StartDateDescending", {}),
+             ("cpsc_violations.html", "https://www.cpsc.gov/Recalls/violations", {})]
+    for name, url, headers in pages:
+        try:
+            resp = http.fetch(url, timeout=60, retries=2, max_bytes=900_000, headers=headers)
+            (dest / name).write_bytes(resp.body)
+            report[name] = {"url": url, "status": resp.status, "bytes": len(resp.body)}
+        except Exception as err:  # noqa: BLE001
+            report[name] = {"url": url, "error": str(err)[:300]}
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="build/samples")
@@ -482,7 +520,7 @@ def main(argv: list[str] | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     report = {}
     for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec), ("agencies", agencies), ("keyed", keyed),
-                     ("registers", registers), ("courts", courts), ("gap", gap)):
+                     ("registers", registers), ("courts", courts), ("gap", gap), ("gap2", gap2)):
         if name not in args.only:
             continue
         try:
