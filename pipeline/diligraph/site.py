@@ -49,6 +49,12 @@ FOOT_NOTE = ("Built from public records. " + NOT_A_VERDICT + " Nothing here is l
 GROUPS = ("Safety and recalls", "Workplace and pay", "Environment", "Money and markets", "Consumer protection",
           "Courts", "Ownership")
 KINDS = {
+    "phmsa_enforcement": ("Pipeline safety case", "Safety and recalls", "A pipeline safety enforcement case against a pipeline operator, such as a notice of probable violation or a warning letter, from PHMSA."),
+    "nhtsa_investigations": ("Vehicle defect investigation", "Safety and recalls", "An NHTSA investigation into a possible safety defect in a vehicle or equipment. It is not a finding."),
+    "cpsc_penalties": ("Product safety penalty", "Safety and recalls", "A civil penalty settlement with the Consumer Product Safety Commission, usually for reporting a product hazard late."),
+    "dea_decisions": ("DEA registration decision", "Safety and recalls", "A DEA decision on a pharmacy's or distributor's registration to handle controlled substances."),
+    "fcc_enforcement": ("FCC enforcement action", "Consumer protection", "A proposed fine, fine, consent decree or citation from the Federal Communications Commission. A proposed fine is not a final finding."),
+    "dot_aviation_orders": ("Airline consumer order", "Consumer protection", "A Department of Transportation order against an airline or ticket agent under aviation consumer protection rules."),
     "cpsc_recalls": ("Product recall", "Safety and recalls",
                      "A consumer product recall announced with the Consumer Product Safety Commission, naming the "
                      "makers and sellers involved."),
@@ -1097,6 +1103,10 @@ def state_html(st: str, info: dict) -> str:
 
 AGENCY_LIST_CAP = 100
 AGENCY_INFO = {
+    "PHMSA": ("PHMSA", "Pipeline and Hazardous Materials Safety Administration", "Pipeline safety enforcement cases against pipeline operators, open and closed."),
+    "DEA": ("DEA", "Drug Enforcement Administration", "Decisions on the controlled-substance registrations of pharmacies, distributors and other firms, from the Federal Register."),
+    "FCC": ("FCC", "Federal Communications Commission", "Proposed fines, fines, consent decrees and citations whose headline names a company."),
+    "DOT": ("DOT", "Department of Transportation", "Aviation consumer protection orders against airlines and ticket agents."),
     "EPA": ("EPA", "Environmental Protection Agency",
             "Civil enforcement cases under federal environmental law, from the EPA's ECHO database."),
     "Multiple agencies (FastDOL compilation)": (

@@ -34,6 +34,7 @@ from .sources import court_cases
 from .sources import eeoc_press, ftc_cases
 from .sources import doj_corporate_crime, fincen_enforcement, ofccp_conciliation, sec_fcpa_cases
 from .sources import doj_fcpa_actions, nrc_enforcement, occ_enforcement
+from .sources import cpsc_penalties, dea_decisions, dot_aviation_orders, fcc_enforcement, nhtsa_investigations, phmsa_enforcement
 from .sources import cms_nursing_penalties, hhs_oig_enforcement, nhtsa_recalls, openfda_enforcement
 from .sources import (aftermath, cfpb_enforcement, cms_providers, cpsc_recalls, doj_press, dol_osha, dol_whd, echo,
                       edgar, fdic, fda_warning_letters, fmcsa_census, form5500, frb_enforcement, gleif, irs_eo, leie,
@@ -76,6 +77,7 @@ AGENCY_COLLECTORS.update({"fincen_enforcement": fincen_enforcement, "ofccp_conci
 # reactor licensees (one page per letter, listed under the plant).
 AGENCY_COLLECTORS.update({"occ_enforcement": occ_enforcement, "doj_fcpa_actions": doj_fcpa_actions,
                           "nrc_enforcement": nrc_enforcement})
+AGENCY_COLLECTORS.update({m.SOURCE_ID: m for m in (phmsa_enforcement, cpsc_penalties, dea_decisions, fcc_enforcement, dot_aviation_orders, nhtsa_investigations)})   # routes-b, 2026-11-29: alternate routes (PHMSA data file, Federal Register, FCC feeds, Internet Archive, NHTSA bulk file)
 COLLECTORS.update(AGENCY_COLLECTORS)
 OPTIONAL_COLLECTORS = frozenset(("aftermath", *REGISTER_COLLECTORS, *AGENCY_COLLECTORS))   # a failure is reported, the job does not fail
 URL_CHECK_SOURCES = (leie.SOURCE_ID, violations.SOURCE_ID)   # one record each, after the ECHO three
@@ -88,6 +90,7 @@ CACHE_FRESH_HOURS = 20
 # (tests check this list against the source modules). The build leaves their directory alone.
 OWN_STORE_COLLECTORS = frozenset(("cftc_enforcement", "court_cases", "doj_press", "dol_osha", "dol_whd",
                                   "eeoc_press", "ftc_cases", "nlrb_cases"))
+OWN_STORE_COLLECTORS = OWN_STORE_COLLECTORS | {"fcc_enforcement", "dot_aviation_orders"}   # routes-b stores (_routesb.Store)
 # Every other optional collector keeps a last good copy of what it fetched under <cache>/<name>/:
 # saved after a fetch and load that worked, loaded (at any age) when the source fails, so that
 # its records stay on the site. A copy over LAST_GOOD_MAX_BYTES is not saved (the big register
