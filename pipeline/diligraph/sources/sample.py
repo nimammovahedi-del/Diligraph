@@ -428,6 +428,50 @@ def courts(out: Path, tmp: Path) -> dict:
     return report
 
 
+GAP_PAGES = [
+    ("doj_corporate_crime_db.html", "https://www.justice.gov/corporate-crime/corporate-crime-case-database"),
+    ("doj_corporate_crime_db_p1.html", "https://www.justice.gov/corporate-crime/corporate-crime-case-database?page=1"),
+    ("doj_fcpa_actions.html", "https://www.justice.gov/criminal/criminal-fraud/enforcement-actions"),
+    ("sec_fcpa_cases.html", "https://www.sec.gov/enforce/sec-enforcement-actions-fcpa-cases"),
+    ("ftc_cases_p0.html", "https://www.ftc.gov/legal-library/browse/cases-proceedings"),
+    ("ftc_cases_p300.html", "https://www.ftc.gov/legal-library/browse/cases-proceedings?page=300"),
+    ("ncua_orders.html", "https://ncua.gov/regulation-supervision/enforcement-actions/administrative-orders"),
+    ("occ_easearch.html", "https://apps.occ.gov/EASearch/?Search=&Category=&ItemsPerPage=100&Sort=StartDateDescending&AutoCompleteSelection="),
+    ("occ_easearch_p2.html", "https://apps.occ.gov/EASearch/?Search=&Category=&ItemsPerPage=100&Sort=StartDateDescending&AutoCompleteSelection=&CurrentPage=2"),
+    ("ofccp_conciliation.html", "https://www.dol.gov/agencies/ofccp/foia/library/conciliation-agreements"),
+    ("eeoc_newsroom.html", "https://www.eeoc.gov/newsroom/search?keys=&field_content_category_target_id=All&page=1"),
+    ("nrc_actions_index.html", "https://www.nrc.gov/reading-rm/doc-collections/enforcement/actions/index.html"),
+    ("nrc_actions_reactors.html", "https://www.nrc.gov/reading-rm/doc-collections/enforcement/actions/reactors/index.html"),
+    ("bis_penalties.html", "https://www.bis.gov/enforcement/penalties"),
+    ("cpsc_violations.html", "https://www.cpsc.gov/Recalls/violations"),
+    ("ddtc_penalties.html", "https://www.pmddtc.state.gov/ddtc_public/ddtc_public?id=ddtc_kb_article_page&sys_id=384b968adb3cd30044f9ff621f961941"),
+    ("ny_ag_press.html", "https://ag.ny.gov/press-releases?keys=settlement"),
+    ("wa_ag_press.html", "https://www.atg.wa.gov/news/news-releases"),
+    ("phmsa_civil_penalty.html", "https://primis.phmsa.dot.gov/comm/reports/enforce/CivilPenalty_opid_0.html"),
+    ("fda_warning_letters_export.xlsx", "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters/datatables-data?page=0&length=100&start=3000"),
+    ("fincen_enforcement.html", "https://www.fincen.gov/news/enforcement-actions/"),
+    ("uk_cma_cases.json", "https://www.gov.uk/api/search.json?filter_format=cma_case&count=20&fields=title,link,public_timestamp,case_type,case_state,market_sector"),
+    ("dol_enforcedata_catalog.html", "https://enforcedata.dol.gov/views/data_catalogs.php"),
+    ("cpr_registry.html", "https://corporate-prosecution-registry.com/browse/"),
+]
+
+
+def gap(out: Path, tmp: Path) -> dict:
+    """Whole pages of the sources the 2026-11-29 gap round found answering."""
+    dest = out / "gap"
+    dest.mkdir(parents=True, exist_ok=True)
+    report = {}
+    for name, url in GAP_PAGES:
+        try:
+            resp = http.fetch(url, timeout=60, retries=1, max_bytes=900_000)
+            (dest / name).write_bytes(resp.body)
+            report[name] = {"url": url, "status": resp.status, "bytes": len(resp.body),
+                            "content_type": resp.headers.get("Content-Type")}
+        except Exception as err:  # noqa: BLE001
+            report[name] = {"url": url, "error": str(err)[:300]}
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="build/samples")
@@ -438,7 +482,7 @@ def main(argv: list[str] | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     report = {}
     for name, fn in (("small", small_json), ("echo", echo), ("gleif", gleif), ("sec", sec), ("agencies", agencies), ("keyed", keyed),
-                     ("registers", registers), ("courts", courts)):
+                     ("registers", registers), ("courts", courts), ("gap", gap)):
         if name not in args.only:
             continue
         try:
