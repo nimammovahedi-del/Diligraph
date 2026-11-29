@@ -228,7 +228,7 @@
   /* ---- agencies: tabs, and a list per agency that can be searched and sorted ---- */
   var agTabs = $('[data-ag-tabs]');
   if (agTabs) {
-    var agLinks = $$('a', agTabs), agPanels = $$('[data-ag-panel]');
+    var agLinks = $$('a[data-ag]', agTabs), agPanels = $$('[data-ag-panel]');
     var showAgency = function () {
       var id = location.hash.replace('#', '');
       if (!agPanels.some(function (p) { return p.id === id; })) id = agPanels[0] ? agPanels[0].id : '';
@@ -372,7 +372,21 @@
         el('span', r.agency || 'Agency not given', td, 'small kind'); el('br', null, td);
         if (/^https?:\/\//.test(r.official_url)) { var a = el('a', r.title || r.record_id, td); a.href = r.official_url; a.rel = 'noopener'; }
         else td.textContent = r.title || r.record_id;
-        if (r.summary_label) { el('br', null, td); el('strong', r.summary_label, td, 'flag'); if (r.summary) { el('br', null, td); el('span', r.summary, td, 'small'); } }
+        if (r.location) { el('br', null, td); el('span', r.location, td, 'small muted'); }
+        if (r.summary_label) {
+          el('br', null, td); el('strong', r.summary_label, td, 'flag');
+          if (r.summary_parts && r.summary_parts.length) {
+            var sp = el('div', null, td, 'sp'); if (r.summary) sp.title = r.summary;
+            r.summary_parts.forEach(function (p) {
+              var box = el('div', null, sp, 'sp-a'), dl; el('p', p.agency, box, 'sp-h'); dl = el('dl', null, box);
+              p.items.forEach(function (it) {
+                var row = el('div', null, dl);
+                el('dt', it.label, row);
+                el('dd', typeof it.value === 'string' ? it.value : it.money ? money(it.value) : num(it.value), row);
+              });
+            });
+          } else if (r.summary) { el('br', null, td); el('span', r.summary, td, 'small'); }
+        }
         if (r.status) { el('br', null, td); el('span', 'Status: ' + r.status, td, 'small muted'); }
         cell('Amount', money(r.penalty_usd), 'r');
         cell('Named as', r.party_name);
