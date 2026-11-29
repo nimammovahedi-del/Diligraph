@@ -38,13 +38,19 @@ class CorporateCrimeTest(unittest.TestCase):
         patcher = mock.patch.object(cc.time, "sleep")
         self.sleep = patcher.start()
         self.addCleanup(patcher.stop)
+        ka = mock.patch.object(cc._routes_a, "fetch_keepalive",
+                               return_value=http.Response("", 0, {}, b"Connection refused"))
+        self.keepalive = ka.start()
+        self.addCleanup(ka.stop)
 
     def fetch(self, answers):
         """answers: url -> (status, body); urls not listed answer an empty page."""
         calls = []
+        self.headers_seen = []
 
         def fake(url, **kw):
             calls.append(url)
+            self.headers_seen.append(kw.get("headers") or {})
             status, body = answers.get(url, (200, EMPTY))
             return http.Response(url, status, {}, body)
 
@@ -83,6 +89,21 @@ class CorporateCrimeTest(unittest.TestCase):
         self.assertEqual(roles, {"defendant"})
         self.assertNotIn("ZZTEST", everything(self.con).upper())
         self.assertIsNone(y["summary"])
+
+    def test_ordinary_accept_headers_sent_first(self):
+        body = FIX.read_bytes()
+        paths, calls = self.fetch({cc.LIST_URL: (200, body)})
+        self.assertEqual(self.headers_seen[0].get("Accept-Language"), "en-US,en;q=0.9")
+        self.assertEqual(json.loads(paths["fetch_log"].read_text())["shapes"][0], "browserish")
+
+    def test_keepalive_used_when_headers_refused(self):
+        body = FIX.read_bytes()
+        self.keepalive.side_effect = lambda url, **kw: http.Response(url, 200 if url == cc.LIST_URL else 0, {},
+                                                                     body if url == cc.LIST_URL else b"")
+        paths, calls = self.fetch({cc.LIST_URL: (400, b"Bad Request"), cc.LIST_URL + "?page=1": (200, EMPTY)})
+        log = json.loads(paths["fetch_log"].read_text())
+        self.assertEqual(log["shapes"], ["keepalive", "browserish"])   # page 1: keep-alive refused
+        self.assertIn("page_000", paths)
 
     def test_refused_first_page(self):
         with self.assertRaises(cc.FetchError) as ctx:

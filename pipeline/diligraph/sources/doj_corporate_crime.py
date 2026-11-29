@@ -27,7 +27,11 @@ Names
     ``_notices.split_names``; each name must pass ``_strictnames.org_reason``. Individuals
     are never stored. Role ``defendant``. No address (the court's state is not the party's).
 
-Fetch: the list page, then ``?page=1``, ``?page=2`` .. until a page shows no case card or the
+Fetch: each page is requested with ordinary browser-like Accept headers first, then as one
+keep-alive request, then in the old form (``_routes_a``; the default request was answered 400
+in the route check of 2026-11-29, the two others got the page); the shape that answered is
+tried first for the next page, and ``fetch_log.json`` lists the shape of each page.
+The list page, then ``?page=1``, ``?page=2`` .. until a page shows no case card or the
 pager has no next link (cap ``MAX_PAGES``, ``PAGE_PAUSE`` seconds between pages). The site
 sometimes answers 400 or 403 to a runner: each page is tried ``RETRIES`` + 1 times, then the
 fetch fails with a clear error naming the status (the collector is optional). A refusal after
@@ -47,8 +51,8 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
-from .. import http
-from . import _notices, _records
+from .. import http  # noqa: F401  (tests patch http through this name)
+from . import _notices, _records, _routes_a
 
 SOURCE_ID = "doj_corporate_crime"
 AGENCY = "DOJ"
@@ -57,6 +61,10 @@ LIST_URL = "https://www.justice.gov/corporate-crime/corporate-crime-case-databas
 MAX_PAGES = 40
 PAGE_PAUSE = 1.0
 RETRIES = 4
+# Request shapes, best first (route check of 2026-11-29: the default request got HTTP 400, while
+# ordinary Accept/Accept-Language headers, r_shape_hdr_doj_ccdb, and the keep-alive shape,
+# r_shape_ka_doj_ccdb, both got the list with its 153 links; the User-Agent stays our own).
+SHAPES = ("browserish", "keepalive", "plain")
 
 SOURCE = {
     "source_id": SOURCE_ID,
@@ -143,11 +151,16 @@ def _page_url(page: int) -> str:
     return LIST_URL if page == 0 else f"{LIST_URL}?page={page}"
 
 
-def _get(url: str) -> bytes:
+def _get(url: str, shapes: list[str] | None = None) -> bytes:
+    """One page. ``shapes`` (request shapes of ``_routes_a``, best first) is reordered in place so
+    that the shape that answered is tried first for the next page."""
+    shapes = shapes if shapes is not None else list(SHAPES)
     status = None
     for attempt in range(RETRIES + 1):
-        resp = http.fetch(url, timeout=60, headers={"Accept": "text/html"})
+        resp, shape = _routes_a.get(url, shapes=tuple(shapes), timeout=60)
         if resp.status == 200:
+            shapes.remove(shape)
+            shapes.insert(0, shape)
             return resp.body
         status = resp.status
         if attempt < RETRIES:
@@ -160,12 +173,14 @@ def fetch(tmp_dir) -> dict[str, Path]:
     out = Path(tmp_dir) / SOURCE_ID
     out.mkdir(parents=True, exist_ok=True)
     paths: dict[str, Path] = {}
-    log = {"pages": 0, "complete": False, "pages_listed": None}
+    log = {"pages": 0, "complete": False, "pages_listed": None, "shapes": []}
+    shapes = list(SHAPES)
     for page in range(MAX_PAGES):
         if page:
             time.sleep(PAGE_PAUSE)
         try:
-            body = _get(_page_url(page))
+            body = _get(_page_url(page), shapes)
+            log["shapes"].append(shapes[0])
         except FetchError as err:
             if not paths:
                 raise

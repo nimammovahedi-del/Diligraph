@@ -25,6 +25,10 @@ What ``fetch`` does
     otherwise it is ignored (``stats["filters_ignored"]``) and the actions keep a NULL status.
     About 16 + 18 + 16 requests at the ``http`` pacing (0.5 s): well under a minute.
     A manifest (``manifest.json``) lists every page fetched, with its URL and filter.
+    Each page is asked for in the plain form, then with ordinary Accept headers, then as one
+    keep-alive request (``_routes_a``; the keep-alive shape got the list in the route check of
+    2026-11-29). The RSS feed (``/enforcement/actions/feed/``) is not used as a fallback: on
+    2026-11-29 it was last built on 2025-09-22, so it adds no action the list does not have.
 
 Respondents and persons (``split_respondents``)
     The title is split on ";" and then on ", and" / ", " / " and " only where the part before
@@ -75,10 +79,10 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlparse
 
-from .. import http
+from .. import http  # noqa: F401  (tests patch http through this name)
 from ..match import ORG_MARKERS, person_reason as match_person_reason
 from ..normalize import _DBA, name_key
-from . import _records
+from . import _records, _routes_a
 
 SOURCE_ID = "cfpb_enforcement"
 AGENCY = "CFPB"
@@ -172,10 +176,18 @@ def slug_of(href: str) -> str:
 
 # ---------------------------------------------------------------- fetch
 
+# Request shapes, best first: the old form read the list on 2026-11-28; the keep-alive shape
+# (r_shape_ka_cfpb) also got it in the route check of 2026-11-29. The shape that answers moves
+# to the front for the next page. The User-Agent stays our own.
+SHAPES = ["plain", "browserish", "keepalive"]
+
+
 def _get(url: str) -> bytes:
-    resp = http.fetch(url, timeout=60, headers={"Accept": "text/html"})
+    resp, shape = _routes_a.get(url, shapes=tuple(SHAPES), timeout=60)
     if resp.status != 200:
         raise RuntimeError(f"CFPB list {url}: HTTP {resp.status or 'no answer'}")
+    SHAPES.remove(shape)
+    SHAPES.insert(0, shape)
     return resp.body
 
 

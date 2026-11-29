@@ -126,6 +126,7 @@ KINDS = {
     "cfpb_enforcement": ("CFPB action", "Consumer protection",
                          "An action by the Consumer Financial Protection Bureau about how a firm treats people who "
                          "use financial products."),
+    "hhs_ocr_agreements": ("Health privacy settlement", "Consumer protection", "A HIPAA resolution agreement or civil money penalty from the HHS Office for Civil Rights about how a health care organisation protected patients' records."),
     "hhs_oig_enforcement": ("Health care fraud action", "Consumer protection",
                             "A civil penalty, exclusion or integrity agreement from the Inspector General of Health "
                             "and Human Services."),
@@ -1146,6 +1147,7 @@ AGENCY_INFO = {
               "Enforcement actions against banks and financial firms regulated by New York State."),
     "UK FCA": ("UK FCA", "Financial Conduct Authority, United Kingdom",
                "Fines published by the United Kingdom's financial regulator. Amounts are in pounds and are not totalled here."),
+    "HHS-OCR": ("HHS-OCR", "Health and Human Services, Office for Civil Rights", "HIPAA resolution agreements and civil money penalties with health care organisations and their business associates."),
     "FinCEN": ("FinCEN", "Financial Crimes Enforcement Network",
                "Civil money penalties and consent orders under the Bank Secrecy Act against banks, money services businesses, casinos and other financial institutions."),
     "OFCCP": ("OFCCP", "Office of Federal Contract Compliance Programs",

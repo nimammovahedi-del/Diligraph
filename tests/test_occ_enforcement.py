@@ -179,19 +179,64 @@ class IdempotencyTests(OccTestCase):
 
 
 class FetchTests(OccTestCase):
-    def test_fetch_downloads_csv(self):
+    def fetch_with(self, answers):
+        """answers: url substring -> (status, body) for http.fetch; keep-alive always refuses."""
         calls = []
 
-        def fake(url, dest, **kw):
-            calls.append((url, kw.get("timeout")))
-            Path(dest).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy(FIXTURE, dest)
-            return {"status": 200}
+        def fake(url, **kw):
+            calls.append(url)
+            for key, (status, body) in answers.items():
+                if key in url:
+                    return occ.http.Response(url, status, {}, body)
+            return occ.http.Response(url, 0, {}, b"Connection refused")
 
-        with mock.patch.object(occ.http, "download", side_effect=fake):
+        refused = occ.http.Response("", 0, {}, b"Connection refused")
+        with mock.patch.object(occ.http, "fetch", side_effect=fake), \
+                mock.patch.object(occ._routes_a, "fetch_keepalive", return_value=refused):
             paths = occ.fetch(self.tmp)
-        self.assertEqual(calls, [(occ.URL, 180)])
-        self.assertTrue(paths["occ"].exists())
+        return paths, calls, json.loads(paths["fetch_log"].read_text())
+
+    def test_fetch_tries_q_form_first(self):
+        paths, calls, log = self.fetch_with({"startDteMin=01%2F01%2F1980": (200, FIXTURE.read_bytes())})
+        self.assertEqual(len(calls), 1)
+        self.assertIn("ExportToCsv?q=&startDteMin=01%2F01%2F1980", calls[0])
+        self.assertEqual((log["form"], log["scope"], log["shape"]), ("export_q_since_1980", "full", "plain"))
+        self.assertEqual(paths["occ"].read_bytes(), FIXTURE.read_bytes())
+        stats = occ.load(self.con, paths)
+        self.assertNotIn("withdrawal_skipped", stats)
+
+    def test_falls_back_to_this_years_form_as_partial(self):
+        year = occ.datetime.now().year
+        body = FIXTURE.read_bytes()
+        paths, calls, log = self.fetch_with({f"startDteMin=01%2F01%2F{year}": (200, body),
+                                             "ExportToCsv?q=": (200, b"<html>error</html>")})
+        self.assertEqual(log["form"], "export_q_this_year")
+        self.assertEqual(log["scope"], "partial")
+        self.load()
+        with mock.patch.object(occ, "_now", return_value="2026-12-06T06:00:00Z"):
+            stats = occ.load(self.con, paths)
+        self.assertTrue(stats["withdrawal_skipped"].startswith("partial"))
+
+    def test_full_form_with_only_recent_rows_is_partial(self):
+        year = occ.datetime.now().year
+        body = (",".join(occ.EXPECTED) + "\n" + f'"Test Bank, N.A.","1",,,"Austin, TX","FA","Formal Agreement",'
+                f'"0.00","03/02/{year}","AA-ENF-{year}-1",,,,""\n').encode()
+        _, _, log = self.fetch_with({"startDteMin=01%2F01%2F1980": (200, body)})
+        self.assertEqual(log["scope"], "partial")
+
+    def test_search_page_fallback(self):
+        page = (FIXTURE.parent / "search_page.html").read_bytes()
+        paths, calls, log = self.fetch_with({"EASearch/?q=": (200, page)})
+        self.assertEqual(log["form"], "search_page")
+        stats = occ.load(self.con, paths)
+        self.assertEqual(stats["rows_read"], 3)
+        row = self.con.execute("SELECT title, official_url, summary FROM record WHERE title LIKE 'Jack%'").fetchone()
+        self.assertEqual(tuple(row), ("Jack Henry & Associates",
+                                      "https://occ.gov/static/enforcement-actions/ea2013-181.pdf", "Formal Agreement"))
+
+    def test_nothing_answers_raises(self):
+        with self.assertRaises(RuntimeError):
+            self.fetch_with({})
 
 
 if __name__ == "__main__":
