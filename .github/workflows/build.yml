@@ -78,6 +78,7 @@ jobs:
           fi
           mkdir -p build
           cp "$GITHUB_WORKSPACE/build/build-report.json" build/latest.json
+          if [ -f "$GITHUB_WORKSPACE/build/hidden-names.json" ]; then cp "$GITHUB_WORKSPACE/build/hidden-names.json" build/hidden-names.json; fi
           # the audit sample goes with the report it belongs to; without one, drop the old one
           if [ -f "$GITHUB_WORKSPACE/build/audit/sample.json" ]; then
             mkdir -p audit
