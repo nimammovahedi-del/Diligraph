@@ -428,6 +428,8 @@ def _site_stats(con, companies: dict, sources: dict, grades: dict) -> dict:
     return {"records": sum(by_source.values()), "by_source": by_source,
             "records_note": "from " + ", ".join(dict.fromkeys(names)) if names else "from public sources",
             "entities": con.execute("SELECT count(*) FROM entity").fetchone()[0],
+            "companies": con.execute("SELECT count(*) FROM entity WHERE entity_kind = 'company' "
+                                     "AND status = 'active'").fetchone()[0],
             "penalties": round(penalties, 2), "by_decade": by_decade,
             "dated": sum(d["records"] for d in by_decade.values()),
             "grades": grades, "families": len(companies)}
