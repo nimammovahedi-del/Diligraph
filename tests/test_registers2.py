@@ -305,7 +305,7 @@ class BrandAliasMatchTests(unittest.TestCase):
         self.assertEqual(ba["kept"], 2)
         self.assertEqual(ba["dropped:no_ticker"], 1)
         self.assertEqual(ba["dropped:key_on_another_entity"], 2)
-        self.assertEqual(match.DECIDED_BY, "rule:v11")
+        self.assertEqual(match.DECIDED_BY, "rule:v12")
 
     def test_alias_never_in_weak_pass(self):
         con = self.con

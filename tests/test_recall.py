@@ -114,7 +114,7 @@ class RegisterNamesakeTests(unittest.TestCase):
         self.assertIn(f"in the same state, same legal form, treated as duplicates ({carrier})", ev)
         self.assertEqual(mstats["one_substantial_set_aside"], {"register": 1})
         self.assertEqual(mstats["party_outcomes"]["B:several_families_one_substantial"], 1)
-        self.assertEqual(match.DECIDED_BY, "rule:v11")
+        self.assertEqual(match.DECIDED_BY, "rule:v12")
 
     def test_single_word_needs_a_ticker(self):
         con = self.con

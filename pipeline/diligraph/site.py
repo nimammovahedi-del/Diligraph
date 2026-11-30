@@ -202,8 +202,11 @@ def kind_of(r: dict) -> tuple[str, str, str]:
     return KINDS.get(r.get("source") or "", (r.get("agency") or "Public record", "Other", ""))
 
 
-def match_why(grade: str | None, method: str | None, evidence: str | None) -> str:
-    """Why a record is attached to a company, in plain words, from the grade, method and evidence of the match."""
+def match_why(grade: str | None, method: str | None, evidence: str | None, *, member: str | None = None,
+              is_top: bool | None = None) -> str:
+    """Why a record is attached to a company, in plain words, from the grade, method and evidence of the match.
+    member / is_top (the matched family member's name, and whether it is the family's top) make a name-only
+    B say which member carries the name: a subsidiary's name is weaker evidence than the parent's own."""
     ev = (evidence or "").strip()
     while ev.startswith("[") and "]" in ev:          # drop bracketed tags (ownership date, compiled list)
         ev = ev[ev.index("]") + 1:].lstrip()
@@ -226,7 +229,12 @@ def match_why(grade: str | None, method: str | None, evidence: str | None) -> st
     elif "matched through a former name" in low:
         why = "a former name of this company, in use on the date of the record"
     elif "distinctive name" in low:
-        why = "same distinctive name; no other company family has it"
+        why = ("same distinctive name; no other company family has it" if not member or is_top is not False
+               else f"same distinctive name as {member}, a subsidiary; no other company family has it")
+    elif member and is_top:
+        why = f"same name as {member}, the parent company; no other company family has it"
+    elif member and is_top is False:
+        why = f"same name as {member}, a subsidiary; no address to confirm"
     else:
         why = "same name; no other company family has it"
     if low.startswith("matched ignoring spacing"):
