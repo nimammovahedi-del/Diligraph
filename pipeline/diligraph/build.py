@@ -121,10 +121,15 @@ PROBE_NAMES = (           # natural spellings; the keys come from normalize.name
     "Syngenta Crop Protection, LLC", "FMC Corporation", "Bank of America, N.A.", "JPMorgan Chase Bank, N.A.",
     "Pfizer Inc.", "Johnson & Johnson", "Amazon.com Services LLC", "Meta Platforms, Inc.", "Tesla, Inc.",
     "Goodyear Tire & Rubber Company", "Hercules Incorporated", "Citibank, N.A.",
+    # rule:v12: a common word plus a generic industry word, which a small member of a large family may
+    # carry (the NHTSA "Marathon Industries" recall shown on Ford): these should be C unless supported
+    "Marathon Industries", "Eagle Industries, Inc.", "Atlas Industries", "Superior Products",
+    "Pioneer Enterprises", "Liberty Manufacturing",
 )
 PROBE_C_PREFIXES = 4          # most frequent evidence prefixes of a probe's C matches
 PROBE_C_PREFIX_CHARS = 90
 PROBE_ENTITIES = 8
+PROBE_MATCHED = 4             # matched entities per probe, with their place in the family (rule:v12 probe)
 
 
 def _rows(con, sql: str, args: tuple = ()) -> list[dict]:
@@ -403,19 +408,56 @@ def probes(con, own=None, names=None, keys=None) -> dict:
                     + (f" ; ignored stale: {' ; '.join(c['ignored_stale_links'])}" if "ignored_stale_links" in c else "")]
                    if (c := _chain_text(own, canon, names))["chain"] or "ignored_stale_links" in c else [])))
         grades: dict = {}
-        for (g,) in con.execute("""
-                select coalesce(min(m.grade), 'none') from record_party p
+        by_source: dict = {}
+        for g, src, states in con.execute(f"""
+                select coalesce(min(m.grade), 'none'), r.source_id,
+                       (select group_concat(distinct f.addr_state) from record_party f
+                        where f.record_id = p.record_id and f.addr_state is not null
+                          and (f.role = 'facility' or f.party_seq = p.party_seq))
+                from record_party p join record r on r.record_id = p.record_id
                 left join record_match m on m.record_id = p.record_id and m.party_seq = p.party_seq
-                where p.name_norm = ? and p.role in ('defendant', 'respondent')
+                where p.name_norm = ? and p.role in ({match._ROLE_SQL})
                 group by p.record_id, p.party_seq""", (key,)):
             grades[g] = grades.get(g, 0) + 1
-        c_prefixes = [{"evidence": ev, "matches": n} for ev, n in con.execute("""
-                select substr(m.evidence, 1, ?) ev, count(*) n from record_party p
+            b = by_source.setdefault(src, {"grades": {}, "states": {}})
+            b["grades"][g] = b["grades"].get(g, 0) + 1
+            for st in (states or "").split(","):    # the reverse check: where this name is seen in the source
+                if st:
+                    b["states"][st] = b["states"].get(st, 0) + 1
+        for b in by_source.values():
+            b["grades"] = dict(sorted(b["grades"].items()))
+            b["states"] = dict(sorted(b["states"].items(), key=lambda kv: (-kv[1], kv[0]))[:5])
+        prefixes = {}
+        for grade, ev, n in con.execute(f"""
+                select m.grade, substr(m.evidence, 1, ?) ev, count(*) n from record_party p
                 join record_match m on m.record_id = p.record_id and m.party_seq = p.party_seq
-                where p.name_norm = ? and p.role in ('defendant', 'respondent') and m.grade = 'C'
-                group by 1 order by 2 desc, 1 limit ?""", (PROBE_C_PREFIX_CHARS, key, PROBE_C_PREFIXES))]
+                where p.name_norm = ? and p.role in ({match._ROLE_SQL})
+                group by 1, 2 order by 3 desc, 2""", (PROBE_C_PREFIX_CHARS, key)):
+            rows = prefixes.setdefault("c" if grade == "C" else "ab", [])
+            if len(rows) < PROBE_C_PREFIXES:
+                rows.append({"evidence": ev, "matches": n} if grade == "C" else
+                            {"grade": grade, "evidence": ev, "matches": n})
+        # rule:v12 targeted probe: each matched entity's place in its family and the rule that fired
+        matched = []
+        for eid, grade, n, ev in con.execute(f"""
+                select m.entity_id, m.grade, count(*), min(m.evidence) from record_party p
+                join record_match m on m.record_id = p.record_id and m.party_seq = p.party_seq
+                where p.name_norm = ? and p.role in ({match._ROLE_SQL})
+                group by 1, 2 order by 3 desc, 1, 2 limit ?""", (key, PROBE_MATCHED)):
+            fam = con.execute("select f.family_id, f.top_entity_id, (select count(*) from family_member x "
+                              "where x.family_id = f.family_id), m.depth from family_member m "
+                              "join family f using (family_id) where m.entity_id = ?", (eid,)).fetchone()
+            src = ",".join(r[0] for r in con.execute(
+                "select distinct source_id from entity_identifier where entity_id = ? order by 1", (eid,)))
+            matched.append({"entity": f"{eid} {names(eid)}", "grade": grade, "matches": n, "sources": src or "?",
+                            "family_top": f"{fam[1]} {names(fam[1])}" if fam else None,
+                            "family_size": fam[2] if fam else 1, "is_top": bool(fam and fam[1] == eid),
+                            "depth": fam[3] if fam else 0,
+                            "rule": _clip((ev or "").split(":")[0], PROBE_C_PREFIX_CHARS)})
         out[key] = {"entities_total": len(ents), "entities": lines, "parties": sum(grades.values()),
-                    "parties_by_best_grade": dict(sorted(grades.items())), "c_evidence_top": c_prefixes}
+                    "parties_by_best_grade": dict(sorted(grades.items())), "c_evidence_top": prefixes.get("c", []),
+                    "ab_evidence_top": prefixes.get("ab", []), "parties_by_source": dict(sorted(by_source.items())),
+                    "matched_entities": matched}
     return out
 
 
