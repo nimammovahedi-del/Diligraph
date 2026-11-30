@@ -59,6 +59,63 @@
     if (menu) $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   }
 
+  var phone = window.matchMedia('(max-width: 980px)');
+
+  /* ---- phones: long secondary blocks start folded; the full content stays in the page ---- */
+  if (phone.matches) $$('details[data-fold-phone]').forEach(function (d) { d.open = false; });
+  $$('[data-fold-list]').forEach(function (list) {
+    var items = $$('li', list), SHOW = 8;
+    if (items.length <= SHOW + 2) return;
+    var wrap = el('p', null, null, 'fold-more'), b = el('button', 'Show all ' + num(items.length) + ' family members', wrap, 'box mist');
+    b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+    list.parentNode.insertBefore(wrap, list.nextSibling);
+    list.classList.add('folded');
+    var unfold = function () { list.classList.remove('folded'); wrap.hidden = true; b.setAttribute('aria-expanded', 'true'); };
+    b.addEventListener('click', unfold);
+    var toMember = function () { var t = location.hash && document.getElementById(location.hash.slice(1)); if (t && list.contains(t)) { unfold(); t.scrollIntoView(); } };
+    window.addEventListener('hashchange', toMember);
+    toMember();
+  });
+
+  /* ---- company page: section bar (phones), marking the section in view ---- */
+  var jump = $('[data-jump]');
+  if (jump) {
+    var jl = $$('a[href^="#h-"]', jump), heads = jl.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var mark = function () {
+      var y = jump.getBoundingClientRect().bottom + 8, cur = -1;
+      heads.forEach(function (h, i) { if (h && h.closest('section').getBoundingClientRect().top <= y) cur = i; });
+      jl.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      var on = jl[cur];
+      if (on && jump.scrollWidth > jump.clientWidth) jump.scrollLeft = Math.max(0, on.offsetLeft - 16);
+    };
+    var ticking = false;
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; mark(); }); } }, { passive: true });
+    mark();
+  }
+
+  /* ---- long pages on phones: a back-to-top button once the reader is far down ---- */
+  if (!jump) {
+    var topBtn = el('a', null, document.body, 'to-top');
+    topBtn.href = '#top'; topBtn.hidden = true;
+    el('span', '\u2191', topBtn).setAttribute('aria-hidden', 'true');
+    topBtn.appendChild(document.createTextNode(' Top'));
+    var topTick = false;
+    window.addEventListener('scroll', function () {
+      if (topTick) return; topTick = true;
+      requestAnimationFrame(function () { topTick = false; topBtn.hidden = window.scrollY < 2.5 * window.innerHeight; });
+    }, { passive: true });
+  }
+  $$('a[href="#top"]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault(); window.scrollTo(0, 0);
+      var f = $('.brand'); if (f) f.focus({ preventScroll: true });
+    });
+  });
+
+  /* ---- shorter search hint where the box is narrow ---- */
+  if (window.matchMedia('(max-width: 640px)').matches)
+    $$('[data-search] input[data-ph-short]').forEach(function (i) { i.placeholder = i.getAttribute('data-ph-short'); });
+
   /* ---- tables wider than the screen scroll inside their box; say so ---- */
   var markWide = function () {
     $$('.scroll').forEach(function (box) {
@@ -110,18 +167,30 @@
         var seen = {}, hits = rows.filter(function (e) { return key(e[0]).indexOf(q) === 0; }).filter(function (e) {
           var k = e[0] + '|' + e[1]; if (seen[k]) return false; seen[k] = 1; return true;
         });
-        hits.sort(function (a, b) { return b[3] - a[3] || (a[0] < b[0] ? -1 : 1); });
-        list.textContent = '';
-        hits.slice(0, 30).forEach(function (e) {
-          var a = el('a', null, el('li', null, list));
-          a.href = companyUrl(e);
-          el('span', niceName(e[0]), a);
-          el('span', num(e[3]) + (e[3] === 1 ? ' record' : ' records'), a, 'v');
+        /* One row per company family: several member names can match the same family page. The family
+           is named after its parent when the parent's own name is in the shard (its key is the slug's). */
+        var fams = {}, order = [];
+        hits.forEach(function (e) {
+          var f = fams[e[1]];
+          if (!f) { f = fams[e[1]] = { e: e, names: [] }; order.push(f); }
+          f.names.push(e[0]);
         });
-        if (!hits.length) el('li', 'No company name starts with that. Try the first word of the legal name.', list, 'none');
-        first = hits.length ? hits[0] : null;
+        rows.forEach(function (e) { if (fams[e[1]] && key(e[0]) === key(e[1])) fams[e[1]].parent = e[0]; });
+        order.sort(function (a, b) { return b.e[3] - a.e[3] || (a.e[0] < b.e[0] ? -1 : 1); });
+        list.textContent = '';
+        order.slice(0, 30).forEach(function (f) {
+          var a = el('a', null, el('li', null, list)), main = el('span', null, a, 'r-name');
+          a.href = companyUrl(f.e);
+          var head = f.parent || f.names[0];
+          el('span', niceName(head), main);
+          var other = f.names.filter(function (n) { return n !== head; });
+          if (other.length) el('span', (f.parent ? 'Family also includes ' : 'Also ') + niceName(other[0]) + (other.length > 1 ? ' and ' + (other.length - 1) + ' more matching names' : ''), main, 'r-sub');
+          el('span', num(f.e[3]) + (f.e[3] === 1 ? ' record' : ' records'), a, 'v');
+        });
+        if (!order.length) el('li', 'No company name starts with that. Try the first word of the legal name, or browse the company list.', list, 'none');
+        first = order.length ? order[0].e : null;
         list.hidden = false;
-        status.textContent = hits.length ? hits.length + (hits.length === 1 ? ' company found.' : ' companies found.') : 'No companies found.';
+        status.textContent = order.length ? order.length + (order.length === 1 ? ' company family found.' : ' company families found.') : 'No companies found.';
       }).catch(function () {
         list.textContent = '';
         el('li', 'Search could not be loaded. Check your connection and try again.', list, 'none');
@@ -151,8 +220,21 @@
   /* ---- record table: filters and paging ---- */
   function setupRecords(table) {
     var id = table.id, rows = $$('tbody tr', table), filters = $('[data-filters="' + id + '"]'),
-      more = $('[data-more="' + id + '"]'), count = $('[data-count="' + id + '"]'), limit = STEP, test = function () { return true; };
+      more = $('[data-more="' + id + '"]'), count = $('[data-count="' + id + '"]'), limit = STEP, test = function () { return true; },
+      order = $('[data-order="' + id + '"]'), body = $('tbody', table);
     if (rows.length <= STEP && !filters) return;
+    rows.forEach(function (tr, i) { tr.setAttribute('data-i', i); });
+    /* The chosen filter and order live in the address (replaceState), so reload, back and a shared link keep them. */
+    var params = new URLSearchParams(location.search);
+    function save() {
+      var q = new URLSearchParams(location.search), f = filters && $('button[aria-pressed="true"]', filters), o = order && $('button[aria-pressed="true"]', order);
+      ['agency', 'penalty', 'order'].forEach(function (k) { q['delete'](k); });
+      if (f && f.getAttribute('data-f') === 'a') q.set('agency', f.getAttribute('data-v'));
+      if (f && f.getAttribute('data-f') === 'p') q.set('penalty', '1');
+      if (o && o.getAttribute('data-o') === 'v') q.set('order', 'amount');
+      var s = q.toString();
+      history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash);
+    }
     function draw() {
       var shown = 0, match = 0;
       rows.forEach(function (tr) {
@@ -177,9 +259,26 @@
           test = f === 'p' ? function (tr) { return tr.getAttribute('data-p') === '1'; }
             : f === 'a' ? function (tr) { return tr.getAttribute('data-a') === v; }
             : function () { return true; };
-          limit = STEP; draw();
+          limit = STEP; draw(); save();
         });
       });
+      var want = params.get('agency') ? $$('button[data-f="a"]', filters).filter(function (b) { return b.getAttribute('data-v') === params.get('agency'); })[0]
+        : params.get('penalty') ? $('button[data-f="p"]', filters) : null;
+      if (want) want.click();
+    }
+    if (order) {
+      order.hidden = false;
+      $$('button', order).forEach(function (b) {
+        b.addEventListener('click', function () {
+          $$('button', order).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          var byAmount = b.getAttribute('data-o') === 'v';
+          rows.sort(function (x, y) {
+            return (byAmount ? y.getAttribute('data-v') - x.getAttribute('data-v') : 0) || x.getAttribute('data-i') - y.getAttribute('data-i');
+          }).forEach(function (tr) { body.appendChild(tr); });
+          limit = STEP; draw(); save();
+        });
+      });
+      if (params.get('order') === 'amount') $('button[data-o="v"]', order).click();
     }
     if (more) {
       $('[data-step]', more).addEventListener('click', function () { limit += STEP; draw(); });
@@ -398,8 +497,9 @@
       rows.forEach(function (r) {
         var tr = el('tr', null, b), td;
         function cell(label, text, cls) { var c = el('td', text, tr, cls || ''); c.setAttribute('data-h', label); return c; }
-        cell('Date', r.event_date || (r.summary_label ? 'summary, undated' : 'undated'), 'nw');
-        td = cell('Record', null);
+        tr.setAttribute('data-v', r.penalty_usd || 0);
+        cell('Date', r.event_date || (r.summary_label ? 'summary, undated' : 'undated'), 'nw c-date');
+        td = cell('Record', null, 'c-rec');
         el('span', r.agency || 'Agency not given', td, 'small kind'); el('br', null, td);
         if (/^https?:\/\//.test(r.official_url)) { var a = el('a', r.title || r.record_id, td); a.href = r.official_url; a.rel = 'noopener'; }
         else td.textContent = r.title || r.record_id;
@@ -419,9 +519,9 @@
           } else if (r.summary) { el('br', null, td); el('span', r.summary, td, 'small'); }
         }
         if (r.status) { el('br', null, td); el('span', 'Status: ' + r.status, td, 'small muted'); }
-        cell('Amount', money(r.penalty_usd), 'r');
-        cell('Named as', r.party_name);
-        td = cell('Attached to', null);
+        cell('Amount', money(r.penalty_usd), 'r c-amt');
+        cell('Named as', r.party_name, 'c-name' + (key(r.party_name || '') === key(r.matched_entity || '') ? ' same' : ''));
+        td = cell('Attached to', null, 'c-att');
         var m = members[r.matched_entity_id], chain = (m && m.chain_to_top) || [];
         el('span', niceName(r.matched_entity || ''), td); el('br', null, td);
         var rel = !m ? 'in this family' : m.is_top ? 'this company' : chain.length === 1 ? 'subsidiary' : chain.length ? 'subsidiary of ' + niceName(chain[0].parent_name) : 'in this family';

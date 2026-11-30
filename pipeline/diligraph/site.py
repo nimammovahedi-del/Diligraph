@@ -407,7 +407,7 @@ def _nav(current: str) -> str:
         cur = ' aria-current="page"' if key == current else ""
         return f'<a href="{href}"{cur}>{text}</a>'
     return ('<a class="skip" href="#main">Skip to content</a>\n'
-            '<header class="top">\n<nav class="nav" aria-label="Site">\n'
+            '<header class="top" id="top">\n<nav class="nav" aria-label="Site">\n'
             f'<a class="brand" href="/">{MARK}<span>{e(config.PRODUCT)}</span></a>\n'
             f'<p class="nav-tag">{e(TAGLINE)}</p>\n'
             '<div class="nav-links" id="site-menu">'
@@ -472,7 +472,9 @@ def _search_form(input_id: str, placeholder: str = "Search a company") -> str:
             f'<label class="vh" for="{input_id}">Search companies by name</label>\n'
             f'<input id="{input_id}" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" '
             'inputmode="search" enterkeyhint="search" '
-            f'placeholder="{e(placeholder)}" aria-describedby="{input_id}-s" aria-controls="{input_id}-r">\n'
+            f'placeholder="{e(placeholder)}"'
+            + (' data-ph-short="Company or brand name"' if len(placeholder) > 28 else "")
+            + f' aria-describedby="{input_id}-s" aria-controls="{input_id}-r">\n'
             '<button type="submit">Search</button>\n</form>\n'
             f'<p class="vh" id="{input_id}-s" role="status" aria-live="polite"></p>\n'
             f'<ul class="results" id="{input_id}-r" hidden></ul>\n'
@@ -930,12 +932,13 @@ def rows_html(rows: list[dict], top: str, table_id: str, members: dict | None = 
             att += f'<br><strong class="flag">before recorded ownership by {e(top)}</strong>'
         undated = "summary, undated" if r.get("summary_label") else "undated"
         pen = r["penalty_usd"]
-        out.append(f'<tr data-p="{1 if pen else 0}" data-a="{e(r["agency"])}">'
-                   f'<td data-h="Date" class="nw">{e(r["event_date"] or undated)}</td>'
-                   f'<td data-h="Record">{title}</td>'
-                   f'<td data-h="Amount" class="r">{e(money(pen)) if pen is not None else ""}</td>'
-                   f'<td data-h="Named as">{e(r["party_name"])}</td>'
-                   f'<td data-h="Attached to">{att}</td></tr>\n')
+        same = " same" if search_key(r["party_name"]) == search_key(r["matched_entity"] or (m or {}).get("name")) else ""
+        out.append(f'<tr data-p="{1 if pen else 0}" data-v="{pen or 0:g}" data-a="{e(r["agency"])}">'
+                   f'<td data-h="Date" class="nw c-date">{e(r["event_date"] or undated)}</td>'
+                   f'<td data-h="Record" class="c-rec">{title}</td>'
+                   f'<td data-h="Amount" class="r c-amt">{e(money(pen)) if pen is not None else ""}</td>'
+                   f'<td data-h="Named as" class="c-name{same}">{e(r["party_name"])}</td>'
+                   f'<td data-h="Attached to" class="c-att">{att}</td></tr>\n')
     out.append("</tbody>\n</table></div>\n")
     return "".join(out)
 
@@ -968,7 +971,8 @@ def kinds_html(records: list[dict]) -> str:
         groups.setdefault(group, {}).setdefault(label, [0, ex])[0] += 1
     if not groups:
         return ""
-    out = ['<div class="kinds"><h3 class="tile-h">What these records are</h3><div class="kinds-g">']
+    out = ['<details class="kinds" open data-fold-phone><summary><h3 class="tile-h">What these records are</h3></summary>'
+           '<div class="kinds-g">']
     for g in [*GROUPS, SUMMARY_GROUP, "Other"]:
         if g not in groups:
             continue
@@ -976,7 +980,7 @@ def kinds_html(records: list[dict]) -> str:
                         + (f"<dd>{e(ex)}</dd>" if ex else "")
                         for label, (n, ex) in sorted(groups[g].items(), key=lambda kv: (-kv[1][0], kv[0])))
         out.append(f'<div class="kg"><p class="small kg-h">{e(g)}</p><dl>{items}</dl></div>')
-    out.append("</div></div>\n")
+    out.append("</div></details>\n")
     return "".join(out)
 
 
@@ -1000,6 +1004,10 @@ def _filters(records: list[dict]) -> str:
         for a, n in sorted(agencies.items(), key=lambda kv: (-kv[1], kv[0]))[:5]:
             out.append(f'<button type="button" aria-pressed="false" data-f="a" data-v="{e(a)}">{e(agency_short(a))} {n:,}</button>')
     out.append("</div>\n")
+    if 0 < with_pen:
+        out.append('<div class="chips rsort" data-order="recs" hidden><span class="small muted">Order</span>'
+                   '<button type="button" aria-pressed="true" data-o="d">Newest first</button>'
+                   '<button type="button" aria-pressed="false" data-o="v">Largest amount first</button></div>\n')
     return "".join(out)
 
 
@@ -1550,14 +1558,15 @@ def _glance_html(c: dict, f: dict, name: str) -> str:
     if f["big"]:
         items = "".join(f'<li><span class="strong">{e(money(r["penalty_usd"]))}</span> '
                         f'<span class="small muted">{e(r["agency"] or "")} · {e(_yr(r))}</span><br>'
-                        f'<a class="small" href="{e(r["official_url"])}" rel="noopener">{e(_clip(r["title"] or r["record_id"], 54))}</a></li>'
+                        f'<a class="small clamp2" href="{e(r["official_url"])}" rel="noopener" title="{e(r["title"] or r["record_id"])}">'
+                        f'{e(r["title"] or r["record_id"])}</a></li>'
                         for r in f["big"])
         cells.append(("Largest stated amounts", f'<ul class="gl-list">{items}</ul>', ""))
     if f["latest"]:
         r = f["latest"]
         cells.append(("Most recent record", f'<p class="gl-big">{e(r["event_date"])}</p>',
-                      None, f'{e(kind_of(r)[0])}: <a href="{e(r["official_url"])}" rel="noopener">'
-                            f'{e(_clip(r["title"] or r["record_id"], 70))}</a>'))
+                      None, f'{e(kind_of(r)[0])}: <a class="clamp2" href="{e(r["official_url"])}" rel="noopener" '
+                            f'title="{e(r["title"] or r["record_id"])}">{e(r["title"] or r["record_id"])}</a>'))
     if f["agencies"]:
         items = "".join(f'<li><span>{e(agency_short(a) if a != "unknown" else "Agency not given")}</span>'
                         f'<span class="v">{n:,}</span></li>' for a, n in f["agencies"])
@@ -1657,7 +1666,11 @@ def company_html(c: dict, ref_date: str | None = None) -> str:
             f'<a href="/api/v1/company/{e(c["slug"])}.csv">CSV</a>'
             f'<a href="/api/v1/company/{e(c["slug"])}.json">JSON</a></p></div>\n</div>\n'
             f'<div class="span4 vline">{tile}</div>\n</div>\n</section>\n')
-    out = [head, _glance_html(c, f, name)]
+    jump = [("h-glance", "Glance"), ("h-fam", "Family"), ("h-recs", "Records"), ("h-poss", "Possible")]
+    out = [head, '<nav class="jump" aria-label="On this page" data-jump>'
+           + "".join(f'<a href="#{i}">{t}</a>' for i, t in jump)
+           + '<a class="jump-top" href="#top"><span aria-hidden="true">&uarr;</span> Top</a></nav>\n',
+           _glance_html(c, f, name)]
     tips = "".join(f'<li><span class="n">{i}</span><span>{e(x)}</span></li>\n' for i, x in enumerate(look_at(c, f, name), 1))
     out.append('<section class="wrap rule sec tight" aria-labelledby="h-look">\n<div class="grid stack">\n'
                '<div class="span3"><h2 class="mid" id="h-look">What to look at</h2><p class="small muted side-note">'
@@ -1678,7 +1691,7 @@ def company_html(c: dict, ref_date: str | None = None) -> str:
                    + "</div>\n<div class=\"span5\">")
     else:
         out.append('<div class="span9">')
-    out.append('<ol class="list members">\n')
+    out.append('<ol class="list members" data-fold-list>\n')
     for i, m in enumerate(sorted(c["members"], key=lambda m: (not m["is_top"], -m["record_count"], m["name"])), 1):
         bits = [relation(m)]
         if place(m["hq_city"], m["hq_state"]):
@@ -1815,7 +1828,7 @@ def _why_table() -> str:
             '<div class="span3"><h2 class="mid" id="why">Why a record is attached</h2><p class="small muted side-note">'
             "Every row on a company page names the family member the record is attached to, its relation to the "
             "page's company (this company, a subsidiary, or a former name), and one of these reasons.</p></div>\n"
-            '<div class="span9"><div class="scroll"><table><thead><tr><th scope="col">Grade</th><th scope="col">'
+            '<div class="span9"><div class="scroll"><table class="stk"><thead><tr><th scope="col">Grade</th><th scope="col">'
             'Reason shown</th><th scope="col">What it means</th></tr></thead>\n<tbody>\n' + rows
             + "</tbody></table></div></div>\n</div></section>\n")
 
@@ -1904,7 +1917,7 @@ def method_html(sources: list[dict], stats: dict) -> str:
             '<a href="/agencies/employer-summaries/">employer summaries</a>.</p>'
             f'<figure class="tile src-tile"><figcaption><h3>Records loaded by source</h3></figcaption>{src_bars}</figure></div>\n'
             '<div class="span9">'
-            '<div class="scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th>'
+            '<div class="scroll"><table class="stk"><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th>'
             '<th scope="col" class="r">Records</th><th scope="col">Licence</th></tr></thead>\n<tbody>\n'
             + rows + "</tbody></table></div></div>\n</div></section>\n"
             '<section class="wrap rule sec tight"><div class="grid stack">\n'
