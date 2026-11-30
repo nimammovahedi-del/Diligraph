@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#5b10c9">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=d7f780dccd">
+<link rel="stylesheet" href="/assets/site.css?v=3b42867b45">
 <link rel="alternate" type="application/json" href="/api/v1/company/at-and-t-style-corp.json">
-<script src="/assets/site.js?v=d7f780dccd" defer></script>
+<script src="/assets/site.js?v=3b42867b45" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
+<header class="top" id="top">
 <nav class="nav" aria-label="Site">
 <a class="brand" href="/"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="mk-f" d="M1 1h6v6H1zM17 17h6v6h-6z"/><rect class="mk-h" x="10" y="10" width="4" height="4"/><path class="mk-s" d="M7 4h5v5M15 12h5v5"/></svg><span>Diligently</span></a>
 <p class="nav-tag">Company families and their public records</p>
@@ -34,6 +34,7 @@
 <div class="span4 vline"><figure class="tile blue"><figcaption><h2 class="tile-h">Confirmed records by decade</h2></figcaption><svg class="chart" viewBox="0 0 420 190" role="img" aria-label="Confirmed records for AT&amp;T-Style   Corp by decade"><line class="c-axis" x1="0" x2="420" y1="168" y2="168"/><rect class="c-bar hi" x="0.0" y="26.0" width="420.0" height="142.0"/><text class="c-val" x="210.0" y="20.0" text-anchor="middle">1</text><text class="c-lab" x="210.0" y="184" text-anchor="middle">2010s</text></svg><p class="capt">1 confirmed records. Possible matches are not counted.</p></figure></div>
 </div>
 </section>
+<nav class="jump" aria-label="On this page" data-jump><a href="#h-glance">Glance</a><a href="#h-fam">Family</a><a href="#h-recs">Records</a><a href="#h-poss">Possible</a><a class="jump-top" href="#top"><span aria-hidden="true">&uarr;</span> Top</a></nav>
 <section class="wrap rule sec tight" aria-labelledby="h-glance">
 <div class="grid stack">
 <div class="span3"><h2 class="mid" id="h-glance">At a glance</h2><p class="small muted side-note">Facts counted from the records on this page. No scores and no opinions.</p></div>
@@ -41,8 +42,8 @@
 <li><p class="small gl-k">Place in the family</p><p class="gl-big">Single company</p><p class="small muted gl-note">No subsidiaries are on file in the registries.</p></li>
 <li><p class="small gl-k">Members with records</p><p class="numeral sm">1<span class="of"> of 1</span></p><p class="small muted gl-note">family members are named in at least one confirmed record.</p></li>
 <li><p class="small gl-k">Records</p><p class="numeral sm">1</p><p class="small muted gl-note">confirmed, all in 2018.</p></li>
-<li><p class="small gl-k">Largest stated amounts</p><ul class="gl-list"><li><span class="strong">$18</span> <span class="small muted"> · 2018</span><br><a class="small" href="https://echo.epa.gov/enforcement-case-report?id=26" rel="noopener">AT&amp;T-STYLE   CORP</a></li></ul></li>
-<li><p class="small gl-k">Most recent record</p><p class="gl-big">2018-02-01</p><p class="small muted gl-note">EPA case: <a href="https://echo.epa.gov/enforcement-case-report?id=26" rel="noopener">AT&amp;T-STYLE   CORP</a></p></li>
+<li><p class="small gl-k">Largest stated amounts</p><ul class="gl-list"><li><span class="strong">$18</span> <span class="small muted"> · 2018</span><br><a class="small clamp2" href="https://echo.epa.gov/enforcement-case-report?id=26" rel="noopener" title="AT&amp;T-STYLE   CORP">AT&amp;T-STYLE   CORP</a></li></ul></li>
+<li><p class="small gl-k">Most recent record</p><p class="gl-big">2018-02-01</p><p class="small muted gl-note">EPA case: <a class="clamp2" href="https://echo.epa.gov/enforcement-case-report?id=26" rel="noopener" title="AT&amp;T-STYLE   CORP">AT&amp;T-STYLE   CORP</a></p></li>
 <li><p class="small gl-k">Agencies that appear most</p><ul class="gl-ag"><li><span>Agency not given</span><span class="v">1</span></li></ul></li>
 </ul></div>
 </div>
@@ -59,7 +60,7 @@
 <section class="wrap rule sec tight" aria-labelledby="h-fam">
 <div class="grid stack">
 <div class="span3"><h2 class="mid" id="h-fam">Who owns whom</h2><p class="small muted side-note">The family members named in these records. Ownership as reported to the entity registries, with the date each link was first recorded where one is given.</p></div>
-<div class="span9"><ol class="list members">
+<div class="span9"><ol class="list members" data-fold-list>
 <li id="m-de-2ywfvcy7y5"><span class="n">1</span><span>AT&amp;T-Style   Corp<br><span class="small muted">this company; WA; LEI 54930000000000000118</span></span><span class="v">1 record</span></li>
 </ol></div>
 </div>
@@ -68,12 +69,13 @@
 <div class="grid stack">
 <div class="span3"><h2 class="mid" id="h-recs">Records</h2><p class="small muted side-note">Newest first. Each title links to the official record. Each row shows the family member it is attached to and why.</p></div>
 <div class="span9">
-<div class="kinds"><h3 class="tile-h">What these records are</h3><div class="kinds-g"><div class="kg"><p class="small kg-h">Environment</p><dl><dt>EPA case <span class="v">1</span></dt><dd>A civil case under federal environmental law, such as the Clean Air or Clean Water Act, from the EPA&#x27;s ECHO database.</dd></dl></div></div></div>
+<details class="kinds" open data-fold-phone><summary><h3 class="tile-h">What these records are</h3></summary><div class="kinds-g"><div class="kg"><p class="small kg-h">Environment</p><dl><dt>EPA case <span class="v">1</span></dt><dd>A civil case under federal environmental law, such as the Clean Air or Clean Water Act, from the EPA&#x27;s ECHO database.</dd></dl></div></div></details>
 <div class="chips" data-filters="recs" hidden><button type="button" aria-pressed="true" data-f="all">All 1</button></div>
+<div class="chips rsort" data-order="recs" hidden><span class="small muted">Order</span><button type="button" aria-pressed="true" data-o="d">Newest first</button><button type="button" aria-pressed="false" data-o="v">Largest amount first</button></div>
 <div class="scroll"><table class="recs" id="recs">
 <thead><tr><th scope="col">Date</th><th scope="col">Record</th><th scope="col" class="r">Amount</th><th scope="col">Name in the record</th><th scope="col">Attached to, and why</th></tr></thead>
 <tbody>
-<tr data-p="1" data-a=""><td data-h="Date" class="nw">2018-02-01</td><td data-h="Record"><span class="small kind">EPA case · agency not given</span><br><a href="https://echo.epa.gov/enforcement-case-report?id=26" rel="noopener">AT&amp;T-STYLE   CORP</a></td><td data-h="Amount" class="r">$18</td><td data-h="Named as">AT&amp;T-STYLE   CORP</td><td data-h="Attached to"><a href="#m-de-2ywfvcy7y5">AT&amp;T-Style   Corp</a><br><span class="small rel">this company</span><br><span class="small muted">Same distinctive name; no other company family has it</span> <span class="pill g-a" title="A: the name matches and the record is corroborated by an address or identifier of the company.">A</span></td></tr>
+<tr data-p="1" data-v="18" data-a=""><td data-h="Date" class="nw c-date">2018-02-01</td><td data-h="Record" class="c-rec"><span class="small kind">EPA case · agency not given</span><br><a href="https://echo.epa.gov/enforcement-case-report?id=26" rel="noopener">AT&amp;T-STYLE   CORP</a></td><td data-h="Amount" class="r c-amt">$18</td><td data-h="Named as" class="c-name same">AT&amp;T-STYLE   CORP</td><td data-h="Attached to" class="c-att"><a href="#m-de-2ywfvcy7y5">AT&amp;T-Style   Corp</a><br><span class="small rel">this company</span><br><span class="small muted">Same distinctive name; no other company family has it</span> <span class="pill g-a" title="A: the name matches and the record is corroborated by an address or identifier of the company.">A</span></td></tr>
 </tbody>
 </table></div>
 <p class="small muted" data-count="recs" role="status" hidden></p>
