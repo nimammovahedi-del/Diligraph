@@ -197,9 +197,9 @@ class LastGoodCopyTests(unittest.TestCase):
         self.assertEqual(own, set(build.OWN_STORE_COLLECTORS))
         self.assertTrue(build.OWN_STORE_COLLECTORS <= build.OPTIONAL_COLLECTORS)
         self.assertFalse(build.OWN_STORE_COLLECTORS & build.CACHED_COLLECTORS)
-        for name in ("occ_enforcement", "doj_corporate_crime", "fincen_enforcement", "aftermath", "form5500"):
+        for name in ("occ_enforcement", "fincen_enforcement", "aftermath", "form5500"):
             self.assertTrue(build._keeps_last_good(name), name)
-        for name in ("sam_exclusions", "doj_press", "dol_osha", "echo", "edgar"):
+        for name in ("sam_exclusions", "doj_press", "dol_osha", "echo", "edgar", "doj_corporate_crime"):
             self.assertFalse(build._keeps_last_good(name), name)
 
 

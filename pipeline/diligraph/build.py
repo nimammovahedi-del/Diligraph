@@ -96,6 +96,7 @@ OWN_STORE_COLLECTORS = frozenset(("cftc_enforcement", "court_cases", "doj_press"
                                   "eeoc_press", "ftc_cases", "nlrb_cases"))
 OWN_STORE_COLLECTORS = OWN_STORE_COLLECTORS | {"fcc_enforcement", "dot_aviation_orders"}   # routes-b stores (_routesb.Store)
 OWN_STORE_COLLECTORS = OWN_STORE_COLLECTORS | {"ferc_penalties", "state_ag_press"}   # routes-b2 stores (_routesb.Store)
+OWN_STORE_COLLECTORS = OWN_STORE_COLLECTORS | {"doj_corporate_crime"}   # page store (live, archive, seed pages)
 # Every other optional collector keeps a last good copy of what it fetched under <cache>/<name>/:
 # saved after a fetch and load that worked, loaded (at any age) when the source fails, so that
 # its records stay on the site. A copy over LAST_GOOD_MAX_BYTES is not saved (the big register
