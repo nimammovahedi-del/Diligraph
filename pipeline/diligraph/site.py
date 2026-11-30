@@ -35,7 +35,23 @@ HOW_MADE = (
 )
 # ---- the words the site uses to describe itself, in one place (the product name is config.PRODUCT)
 TAGLINE = "Company families and their public records"
-HEADLINE = "Every company and its subsidiaries, on the record"
+HEADLINE = "Every company and its subsidiaries, on the record"      # used when the count is unknown
+
+
+def headline(companies: int | None) -> str:
+    """The landing headline with the real number of active companies in the register, rounded
+    down so it never overstates: 1,108,646 -> "1.1 million companies and their subsidiaries, on
+    the record"."""
+    n = int(companies or 0)
+    if n >= 1_000_000:
+        count = f"{(n // 100_000) / 10:g} million"
+    elif n >= 1_000:
+        count = f"{(n // 1_000) * 1_000:,}"
+    elif n > 0:
+        count = f"{n:,}"
+    else:
+        return HEADLINE
+    return f"{count} companies and their subsidiaries, on the record"
 PITCH = ("Look up any company to see its whole corporate family in one place, who owns whom, plus every public "
          "record tied to any member, explained in plain words.")
 ABOUT = ("A free lookup of company families: who owns whom, and the public records from government sources tied "
@@ -714,7 +730,7 @@ def home_html(ctx: dict) -> str:
                  + bars_svg(_decade_bars(s["by_decade"]), "Dated records by decade") + "\n")
     hero = ('<section class="blueblock" aria-labelledby="h-hero">\n<div class="wrap">\n<div class="grid stack hero">\n'
             '<div class="span7 between">\n'
-            f'<h1 class="giant hero-title" id="h-hero">{e(HEADLINE)}</h1>\n'
+            f'<h1 class="giant hero-title" id="h-hero">{e(headline(s.get("companies")))}</h1>\n'
             f'<div id="search">\n<p class="lead hero-lead">{e(PITCH)}</p>\n'
             + _search_form("q", "Type a company name, such as a brand or its parent") + "</div>\n</div>\n"
             f'<div class="span5 hero-aside">\n{aside}</div>\n'
