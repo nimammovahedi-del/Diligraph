@@ -2,13 +2,13 @@
  "names": [
   {
    "key": "US POSTAL SERVICE",
-   "hidden_rows": 817,
+   "hidden_rows": 820,
    "as_written": "US. POSTAL SERVICE",
    "entities_total": 0,
    "entities": [],
-   "parties": 817,
+   "parties": 820,
    "parties_by_best_grade": {
-    "none": 817
+    "none": 820
    },
    "c_evidence_top": []
   },
@@ -164,13 +164,13 @@
   },
   {
    "key": "UNITED STATES POSTAL SERVICE",
-   "hidden_rows": 384,
+   "hidden_rows": 385,
    "as_written": "United States Postal service",
    "entities_total": 0,
    "entities": [],
-   "parties": 384,
+   "parties": 385,
    "parties_by_best_grade": {
-    "none": 384
+    "none": 385
    },
    "c_evidence_top": []
   },
@@ -552,9 +552,9 @@
     "de_es5fxr9fj7 | PACIFIC GAS & ELECTRIC Co | sec_edgar | merged->de_8q3d7tbkx1 | US-CA | OAKLAND, CA | cik:0000075488 | names:legal | family df_keyekxa2tk top de_keyekxa2tk size 2 | resolve:merged:name | chain: ultimate_parent: PACIFIC GAS AND ELECTRIC COMPANY [de_8q3d7tbkx1] -> PG&E CORPORATION [de_keyekxa2tk] 2017-05-31..open conf 0.95 gleif_rr",
     "de_g3sf0rfm0q | PACIFIC GAS AND ELECTRIC COMPANY | fmcsa_census | active | - | DAVIS, CA | - | names:legal | no family row (standalone) | resolve:-"
    ],
-   "parties": 177,
+   "parties": 187,
    "parties_by_best_grade": {
-    "B": 11,
+    "B": 21,
     "C": 166
    },
    "c_evidence_top": [
@@ -648,9 +648,9 @@
     "de_t3cwe67nj2 | Target Corporation | gleif_lei | active | US-MN | Minneapolis, MN | lei:8WDDFXB5T1Z6J0XC1L66 | names:legal | family df_t3cwe67nj2 top de_t3cwe67nj2 size 3 | resolve:survivor of de_nzjss8bnfn,de_v6yj5b1gep",
     "de_v6yj5b1gep | TARGET CORPORATION | dol_form5500 | merged->de_t3cwe67nj2 | - | BROOKLYN PARK, MN | - | names:legal | family df_t3cwe67nj2 top de_t3cwe67nj2 size 3 | resolve:merged:ein"
    ],
-   "parties": 391,
+   "parties": 395,
    "parties_by_best_grade": {
-    "B": 233,
+    "B": 237,
     "C": 158
    },
    "c_evidence_top": [
@@ -738,9 +738,9 @@
     "de_m0hfd0tjvr | SAFEWAY INC | fmcsa_census | active | - | BOISE, ID | - | names:legal | no family row (standalone) | resolve:-",
     "de_q5d355tdhp | SAFEWAY INC. | dol_form5500 | merged->de_385y2p8jtb | - | PLEASANTON, CA | - | names:legal | family df_385y2p8jtb top de_385y2p8jtb size 1 | resolve:merged:ein"
    ],
-   "parties": 172,
+   "parties": 173,
    "parties_by_best_grade": {
-    "B": 26,
+    "B": 27,
     "C": 146
    },
    "c_evidence_top": [
@@ -892,9 +892,9 @@
     "de_etz0t4fmk0 | General Motors Co | sec_edgar | merged->de_78hbe7fx6x | - | DETROIT, MI | cik:0001467858,ticker:GM | names:legal | family df_78hbe7fx6x top de_78hbe7fx6x size 80 | resolve:merged:unique_name",
     "de_m5h7y60syv | GENERAL MOTORS LLC | dol_form5500 | active | - | DETROIT, MI | - | names:legal | family df_m5h7y60syv top de_m5h7y60syv size 1 | resolve:-"
    ],
-   "parties": 277,
+   "parties": 278,
    "parties_by_best_grade": {
-    "B": 140,
+    "B": 141,
     "C": 137
    },
    "c_evidence_top": [
@@ -939,6 +939,30 @@
     "none": 135
    },
    "c_evidence_top": []
+  },
+  {
+   "key": "COLUMBIA GAS TRANSMISSION",
+   "hidden_rows": 133,
+   "as_written": "Columbia Gas Transmission, LLC",
+   "entities_total": 2,
+   "entities": [
+    "de_hbfrpvap4p | COLUMBIA GAS TRANSMISSION CORPORATION | fmcsa_census | active | - | HOUSTON, TX | - | names:legal | family df_hbfrpvap4p top de_hbfrpvap4p size 1 | resolve:-",
+    "de_z5tvv5ynq2 | Columbia Gas Transmission, LLC | gleif_lei | active | US-DE | Merrillville, IN | lei:5493000KJ52AENZD8973 | names:legal | family df_z5tvv5ynq2 top de_z5tvv5ynq2 size 1 | resolve:-"
+   ],
+   "parties": 133,
+   "parties_by_best_grade": {
+    "C": 133
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'COLUMBIA GAS TRANSMISSION CORPORATION' of [de_hbfrpvap4p",
+     "matches": 133
+    },
+    {
+     "evidence": "2 candidate families: legal name 'Columbia Gas Transmission, LLC' of [de_z5tvv5ynq2]; no a",
+     "matches": 133
+    }
+   ]
   },
   {
    "key": "MONSANTO",
@@ -1012,10 +1036,10 @@
     "de_6wfkh84dcc | DOLLAR GENERAL CORPORATION | dol_form5500 | merged->de_5nwkx3fc27 | - | GOODLETTSVILLE, TN | - | names:legal | family df_5nwkx3fc27 top de_5nwkx3fc27 size 1 | resolve:merged:ein",
     "de_zmhkfdea8v | DOLLAR GENERAL CORP | sec_edgar | merged->de_5nwkx3fc27 | US-TN | GOODLETTSVILLE, TN | cik:0000029534,ticker:DG | names:legal | family df_5nwkx3fc27 top de_5nwkx3fc27 size 1 | resolve:merged:name"
    ],
-   "parties": 196,
+   "parties": 201,
    "parties_by_best_grade": {
     "A": 31,
-    "B": 40,
+    "B": 45,
     "C": 125
    },
    "c_evidence_top": [
@@ -1094,9 +1118,9 @@
     "de_p9b3v2chas | INTERNATIONAL PAPER COMPANY | dol_form5500 | merged->de_3t7es9cszf | - | MEMPHIS, TN | - | names:legal | family df_3t7es9cszf top de_3t7es9cszf size 4 | resolve:merged:ein",
     "de_qztz32ah8a | INTERNATIONAL PAPER CO | sec_edgar | active | - | -, - | cik:0001283246 | names:legal | no family row (standalone) | resolve:refused:key_on_several_sec (gleif de_3t7es9cszf)"
    ],
-   "parties": 259,
+   "parties": 260,
    "parties_by_best_grade": {
-    "B": 143,
+    "B": 144,
     "C": 116
    },
    "c_evidence_top": [
@@ -1277,9 +1301,9 @@
     "de_ta33818wym | SOUTHERN CALIFORNIA EDISON COMPANY | fmcsa_census | active | - | ROSEMEAD, CA | - | names:legal | no family row (standalone) | resolve:-",
     "de_y1682rn822 | SOUTHERN CALIFORNIA EDISON COMPANY | gleif_lei | active | US-CA | ROSEMEAD, CA | lei:9R1Z5I36FERIBVKW4P77 | names:legal | family df_ztyqkbhate top de_ztyqkbhate size 2 | resolve:survivor of de_5g9eym8d35,de_p1fedjpw0f | chain: ultimate_parent: SOUTHERN CALIFORNIA EDISON COMPANY [de_y1682rn822] -> EDISON INTERNATIONAL [de_ztyqkbhate] 2018-09-18..open conf 0.95 gleif_rr"
    ],
-   "parties": 118,
+   "parties": 119,
    "parties_by_best_grade": {
-    "B": 10,
+    "B": 11,
     "C": 108
    },
    "c_evidence_top": [
@@ -1306,6 +1330,41 @@
     {
      "evidence": "one candidate family, but register entity HQ in FL, party's own address in MD: legal name ",
      "matches": 107
+    }
+   ]
+  },
+  {
+   "key": "MARATHON OIL",
+   "hidden_rows": 107,
+   "as_written": "Marathon Oil Corp.",
+   "entities_total": 5,
+   "entities": [
+    "de_1hqaw5q1xe | MARATHON OIL COMPANY | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | family df_1hqaw5q1xe top de_1hqaw5q1xe size 1 | resolve:-",
+    "de_1y50khcsht | MARATHON OIL CO/NEW | sec_edgar | active | US-OH | HOUSTON, TX | cik:0000357293 | names:legal | family df_1y50khcsht top de_1y50khcsht size 1 | resolve:refused:several_gleif_candidates",
+    "de_k4jadn2b7g | Marathon Oil Corporation | gleif_lei | active | US-DE | Houston, TX | lei:1FRVQX2CRLGC1XLP5727 | names:legal | family df_k4jadn2b7g top de_k4jadn2b7g size 2 | resolve:survivor of de_qwmk4rggk0",
+    "de_qwmk4rggk0 | MARATHON OIL CORP | sec_edgar | merged->de_k4jadn2b7g | US-DE | HOUSTON, TX | cik:0000101778 | names:legal | family df_k4jadn2b7g top de_k4jadn2b7g size 2 | resolve:merged:name",
+    "de_z1x3t3hhnr | Marathon Oil Company | gleif_lei | active | US-OH | Houston, TX | lei:NOV753JOSQG5LMY3ET80 | names:legal | family df_z1x3t3hhnr top de_z1x3t3hhnr size 1 | resolve:- | chain: - ; ignored stale: direct_parent: Marathon Oil Company [de_z1x3t3hhnr] -> Marathon Oil Corporation [de_k4jadn2b7g] 1990-12-31..open conf 0.3 gleif_rr ; ultimate_parent: Marathon Oil Company [de_z1x3t3hhnr] -> Marathon Oil Corporation [de_k4jadn2b7g] 1990-12-31..open conf 0.3 gleif_rr"
+   ],
+   "parties": 107,
+   "parties_by_best_grade": {
+    "C": 107
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "3 candidate families: legal name 'MARATHON OIL CORP' of [de_k4jadn2b7g] (merged duplicate ",
+     "matches": 105
+    },
+    {
+     "evidence": "3 candidate families: legal name 'MARATHON OIL CO/NEW' of [de_1y50khcsht]; no address or i",
+     "matches": 100
+    },
+    {
+     "evidence": "3 candidate families: legal name 'Marathon Oil Company' of [de_z1x3t3hhnr]; no address or ",
+     "matches": 100
+    },
+    {
+     "evidence": "3 candidate families: legal name 'MARATHON OIL CO/NEW' of [de_1y50khcsht]; facility 'MARAT",
+     "matches": 3
     }
    ]
   },
@@ -1422,6 +1481,43 @@
     "none": 104
    },
    "c_evidence_top": []
+  },
+  {
+   "key": "SUNOCO",
+   "hidden_rows": 103,
+   "as_written": "Sunoco, Inc. (R&M) f/k/a/ Sun Oil Co.",
+   "entities_total": 7,
+   "entities": [
+    "de_1q76awrw0c | SUNOCO, LLC | gleif_lei | active | US-DE | WILMINGTON, DE | lei:549300XMYTTASKDZH073 | names:legal | family df_5494txvfyy top de_5494txvfyy size 34 | resolve:survivor of de_sqpw5dw6md | chain: ultimate_parent: SUNOCO, LLC [de_1q76awrw0c] -> ENERGY TRANSFER LP [de_5494txvfyy] 2023-06-27..open conf 0.7 gleif_rr",
+    "de_f761vtdc42 | SUNOCO LP | gleif_lei | active | US-TX | DALLAS, TX | lei:54930001NJU8E40NQ561 | names:legal | family df_5494txvfyy top de_5494txvfyy size 34 | resolve:- | chain: ultimate_parent: SUNOCO LP [de_f761vtdc42] -> ENERGY TRANSFER LP [de_5494txvfyy] 2026-10-12..open conf 0.7 gleif_rr",
+    "de_kcgx5ep750 | SUNOCO INC | sec_edgar | active | US-PA | PHILADELPHIA, PA | cik:0000095304 | names:legal | family df_kcgx5ep750 top de_kcgx5ep750 size 1 | resolve:refused:several_gleif_candidates_one_family",
+    "de_qa820sqjgx | Sunoco LP | sec_edgar | active | US-OK | DALLAS, TX | cik:0001552275,ticker:SUN | names:legal | family df_qa820sqjgx top de_qa820sqjgx size 1 | resolve:refused:jurisdiction_differs (gleif de_f761vtdc42)",
+    "de_sqpw5dw6md | Sunoco, LLC | sec_edgar | merged->de_1q76awrw0c | US-DE | NEWTOWN SQUARE, PA | cik:0001678592 | names:legal | family df_5494txvfyy top de_5494txvfyy size 34 | resolve:merged:name | chain: ultimate_parent: SUNOCO, LLC [de_1q76awrw0c] -> ENERGY TRANSFER LP [de_5494txvfyy] 2023-06-27..open conf 0.7 gleif_rr",
+    "de_vaq7m7bfr2 | SUNOCO, INC. | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | family df_vaq7m7bfr2 top de_vaq7m7bfr2 size 1 | resolve:refused:ein_hq_state_conflict (gleif de_kcgx5ep750)",
+    "de_vzzg3jq332 | Energy Transfer (R&M), LLC | gleif_lei | active | US-PA | NEWTON, PA | lei:549300U4W5BUTYJ3Y071 | names:former | family df_5494txvfyy top de_5494txvfyy size 34 | resolve:- | chain: ultimate_parent: Energy Transfer (R&M), LLC [de_vzzg3jq332] -> ENERGY TRANSFER LP [de_5494txvfyy] 2023-04-06..open conf 0.7 gleif_rr"
+   ],
+   "parties": 103,
+   "parties_by_best_grade": {
+    "C": 103
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "4 candidate families: legal name 'Sunoco LP' of [de_qa820sqjgx]; no address or identifier ",
+     "matches": 103
+    },
+    {
+     "evidence": "4 candidate families: legal name 'SUNOCO, INC.' of [de_vaq7m7bfr2]; no address or identifi",
+     "matches": 102
+    },
+    {
+     "evidence": "4 candidate families: legal name 'SUNOCO, LLC' of [de_1q76awrw0c]; no address or identifie",
+     "matches": 100
+    },
+    {
+     "evidence": "4 candidate families: legal name 'SUNOCO INC' of [de_kcgx5ep750]; no address or identifier",
+     "matches": 81
+    }
+   ]
   },
   {
    "key": "RAYSEARCH LABORATORIES AB",
@@ -1553,39 +1649,50 @@
    "c_evidence_top": []
   },
   {
-   "key": "SUNOCO",
-   "hidden_rows": 98,
-   "as_written": "Sunoco, Inc. (R&M) f/k/a/ Sun Oil Co.",
-   "entities_total": 7,
+   "key": "BUCKEYE PARTNERS",
+   "hidden_rows": 97,
+   "as_written": "Buckeye Partners, L.P.",
+   "entities_total": 3,
    "entities": [
-    "de_1q76awrw0c | SUNOCO, LLC | gleif_lei | active | US-DE | WILMINGTON, DE | lei:549300XMYTTASKDZH073 | names:legal | family df_5494txvfyy top de_5494txvfyy size 34 | resolve:survivor of de_sqpw5dw6md | chain: ultimate_parent: SUNOCO, LLC [de_1q76awrw0c] -> ENERGY TRANSFER LP [de_5494txvfyy] 2023-06-27..open conf 0.7 gleif_rr",
-    "de_f761vtdc42 | SUNOCO LP | gleif_lei | active | US-TX | DALLAS, TX | lei:54930001NJU8E40NQ561 | names:legal | family df_5494txvfyy top de_5494txvfyy size 34 | resolve:- | chain: ultimate_parent: SUNOCO LP [de_f761vtdc42] -> ENERGY TRANSFER LP [de_5494txvfyy] 2026-10-12..open conf 0.7 gleif_rr",
-    "de_kcgx5ep750 | SUNOCO INC | sec_edgar | active | US-PA | PHILADELPHIA, PA | cik:0000095304 | names:legal | family df_kcgx5ep750 top de_kcgx5ep750 size 1 | resolve:refused:several_gleif_candidates_one_family",
-    "de_qa820sqjgx | Sunoco LP | sec_edgar | active | US-OK | DALLAS, TX | cik:0001552275,ticker:SUN | names:legal | family df_qa820sqjgx top de_qa820sqjgx size 1 | resolve:refused:jurisdiction_differs (gleif de_f761vtdc42)",
-    "de_sqpw5dw6md | Sunoco, LLC | sec_edgar | merged->de_1q76awrw0c | US-DE | NEWTOWN SQUARE, PA | cik:0001678592 | names:legal | family df_5494txvfyy top de_5494txvfyy size 34 | resolve:merged:name | chain: ultimate_parent: SUNOCO, LLC [de_1q76awrw0c] -> ENERGY TRANSFER LP [de_5494txvfyy] 2023-06-27..open conf 0.7 gleif_rr",
-    "de_vaq7m7bfr2 | SUNOCO, INC. | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | family df_vaq7m7bfr2 top de_vaq7m7bfr2 size 1 | resolve:refused:ein_hq_state_conflict (gleif de_kcgx5ep750)",
-    "de_vzzg3jq332 | Energy Transfer (R&M), LLC | gleif_lei | active | US-PA | NEWTON, PA | lei:549300U4W5BUTYJ3Y071 | names:former | family df_5494txvfyy top de_5494txvfyy size 34 | resolve:- | chain: ultimate_parent: Energy Transfer (R&M), LLC [de_vzzg3jq332] -> ENERGY TRANSFER LP [de_5494txvfyy] 2023-04-06..open conf 0.7 gleif_rr"
+    "de_eqxq1ytpxn | BUCKEYE PARTNERS, L.P. | gleif_lei | active | US-DE | Houston, TX | lei:549300C1PQJLVEIUBK50 | names:legal | family df_eqxq1ytpxn top de_eqxq1ytpxn size 1 | resolve:survivor of de_y5h9fzmv4x",
+    "de_n0vtv5zf5p | IFM FLIQ HOLDINGS 2 LLC | fmcsa_census | active | - | HOUSTON, TX | - | names:trading | family df_n0vtv5zf5p top de_n0vtv5zf5p size 1 | resolve:-",
+    "de_y5h9fzmv4x | BUCKEYE PARTNERS, L.P. | sec_edgar | merged->de_eqxq1ytpxn | US-DE | HOUSTON, TX | cik:0000805022 | names:legal | family df_eqxq1ytpxn top de_eqxq1ytpxn size 1 | resolve:merged:name"
    ],
-   "parties": 98,
+   "parties": 97,
    "parties_by_best_grade": {
-    "C": 98
+    "C": 97
    },
    "c_evidence_top": [
     {
-     "evidence": "4 candidate families: legal name 'Sunoco LP' of [de_qa820sqjgx]; no address or identifier ",
-     "matches": 98
-    },
-    {
-     "evidence": "4 candidate families: legal name 'SUNOCO, INC.' of [de_vaq7m7bfr2]; no address or identifi",
+     "evidence": "2 candidate families: legal name 'BUCKEYE PARTNERS, L.P.' of [de_eqxq1ytpxn]; no address o",
      "matches": 97
     },
     {
-     "evidence": "4 candidate families: legal name 'SUNOCO, LLC' of [de_1q76awrw0c]; no address or identifie",
-     "matches": 95
+     "evidence": "2 candidate families: trading name 'BUCKEYE PARTNERS LP' of [de_n0vtv5zf5p]; no address or",
+     "matches": 97
+    }
+   ]
+  },
+  {
+   "key": "CONOCO",
+   "hidden_rows": 97,
+   "as_written": "Conoco, Inc.",
+   "entities_total": 1,
+   "entities": [
+    "de_jn4rrv1s64 | CONOCOPHILLIPS HOLDING CO | sec_edgar | active | US-DE | HOUSTON, TX | cik:0001066806 | names:former | family df_jn4rrv1s64 top de_jn4rrv1s64 size 1 | resolve:-"
+   ],
+   "parties": 97,
+   "parties_by_best_grade": {
+    "C": 97
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "one candidate family, former name not in use at the case date (or undated): former name 'C",
+     "matches": 56
     },
     {
-     "evidence": "4 candidate families: legal name 'SUNOCO INC' of [de_kcgx5ep750]; no address or identifier",
-     "matches": 76
+     "evidence": "one candidate family, former name, but the name is not distinctive: former name 'CONOCO IN",
+     "matches": 41
     }
    ]
   },
@@ -1628,6 +1735,18 @@
    ]
   },
   {
+   "key": "UNION OIL COMPANY OF CALIFORNIA",
+   "hidden_rows": 95,
+   "as_written": "Union Oil Company of California dba Unocal",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 95,
+   "parties_by_best_grade": {
+    "none": 95
+   },
+   "c_evidence_top": []
+  },
+  {
    "key": "WATTS REGULATOR",
    "hidden_rows": 95,
    "as_written": "Watts Regulator Company",
@@ -1638,6 +1757,27 @@
     "none": 95
    },
    "c_evidence_top": []
+  },
+  {
+   "key": "ENTERPRISES PRODUCTS OPERATING",
+   "hidden_rows": 94,
+   "as_written": "Enterprise Products Operating, LLC",
+   "entities_total": 3,
+   "entities": [
+    "de_2kfy2gnhp9 | ENTERPRISE PRODUCTS OPERATING LLC | fmcsa_census | active | - | HOUSTON, TX | - | names:legal | family df_2kfy2gnhp9 top de_2kfy2gnhp9 size 1 | resolve:-",
+    "de_641d090zv6 | ENTERPRISE PRODUCTS OPERATING LLC | gleif_lei | active | US-TX | HOUSTON, TX | lei:5493004LGN656HWLDA30 | names:legal | family df_641d090zv6 top de_641d090zv6 size 1 | resolve:survivor of de_s5pk0rjvcr",
+    "de_s5pk0rjvcr | Enterprise Products Operating LLC | sec_edgar | merged->de_641d090zv6 | US-TX | HOUSTON, TX | cik:0001410664 | names:legal | family df_641d090zv6 top de_641d090zv6 size 1 | resolve:merged:name"
+   ],
+   "parties": 94,
+   "parties_by_best_grade": {
+    "C": 94
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "one candidate family, name not distinctive (significant: OPERATING): legal name 'ENTERPRIS",
+     "matches": 94
+    }
+   ]
   },
   {
    "key": "JOHNSON CONTROLS",
@@ -1687,9 +1827,9 @@
     "de_js6c6km966 | HOME DEPOT, INC. | sec_edgar | merged->de_pw23zfvgg0 | US-DE | ATLANTA, GA | cik:0000354950,ticker:HD | names:legal,former | family df_pw23zfvgg0 top de_pw23zfvgg0 size 2 | resolve:merged:name",
     "de_pw23zfvgg0 | THE HOME DEPOT, INC. | gleif_lei | active | US-DE | Atlanta, GA | lei:QEKMOTMBBKA8I816DO57 | names:legal | family df_pw23zfvgg0 top de_pw23zfvgg0 size 2 | resolve:survivor of de_h21y6nnb5p,de_js6c6km966"
    ],
-   "parties": 104,
+   "parties": 106,
    "parties_by_best_grade": {
-    "B": 11,
+    "B": 13,
     "C": 93
    },
    "c_evidence_top": [
@@ -1767,6 +1907,39 @@
    "c_evidence_top": []
   },
   {
+   "key": "KERRY",
+   "hidden_rows": 92,
+   "as_written": "Kerry, Inc.",
+   "entities_total": 3,
+   "entities": [
+    "de_57rw0wxqyq | KERRY INC. | dol_form5500 | active | - | BELOIT, WI | - | names:legal | family df_57rw0wxqyq top de_57rw0wxqyq size 1 | resolve:-",
+    "de_fnjnr5xjxz | KERRY INC. | gleif_lei | active | US-DE | BELOIT, WI | lei:254900WC09LFTFJ6YC87 | names:legal | family df_0g0npj85zt top de_0g0npj85zt size 9 | resolve:- | chain: ultimate_parent: KERRY INC. [de_fnjnr5xjxz] -> KERRY GROUP PUBLIC LIMITED COMPANY [de_0g0npj85zt] 1983-10-05..open conf 0.95 gleif_rr",
+    "de_t5wr4xckmf | THE KERRY COMPANY, INC. | dol_form5500 | active | - | ALLISON PARK, PA | - | names:legal | family df_t5wr4xckmf top de_t5wr4xckmf size 1 | resolve:-"
+   ],
+   "parties": 92,
+   "parties_by_best_grade": {
+    "C": 92
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'THE KERRY COMPANY, INC.' of [de_t5wr4xckmf]; no address ",
+     "matches": 82
+    },
+    {
+     "evidence": "2 candidate families: legal name 'KERRY INC.' of [de_fnjnr5xjxz]; party's own address Belo",
+     "matches": 68
+    },
+    {
+     "evidence": "2 candidate families: legal name 'KERRY INC.' of [de_fnjnr5xjxz]; no address or identifier",
+     "matches": 12
+    },
+    {
+     "evidence": "3 candidate families: legal name 'KERRY INC.' of [de_57rw0wxqyq]; no address or identifier",
+     "matches": 10
+    }
+   ]
+  },
+  {
    "key": "ASP GLOBAL",
    "hidden_rows": 91,
    "as_written": "ASP Global, LLC. dba Anatomy Supply Partners, LLC.",
@@ -1821,39 +1994,6 @@
     {
      "evidence": "3 candidate families: legal name 'Encore Medical, L.P.' of [de_3xgk8m98dg]; facility 'ENOV",
      "matches": 1
-    }
-   ]
-  },
-  {
-   "key": "KERRY",
-   "hidden_rows": 91,
-   "as_written": "Kerry, Inc.",
-   "entities_total": 3,
-   "entities": [
-    "de_57rw0wxqyq | KERRY INC. | dol_form5500 | active | - | BELOIT, WI | - | names:legal | family df_57rw0wxqyq top de_57rw0wxqyq size 1 | resolve:-",
-    "de_fnjnr5xjxz | KERRY INC. | gleif_lei | active | US-DE | BELOIT, WI | lei:254900WC09LFTFJ6YC87 | names:legal | family df_0g0npj85zt top de_0g0npj85zt size 9 | resolve:- | chain: ultimate_parent: KERRY INC. [de_fnjnr5xjxz] -> KERRY GROUP PUBLIC LIMITED COMPANY [de_0g0npj85zt] 1983-10-05..open conf 0.95 gleif_rr",
-    "de_t5wr4xckmf | THE KERRY COMPANY, INC. | dol_form5500 | active | - | ALLISON PARK, PA | - | names:legal | family df_t5wr4xckmf top de_t5wr4xckmf size 1 | resolve:-"
-   ],
-   "parties": 91,
-   "parties_by_best_grade": {
-    "C": 91
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'THE KERRY COMPANY, INC.' of [de_t5wr4xckmf]; no address ",
-     "matches": 82
-    },
-    {
-     "evidence": "2 candidate families: legal name 'KERRY INC.' of [de_fnjnr5xjxz]; party's own address Belo",
-     "matches": 68
-    },
-    {
-     "evidence": "2 candidate families: legal name 'KERRY INC.' of [de_fnjnr5xjxz]; no address or identifier",
-     "matches": 12
-    },
-    {
-     "evidence": "3 candidate families: legal name 'KERRY INC.' of [de_57rw0wxqyq]; no address or identifier",
-     "matches": 9
     }
    ]
   },
@@ -1918,9 +2058,9 @@
     "de_hybgj0wj3m | WESTINGHOUSE ELECTRIC COMPANY | dol_form5500 | active | - | CRANBERRY TOWNSHIP, PA | - | names:legal | family df_hybgj0wj3m top de_hybgj0wj3m size 1 | resolve:-",
     "de_ndjw4wrrde | WESTINGHOUSE ELECTRIC CO | sec_edgar | active | US-PA | PITTSBURGH, PA | cik:0001044239 | names:legal | family df_ndjw4wrrde top de_ndjw4wrrde size 1 | resolve:refused:jurisdiction_differs (gleif de_dde6az0r8t)"
    ],
-   "parties": 105,
+   "parties": 106,
    "parties_by_best_grade": {
-    "B": 15,
+    "B": 16,
     "C": 90
    },
    "c_evidence_top": [
@@ -2001,9 +2141,10 @@
     "de_212qcwwpbn | DAN'S EXCAVATING, INC. | dol_form5500 | active | - | SHELBY TOWNSHIP, MI | - | names:legal | family df_212qcwwpbn top de_212qcwwpbn size 1 | resolve:-",
     "de_8mw3fbhngj | DAN'S EXCAVATING INC | fmcsa_census | active | - | SHELBY TOWNSHIP, MI | - | names:legal | no family row (standalone) | resolve:-"
    ],
-   "parties": 89,
+   "parties": 90,
    "parties_by_best_grade": {
     "A": 1,
+    "B": 1,
     "C": 88
    },
    "c_evidence_top": [
@@ -2130,6 +2271,18 @@
    ]
   },
   {
+   "key": "U S POSTAL SERVICE",
+   "hidden_rows": 85,
+   "as_written": "U.S POSTAL SERVICE",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 85,
+   "parties_by_best_grade": {
+    "none": 85
+   },
+   "c_evidence_top": []
+  },
+  {
    "key": "CHRYSLER",
    "hidden_rows": 84,
    "as_written": "Chrysler Corporation",
@@ -2183,18 +2336,6 @@
      "matches": 7
     }
    ]
-  },
-  {
-   "key": "U S POSTAL SERVICE",
-   "hidden_rows": 84,
-   "as_written": "U.S POSTAL SERVICE",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 84,
-   "parties_by_best_grade": {
-    "none": 84
-   },
-   "c_evidence_top": []
   },
   {
    "key": "ELITE CONFECTIONERY",
@@ -2374,12 +2515,13 @@
    "c_evidence_top": []
   },
   {
-   "key": "CONOCO",
+   "key": "COLONIAL PIPELINE",
    "hidden_rows": 79,
-   "as_written": "Conoco, Inc.",
-   "entities_total": 1,
+   "as_written": "Colonial Pipeline Company",
+   "entities_total": 2,
    "entities": [
-    "de_jn4rrv1s64 | CONOCOPHILLIPS HOLDING CO | sec_edgar | active | US-DE | HOUSTON, TX | cik:0001066806 | names:former | family df_jn4rrv1s64 top de_jn4rrv1s64 size 1 | resolve:-"
+    "de_g2h0qms1j2 | COLONIAL PIPELINE COMPANY | dol_form5500 | active | - | ALPHARETTA, GA | - | names:legal | family df_g2h0qms1j2 top de_g2h0qms1j2 size 1 | resolve:-",
+    "de_xnb4cqg3ea | Colonial Pipeline Company | gleif_lei | active | US-DE | Wilmington, DE | lei:549300Y8RLCD6IQXIT35 | names:legal | family df_xnb4cqg3ea top de_xnb4cqg3ea size 1 | resolve:-"
    ],
    "parties": 79,
    "parties_by_best_grade": {
@@ -2387,12 +2529,12 @@
    },
    "c_evidence_top": [
     {
-     "evidence": "one candidate family, former name not in use at the case date (or undated): former name 'C",
-     "matches": 44
+     "evidence": "2 candidate families: legal name 'COLONIAL PIPELINE COMPANY' of [de_g2h0qms1j2]; no addres",
+     "matches": 79
     },
     {
-     "evidence": "one candidate family, former name, but the name is not distinctive: former name 'CONOCO IN",
-     "matches": 35
+     "evidence": "2 candidate families: legal name 'Colonial Pipeline Company' of [de_xnb4cqg3ea]; no addres",
+     "matches": 79
     }
    ]
   },
@@ -2431,6 +2573,40 @@
     "none": 79
    },
    "c_evidence_top": []
+  },
+  {
+   "key": "CITGO PETROLEUM",
+   "hidden_rows": 77,
+   "as_written": "Citgo Petroleum Corporation",
+   "entities_total": 4,
+   "entities": [
+    "de_3t9m3em9v7 | CITGO PETROLEUM CORPORATION | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | family df_3t9m3em9v7 top de_3t9m3em9v7 size 1 | resolve:refused:ein_hq_state_conflict (gleif de_m2hccxxrkt)",
+    "de_akys5156fb | CITGO PETROLEUM CORPORATION | gleif_lei | active | US-DE | HOUSTON, TX | lei:YX52P86PXMLYDOTUQ225 | names:legal | family df_6hx7kgbws0 top de_6hx7kgbws0 size 2 | resolve:- | chain: ultimate_parent: CITGO PETROLEUM CORPORATION [de_akys5156fb] -> CITGO HOLDING, INC. [de_6hx7kgbws0] 2022-03-09..open conf 0.95 gleif_rr",
+    "de_m2hccxxrkt | CITGO PETROLEUM CORP | sec_edgar | active | US-DE | TULSA, OK | cik:0001011746 | names:legal | family df_m2hccxxrkt top de_m2hccxxrkt size 1 | resolve:refused:hq_state_conflict (gleif de_akys5156fb)",
+    "de_p38pnej5zm | CITGO PETROLEUM CORPORATION | fmcsa_census | active | - | HOUSTON, TX | - | names:legal | family df_p38pnej5zm top de_p38pnej5zm size 1 | resolve:-"
+   ],
+   "parties": 77,
+   "parties_by_best_grade": {
+    "C": 77
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'CITGO PETROLEUM CORP' of [de_m2hccxxrkt]; no address or ",
+     "matches": 68
+    },
+    {
+     "evidence": "2 candidate families: legal name 'CITGO PETROLEUM CORPORATION' of [de_akys5156fb]; no addr",
+     "matches": 60
+    },
+    {
+     "evidence": "2 candidate families: legal name 'CITGO PETROLEUM CORPORATION' of [de_akys5156fb]; facilit",
+     "matches": 10
+    },
+    {
+     "evidence": "4 candidate families: legal name 'CITGO PETROLEUM CORP' of [de_m2hccxxrkt]; no address or ",
+     "matches": 7
+    }
+   ]
   },
   {
    "key": "HARVARD DRUG GROUP",
@@ -2638,9 +2814,9 @@
     "de_w2wq4t5mya | COSTCO WHOLESALE CORPORATION | gleif_lei | active | US-WA | Issaquah, WA | lei:29DX7H14B9S6O3FD6V18 | names:legal | family df_w2wq4t5mya top de_w2wq4t5mya size 28 | resolve:survivor of de_20cjwbq77z,de_9r92gqex0g",
     "de_xykq6x589f | COSTCO CO INC | sec_edgar | active | US-WA | KIRKLAND, WA | cik:0000734198 | names:former | family df_xykq6x589f top de_xykq6x589f size 1 | resolve:-"
    ],
-   "parties": 100,
+   "parties": 101,
    "parties_by_best_grade": {
-    "B": 26,
+    "B": 27,
     "C": 74
    },
    "c_evidence_top": [
@@ -2766,6 +2942,30 @@
    "c_evidence_top": []
   },
   {
+   "key": "ALYESKA PIPELINE SERVICE",
+   "hidden_rows": 71,
+   "as_written": "Alyeska Pipeline Service Company",
+   "entities_total": 2,
+   "entities": [
+    "de_crdjhyepyf | ALYESKA PIPELINE SERVICE COMPANY | fmcsa_census | active | - | FAIRBANKS, AK | - | names:legal | family df_crdjhyepyf top de_crdjhyepyf size 1 | resolve:-",
+    "de_nr3hm78frg | ALYESKA PIPELINE SERVICE COMPANY | dol_form5500 | active | - | ANCHORAGE, AK | - | names:legal | family df_nr3hm78frg top de_nr3hm78frg size 1 | resolve:-"
+   ],
+   "parties": 71,
+   "parties_by_best_grade": {
+    "C": 71
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'ALYESKA PIPELINE SERVICE COMPANY' of [de_crdjhyepyf]; no",
+     "matches": 71
+    },
+    {
+     "evidence": "2 candidate families: legal name 'ALYESKA PIPELINE SERVICE COMPANY' of [de_nr3hm78frg]; no",
+     "matches": 71
+    }
+   ]
+  },
+  {
    "key": "AMERICAN PHARMACEUTICAL INGREDIENTS",
    "hidden_rows": 71,
    "as_written": "American Pharmaceutical Ingredients LLC",
@@ -2834,6 +3034,33 @@
    "c_evidence_top": []
   },
   {
+   "key": "APACHE",
+   "hidden_rows": 70,
+   "as_written": "Apache Corporation",
+   "entities_total": 5,
+   "entities": [
+    "de_3cb18zmsdx | APACHE CORP /TA | sec_edgar | merged->de_crr9y1xy1v | - | HOUSTON, TX | cik:0000734570 | names:legal | family df_crr9y1xy1v top de_crr9y1xy1v size 1 | resolve:merged:same_filer_duplicate",
+    "de_95ka4mpbj7 | APACHE CORPORATION | dol_form5500 | merged->de_crr9y1xy1v | - | HOUSTON, TX | - | names:legal | family df_crr9y1xy1v top de_crr9y1xy1v size 1 | resolve:merged:ein",
+    "de_bskekt931j | APACHE CORP | sec_edgar | merged->de_crr9y1xy1v | US-DE | HOUSTON, TX | cik:0000006769 | names:legal | family df_crr9y1xy1v top de_crr9y1xy1v size 1 | resolve:merged:name",
+    "de_crr9y1xy1v | APACHE CORPORATION | gleif_lei | active | US-DE | Houston, TX | lei:72ZZ1XRHOOU9P9X16K08 | names:legal | family df_crr9y1xy1v top de_crr9y1xy1v size 1 | resolve:survivor of de_3cb18zmsdx,de_95ka4mpbj7,de_bskekt931j",
+    "de_r29wk2fj6j | APACHE LLC | fmcsa_census | active | - | HAVERHILL, MA | - | names:legal | family df_r29wk2fj6j top de_r29wk2fj6j size 1 | resolve:-"
+   ],
+   "parties": 70,
+   "parties_by_best_grade": {
+    "C": 70
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'APACHE CORP' of [de_crr9y1xy1v] (merged duplicate [de_bs",
+     "matches": 70
+    },
+    {
+     "evidence": "2 candidate families: legal name 'APACHE LLC' of [de_r29wk2fj6j]; no address or identifier",
+     "matches": 70
+    }
+   ]
+  },
+  {
    "key": "DRAEGER MEDICAL",
    "hidden_rows": 70,
    "as_written": "Draeger Medical, Inc.",
@@ -2849,6 +3076,41 @@
     {
      "evidence": "one candidate family, but entity name carries the qualifier '(THAILAND)' that the party na",
      "matches": 70
+    }
+   ]
+  },
+  {
+   "key": "HESS",
+   "hidden_rows": 70,
+   "as_written": "Hess Corporation",
+   "entities_total": 5,
+   "entities": [
+    "de_1ya9bjfegr | HESS LIMITED | gleif_lei | active | GB | LONDON, GB-LND | lei:549300T7MUKKE9FS4650 | names:legal | family df_hnbqt0mh07 top de_hnbqt0mh07 size 4 | resolve:- | chain: ultimate_parent: HESS LIMITED [de_1ya9bjfegr] -> HESS CORPORATION [de_hnbqt0mh07] 2023-01-01..open conf 0.7 gleif_rr",
+    "de_hnbqt0mh07 | HESS CORPORATION | gleif_lei | active | US-DE | New York, NY | lei:UASVRYNXNK17ULIGK870 | names:legal | family df_hnbqt0mh07 top de_hnbqt0mh07 size 4 | resolve:-",
+    "de_mbwes7jy7q | HESS CORP | sec_edgar | active | US-DE | HOUSTON, TX | cik:0000004447 | names:legal | family df_mbwes7jy7q top de_mbwes7jy7q size 1 | resolve:refused:hq_state_conflict (gleif de_hnbqt0mh07)",
+    "de_phpckapfyk | HESS (GEA) LIMITED | gleif_lei | active | KY | George Town, - | lei:549300XUZQPHEH3FND77 | names:legal | family df_phpckapfyk top de_phpckapfyk size 1 | resolve:- | chain: - ; ignored stale: ultimate_parent: HESS (GEA) LIMITED [de_phpckapfyk] -> HESS CORPORATION [de_hnbqt0mh07] 2018-08-23..open conf 0.3 gleif_rr",
+    "de_qb9mefe3jc | HESS CORPORATION | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | no family row (standalone) | resolve:-"
+   ],
+   "parties": 70,
+   "parties_by_best_grade": {
+    "C": 70
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "3 candidate families: legal name 'HESS (GEA) LIMITED' of [de_phpckapfyk]; no address or id",
+     "matches": 70
+    },
+    {
+     "evidence": "3 candidate families: legal name 'HESS CORPORATION' of [de_hnbqt0mh07]; no address or iden",
+     "matches": 70
+    },
+    {
+     "evidence": "3 candidate families: legal name 'HESS CORP' of [de_mbwes7jy7q]; no address or identifier ",
+     "matches": 69
+    },
+    {
+     "evidence": "3 candidate families: legal name 'HESS CORP' of [de_mbwes7jy7q]; facility 'HESS CORPORATIO",
+     "matches": 1
     }
    ]
   },
@@ -2928,6 +3190,31 @@
    "c_evidence_top": []
   },
   {
+   "key": "CHEVRON PIPE LINE",
+   "hidden_rows": 69,
+   "as_written": "Chevron Pipe Line Company",
+   "entities_total": 2,
+   "entities": [
+    "de_b00z15fmy0 | CHEVRON PIPE LINE COMPANY | fmcsa_census | active | - | HOUSTON, TX | - | names:legal | family df_b00z15fmy0 top de_b00z15fmy0 size 1 | resolve:-",
+    "de_jt0mcwcjhf | Chevron Pipe Line Company | gleif_lei | active | US-DE | San Ramon, CA | lei:549300SE9F33952GNP12 | names:legal | family df_jt0mcwcjhf top de_jt0mcwcjhf size 1 | resolve:-"
+   ],
+   "parties": 70,
+   "parties_by_best_grade": {
+    "A": 1,
+    "C": 69
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'CHEVRON PIPE LINE COMPANY' of [de_b00z15fmy0]; no addres",
+     "matches": 69
+    },
+    {
+     "evidence": "2 candidate families: legal name 'Chevron Pipe Line Company' of [de_jt0mcwcjhf]; no addres",
+     "matches": 69
+    }
+   ]
+  },
+  {
    "key": "DANA",
    "hidden_rows": 69,
    "as_written": "Dana Corporation",
@@ -2965,39 +3252,25 @@
    ]
   },
   {
-   "key": "MARATHON OIL",
+   "key": "A",
    "hidden_rows": 68,
-   "as_written": "Marathon Oil Corp.",
-   "entities_total": 5,
+   "as_written": "a corporation",
+   "entities_total": 8,
    "entities": [
-    "de_1hqaw5q1xe | MARATHON OIL COMPANY | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | family df_1hqaw5q1xe top de_1hqaw5q1xe size 1 | resolve:-",
-    "de_1y50khcsht | MARATHON OIL CO/NEW | sec_edgar | active | US-OH | HOUSTON, TX | cik:0000357293 | names:legal | family df_1y50khcsht top de_1y50khcsht size 1 | resolve:refused:several_gleif_candidates",
-    "de_k4jadn2b7g | Marathon Oil Corporation | gleif_lei | active | US-DE | Houston, TX | lei:1FRVQX2CRLGC1XLP5727 | names:legal | family df_k4jadn2b7g top de_k4jadn2b7g size 2 | resolve:survivor of de_qwmk4rggk0",
-    "de_qwmk4rggk0 | MARATHON OIL CORP | sec_edgar | merged->de_k4jadn2b7g | US-DE | HOUSTON, TX | cik:0000101778 | names:legal | family df_k4jadn2b7g top de_k4jadn2b7g size 2 | resolve:merged:name",
-    "de_z1x3t3hhnr | Marathon Oil Company | gleif_lei | active | US-OH | Houston, TX | lei:NOV753JOSQG5LMY3ET80 | names:legal | family df_z1x3t3hhnr top de_z1x3t3hhnr size 1 | resolve:- | chain: - ; ignored stale: direct_parent: Marathon Oil Company [de_z1x3t3hhnr] -> Marathon Oil Corporation [de_k4jadn2b7g] 1990-12-31..open conf 0.3 gleif_rr ; ultimate_parent: Marathon Oil Company [de_z1x3t3hhnr] -> Marathon Oil Corporation [de_k4jadn2b7g] 1990-12-31..open conf 0.3 gleif_rr"
+    "de_0fg2edr6y3 | DAVE GUTELIUS EXCAVATING INC | fmcsa_census | active | - | MIFFLINBURG, PA | - | names:trading | no family row (standalone) | resolve:-",
+    "de_4v7130dc7n | \"A\" Company, Inc. | gleif_lei | active | US-ID | Boise, ID | lei:549300M2EX0ISMOY0A73 | names:legal | no family row (standalone) | resolve:-",
+    "de_770z7kdhzn | A, INC. | dol_form5500 | active | - | FELTON, CA | - | names:legal | no family row (standalone) | resolve:-",
+    "de_jepn01k3e4 | A COMPANY, LLC | dol_form5500 | active | - | SAN DIEGO, CA | - | names:legal | no family row (standalone) | resolve:-",
+    "de_qy9mr3nzk0 | ENIGMA SOFTWARE GROUP USA, LLC | dol_form5500 | active | - | CLEARWATER, FL | - | names:trading | no family row (standalone) | resolve:-",
+    "de_qyg7pcfnz1 | A (LINE), INC | dol_form5500 | active | - | SIGNAL HILL, CA | - | names:legal | no family row (standalone) | resolve:-",
+    "de_yt3n6e88ws | A CORP. | dol_form5500 | active | - | FT MYERS, FL | - | names:legal | no family row (standalone) | resolve:-",
+    "de_zeexdhap0p | A\u043a\u0446\u0438\u043e\u043d\u0435\u0440\u043d\u043e\u0435 \u041e\u0431\u0449\u0435\u0441\u0442\u0432\u043e \"\u0430\u0440\u043a\u043e\u043d\u0438\u043a \u0421\u043c\u0437\" | gleif_lei | active | RU | Samara, RU-SAM | lei:549300WRYE6JNFHOZY12 | names:legal | no family row (standalone) | resolve:- | chain: - ; ignored stale: ultimate_parent: A\u043a\u0446\u0438\u043e\u043d\u0435\u0440\u043d\u043e\u0435 \u041e\u0431\u0449\u0435\u0441\u0442\u0432\u043e \"\u0430\u0440\u043a\u043e\u043d\u0438\u043a \u0421\u043c\u0437\" [de_zeexdhap0p] -> ARCONIC CORPORATION [de_tgsfye987q] 2020-11-06..open conf 0.3 gleif_rr"
    ],
    "parties": 68,
    "parties_by_best_grade": {
-    "C": 68
+    "none": 68
    },
-   "c_evidence_top": [
-    {
-     "evidence": "3 candidate families: legal name 'MARATHON OIL CORP' of [de_k4jadn2b7g] (merged duplicate ",
-     "matches": 66
-    },
-    {
-     "evidence": "3 candidate families: legal name 'MARATHON OIL CO/NEW' of [de_1y50khcsht]; no address or i",
-     "matches": 61
-    },
-    {
-     "evidence": "3 candidate families: legal name 'Marathon Oil Company' of [de_z1x3t3hhnr]; no address or ",
-     "matches": 61
-    },
-    {
-     "evidence": "3 candidate families: legal name 'MARATHON OIL CO/NEW' of [de_1y50khcsht]; facility 'MARAT",
-     "matches": 3
-    }
-   ]
+   "c_evidence_top": []
   },
   {
    "key": "SUNDIAL HERBAL PRODUCTS",
@@ -3131,10 +3404,10 @@
     "de_a5hr6phh4a | HOME DEPOT U.S.A., INC. | gleif_lei | active | US-DE | Atlanta, GA | lei:549300FEMQDH6Q0NT330 | names:legal | family df_a5hr6phh4a top de_a5hr6phh4a size 1 | resolve:-",
     "de_vaabp9ck84 | HOME DEPOT USA, INC. | dol_form5500 | active | - | ATLANTA, GA | - | names:legal | no family row (standalone) | resolve:-"
    ],
-   "parties": 78,
+   "parties": 80,
    "parties_by_best_grade": {
     "A": 3,
-    "B": 9,
+    "B": 11,
     "C": 66
    },
    "c_evidence_top": [
@@ -3230,6 +3503,31 @@
     "none": 66
    },
    "c_evidence_top": []
+  },
+  {
+   "key": "EASTERN GAS TRANSMISSION AND STORAGE",
+   "hidden_rows": 65,
+   "as_written": "Eastern Gas Transmission and Storage, Inc.",
+   "entities_total": 3,
+   "entities": [
+    "de_kpmjva4nwh | EASTERN GAS TRANSMISSION AND STORAGE INC | fmcsa_census | active | - | BRIDGEPORT, WV | - | names:legal | family df_kpmjva4nwh top de_kpmjva4nwh size 1 | resolve:-",
+    "de_thnwsrva2n | EASTERN GAS TRANSMISSION AND STORAGE, INC. | gleif_lei | active | US-DE | Richmond, VA | lei:H2VQBNB3NSKRM5QWBI71 | names:legal | family df_thnwsrva2n top de_thnwsrva2n size 1 | resolve:survivor of de_zc000nyspw",
+    "de_zc000nyspw | EASTERN GAS TRANSMISSION & STORAGE, INC. | sec_edgar | merged->de_thnwsrva2n | US-DE | RICHMOND, VA | cik:0001936737 | names:legal | family df_thnwsrva2n top de_thnwsrva2n size 1 | resolve:merged:name"
+   ],
+   "parties": 65,
+   "parties_by_best_grade": {
+    "C": 65
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'EASTERN GAS TRANSMISSION & STORAGE, INC.' of [de_thnwsrv",
+     "matches": 65
+    },
+    {
+     "evidence": "2 candidate families: legal name 'EASTERN GAS TRANSMISSION AND STORAGE INC' of [de_kpmjva4",
+     "matches": 65
+    }
+   ]
   },
   {
    "key": "STRYKER SUSTAINABILITY SOLUTIONS",
@@ -3349,10 +3647,10 @@
     "de_9txerx85xk | ASPLUNDH TREE EXPERT, LLC | dol_form5500 | active | - | WILLOW GROVE, PA | - | names:legal | no family row (standalone) | resolve:-",
     "de_zy4b2m5c3z | Asplundh Tree Expert, LLC | gleif_lei | active | US-PA | Philadelphia, PA | lei:549300R0YQTCFHYAL481 | names:legal,former | family df_zy4b2m5c3z top de_zy4b2m5c3z size 1 | resolve:-"
    ],
-   "parties": 72,
+   "parties": 73,
    "parties_by_best_grade": {
     "A": 2,
-    "B": 7,
+    "B": 8,
     "C": 63
    },
    "c_evidence_top": [
@@ -3373,40 +3671,6 @@
     "none": 63
    },
    "c_evidence_top": []
-  },
-  {
-   "key": "CITGO PETROLEUM",
-   "hidden_rows": 63,
-   "as_written": "Citgo Petroleum Corporation",
-   "entities_total": 4,
-   "entities": [
-    "de_3t9m3em9v7 | CITGO PETROLEUM CORPORATION | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | family df_3t9m3em9v7 top de_3t9m3em9v7 size 1 | resolve:refused:ein_hq_state_conflict (gleif de_m2hccxxrkt)",
-    "de_akys5156fb | CITGO PETROLEUM CORPORATION | gleif_lei | active | US-DE | HOUSTON, TX | lei:YX52P86PXMLYDOTUQ225 | names:legal | family df_6hx7kgbws0 top de_6hx7kgbws0 size 2 | resolve:- | chain: ultimate_parent: CITGO PETROLEUM CORPORATION [de_akys5156fb] -> CITGO HOLDING, INC. [de_6hx7kgbws0] 2022-03-09..open conf 0.95 gleif_rr",
-    "de_m2hccxxrkt | CITGO PETROLEUM CORP | sec_edgar | active | US-DE | TULSA, OK | cik:0001011746 | names:legal | family df_m2hccxxrkt top de_m2hccxxrkt size 1 | resolve:refused:hq_state_conflict (gleif de_akys5156fb)",
-    "de_p38pnej5zm | CITGO PETROLEUM CORPORATION | fmcsa_census | active | - | HOUSTON, TX | - | names:legal | family df_p38pnej5zm top de_p38pnej5zm size 1 | resolve:-"
-   ],
-   "parties": 63,
-   "parties_by_best_grade": {
-    "C": 63
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'CITGO PETROLEUM CORP' of [de_m2hccxxrkt]; no address or ",
-     "matches": 54
-    },
-    {
-     "evidence": "2 candidate families: legal name 'CITGO PETROLEUM CORPORATION' of [de_akys5156fb]; no addr",
-     "matches": 46
-    },
-    {
-     "evidence": "2 candidate families: legal name 'CITGO PETROLEUM CORPORATION' of [de_akys5156fb]; facilit",
-     "matches": 10
-    },
-    {
-     "evidence": "4 candidate families: legal name 'CITGO PETROLEUM CORP' of [de_m2hccxxrkt]; no address or ",
-     "matches": 7
-    }
-   ]
   },
   {
    "key": "EDGE PHARMACEUTICALS",
@@ -3553,6 +3817,18 @@
    "parties": 61,
    "parties_by_best_grade": {
     "none": 61
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "AMOCO OIL",
+   "hidden_rows": 60,
+   "as_written": "AMOCO OIL COMPANY (SPRINGFIELD)",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 60,
+   "parties_by_best_grade": {
+    "none": 60
    },
    "c_evidence_top": []
   },
@@ -3796,6 +4072,27 @@
    ]
   },
   {
+   "key": "ANADARKO PETROLEUM",
+   "hidden_rows": 58,
+   "as_written": "Anadarko Petroleum Corporation",
+   "entities_total": 2,
+   "entities": [
+    "de_e4r5efkdzw | ANADARKO PETROLEUM CORPORATION | gleif_lei | active | US-DE | Houston, TX | lei:B78FQ7XBQFLP4AYJ6F79 | names:legal | family df_e4r5efkdzw top de_e4r5efkdzw size 1 | resolve:survivor of de_p1bkrqs85k | chain: - ; ignored stale: direct_parent: ANADARKO PETROLEUM CORPORATION [de_e4r5efkdzw] -> OCCIDENTAL PETROLEUM CORPORATION [de_ckpnssmh0n] 2019-08-29..open conf 0.3 gleif_rr ; ultimate_parent: ANADARKO PETROLEUM CORPORATION [de_e4r5efkdzw] -> OCCIDENTAL PETROLEUM CORPORATION [de_ckpnssmh0n] 2019-08-29..open conf 0.3 gleif_rr",
+    "de_p1bkrqs85k | ANADARKO PETROLEUM CORP | sec_edgar | merged->de_e4r5efkdzw | US-DE | HOUSTON, TX | cik:0000773910 | names:legal | family df_e4r5efkdzw top de_e4r5efkdzw size 1 | resolve:merged:name | chain: - ; ignored stale: direct_parent: ANADARKO PETROLEUM CORPORATION [de_e4r5efkdzw] -> OCCIDENTAL PETROLEUM CORPORATION [de_ckpnssmh0n] 2019-08-29..open conf 0.3 gleif_rr ; ultimate_parent: ANADARKO PETROLEUM CORPORATION [de_e4r5efkdzw] -> OCCIDENTAL PETROLEUM CORPORATION [de_ckpnssmh0n] 2019-08-29..open conf 0.3 gleif_rr"
+   ],
+   "parties": 68,
+   "parties_by_best_grade": {
+    "A": 10,
+    "C": 58
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "one candidate family, name not distinctive (significant: ANADARKO): legal name 'ANADARKO P",
+     "matches": 58
+    }
+   ]
+  },
+  {
    "key": "CHEMICAL WASTE MANAGEMENT",
    "hidden_rows": 58,
    "as_written": "Chemical Waste Management, Inc.",
@@ -3861,9 +4158,9 @@
    "entities": [
     "de_6375q9jkp1 | Family Dollar, Inc. | sec_edgar | active | US-NC | MATTHEWS, NC | cik:0001672323 | names:legal | family df_6375q9jkp1 top de_6375q9jkp1 size 1 | resolve:-"
    ],
-   "parties": 60,
+   "parties": 61,
    "parties_by_best_grade": {
-    "B": 2,
+    "B": 3,
     "C": 58
    },
    "c_evidence_top": [
@@ -3877,6 +4174,18 @@
    "key": "MEDTRONIC NAVIGATION",
    "hidden_rows": 58,
    "as_written": "Medtronic Navigation, Inc.",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 58,
+   "parties_by_best_grade": {
+    "none": 58
+   },
+   "c_evidence_top": []
+  },
+  {
+   "key": "NATURAL GAS PIPELINE CO OF AMERICA",
+   "hidden_rows": 58,
+   "as_written": "NATURAL GAS PIPELINE CO. OF AMERICA",
    "entities_total": 0,
    "entities": [],
    "parties": 58,
@@ -4188,304 +4497,6 @@
     {
      "evidence": "2 candidate families: legal name 'O & G INDUSTRIES INC' of [de_gfr5adv2ga]; no address or ",
      "matches": 1
-    }
-   ]
-  },
-  {
-   "key": "PHARMACY PLUS",
-   "hidden_rows": 56,
-   "as_written": "Pharmacy Plus, Inc. dba Vital Care Compounder",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 56,
-   "parties_by_best_grade": {
-    "none": 56
-   },
-   "c_evidence_top": []
-  },
-  {
-   "key": "WASTE MANAGEMENT",
-   "hidden_rows": 56,
-   "as_written": "Waste Management, Inc.",
-   "entities_total": 10,
-   "entities": [
-    "de_3h4hk37wyn | WASTE MANAGEMENT, INC. | gleif_lei | active | US-DE | HOUSTON, TX | lei:549300YX8JIID70NFS41 | names:legal | family df_3h4hk37wyn top de_3h4hk37wyn size 5 | resolve:survivor of de_s1502djhk8,de_vsn5yhk4zr",
-    "de_aysf7zh8qc | WASTE MANAGEMENT OF MICHIGAN INC | fmcsa_census | active | - | PLYMOUTH, MI | - | names:trading | family df_aysf7zh8qc top de_aysf7zh8qc size 1 | resolve:-",
-    "de_jrrvp490fz | WASTE MANAGEMENT | fmcsa_census | active | - | MARQUETTE, MI | - | names:legal | no family row (standalone) | resolve:-",
-    "de_mhrdm4pjv3 | WASTE MANAGEMENT HOLDINGS INC | sec_edgar | active | US-DE | HOUSTON, TX | cik:0000104938 | names:former | family df_mhrdm4pjv3 top de_mhrdm4pjv3 size 1 | resolve:survivor of de_azfsyqaytg",
-    "de_ptjw9nx46a | WASTE MANAGEMENT OF WEST VIRGINIA INC | fmcsa_census | active | - | BRIDGEPORT, WV | - | names:trading | family df_ptjw9nx46a top de_ptjw9nx46a size 1 | resolve:-",
-    "de_s1502djhk8 | WASTE MANAGEMENT INC | sec_edgar | merged->de_3h4hk37wyn | US-DE | HOUSTON, TX | cik:0000823768,ticker:WM | names:legal | family df_3h4hk37wyn top de_3h4hk37wyn size 5 | resolve:merged:name",
-    "de_vsn5yhk4zr | WASTE MANAGEMENT, INC. | dol_form5500 | merged->de_3h4hk37wyn | - | HOUSTON, TX | - | names:legal | family df_3h4hk37wyn top de_3h4hk37wyn size 5 | resolve:merged:ein",
-    "de_yx5m8kwemj | WASTE MANAGEMENT INC OF TENNESSEE | fmcsa_census | active | - | NASHVILLE, TN | - | names:trading | family df_yx5m8kwemj top de_yx5m8kwemj size 1 | resolve:-"
-   ],
-   "parties": 93,
-   "parties_by_best_grade": {
-    "B": 37,
-    "C": 56
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "[compiled employer list: name-only match held as possible] curated name pin: Waste Managem",
-     "matches": 56
-    }
-   ]
-  },
-  {
-   "key": "CALMAT",
-   "hidden_rows": 55,
-   "as_written": "Calmat Company",
-   "entities_total": 2,
-   "entities": [
-    "de_rtw5he1hdm | CALMAT CO | sec_edgar | active | US-DE | LOS ANGELES, CA | cik:0000023533 | names:legal | family df_rtw5he1hdm top de_rtw5he1hdm size 1 | resolve:-",
-    "de_xfa20bty08 | CALMAT CO | fmcsa_census | active | - | VESTAVIA, AL | - | names:legal | family df_xfa20bty08 top de_xfa20bty08 size 1 | resolve:-"
-   ],
-   "parties": 55,
-   "parties_by_best_grade": {
-    "C": 55
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'CALMAT CO' of [de_xfa20bty08]; no address or identifier ",
-     "matches": 55
-    },
-    {
-     "evidence": "2 candidate families: legal name 'CALMAT CO' of [de_rtw5he1hdm]; no address or identifier ",
-     "matches": 54
-    },
-    {
-     "evidence": "2 candidate families: legal name 'CALMAT CO' of [de_rtw5he1hdm]; party's own address Los A",
-     "matches": 1
-    }
-   ]
-  },
-  {
-   "key": "CRF FROZEN FOODS",
-   "hidden_rows": 55,
-   "as_written": "CRF Frozen Foods, LLC",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 55,
-   "parties_by_best_grade": {
-    "none": 55
-   },
-   "c_evidence_top": []
-  },
-  {
-   "key": "INSTRUMENTATION LABORATORY",
-   "hidden_rows": 55,
-   "as_written": "Instrumentation Laboratory Co.",
-   "entities_total": 2,
-   "entities": [
-    "de_7de9heppgv | INSTRUMENTATION LABORATORY SPA | sec_edgar | active | - | ITALY, - | cik:0001023950 | names:legal | family df_7de9heppgv top de_7de9heppgv size 1 | resolve:-",
-    "de_ksys00209m | INSTRUMENTATION LABORATORY COMPANY | dol_form5500 | active | - | BEDFORD, MA | - | names:legal | family df_ksys00209m top de_ksys00209m size 1 | resolve:-"
-   ],
-   "parties": 55,
-   "parties_by_best_grade": {
-    "C": 55
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'INSTRUMENTATION LABORATORY COMPANY' of [de_ksys00209m]; ",
-     "matches": 55
-    },
-    {
-     "evidence": "2 candidate families: legal name 'INSTRUMENTATION LABORATORY SPA' of [de_7de9heppgv]; no a",
-     "matches": 55
-    }
-   ]
-  },
-  {
-   "key": "MEDICINE SHOPPE PHARMACY",
-   "hidden_rows": 55,
-   "as_written": "The Medicine Shoppe Pharmacy",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 55,
-   "parties_by_best_grade": {
-    "none": 55
-   },
-   "c_evidence_top": []
-  },
-  {
-   "key": "REPUBLIC SERVICES",
-   "hidden_rows": 55,
-   "as_written": "Republic Services, Inc.",
-   "entities_total": 13,
-   "entities": [
-    "de_3gx2db9cc9 | REPUBLIC SERVICES, INC. | dol_form5500 | merged->de_4n0q13chef | - | PHOENIX, AZ | - | names:legal | family df_4n0q13chef top de_4n0q13chef size 2 | resolve:merged:ein",
-    "de_43tes8sfeg | MONTANA WASTE SYSTEMS INC | fmcsa_census | active | - | PHOENIX, AZ | - | names:trading | family df_43tes8sfeg top de_43tes8sfeg size 1 | resolve:-",
-    "de_4n0q13chef | REPUBLIC SERVICES, INC. | gleif_lei | active | US-DE | Phoenix, AZ | lei:NKNQHM6BLECKVOQP7O46 | names:legal | family df_4n0q13chef top de_4n0q13chef size 2 | resolve:survivor of de_3gx2db9cc9,de_w6v7s68ena",
-    "de_d28yr622nq | ALLIED WASTE SYSTEMS INC | fmcsa_census | active | - | PHOENIX, AZ | - | names:trading | no family row (standalone) | resolve:-",
-    "de_dn2r3j81eq | REPUBLIC WASTE SERVICES OF TEXAS LTD | fmcsa_census | active | - | PHOENIX, AZ | - | names:trading | no family row (standalone) | resolve:-",
-    "de_evdswfpkwh | REPUBLIC SERVICES | fmcsa_census | active | - | APOPKA, FL | - | names:legal | no family row (standalone) | resolve:-",
-    "de_ewsqg696as | REPUBLIC SERVICES, INC. | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | family df_ewsqg696as top de_ewsqg696as size 1 | resolve:-",
-    "de_g7fedt14yv | CENTRAL TEXAS REFUSE LLC | fmcsa_census | active | - | PHOENIX, AZ | - | names:trading | no family row (standalone) | resolve:-"
-   ],
-   "parties": 55,
-   "parties_by_best_grade": {
-    "C": 1,
-    "none": 54
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "11 candidate families: legal name 'REPUBLIC SERVICES, INC.' of [de_ewsqg696as]; party's ow",
-     "matches": 1
-    }
-   ]
-  },
-  {
-   "key": "ROCKWELL INTERNATIONAL",
-   "hidden_rows": 55,
-   "as_written": "Rockwell International Corporation",
-   "entities_total": 2,
-   "entities": [
-    "de_bkmncf3qwp | ROCKWELL INTERNATIONAL CORP /PRED/ | sec_edgar | active | US-DE | COSTA MESA, CA | cik:0000084636 | names:former | family df_bkmncf3qwp top de_bkmncf3qwp size 1 | resolve:-",
-    "de_raaak0823r | ROCKWELL AUTOMATION, INC | sec_edgar | merged->de_j82c26j8xx | US-DE | MILWAUKEE, WI | cik:0001024478,ticker:ROK | names:former | family df_j82c26j8xx top de_j82c26j8xx size 8 | resolve:merged:name"
-   ],
-   "parties": 55,
-   "parties_by_best_grade": {
-    "C": 55
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: former name 'ROCKWELL INTERNATIONAL CORP' (used 1997-06-30 to 2002-0",
-     "matches": 55
-    },
-    {
-     "evidence": "2 candidate families: former name 'ROCKWELL INTERNATIONAL CORP/' (used 1994-02-10 to 1997-",
-     "matches": 55
-    }
-   ]
-  },
-  {
-   "key": "ARKEMA",
-   "hidden_rows": 54,
-   "as_written": "Arkema, Inc.",
-   "entities_total": 3,
-   "entities": [
-    "de_hb7km8z3f9 | ARKEMA | sec_edgar | merged->de_p6edphw08p | - | PUTEAUX, - | cik:0001361053 | names:legal | family df_p6edphw08p top de_p6edphw08p size 1 | resolve:merged:unique_name",
-    "de_p6edphw08p | ARKEMA INC. | gleif_lei | active | US-PA | King of Prussia, PA | lei:549300ZTRFU7I7RF3P41 | names:legal | family df_p6edphw08p top de_p6edphw08p size 1 | resolve:survivor of de_hb7km8z3f9",
-    "de_rbdhmfvzkh | ARKEMA INC. | dol_form5500 | active | - | KING OF PRUSSIA, PA | - | names:legal | family df_rbdhmfvzkh top de_rbdhmfvzkh size 1 | resolve:-"
-   ],
-   "parties": 54,
-   "parties_by_best_grade": {
-    "C": 54
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, single-word name: legal name 'ARKEMA' of [de_p6edphw08p] (merged dup",
-     "matches": 47
-    },
-    {
-     "evidence": "2 candidate families: legal name 'ARKEMA INC.' of [de_rbdhmfvzkh]; no address or identifie",
-     "matches": 7
-    },
-    {
-     "evidence": "2 candidate families: legal name 'ARKEMA' of [de_p6edphw08p] (merged duplicate [de_hb7km8z",
-     "matches": 7
-    }
-   ]
-  },
-  {
-   "key": "CANON MEDICAL SYSTEM US",
-   "hidden_rows": 54,
-   "as_written": "Canon Medical System, USA, INC.",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 54,
-   "parties_by_best_grade": {
-    "none": 54
-   },
-   "c_evidence_top": []
-  },
-  {
-   "key": "CARGILL",
-   "hidden_rows": 54,
-   "as_written": "Cargill, Incorporated",
-   "entities_total": 9,
-   "entities": [
-    "de_1bssavk201 | CARGILL B.V. | gleif_lei | active | NL | AMSTERDAM, NL-NH | lei:60JPPD3G1GUIPIJAI202 | names:legal | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:- | chain: ultimate_parent: CARGILL B.V. [de_1bssavk201] -> CARGILL, INCORPORATED [de_vxk508hcy4] 2018-04-19..open conf 0.95 gleif_rr",
-    "de_2cdx4nmj5x | CARGILL GMBH | gleif_lei | active | DE | SALZGITTER, DE-NI | lei:549300DFYDW3H1J5BO07 | names:legal | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:- | chain: ultimate_parent: CARGILL GMBH [de_2cdx4nmj5x] -> CARGILL, INCORPORATED [de_vxk508hcy4] 2018-02-14..open conf 0.95 gleif_rr",
-    "de_7sh5pfmp9d | CARGILL LIMITED | gleif_lei | active | CA-MB | WINNIPEG, CA-MB | lei:549300P106XO5XQU2A71 | names:legal | no family row (standalone) | resolve:-",
-    "de_b3srsqa83f | CARGILL, INCORPORATED | dol_form5500 | merged->de_vxk508hcy4 | - | MINNEAPOLIS, MN | - | names:legal | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:merged:ein",
-    "de_ef3h09mknb | CARGILL PLC | gleif_lei | active | GB | LONDON, GB-LND | lei:5493001SR77TEYBNLO51 | names:legal | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:- | chain: ultimate_parent: CARGILL PLC [de_ef3h09mknb] -> CARGILL, INCORPORATED [de_vxk508hcy4] 2018-02-14..open conf 0.95 gleif_rr",
-    "de_ksskw00hrz | CARGILL S.R.L. | gleif_lei | active | IT | MILANO, IT-MI | lei:549300HT11AQFBNZAO69 | names:legal | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:- | chain: ultimate_parent: CARGILL S.R.L. [de_ksskw00hrz] -> CARGILL, INCORPORATED [de_vxk508hcy4] 2018-02-12..open conf 0.95 gleif_rr",
-    "de_s214pkxmft | Cargill, Inc | sec_edgar | merged->de_vxk508hcy4 | US-DE | MINNETONKA, MN | cik:0000884100 | names:legal,former | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:merged:name",
-    "de_vxk508hcy4 | CARGILL, INCORPORATED | gleif_lei | active | US-DE | WILMINGTON, DE | lei:QXZYQNMR4JZ5RIRN4T31 | names:legal | family df_vxk508hcy4 top de_vxk508hcy4 size 122 | resolve:survivor of de_b3srsqa83f,de_s214pkxmft"
-   ],
-   "parties": 122,
-   "parties_by_best_grade": {
-    "B": 68,
-    "C": 54
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "[compiled employer list: name-only match held as possible] 2 candidate families, one subst",
-     "matches": 54
-    }
-   ]
-  },
-  {
-   "key": "CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO 1",
-   "hidden_rows": 54,
-   "as_written": "CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1",
-   "entities_total": 19,
-   "entities": [
-    "de_12jcpha5cf | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | Webster, TX | - | names:legal | no family row (standalone) | resolve:-",
-    "de_1e5yac0f9z | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | Pasadena, TX | - | names:legal | no family row (standalone) | resolve:-",
-    "de_35rzfd5kqa | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | Beaumont, TX | - | names:legal | no family row (standalone) | resolve:-",
-    "de_6b077rav4c | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | Austin, TX | - | names:legal | no family row (standalone) | resolve:-",
-    "de_88zqjh22yr | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | Lufkin, TX | - | names:legal | no family row (standalone) | resolve:-",
-    "de_9v3cawqw1k | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | Houston, TX | - | names:legal | no family row (standalone) | resolve:-",
-    "de_be1n53kssg | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | BARTLETT, TX | - | names:legal | no family row (standalone) | resolve:-",
-    "de_c7p21wfvcv | CHAMBERS COUNTY PUBLIC HOSPITAL DISTRICT NO. 1 | cms_providers | active | - | League City, TX | - | names:legal | no family row (standalone) | resolve:-"
-   ],
-   "parties": 54,
-   "parties_by_best_grade": {
-    "none": 54
-   },
-   "c_evidence_top": []
-  },
-  {
-   "key": "COOK MEDICAL",
-   "hidden_rows": 54,
-   "as_written": "Cook Medical Llc",
-   "entities_total": 1,
-   "entities": [
-    "de_w7xzmb625k | Cook Medical LLC | gleif_lei | active | US-IN | Indianapolis, IN | lei:549300PN5J0XMSE46D08 | names:legal,former | family df_w7xzmb625k top de_w7xzmb625k size 1 | resolve:-"
-   ],
-   "parties": 54,
-   "parties_by_best_grade": {
-    "C": 54
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, name not distinctive (significant: COOK): legal name 'Cook Medical L",
-     "matches": 54
-    }
-   ]
-  },
-  {
-   "key": "DAIRY QUEEN",
-   "hidden_rows": 54,
-   "as_written": "Dairy Queen",
-   "entities_total": 2,
-   "entities": [
-    "de_pmfcyzhg8c | VG FAM LLC DBA DAIRY QUEEN | dol_form5500 | active | - | STORY CITY, IA | - | names:trading | family df_pmfcyzhg8c top de_pmfcyzhg8c size 1 | resolve:-",
-    "de_teefvd0mr4 | TENYAKS DQ INC | dol_form5500 | active | - | BARBERTON, OH | - | names:trading | family df_teefvd0mr4 top de_teefvd0mr4 size 1 | resolve:-"
-   ],
-   "parties": 54,
-   "parties_by_best_grade": {
-    "C": 54
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: trading name 'DAIRY QUEEN' of [de_pmfcyzhg8c]; no address or identif",
-     "matches": 54
-    },
-    {
-     "evidence": "2 candidate families: trading name 'DAIRY QUEEN' of [de_teefvd0mr4]; no address or identif",
-     "matches": 54
     }
    ]
   }
