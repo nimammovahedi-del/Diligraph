@@ -111,7 +111,7 @@ _COURT = re.compile(r'field_federal_court">(.*?)</div>', re.S)
 _DIVISION = re.compile(r'node-district-or-division">.*?<span class="field__item">(.*?)</span>', re.S)
 _NEXT = re.compile(r'usa-pagination__next-page"[^>]*aria-label="Next page"|aria-label="Next page"[^>]*'
                    r'usa-pagination__next-page')
-_PAGER_LINK = re.compile(r'href="\?page=(\d+)"')
+_PAGER_LINK = re.compile(r'href="(?:https://www\.justice\.gov/corporate-crime/corporate-crime-case-database)?\?page=(\d+)"')
 _OPENING = re.compile(r"^\s*On\s+((?:January|February|March|April|May|June|July|August|September|October|"
                       r"November|December)\s+\d{1,2},\s+\d{4})")
 _CAPTION = re.compile(r"^\s*(?:United States(?: of America)?|U\.\s?S\.(?: of America)?|USA)\s+v[s]?\.?\s+", re.I)

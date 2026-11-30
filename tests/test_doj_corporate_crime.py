@@ -99,6 +99,18 @@ class CorporateCrimeTest(unittest.TestCase):
         self.assertEqual(cc.opening_date("On September 1, 2026, Yenkin ... pleaded guilty"), "2026-09-01")
         self.assertIsNone(cc.opening_date("The court sentenced ... on May 1, 2026"))
 
+    def test_pager_with_absolute_links(self):
+        body = FIX.read_text().replace('href="?page=', 'href="' + cc.LIST_URL + '?page=')
+        self.assertEqual(cc.pages_listed(body), 16)
+
+    def test_committed_seed_pages_parse(self):
+        seeds = cc.seed_pages(Path(__file__).resolve().parents[1] / "pipeline" / "diligraph" / "curated" / "doj_ccdb_pages")
+        self.assertTrue(seeds)
+        for n, info in seeds.items():
+            cards, listed = cc.parse_any(Path(info["file"]).read_text(encoding="utf-8"), info["kind"])
+            self.assertTrue(cards, info["file"])
+            self.assertEqual(listed, 16, info["file"])
+
     def test_markdown_blocks_match_the_html(self):
         html_cards = cc.parse_page(FIX.read_text())
         md_cards = cc.parse_markdown(MD_BLOCKS.read_text())
