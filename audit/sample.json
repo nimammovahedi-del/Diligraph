@@ -3422,95 +3422,6 @@
   "case": {
    "agency": "FDA",
    "amount_kind": null,
-   "event_date": "2019-10-10",
-   "official_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22F-0136-2020%22",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "openfda_enforcement",
-   "status": "Terminated",
-   "title": "Class II recall F-0136-2020: Sweet Smiles brand Select Dark Chocolate with Orange Peel Bar in 3.5 oz. foil wrapper packaging."
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_5nwkx3fc27",
-   "entity_kind": "company",
-   "hq_city": "Goodlettsville",
-   "hq_state": "TN",
-   "identifiers": {
-    "cik": [
-     "0000029534"
-    ],
-    "lei": [
-     "OPX52SQVOZI8IVSWYU66"
-    ],
-    "ticker": [
-     "DG"
-    ]
-   },
-   "jurisdiction": "US-TN",
-   "legal_name": "DOLLAR GENERAL CORPORATION",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "DOLLAR GENERAL CORPORATION-TN",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "DOLLAR GENERAL CORP",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "DOLLAR GENERAL CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "trading",
-     "name": "Dollar General Store",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "5331",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_5nwkx3fc27",
-   "size": 1,
-   "slug": "dollar-general-corporation",
-   "top": "DOLLAR GENERAL CORPORATION",
-   "top_entity_id": "de_5nwkx3fc27"
-  },
-  "match": {
-   "confidence": 0.9,
-   "decided_by": "rule:v11",
-   "evidence": "one candidate family, corroborated: legal name 'DOLLAR GENERAL CORP' of [de_5nwkx3fc27] (merged duplicate [de_zmhkfdea8v]); party's own address Goodlettsville, TN 37072-2171 = HQ of DOLLAR GENERAL CORPORATION [de_5nwkx3fc27] Goodlettsville, TN 37072-2171",
-   "grade": "A",
-   "method": "name_address",
-   "owner_at_event": {
-    "entity_id": "de_5nwkx3fc27",
-    "name": "DOLLAR GENERAL CORPORATION"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Dollar General Corporation",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "openfda_enforcement:F-0136-2020",
-  "stratum": "A"
- },
- {
-  "case": {
-   "agency": "FDA",
-   "amount_kind": null,
    "event_date": "2018-10-13",
    "official_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22F-0246-2019%22",
    "penalty_usd": null,
@@ -7467,6 +7378,89 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "openfda_enforcement:D-0405-2026",
+  "stratum": "A"
+ },
+ {
+  "case": {
+   "agency": "FDA",
+   "amount_kind": null,
+   "event_date": "2025-04-03",
+   "official_url": "https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-1657-2025%22",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "openfda_enforcement",
+   "status": "Ongoing",
+   "title": "Class II recall Z-1657-2025: MAGEC 2 Rod, 5.0mm 90mm Standard; Version/Model: MC2-5090S;"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_52371fgjt1",
+   "entity_kind": "company",
+   "hq_city": "Audubon",
+   "hq_state": "PA",
+   "identifiers": {
+    "cik": [
+     "0001237831"
+    ],
+    "lei": [
+     "5299003M2P4CIK0RF205"
+    ],
+    "ticker": [
+     "GMED"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "GLOBUS MEDICAL, INC.",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "GLOBUS MEDICAL INC",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "GLOBUS MEDICAL INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "GLOBUS MEDICAL, INC.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": "3841",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_52371fgjt1",
+   "size": 3,
+   "slug": "globus-medical-inc",
+   "top": "GLOBUS MEDICAL, INC.",
+   "top_entity_id": "de_52371fgjt1"
+  },
+  "match": {
+   "confidence": 0.9,
+   "decided_by": "rule:v11",
+   "evidence": "one candidate family, corroborated: legal name 'GLOBUS MEDICAL INC' of [de_52371fgjt1] (merged duplicate [de_kfph7h8d95]); party's own address West Norriton, PA 19403-5214 = HQ of GLOBUS MEDICAL, INC. [de_52371fgjt1] Audubon, PA 19403",
+   "grade": "A",
+   "method": "name_address",
+   "owner_at_event": {
+    "entity_id": "de_52371fgjt1",
+    "name": "GLOBUS MEDICAL, INC."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Globus Medical, Inc.",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "openfda_enforcement:Z-1657-2025",
   "stratum": "A"
  },
  {
@@ -14021,114 +14015,91 @@
  },
  {
   "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "HQ-2011-8002",
-   "enforcement_types": [
-    "EPCRA 325 Action For Penalty",
-    "RCRA 3008A AO For Comp And/Or Penalty"
-   ],
-   "event_date": "2011-03-18",
-   "law_sections": [
-    "EPCRA 313: Toxic Chemical Release Reporting (TRI)",
-    "RCRA 3002: Standards Applicable to Generators of Hazardous Waste"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=HQ-2011-8002",
-   "penalty_usd": null,
-   "programs": [
-    "Gen Hazardous Waste Management - Subtitle C - SQG",
-    "Toxics Chemical Release Inventory (TRI)"
-   ],
-   "resolved_date": "2011-03-18",
-   "source": "epa_echo_cases",
-   "status": "Final Order Issued",
-   "statutes": [
-    "EPCRA",
-    "RCRA"
-   ],
-   "title": "Guardian Industries Corp."
+   "agency": "OSHA",
+   "amount_kind": "penalty",
+   "event_date": "2018-10-10",
+   "official_url": "https://www.osha.gov/ords/imis/establishment.inspection_detail?id=343521670",
+   "penalty_usd": 45000.0,
+   "resolved_date": "2019-04-15",
+   "source": "dol_osha",
+   "status": null,
+   "title": "DOLLAR GENERAL CORPORATION"
   },
   "co_defendants": [],
   "co_defendants_total": 0,
   "entity": {
-   "entity_id": "de_a5em8mqcnj",
+   "entity_id": "de_5nwkx3fc27",
    "entity_kind": "company",
-   "hq_city": "Auburn Hills",
-   "hq_state": "MI",
+   "hq_city": "Goodlettsville",
+   "hq_state": "TN",
    "identifiers": {
     "cik": [
-     "0000944691"
+     "0000029534"
     ],
     "lei": [
-     "254900OAKQF2M5VINI92"
+     "OPX52SQVOZI8IVSWYU66"
+    ],
+    "ticker": [
+     "DG"
     ]
    },
-   "jurisdiction": "US-DE",
-   "legal_name": "Guardian Industries, LLC",
+   "jurisdiction": "US-TN",
+   "legal_name": "DOLLAR GENERAL CORPORATION",
    "other_names": [
     {
-     "kind": "legal",
-     "name": "GUARDIAN INDUSTRIES CORP",
+     "kind": "former",
+     "name": "DOLLAR GENERAL CORPORATION-TN",
      "valid_from": null,
      "valid_to": null
     },
     {
      "kind": "legal",
-     "name": "Guardian Industries, LLC",
+     "name": "DOLLAR GENERAL CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "DOLLAR GENERAL CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "trading",
+     "name": "Dollar General Store",
      "valid_from": null,
      "valid_to": null
     }
    ],
-   "other_names_total": 2,
-   "sic": null,
+   "other_names_total": 4,
+   "sic": "5331",
    "status": "active"
   },
-  "facilities": [
-   {
-    "city": "PORTAGEVILLE",
-    "name": "SRG GLOBAL COATINGS, INC.",
-    "state": "MO"
-   },
-   {
-    "city": "FARMINGTON",
-    "name": "SRG-GLOBAL",
-    "state": "MO"
-   },
-   {
-    "city": "RIPLEY",
-    "name": "SIEGEL ROBERT AUTOMOTIVE RIPLEY SOUTH",
-    "state": "TN"
-   },
-   {
-    "city": "RIPLEY",
-    "name": "SRG GLOBAL COATINGS, LLC DBA SRG GLOBAL INC. RIPLEY",
-    "state": "TN"
-   }
-  ],
-  "facilities_total": 4,
+  "facilities": [],
+  "facilities_total": 0,
   "family": {
-   "family_id": "df_6vxv1p3f9h",
-   "size": 38,
-   "slug": "koch-inc",
-   "top": "Koch, Inc.",
-   "top_entity_id": "de_6vxv1p3f9h"
+   "family_id": "df_5nwkx3fc27",
+   "size": 1,
+   "slug": "dollar-general-corporation",
+   "top": "DOLLAR GENERAL CORPORATION",
+   "top_entity_id": "de_5nwkx3fc27"
   },
   "match": {
    "confidence": 0.75,
    "decided_by": "rule:v11",
-   "evidence": "[event predates recorded ownership: chain to top since 2024-07-31] one candidate family, established name: no other family carries the key 'GUARDIAN INDUSTRIES', and family of 38 entities: legal name 'GUARDIAN INDUSTRIES CORP' of [de_a5em8mqcnj] (merged duplicate [de_fv5haqd381]); no address or identifier corroboration",
+   "evidence": "one candidate family, established name: no other family carries the key 'DOLLAR GENERAL', and ticker DG: legal name 'DOLLAR GENERAL CORP' of [de_5nwkx3fc27] (merged duplicate [de_zmhkfdea8v]); no address or identifier corroboration",
    "grade": "B",
    "method": "name_only",
    "owner_at_event": {
-    "entity_id": "de_6vxv1p3f9h",
-    "name": "Koch, Inc."
+    "entity_id": "de_5nwkx3fc27",
+    "name": "DOLLAR GENERAL CORPORATION"
    },
-   "predates_recorded_ownership": true
+   "predates_recorded_ownership": false
   },
-  "party_name": "Guardian Industries Corp.",
-  "party_role": "defendant",
+  "party_name": "DOLLAR GENERAL CORPORATION",
+  "party_role": "respondent",
   "party_seq": 0,
-  "record_id": "epa_echo_cases:2600001393",
+  "record_id": "dol_osha:343521670",
   "stratum": "B:established_name"
  },
  {
