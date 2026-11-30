@@ -155,6 +155,7 @@ One strict candidate family (best entity and its best row as below):
      be tested. An entity with no recorded parent and no ticker (Chevron U.S.A. Inc., CSX
      Transportation Inc, Atlantic Richfield Co: their GLEIF/SEC records state no parent) is
      not established and stays C with one significant word.
+     (rule:v12) Only with member support (``_member_support`` below); without it C.
   B  (rule:v3) established single-word name: one token of 2+ characters not on GENERIC
      (3M, BASF), matched through a legal name row, and ``_single_word_ok``: a ticker in the
      entity's merged group, (rule:v10) a ticker anywhere in its family, or a family of
@@ -316,11 +317,40 @@ or not the normal rules found candidates, so a pin also serves as an alias. The 
 cap still applies: a pin row of such a record is held at C (``C:name_pin_compiled_list``,
 ``stats["pins_held_by_compiled_list"]``). ``stats["pins_applied"]`` counts B pin rows per key.
 
+Member support for established names (rule:v12, ``_member_support``)
+-------------------------------------------------------------------
+The ``established`` B (one family, 2+ tokens of which at most one is significant: a common word
+plus GENERIC words such as "MARATHON INDUSTRIES") rested on the family being listed or large. That
+let any small member of a large family take a common name: an NHTSA recall of "Marathon
+Industries" (a trailer maker; recall parties carry no address) went to Ford through a member of
+that name. The B now also needs the matched name row's own entity (``raw``: the entity carrying the
+row, before merging into its survivor) to be one of, first that holds:
+  ``top``          the family's top itself (raw = canonical = top; a merged duplicate's name does not
+                   count here, since a Form 5500 or FMCSA namesake merged by EIN is not the top's name);
+  ``ticker``       an entity with its own ticker;
+  ``family_name``  named after the family: the key's significant word is a word of the top's name key
+                   (all key words when none is significant): PPG INDUSTRIES under PPG, NISSAN NORTH
+                   AMERICA under Nissan Motor, SHELL OIL CO (SEC) under Shell USA;
+  ``heads_group``  (raw = canonical) the direct parent of ``MEMBER_GROUP_MIN`` (3)+ entities: an operating
+                   group of its own, not a small subsidiary;
+  ``same_state``   a facility or the party's own address in the record is in the raw entity's HQ state;
+  ``industry``     the source names a business of a known industry (``SOURCE_SIC``: NHTSA recalls and
+                   investigations, SIC 37xx, 3011, 3647, 5012, 5013) and the raw entity's SIC fits.
+Otherwise C (0.40, +0.10 corroborated) with evidence "... but the name is not distinctive and the
+member carrying it, <name> [id] is not the family's top and does not carry the family's name ...".
+A date inside the ownership window is not taken as support (it does not tell namesakes apart).
+Single-word names (the v3/v10 rule) are left as they were: a single significant token through a
+subsidiary is mostly a coined bank or brand name (CITIBANK under Citigroup). Stats:
+``v12_moved_B_to_C_by_source`` / ``v12_moved_B_to_C`` (parties this rule held at C), ``v12_support``
+(B kept, by reason), ``v12_examples`` (up to ``V12_EXAMPLES``: record, key, entity, family top, size).
+The reverse check (the same party name at other addresses across a source) is reported by the
+build probes (``parties_by_source``), not used to grade.
+
 Row values
 ----------
 entity_id = the canonical entity; role 'respondent' (the subject of the record; the schema
 has no 'defendant' role); method 'identifier' / 'name_address' when corroborated that way
-(identifier wins), else 'name_only'; decided_by 'rule:v11'; evidence = one readable line;
+(identifier wins), else 'name_only'; decided_by 'rule:v12'; evidence = one readable line;
 owner_at_event = ``Ownership.top_at(entity, record.event_date)``.
 Event predates recorded ownership (rule:v4): an A/B row whose event_date is before
 ``Ownership.owned_since(entity)`` (the latest valid_from on the chain to the top) gets the
@@ -350,13 +380,21 @@ from pathlib import Path
 
 from . import families, normalize, resolve
 
-DECIDED_BY = "rule:v11"
+DECIDED_BY = "rule:v12"
 # rule:v7: company registers (Form 5500 sponsors, exempt organisations, FDIC institutions).
 # rule:v8: CMS hospitals and nursing homes, FMCSA motor carriers; Wikidata brand aliases.
 # rule:v9: register namesakes elsewhere no longer hide one substantial family; spacing variants.
 # rule:v10: substance at family level, more set-asides, same-state register namesakes, N.A.,
 # dated former-name holders.
 # rule:v11: curated name pins (curated/name_pins.json); Postal Service and placeholder skips.
+# rule:v12: an established (non-distinctive) name reaches B only through the family's own name or
+# with a second signal (``_member_support``); otherwise C.
+# Sources whose records name a business of a known industry: SIC prefixes of a member that fits.
+SOURCE_SIC = {"nhtsa_recalls": ("37", "3011", "3647", "5012", "5013"),
+              "nhtsa_investigations": ("37", "3011", "3647", "5012", "5013")}
+V12_EXAMPLES = 25
+MEMBER_GROUP_MIN = 3     # rule:v12: a member that is the direct parent of this many entities is an operating group
+V12_UNSUPPORTED = "the name is not distinctive and the member carrying it,"
 PINS_PATH = Path(__file__).resolve().parent / "curated" / "name_pins.json"
 PIN_SCHEMES = ("lei", "cik")
 PIN_CONFIDENCE = 0.75
@@ -1375,6 +1413,55 @@ def run(con, own: families.Ownership | None = None, pins: list[dict] | None = No
     pins_capped: Counter = Counter()
     pin_yielded: Counter = Counter()
 
+    # ---- rule:v12 facts of the member that carries a matched name (looked up only when needed)
+    facts_cache: dict[str, dict] = {}
+    top_tokens: dict[str, set] = {}
+    v12_examples: list[dict] = []
+    heads: Counter = Counter()          # canonical entity -> entities whose next step up is it
+
+    def member_facts(eid: str) -> dict:
+        f = facts_cache.get(eid)
+        if f is None:
+            row = con.execute("SELECT legal_name, hq_state, sic FROM entity WHERE entity_id = ?", (eid,)).fetchone()
+            srcs, ticker = set(), None
+            for scheme, value, src in con.execute(
+                    "SELECT scheme, value, source_id FROM entity_identifier WHERE entity_id = ?", (eid,)):
+                srcs.add(src)
+                if scheme == "ticker":
+                    ticker = min(ticker or value, value)
+            f = facts_cache[eid] = {"name": (row[0] if row else eid) or eid,
+                                    "state": ((row[1] if row else None) or "").strip().upper(),
+                                    "sic": ((row[2] if row else None) or "").strip(), "ticker": ticker,
+                                    "register_only": bool(srcs) and srcs <= REGISTER_SOURCES}
+        return f
+
+    def member_support(key, tokens, significant, raw, canon, top, record_id) -> tuple[str, str] | None:
+        """rule:v12 (``_member_support`` in the docstring): (code, text) of why an established name may be
+        taken as the member ``raw`` (the entity whose name row matched), or None."""
+        if raw == canon == top:
+            return "top", "the family's top entity"
+        rf = member_facts(raw)
+        if rf["ticker"]:
+            return "ticker", f"a member with its own ticker {rf['ticker']}"
+        if top not in top_tokens:
+            top_tokens[top] = set(normalize.name_key(member_facts(top)["name"]).split())
+        fam_words = top_tokens[top]
+        if (significant and significant[0] in fam_words) or (not significant and set(tokens) <= fam_words):
+            return "family_name", f"a member named after the family ({_short(member_facts(top)['name'], 50)})"
+        if raw == canon:
+            if not heads:
+                heads.update(Counter(own.next.values()))
+                heads["__built__"] = 1
+            if heads.get(canon, 0) >= MEMBER_GROUP_MIN:
+                return "heads_group", f"a member that heads its own group of {heads[canon]} companies"
+        states = {lk[2:4] for lk, _t in fac_loc.get(record_id, ()) if lk.startswith("c:")}
+        if rf["state"] and rf["state"] in states:
+            return "same_state", f"a member in the state of a site or address in the record ({rf['state']})"
+        fit = SOURCE_SIC.get(record_id.split(":", 1)[0])
+        if fit and rf["sic"] and rf["sic"].startswith(fit):
+            return "industry", f"a member whose industry (SIC {rf['sic']}) fits the record"
+        return None
+
     def decide(record_id, name, key, event_date, outcome, former, contra_stats, substantial_set_aside, skipped):
         """The normal grading of one party: (chosen [(top, grade, confidence, evidence)], fams, dup_note).
         The counters are parameters so that a pinned party can be graded on scratch counters."""
@@ -1548,16 +1635,35 @@ def run(con, own: families.Ownership | None = None, pins: list[dict] | None = No
                 why = "one candidate family, corroborated"
             elif len(significant) >= 2:
                 grade, conf, why = "B", 0.80, f"one candidate family, distinctive name ({' '.join(significant)})"
-            elif len(tokens) == 1 and row_kind == "legal" and single_ok:
-                grade, conf = "B", 0.75
-                why = (f"one candidate family, established single-word name: no other family carries the key "
-                       f"'{key}', and {_substance(f, top, tickers, family_size, fam_tickers)}")
-                contra_stats["B:established_single_word"] += 1
-            elif len(tokens) >= 2 and row_kind == "legal" and established:
-                grade, conf = "B", 0.75
-                why = (f"one candidate family, established name: no other family carries the key '{key}', "
-                       f"and {established}")
-                contra_stats["B:established_name"] += 1
+            elif (len(tokens) == 1 and row_kind == "legal" and single_ok) or \
+                    (len(tokens) >= 2 and row_kind == "legal" and established):
+                single = len(tokens) == 1
+                label = "established single-word name" if single else "established name"
+                because = _substance(f, top, tickers, family_size, fam_tickers) if single else established
+                # rule:v12: the name is not distinctive, so the family being large is not enough: the
+                # matched member must carry the family's own name, or something else must point to it
+                # (a single significant word, CITIBANK under Citigroup, is left to the v10 rule)
+                support = (("single_word", "") if single else
+                           member_support(key, tokens, significant, frow[7], canon, top, record_id))
+                if support:
+                    grade, conf = "B", 0.75
+                    why = (f"one candidate family, {label}: no other family carries the key '{key}', "
+                           f"and {because}" + ("" if single else f"; carried by {support[1]}"))
+                    contra_stats["B:established_single_word" if single else "B:established_name"] += 1
+                    if not single:
+                        contra_stats[f"v12_support:{support[0]}"] += 1
+                else:
+                    grade, conf = "C", 0.40 + (0.10 if f["corroborated"] else 0)
+                    why = (f"one candidate family, {label} ({because}), but {V12_UNSUPPORTED} "
+                           f"{_short(member_facts(frow[7])['name'], 60)} [{frow[7]}] is not the family's top "
+                           f"and does not carry the family's name, and no address, industry or ticker confirms it")
+                    src = record_id.split(":", 1)[0]
+                    contra_stats[f"v12_moved_to_C:{src}"] += 1
+                    if len(v12_examples) < V12_EXAMPLES:
+                        v12_examples.append({"record_id": record_id, "key": key, "rule": label,
+                                             "entity": frow[7], "entity_name": member_facts(frow[7])["name"],
+                                             "canonical": canon, "family_top": top,
+                                             "family_size": family_size.get(top, 1)})
             else:
                 grade, conf = "C", 0.40 + (0.10 if f["corroborated"] else 0)
                 why = ("one candidate family, single-word name" if len(tokens) == 1 else
@@ -1719,7 +1825,14 @@ def run(con, own: families.Ownership | None = None, pins: list[dict] | None = No
     stats["ab_event_predates_recorded_ownership"] = dict(sorted(predates.items()))
     stats["matches_by_grade_method"] = dict(sorted(by_method.items()))
     stats["former_name_only"] = dict(sorted(former.items()))
-    stats["contradictions"] = dict(sorted(contra_stats.items()))
+    stats["contradictions"] = dict(sorted((k, v) for k, v in contra_stats.items()
+                                          if not k.startswith(("v12_moved_to_C:", "v12_support:"))))
+    stats["v12_moved_B_to_C_by_source"] = dict(sorted((k.split(":", 1)[1], v) for k, v in contra_stats.items()
+                                                      if k.startswith("v12_moved_to_C:")))
+    stats["v12_moved_B_to_C"] = sum(stats["v12_moved_B_to_C_by_source"].values())
+    stats["v12_support"] = dict(sorted((k.split(":", 1)[1], v) for k, v in contra_stats.items()
+                                       if k.startswith("v12_support:")))
+    stats["v12_examples"] = v12_examples
     stats["brand_aliases"] = alias_stats
     stats["one_substantial_set_aside"] = dict(sorted(substantial_set_aside.items()))
     stats["spacing_variants"] = spacing_stats

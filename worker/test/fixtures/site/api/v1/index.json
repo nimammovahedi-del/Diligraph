@@ -3,10 +3,13 @@
  "counts": {
   "page_families": 2,
   "page_records": 4,
+  "page_records_confirmed": 4,
   "possible_matches": 2,
   "search_shards": 25,
+  "summaries": 0,
   "tail_families": 21,
-  "tail_records": 20
+  "tail_records": 20,
+  "tail_records_confirmed": 20
  },
  "endpoints": [
   {
@@ -14,7 +17,7 @@
    "path": "/api/v1/index.json"
   },
   {
-   "description": "every family with its own page: slug, name, record_count, penalty_total_usd",
+   "description": "every family with its own page: slug, name, records_confirmed (the number shown), summaries, record_count (every A/B row), penalty_total_usd",
    "path": "/api/v1/companies.json"
   },
   {
@@ -30,7 +33,7 @@
    "path": "/search/manifest.json"
   },
   {
-   "description": "[name, slug, tier, record_count] by name prefix",
+   "description": "[name, slug, tier, record_count, records_confirmed] by name prefix",
    "path": "/search/{prefix}.json"
   }
  ],
