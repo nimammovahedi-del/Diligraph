@@ -720,6 +720,16 @@ def page_diagram_svg() -> str:
     return "".join(out)
 
 
+def headline_html(companies: int | None) -> str:
+    """The headline as markup: its closing phrase "on the record" is the emphasised part (pure
+    white; the lead-in is a lighter tint, see ``.hero-title`` in site.css)."""
+    text = headline(companies)
+    lead, sep, tail = text.rpartition(" on the record")
+    if not sep or tail:
+        return e(text)
+    return f'{e(lead)} <span class="otr">on the record</span>'
+
+
 def home_html(ctx: dict) -> str:
     """ctx: stats (see export._site_stats), listing (ranked page families), spotlight, letters."""
     s, listing, spot = ctx["stats"], ctx["listing"], ctx.get("spotlight")
@@ -730,7 +740,7 @@ def home_html(ctx: dict) -> str:
                  + bars_svg(_decade_bars(s["by_decade"]), "Dated records by decade") + "\n")
     hero = ('<section class="blueblock" aria-labelledby="h-hero">\n<div class="wrap">\n<div class="grid stack hero">\n'
             '<div class="span7 between">\n'
-            f'<h1 class="giant hero-title" id="h-hero">{e(headline(s.get("companies")))}</h1>\n'
+            f'<h1 class="giant hero-title" id="h-hero">{headline_html(s.get("companies"))}</h1>\n'
             f'<div id="search">\n<p class="lead hero-lead">{e(PITCH)}</p>\n'
             + _search_form("q", "Type a company name, such as a brand or its parent") + "</div>\n</div>\n"
             f'<div class="span5 hero-aside">\n{aside}</div>\n'
