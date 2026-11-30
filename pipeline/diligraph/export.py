@@ -36,8 +36,9 @@ Company object
 --------------
 family_id, slug, display_name, tier, top_entity (name, identifiers, hq, jurisdiction),
 members (member entities named in a published record: identifiers, hq, ownership chain to
-the top, owned_since, counts), totals (A/B only: record_count, penalty_total_usd, by_decade,
-by_agency, by_source; possible_match_count), records (grade A/B; each with match_why, the reason
+the top, owned_since, counts), totals (A/B only: records_confirmed, summaries, record_count,
+same_matter_folded, penalty_total_usd, penalty_folded_usd, by_decade, by_agency, by_source;
+possible_match_count), records (grade A/B; each with match_why, the reason
 it is attached in plain words, from ``site.match_why``), possible_matches
 (grade C, ``POSSIBLE_CAP`` on a page, labelled unconfirmed), records_not_shown,
 possible_matches_not_shown, sources (name, publisher, licence, home_url of each source with a
@@ -57,6 +58,31 @@ published, so they can be lower than family.record_count. ``predates_recorded_ow
 is true when match tagged the row (``match.PREDATES_TAG``) or the event date is before
 ``Ownership.owned_since`` of the matched entity; such rows carry the label "before recorded
 ownership by <family display name>".
+
+Records: one number (``records_confirmed``)
+-------------------------------------------
+Every "records" count shown for a family (company page header, chart caption and At a glance,
+directory, landing lists, state and agency pages, compare, search rows, companies.json, CSV) is
+``totals.records_confirmed``: confirmed (A/B) records without summary rows (``SUMMARY_TYPES``) and
+without the later case numbers of one matter (below). Summary rows are ``totals.summaries``, always
+shown apart ("+ 53 summaries"), never added in. ``record_count`` keeps its old meaning (every A/B row)
+in the JSON; search rows carry both ([name, slug, tier, record_count, records_confirmed]); the CSV
+column ``counted_in_records`` says which rows make the number. Families are ranked by it.
+
+Same matter (``same_matter``)
+-----------------------------
+EPA ECHO often files one settlement under several case numbers (per statute or region, a judicial
+case and its administrative twin), each case carrying the full federal penalty. Within a family,
+confirmed records of the same source and agency (not summaries) with the same amount of at least
+``SAME_MATTER_MIN_USD`` are one matter when they share an ECHO enforcement conclusion id (primary,
+from the collector's ``conclusions[].id``), else a DOJ docket number, else the exact event date
+(fallback, any source). Every record stays in ``records``; the later ones carry ``same_matter_as``
+(the first record's id) and ``same_matter_label`` (``SAME_MATTER_LABEL``), the first one
+``same_matter_records`` and ``same_matter_basis``. The amount counts once in every total (family
+totals, buckets, largest amounts, directory, agency and state totals, the landing penalties figure);
+the company page shows the matter as one row with the other case numbers listed under it. Stats:
+``same_matter_groups``, ``same_matter_records_folded``, ``amount_removed_from_totals`` (per family),
+``same_matter_by_basis`` and ``same_matter_largest`` (``SAME_MATTER_REPORT`` groups).
 
 Search
 ------
@@ -115,6 +141,13 @@ SUMMARY_COLUMNS = {agency: [(canon, _SHORT_LABELS.get(canon, many).capitalize(),
 SUMMARY_TYPES = {"violation_summary": "Summary across agencies, not a single enforcement action",
                  "assessed_violation_summary": "Summary of MSHA assessed violations at one mine, not a single enforcement action",
                  "noncompliance_summary": "Summary of BSEE incidents of noncompliance for one operator in one year, not a single action"}
+
+
+# Same matter (one settlement filed under several case numbers): see ``same_matter``.
+SAME_MATTER_MIN_USD = 10_000
+SAME_MATTER_LABEL = "Filed under more than one case number; counted once"
+SAME_MATTER_REPORT = 15
+MATTER_BASES = ("conclusion", "doj_docket", "date_amount")    # strongest tie first
 
 
 class ExportError(RuntimeError):
@@ -217,8 +250,29 @@ def _employer_summaries(companies: dict, order: list[str], con) -> dict:
 
 # ---------------------------------------------------------------- gathering
 
-def _load(con, own, stats) -> tuple[dict, dict]:
-    """family_id -> {'records': [...], 'possible': [...]} and entity ids named."""
+def matter_keys(source: str | None, extra_json: str | None) -> dict:
+    """Identifiers that tie several records of one source to one matter: for EPA ECHO cases the
+    enforcement conclusion ids (ENF_CONCLUSION_ID, kept by the collector since this was added) and the
+    DOJ docket number. Empty for every other source (the date + amount rule applies alone)."""
+    if source != "epa_echo_cases" or not extra_json:
+        return {}
+    try:
+        extra = json.loads(extra_json) or {}
+    except ValueError:
+        return {}
+    out = {}
+    ids = sorted({str(c["id"]) for c in extra.get("conclusions") or [] if isinstance(c, dict) and c.get("id")})
+    if ids:
+        out["conclusion"] = ids
+    docket = (extra.get("doj_docket") or "").strip()
+    if docket:
+        out["doj_docket"] = docket
+    return out
+
+
+def _load(con, own, stats, keys: dict | None = None) -> tuple[dict, dict]:
+    """family_id -> {'records': [...], 'possible': [...]} and entity ids named. ``keys`` (when given) is
+    filled with record_id -> ``matter_keys`` for the confirmed records that have any."""
     rows = con.execute(f"""
         SELECT fm.family_id, m.record_id, m.party_seq, coalesce(c.canon_id, m.entity_id) AS eid, m.grade,
                m.method, m.confidence, m.evidence, p.name_as_written AS party, r.source_id, r.agency, r.title,
@@ -279,6 +333,10 @@ def _load(con, own, stats) -> tuple[dict, dict]:
                 more = None
             if _ok_url(more):
                 item["more_url"] = more.strip()
+        if keys is not None and r["grade"] in config.PAGE_GRADES and rid not in keys:
+            mk = matter_keys(r["source_id"], r["extra_json"])
+            if mk:
+                keys[rid] = mk
         out[fid]["records" if r["grade"] in config.PAGE_GRADES else "possible"].append(item)
     return dict(out), since_cache
 
@@ -332,29 +390,124 @@ class _Entities:
                 "jurisdiction": e.get("jurisdiction")}
 
 
+def is_summary(r: dict) -> bool:
+    return r.get("record_type") in SUMMARY_TYPES
+
+
+def counted(r: dict) -> bool:
+    """True when a confirmed record counts in ``records_confirmed``: not a summary row and not a later
+    case number of a matter already counted (``same_matter_as``). The one definition of "records"."""
+    return not is_summary(r) and not r.get("same_matter_as")
+
+
+def same_matter(records: list[dict], keys: dict) -> list[dict]:
+    """Group a family's confirmed records that are one matter filed under several case numbers, and mark
+    every record after the first of a group: ``same_matter_as`` (the first record's id) and
+    ``same_matter_label``; the first gets ``same_matter_records`` (the others: id, title, url) and
+    ``same_matter_basis``. Only records of the same source and agency, not summaries, with the same
+    amount of at least SAME_MATTER_MIN_USD are grouped, and then only when they share an EPA ECHO
+    enforcement conclusion id ('conclusion'), else a DOJ docket number ('doj_docket'), else the exact
+    event date ('date_amount', the fallback for every source). First = earliest date, then record id.
+    Returns the groups: [{basis, records (first first), amount}]."""
+    buckets: dict[tuple, list[dict]] = defaultdict(list)
+    for r in records:
+        amt = r.get("penalty_usd")
+        if is_summary(r) or not amt or amt < SAME_MATTER_MIN_USD:
+            continue
+        buckets[(r["source"], r.get("agency") or "", round(float(amt), 2))].append(r)
+    groups = []
+    for (_src, _ag, amount), rows in sorted(buckets.items()):
+        if len(rows) < 2:
+            continue
+        parent = {r["record_id"]: r["record_id"] for r in rows}
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        def values(r, kind):
+            if kind == "date_amount":
+                return [r["event_date"]] if r.get("event_date") else []
+            v = keys.get(r["record_id"], {}).get(kind)
+            return v if isinstance(v, list) else [v] if v else []
+
+        for kind in MATTER_BASES:
+            seen: dict[str, str] = {}
+            for r in sorted(rows, key=lambda r: r["record_id"]):
+                for v in values(r, kind):
+                    a, b = find(seen.setdefault(v, r["record_id"])), find(r["record_id"])
+                    if a != b:
+                        parent[max(a, b)] = min(a, b)
+        members: dict[str, list[dict]] = defaultdict(list)
+        for r in rows:
+            members[find(r["record_id"])].append(r)
+        for group in members.values():
+            if len(group) < 2:
+                continue
+            # the strongest tie found inside the group names its basis
+            how = next(k for k in MATTER_BASES
+                       if k == "date_amount" or len({v for r in group for v in values(r, k)})
+                       < sum(len(values(r, k)) for r in group))
+            group.sort(key=lambda r: (r["event_date"] or "9999", r["record_id"]))
+            first = group[0]
+            first["same_matter_basis"] = how
+            first["same_matter_records"] = [{"record_id": r["record_id"], "title": r["title"],
+                                             "official_url": r["official_url"], "event_date": r["event_date"]}
+                                            for r in group[1:]]
+            for r in group[1:]:
+                r["same_matter_as"] = first["record_id"]
+                r["same_matter_label"] = SAME_MATTER_LABEL
+            groups.append({"basis": how, "records": group, "amount": amount})
+    return groups
+
+
 def _totals(records: list[dict]) -> dict:
+    """Totals of a family's confirmed (A/B) records. ``records_confirmed`` is the one "records" number the
+    site shows: no summary rows, no later case numbers of a matter counted once (``counted``);
+    ``summaries`` is the number of summary rows, shown apart and never added in. ``record_count`` keeps its
+    old meaning (every A/B row, summaries and same-matter rows included). Amounts of a same-matter
+    group count once in every penalty figure (``penalty_folded_usd`` is what was left out). Each bucket of
+    by_decade / by_agency / by_source has ``records`` (old meaning), ``records_confirmed``, ``summaries``
+    and ``penalty_usd``."""
     def bump(d, key, r):
-        x = d.setdefault(key, {"records": 0, "penalty_usd": 0.0})
+        x = d.setdefault(key, {"records": 0, "records_confirmed": 0, "summaries": 0, "penalty_usd": 0.0})
         x["records"] += 1
-        x["penalty_usd"] = round(x["penalty_usd"] + (r["penalty_usd"] or 0.0), 2)
+        x["records_confirmed"] += 1 if counted(r) else 0
+        x["summaries"] += 1 if is_summary(r) else 0
+        if not r.get("same_matter_as"):
+            x["penalty_usd"] = round(x["penalty_usd"] + (r["penalty_usd"] or 0.0), 2)
     dec, agency, source = {}, {}, {}
-    total = 0.0
+    total = folded = 0.0
     for r in sorted(records, key=lambda r: r["record_id"]):
-        total += r["penalty_usd"] or 0.0
+        if r.get("same_matter_as"):
+            folded += r["penalty_usd"] or 0.0
+        else:
+            total += r["penalty_usd"] or 0.0
         bump(dec, (r["event_date"][:3] + "0s") if r["event_date"] else "undated", r)
         bump(agency, r["agency"] or "unknown", r)
         bump(source, r["source"], r)
-    return {"record_count": len(records), "penalty_total_usd": round(total, 2),
+    return {"record_count": len(records), "records_confirmed": sum(1 for r in records if counted(r)),
+            "summaries": sum(1 for r in records if is_summary(r)),
+            "same_matter_folded": sum(1 for r in records if r.get("same_matter_as")),
+            "penalty_total_usd": round(total, 2), "penalty_folded_usd": round(folded, 2),
             "by_decade": dec, "by_agency": agency, "by_source": source}
 
 
 def _company(fam: dict, data: dict, ents: _Entities, own, since: dict, *, record_cap: int | None,
-             possible_cap: int, sources: dict | None = None, family_size: int | None = None) -> dict:
+             possible_cap: int, sources: dict | None = None, family_size: int | None = None,
+             keys: dict | None = None, groups: list | None = None) -> dict:
     records = _date_desc(data["records"])
     possible = _date_desc(data["possible"])
-    counts: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    found = same_matter(records, keys or {})
+    if groups is not None:
+        groups.extend({"family_id": fam["family_id"], **g} for g in found)
+    counts: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0, 0])
     for r in records:
         counts[r["matched_entity_id"]][0] += 1
+        counts[r["matched_entity_id"]][2] += 1 if counted(r) else 0
+        counts[r["matched_entity_id"]][3] += 1 if is_summary(r) else 0
     for r in possible:
         counts[r["matched_entity_id"]][1] += 1
     members = []
@@ -364,10 +517,14 @@ def _company(fam: dict, data: dict, ents: _Entities, own, since: dict, *, record
                               "valid_from": h["valid_from"], "source": h["source"]} for h in own.chain(eid)]
         m["owned_since"] = since.get(eid)
         m["is_top"] = eid == fam["top_entity_id"]
-        m["record_count"], m["possible_match_count"] = counts[eid]
+        m["record_count"], m["possible_match_count"], m["records_confirmed"], m["summaries"] = counts[eid]
         members.append(m)
     for r in records + possible:
         r["matched_entity"] = ents.name(r["matched_entity_id"])
+        # the reason in words names the member that carries the name (rule:v12 wording)
+        r["match_why"] = site.match_why(r["grade"], r["method"], r["evidence"],
+                                        member=site.nice_name(r["matched_entity"]),
+                                        is_top=r["matched_entity_id"] == fam["top_entity_id"])
     shown = records if record_cap is None else records[:record_cap]
     pshown = possible[:possible_cap]
     totals = _totals(records)
@@ -383,13 +540,19 @@ def _company(fam: dict, data: dict, ents: _Entities, own, since: dict, *, record
 
 # ---------------------------------------------------------------- search
 
-def build_search(entries: list[tuple[str, str, str, str, int]]) -> tuple[dict[str, bytes], int]:
-    """entries: (key, name, slug, tier, record_count). Returns {prefix: shard bytes}, max prefix length."""
+def _row(e: tuple) -> list:
+    """A search row: [name, slug, tier, record_count] plus records_confirmed when the entry has it."""
+    return list(e[1:])
+
+
+def build_search(entries: list[tuple]) -> tuple[dict[str, bytes], int]:
+    """entries: (key, name, slug, tier, record_count[, records_confirmed]). Returns {prefix: shard bytes},
+    max prefix length. record_count keeps its old meaning; records_confirmed (5th) is the number shown."""
     entries = sorted(set(entries))
     shards: dict[str, bytes] = {}
 
     def place(prefix: str, items: list):
-        data = _json([[n, s, t, c] for _k, n, s, t, c in items])
+        data = _json([_row(e) for e in items])
         if len(data) <= SEARCH_SHARD_BYTES or len(prefix) >= SEARCH_MAX_PREFIX:
             if len(data) > MAX_FILE_BYTES:
                 raise ExportError(f"search shard {prefix!r} is {len(data)} bytes")
@@ -397,7 +560,7 @@ def build_search(entries: list[tuple[str, str, str, str, int]]) -> tuple[dict[st
             return
         here = [e for e in items if len(e[0]) <= len(prefix)]
         if here:
-            shards[prefix] = _json([[n, s, t, c] for _k, n, s, t, c in here])
+            shards[prefix] = _json([_row(e) for e in here])
         sub: dict[str, list] = defaultdict(list)
         for e in items:
             if len(e[0]) > len(prefix):
@@ -413,6 +576,31 @@ def build_search(entries: list[tuple[str, str, str, str, int]]) -> tuple[dict[st
     return shards, max((len(p) for p in shards), default=2)
 
 
+def _same_matter_stats(groups: list[dict], companies: dict) -> dict:
+    """Export stats of ``same_matter``: groups and folded records (per family: a record on two families
+    counts on each), the amount left out of family totals, groups by basis, and the largest groups."""
+    biggest = sorted(groups, key=lambda g: (-g["amount"] * (len(g["records"]) - 1), g["family_id"],
+                                            g["records"][0]["record_id"]))[:SAME_MATTER_REPORT]
+    basis: dict[str, int] = {}
+    for g in groups:
+        basis[g["basis"]] = basis.get(g["basis"], 0) + 1
+    return {"same_matter_groups": len(groups),
+            "same_matter_records_folded": sum(len(g["records"]) - 1 for g in groups),
+            "amount_removed_from_totals": round(sum(g["amount"] * (len(g["records"]) - 1) for g in groups), 2),
+            "same_matter_by_basis": dict(sorted(basis.items())),
+            "same_matter_largest": [
+                {"family": companies[g["family_id"]]["display_name"], "slug": companies[g["family_id"]]["slug"],
+                 "agency": g["records"][0]["agency"], "source": g["records"][0]["source"],
+                 "date": g["records"][0]["event_date"], "amount": g["amount"], "basis": g["basis"],
+                 "record_ids": [r["record_id"] for r in g["records"]],
+                 "titles": [_clip_title(r["title"]) for r in g["records"]]} for g in biggest]}
+
+
+def _clip_title(t: str | None) -> str:
+    t = t or ""
+    return t if len(t) <= 90 else t[:89] + "…"
+
+
 def _site_stats(con, companies: dict, sources: dict, grades: dict) -> dict:
     """Whole-dataset figures for the home page and the method page."""
     by_source = dict(con.execute(
@@ -424,6 +612,11 @@ def _site_stats(con, companies: dict, sources: dict, grades: dict) -> dict:
         by_decade[dec] = {"records": n, "penalty_usd": round(pen, 2)}
     penalties = con.execute("SELECT coalesce(sum(amount_usd), 0) FROM record WHERE withdrawn_at IS NULL "
                             "AND amount_kind IS NOT 'contract'").fetchone()[0]
+    # a matter filed under several case numbers counts once here too: take out the later case numbers
+    # (each record once, whichever family folded it)
+    folded = {r["record_id"]: r["penalty_usd"] or 0.0 for c in companies.values() for r in c["records"]
+              if r.get("same_matter_as") and r.get("amount_kind") != "contract"}
+    penalties -= sum(folded.values())
     names = [sources[k]["publisher"] for k in sorted(by_source, key=lambda k: -by_source[k]) if k in sources]
     return {"records": sum(by_source.values()), "by_source": by_source,
             "records_note": "from " + ", ".join(dict.fromkeys(names)) if names else "from public sources",
@@ -441,7 +634,7 @@ def _highlights(companies: dict, order: list[str], built_at: str) -> dict:
     for fid in order:
         c = companies[fid]
         for r in c["records"]:
-            if r["record_id"] in seen or r.get("summary_label"):
+            if r["record_id"] in seen or r.get("summary_label") or r.get("same_matter_as"):
                 continue
             seen[r["record_id"]] = {
                 "title": r["title"] or r["record_id"], "event_date": r["event_date"], "agency": r["agency"],
@@ -463,36 +656,42 @@ def _browse(companies: dict, order: list[str]) -> dict:
         c = companies[fid]
         t = c["totals"]
         st = (c["top_entity"].get("hq_state") or "").upper()
+        n_conf, n_summ = t["records_confirmed"], t["summaries"]
         if st in site.STATES and (t["record_count"] or t["possible_match_count"]):
-            s = by_state.setdefault(st, {"families": 0, "records": 0, "penalty_usd": 0.0, "list": []})
+            s = by_state.setdefault(st, {"families": 0, "records": 0, "summaries": 0, "penalty_usd": 0.0,
+                                         "list": []})
             if t["record_count"]:
                 s["families"] += 1
-                s["records"] += t["record_count"]
+                s["records"] += n_conf
+                s["summaries"] += n_summ
                 s["penalty_usd"] = round(s["penalty_usd"] + t["penalty_total_usd"], 2)
                 if len(s["list"]) < site.STATE_LIST_CAP:
                     s["list"].append({"slug": c["slug"], "tier": c["tier"], "name": c["display_name"],
                                       "city": c["top_entity"].get("hq_city"), "record_count": t["record_count"],
+                                      "records_confirmed": n_conf, "summaries": n_summ,
                                       "penalty_total_usd": t["penalty_total_usd"]})
         for agency, v in t["by_agency"].items():
             if agency == violations.AGENCY:        # employer summaries are counted per agency, apart
                 continue
-            a = by_agency.setdefault(agency, {"families": 0, "records": 0, "penalty_usd": 0.0, "top": [],
-                                              "by_decade": {}})
+            a = by_agency.setdefault(agency, {"families": 0, "records": 0, "summaries": 0, "penalty_usd": 0.0,
+                                              "top": [], "by_decade": {}})
             if len(t["by_agency"]) == 1:          # exact: every record of this family is this agency's
                 for dec, d in t["by_decade"].items():
-                    a["by_decade"].setdefault(dec, {"records": 0})["records"] += d["records"]
+                    if d["records_confirmed"]:
+                        a["by_decade"].setdefault(dec, {"records": 0})["records"] += d["records_confirmed"]
             else:                                 # from the listed records (a long family may be capped)
                 for r in c["records"]:
-                    if (r["agency"] or "unknown") == agency:
+                    if (r["agency"] or "unknown") == agency and counted(r):
                         dec = (r["event_date"][:3] + "0s") if r["event_date"] else "undated"
                         a["by_decade"].setdefault(dec, {"records": 0})["records"] += 1
             a["families"] += 1
-            a["records"] += v["records"]
+            a["records"] += v["records_confirmed"]
+            a["summaries"] += v["summaries"]
             a["penalty_usd"] = round(a["penalty_usd"] + v["penalty_usd"], 2)
             a["top"].append({"slug": c["slug"], "tier": c["tier"], "name": c["display_name"],
-                             "n": v["records"], "pen": v["penalty_usd"]})
+                             "n": v["records_confirmed"], "s": v["summaries"], "pen": v["penalty_usd"]})
     for a in by_agency.values():
-        a["top"] = sorted(a["top"], key=lambda f: (-f["n"], f["name"]))[:site.AGENCY_LIST_CAP]
+        a["top"] = sorted(a["top"], key=lambda f: (-f["n"], -f["s"], f["name"]))[:site.AGENCY_LIST_CAP]
     return {"by_state": by_state, "by_agency": by_agency}
 
 
@@ -500,13 +699,13 @@ def _spotlight(companies: dict, ranked_pages: list[str]) -> dict | None:
     """The best-ranked family whose records are filed under at least two other company names."""
     for fid in ranked_pages[:50]:
         c = companies[fid]
-        kids = sorted(((m["name"], m["record_count"]) for m in c["members"] if not m["is_top"] and m["record_count"]),
-                      key=lambda k: (-k[1], k[0]))
+        kids = sorted(((m["name"], m["records_confirmed"]) for m in c["members"]
+                       if not m["is_top"] and m["records_confirmed"]), key=lambda k: (-k[1], k[0]))
         if len(kids) >= 2:
-            own = sum(m["record_count"] for m in c["members"] if m["is_top"])
+            own = sum(m["records_confirmed"] for m in c["members"] if m["is_top"])
             return {"name": c["display_name"], "slug": c["slug"], "kids": kids[:3], "own_count": own,
                     "family_size": c["family_size"] or len(c["members"]),
-                    "record_count": c["totals"]["record_count"]}
+                    "record_count": c["totals"]["records_confirmed"]}
     return None
 
 
@@ -534,7 +733,8 @@ def run(con, out_dir, *, page_families: int = 500, built_at: str | None = None, 
         resolve.canon_table(con)
     stats["page_families_ranked"] = families.rank_families(con, page_families, where="record_count > 0")
 
-    data, since = _load(con, own, stats)
+    keys: dict = {}
+    data, since = _load(con, own, stats, keys)
     fams = {r["family_id"]: dict(r) for r in con.execute(
         "SELECT family_id, top_entity_id, display_name, slug, tier FROM family ORDER BY family_id")}
     exported = sorted({fid for fid in data if fid in fams} |
@@ -564,12 +764,14 @@ def run(con, out_dir, *, page_families: int = 500, built_at: str | None = None, 
                if _ok_url(r["home_url"])}
     sizes = dict(con.execute("SELECT family_id, count(*) FROM family_member GROUP BY family_id").fetchall())
     companies: dict[str, dict] = {}
+    groups: list[dict] = []
     for fid in exported:
         f = fams[fid]
         page = f["tier"] == "page"
         companies[fid] = _company(f, data[fid], ents, own, since, record_cap=None if page else TAIL_RECORD_CAP,
                                   possible_cap=POSSIBLE_CAP if page else TAIL_RECORD_CAP, sources=sources,
-                                  family_size=sizes.get(fid))
+                                  family_size=sizes.get(fid), keys=keys, groups=groups)
+    stats.update(_same_matter_stats(groups, companies))
     pages = [fid for fid in exported if fams[fid]["tier"] == "page"]
     tails = [fid for fid in exported if fams[fid]["tier"] != "page"]
 
@@ -588,16 +790,19 @@ def run(con, out_dir, *, page_families: int = 500, built_at: str | None = None, 
             if not k:
                 unindexable += 1
                 continue
-            entries.add((k, n, f["slug"], "page" if f["tier"] == "page" else "tail", c["totals"]["record_count"]))
+            entries.add((k, n, f["slug"], "page" if f["tier"] == "page" else "tail", c["totals"]["record_count"],
+                         c["totals"]["records_confirmed"]))
     shards, max_prefix = build_search(list(entries))
     stats["search_names"] = len(entries)
     stats["search_names_unindexable"] = unindexable
 
     def ranked(fids):
-        return sorted(fids, key=lambda f: (-companies[f]["totals"]["record_count"],
+        return sorted(fids, key=lambda f: (-companies[f]["totals"]["records_confirmed"],
                                            -companies[f]["totals"]["penalty_total_usd"], f))
     listing = [{"slug": fams[f]["slug"], "name": companies[f]["display_name"],
                 "record_count": companies[f]["totals"]["record_count"],
+                "records_confirmed": companies[f]["totals"]["records_confirmed"],
+                "summaries": companies[f]["totals"]["summaries"],
                 "penalty_total_usd": companies[f]["totals"]["penalty_total_usd"],
                 "family_size": companies[f]["family_size"]} for f in ranked(pages)]
     grades = {"A": 0, "B": 0, "C": 0}
@@ -674,7 +879,7 @@ def _write_all(out, stats, companies, fams, pages, tails, shards, max_prefix, li
         write(f"search/{p}.json", shards[p])
     write("search/manifest.json", _json({"key": "NFKD, lower case, only a-z and 0-9 kept", "max_prefix": max_prefix,
                                          "min_query": 2, "shards": sorted(shards),
-                                         "entry": ["name", "slug", "tier", "record_count"]}))
+                                         "entry": ["name", "slug", "tier", "record_count", "records_confirmed"]}))
     write("index.html", site.home_html(site_ctx))
     write("companies/index.html", site.directory_html(site_ctx))
     write("method/index.html", site.method_html(site_ctx["sources"], site_ctx["stats"]))
@@ -696,17 +901,20 @@ def _write_all(out, stats, companies, fams, pages, tails, shards, max_prefix, li
     counts = {"page_families": len(pages), "tail_families": len(tails),
               "page_records": sum(companies[f]["totals"]["record_count"] for f in pages),
               "tail_records": sum(companies[f]["totals"]["record_count"] for f in tails),
+              "page_records_confirmed": sum(companies[f]["totals"]["records_confirmed"] for f in pages),
+              "tail_records_confirmed": sum(companies[f]["totals"]["records_confirmed"] for f in tails),
+              "summaries": sum(c["totals"]["summaries"] for c in companies.values()),
               "possible_matches": sum(c["totals"]["possible_match_count"] for c in companies.values()),
               "search_shards": len(shards)}
     write("api/v1/index.json", json.dumps({
         "product": config.PRODUCT, "schema_version": SCHEMA_VERSION, "built_at": built_at, "counts": counts,
         "endpoints": [
             {"path": "/api/v1/index.json", "description": "this file"},
-            {"path": "/api/v1/companies.json", "description": "every family with its own page: slug, name, record_count, penalty_total_usd"},
+            {"path": "/api/v1/companies.json", "description": "every family with its own page: slug, name, records_confirmed (the number shown), summaries, record_count (every A/B row), penalty_total_usd"},
             {"path": "/api/v1/company/{slug}.json", "description": "one company family with its own page"},
             {"path": "/api/v1/tail/{hh}.json", "description": "other families keyed by slug; hh = first 2 hex chars of sha256(slug)"},
             {"path": "/search/manifest.json", "description": "search shard list"},
-            {"path": "/search/{prefix}.json", "description": "[name, slug, tier, record_count] by name prefix"},
+            {"path": "/search/{prefix}.json", "description": "[name, slug, tier, record_count, records_confirmed] by name prefix"},
         ]}, sort_keys=True, ensure_ascii=False, indent=1).encode("utf-8"))
 
     on_disk = sum(1 for p in out.rglob("*") if p.is_file())

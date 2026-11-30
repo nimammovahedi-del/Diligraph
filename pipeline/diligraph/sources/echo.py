@@ -46,6 +46,11 @@ Field rules
                    stores NULL (CASE_PENALTIES writes 0 where the conclusions are blank, so
                    0 cannot be told from "not recorded"). amount_kind is "penalty" when
                    amount_usd is set. All other dollar figures go to extra_json["dollars"].
+    conclusions    extra_json["conclusions"]: one item per CASE_ENFORCEMENT_CONCLUSIONS row (capped), with
+                   "id" = ENF_CONCLUSION_ID when the download has it (optional column). One settlement
+                   filed under several case numbers may carry one conclusion id on each case; the
+                   number of ids seen on 2+ cases is ``stats["conclusion_ids_on_several_cases"]`` (with
+                   examples). The export counts such cases once (``export.same_matter_groups``).
     official_url   https://echo.epa.gov/enforcement-case-report?id=<CASE_NUMBER>
                    (pattern assumed, not confirmed from the downloaded material).
 
@@ -128,7 +133,8 @@ CHILDREN = {
     "CASE_ENFORCEMENT_CONCLUSIONS": ("ENF_CONCLUSION_NMBR", "ENF_CONCLUSION_ACTION_CODE", "ENF_CONCLUSION_NAME",
                                      "SETTLEMENT_LODGED_DATE", "SETTLEMENT_ENTERED_DATE", "SETTLEMENT_FY",
                                      "PRIMARY_LAW", "FED_PENALTY_ASSESSED_AMT", "STATE_LOCAL_PENALTY_AMT",
-                                     "SEP_AMT", "COMPLIANCE_ACTION_COST", "COST_RECOVERY_AWARDED_AMT"),
+                                     "SEP_AMT", "COMPLIANCE_ACTION_COST", "COST_RECOVERY_AWARDED_AMT",
+                                     "ENF_CONCLUSION_ID"),
     "CASE_MILESTONES": ("SUB_ACTIVITY_TYPE_CODE", "SUB_ACTIVITY_TYPE_DESC", "ACTUAL_DATE"),
     "CASE_LAW_SECTIONS": ("RANK_ORDER", "STATUTE_CODE", "LAW_SECTION_CODE", "LAW_SECTION_DESC"),
     "CASE_VIOLATIONS": ("RANK_ORDER", "VIOLATION_TYPE_CODE", "VIOLATION_TYPE_DESC"),
@@ -137,6 +143,9 @@ CHILDREN = {
     "CASE_REGIONAL_DOCKETS": ("REGIONAL_DOCKET_NMBR",),
 }
 CASE_COLUMNS = ("ACTIVITY_ID", "CASE_NUMBER", "CASE_NAME")
+# Child columns read when present and left blank when a download lacks them (the member is still read).
+OPTIONAL_COLUMNS = {"CASE_ENFORCEMENT_CONCLUSIONS": ("ENF_CONCLUSION_ID",)}
+SHARED_CONCLUSION_EXAMPLES = 15
 
 # Obvious government markers only; nothing is inferred for individuals.
 _GOV_MARKERS = [
@@ -274,7 +283,8 @@ class _Archive:
 def _group_children(archive: _Archive, stats: dict, only: set[str] | None) -> dict[str, dict]:
     groups: dict[str, dict] = {}
     for member, cols in CHILDREN.items():
-        rows = archive.rows(member, ("ACTIVITY_ID",) + cols)
+        optional = OPTIONAL_COLUMNS.get(member, ())
+        rows = archive.rows(member, ("ACTIVITY_ID",) + tuple(c for c in cols if c not in optional))
         if rows is None:
             if member not in archive.members:  # else: recorded in member_problems
                 stats["members_missing"].append(member)
@@ -294,7 +304,7 @@ def _group_children(archive: _Archive, stats: dict, only: set[str] | None) -> di
                 continue
             n += 1
             by_id.setdefault(sys.intern(aid), []).append(
-                tuple(sys.intern(row[index[c]].strip()) for c in cols))
+                tuple(sys.intern(row[index[c]].strip()) if c in index else "" for c in cols))
         groups[member] = by_id
         stats["child_rows_read"][member] = n
     return groups
@@ -477,8 +487,12 @@ def build_case(index: dict, row: list, groups: dict, stats: dict) -> tuple[dict,
         "n": r[0], "action": r[1], "name": r[2], "lodged": date(r[3]), "entered": date(r[4]), "fy": r[5],
         "law": r[6], "fed_penalty": _num(parse_amount(r[7])), "state_local_penalty": _num(parse_amount(r[8])),
         "sep": _num(parse_amount(r[9])), "compliance_action_cost": _num(parse_amount(r[10])),
-        "cost_recovery": _num(parse_amount(r[11])),
+        "cost_recovery": _num(parse_amount(r[11])), **({"id": r[12]} if r[12] else {}),
     } for r in conclusions]
+    shared = stats.setdefault("_conclusion_cases", {})
+    for r in conclusions:
+        if r[12]:
+            shared.setdefault(r[12], set()).add(case_number)
     _capped(concl_list, "conclusions", extra)
     dollars["conclusions_fed_penalty_sum"] = _num(concl_fed_sum)
     extra["dollars"] = dollars
@@ -782,4 +796,11 @@ def load(con, paths: dict, *, limit: int | None = None) -> dict:
         archive.close()
     stats["capture_id"] = capture_id
     stats["parties_by_role"] = dict(sorted(stats["parties_by_role"].items()))
+    # one settlement (enforcement conclusion) recorded under several case numbers: export counts such
+    # cases once (export.same_matter); this shows how often the download itself says so
+    shared = {k: v for k, v in stats.pop("_conclusion_cases", {}).items() if len(v) > 1}
+    stats["conclusion_ids_on_several_cases"] = len(shared)
+    stats["conclusion_ids_on_several_cases_examples"] = [
+        {"conclusion_id": k, "cases": sorted(v)[:6]}
+        for k, v in sorted(shared.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:SHARED_CONCLUSION_EXAMPLES]]
     return stats

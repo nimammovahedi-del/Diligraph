@@ -83,7 +83,7 @@ test("tools/call search_companies", async () => {
     assert.equal(out.isError, false);
     assert.equal(out.structuredContent.notice, NOTICE);
     assert.deepEqual(out.structuredContent.results, [
-      { name: "Middling Widgets Corp", slug: "middling-widgets-corp", tier: "tail", record_count: 1, url: `${ORIGIN}/t/?s=middling-widgets-corp`, api_url: `${ORIGIN}/api/v1/lookup?slug=middling-widgets-corp` },
+      { name: "Middling Widgets Corp", slug: "middling-widgets-corp", tier: "tail", record_count: 1, records_confirmed: 1, url: `${ORIGIN}/t/?s=middling-widgets-corp`, api_url: `${ORIGIN}/api/v1/lookup?slug=middling-widgets-corp` },
     ]);
     assert.match(out.content[0].text, /middling-widgets-corp/);
     assert.ok(out.content[0].text.includes(NOTICE));
@@ -134,7 +134,7 @@ test("tools/call list_top_companies", async () => {
   const deps = makeDeps();
   const { body } = await rpc(deps, modern("tools/call", { name: "list_top_companies", arguments: { limit: 1 } }));
   assert.deepEqual(body.result?.structuredContent.companies, [
-    { slug: "big-parent-inc", name: "Big Parent Inc", record_count: 3, penalty_total_usd: 1057.5, family_size: 2, url: `${ORIGIN}/c/big-parent-inc/`, api_url: `${ORIGIN}/api/v1/company/big-parent-inc.json` },
+    { slug: "big-parent-inc", name: "Big Parent Inc", record_count: 3, records_confirmed: 3, summaries: 0, penalty_total_usd: 1057.5, family_size: 2, url: `${ORIGIN}/c/big-parent-inc/`, api_url: `${ORIGIN}/api/v1/company/big-parent-inc.json` },
   ]);
   const all = await rpc(deps, modern("tools/call", { name: "list_top_companies", arguments: {} }));
   assert.equal(all.body.result?.structuredContent.companies.length, 2);
