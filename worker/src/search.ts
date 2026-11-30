@@ -3,8 +3,9 @@
 // export.py: key = NFKD, lower case, only [a-z0-9] kept (search_key); every name goes to the
 // shard named by the first 2 key characters; a shard over SEARCH_SHARD_BYTES is split on one
 // more character, names whose key is exactly the parent prefix staying in the parent (and a
-// parent with no such names is not written). Rows are [name, slug, tier, record_count],
-// sorted by key. search/manifest.json lists the shards, max_prefix and min_query.
+// parent with no such names is not written). Rows are [name, slug, tier, record_count,
+// records_confirmed], sorted by key. records_confirmed (the number the site shows: no summary rows, a
+// matter filed under several case numbers once) is absent from shards written before it existed. search/manifest.json lists the shards, max_prefix and min_query.
 
 import type { AssetFetcher } from "./types.ts";
 
@@ -14,13 +15,19 @@ export interface Manifest {
   min_query: number;
 }
 
-export type ShardRow = [name: string, slug: string, tier: string, record_count: number];
+export type ShardRow = [name: string, slug: string, tier: string, record_count: number, records_confirmed?: number];
+
+/** The records number of a shard row: records_confirmed, else record_count (older shards). */
+export function rowRecords(row: ShardRow): number {
+  return Number(row.length > 4 ? row[4] : row[3]) || 0;
+}
 
 export interface SearchHit {
   name: string;
   slug: string;
   tier: "page" | "tail";
   record_count: number;
+  records_confirmed: number;
   url: string;
   api_url: string;
   match: "exact" | "prefix" | "substring";
@@ -71,7 +78,7 @@ export function shardsFor(key: string, manifest: Manifest): { shards: string[]; 
   return { shards: out, partial };
 }
 
-/** Rank rows: exact key, then key prefix, then key substring; best per slug; record_count desc. */
+/** Rank rows: exact key, then key prefix, then key substring; best per slug; records_confirmed desc. */
 export function rank(rows: Iterable<ShardRow>, key: string, limit = MAX_RESULTS): Array<{ row: ShardRow; match: SearchHit["match"] }> {
   const best = new Map<string, { row: ShardRow; r: number }>();
   for (const row of rows) {
@@ -88,7 +95,7 @@ export function rank(rows: Iterable<ShardRow>, key: string, limit = MAX_RESULTS)
   const sorted = [...best.values()].sort(
     (a, b) =>
       a.r - b.r ||
-      (Number(b.row[3]) || 0) - (Number(a.row[3]) || 0) ||
+      rowRecords(b.row) - rowRecords(a.row) ||
       (a.row[0] < b.row[0] ? -1 : a.row[0] > b.row[0] ? 1 : 0) ||
       (a.row[1] < b.row[1] ? -1 : 1),
   );
@@ -220,7 +227,7 @@ export async function search(assets: AssetFetcher, query: string, origin: string
   }
   const results = rank(rows, key).map(({ row, match }) => {
     const tier = row[2] === "page" ? "page" : "tail";
-    return { name: row[0], slug: row[1], tier, record_count: Number(row[3]) || 0, ...companyUrls(origin, row[1], tier), match } as SearchHit;
+    return { name: row[0], slug: row[1], tier, record_count: Number(row[3]) || 0, records_confirmed: rowRecords(row), ...companyUrls(origin, row[1], tier), match } as SearchHit;
   });
   return { ok: true, value: { query, key, results, shards_read: shards, partial } };
 }

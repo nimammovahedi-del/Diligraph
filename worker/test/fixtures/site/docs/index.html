@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#5b10c9">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=d7f780dccd">
-<script src="/assets/site.js?v=d7f780dccd" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=baf5c7a8e3">
+<script src="/assets/site.js?v=baf5c7a8e3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,9 +34,9 @@
 <div class="span9"><div class="scroll"><table class="eps"><thead><tr><th scope="col">Method</th><th scope="col">Path</th><th scope="col">What it returns</th><th scope="col">Key</th></tr></thead>
 <tbody>
 <tr><td class="nw"><code>GET</code></td><td><code>/api/v1/index.json</code></td><td>Build time, counts and the list of endpoints.</td><td>no</td></tr>
-<tr><td class="nw"><code>GET</code></td><td><code>/api/v1/companies.json</code></td><td>Every company family that has its own page.</td><td>no</td></tr>
-<tr><td class="nw"><code>GET</code></td><td><code>/api/v1/company/{slug}.json</code></td><td>One company family: totals, records, members, sources. Each record has <code>match_why</code>; an employer summary also has <code>summary_parts</code>, its figures per agency.</td><td>no</td></tr>
-<tr><td class="nw"><code>GET</code></td><td><code>/api/v1/company/{slug}.csv</code></td><td>The same company's confirmed and possible records as a spreadsheet file.</td><td>no</td></tr>
+<tr><td class="nw"><code>GET</code></td><td><code>/api/v1/companies.json</code></td><td>Every company family that has its own page, with <code>records_confirmed</code> and <code>summaries</code>.</td><td>no</td></tr>
+<tr><td class="nw"><code>GET</code></td><td><code>/api/v1/company/{slug}.json</code></td><td>One company family: totals, records, members, sources. Each record has <code>match_why</code>; an employer summary also has <code>summary_parts</code>, its figures per agency. In <code>totals</code>, <code>records_confirmed</code> is the records number the site shows: confirmed records (grades A and B) without summary rows and without the extra case numbers of one matter; <code>summaries</code> counts the summary rows apart. <code>record_count</code> keeps its older meaning (every confirmed row, summaries included). A record filed under more than one case number carries <code>same_matter_as</code> (the record it is counted with) and its amount counts once in <code>penalty_total_usd</code>.</td><td>no</td></tr>
+<tr><td class="nw"><code>GET</code></td><td><code>/api/v1/company/{slug}.csv</code></td><td>The same company's confirmed and possible records as a spreadsheet file. The column <code>counted_in_records</code> says which rows make up the records number, and why the others do not.</td><td>no</td></tr>
 <tr><td class="nw"><code>GET</code></td><td><code>/api/v1/tail/{hh}.json</code></td><td>Smaller families, keyed by slug. <code>hh</code> is the first two hex characters of the SHA-256 of the slug.</td><td>no</td></tr>
 </tbody></table></div><pre class="code" tabindex="0"><code>curl https://THIS-SITE/api/v1/companies.json</code></pre></div>
 </div></section>
