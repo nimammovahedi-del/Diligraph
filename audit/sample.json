@@ -9770,6 +9770,78 @@
  },
  {
   "case": {
+   "agency": "FTC",
+   "amount_kind": null,
+   "event_date": "2019-07-11",
+   "official_url": "https://www.courtlistener.com/docket/15904197/federal-trade-commission-v-reckitt-benckiser-group-plc/",
+   "penalty_usd": null,
+   "resolved_date": "2019-07-12",
+   "source": "court_cases",
+   "status": "closed",
+   "title": "Federal Trade Commission v. Reckitt Benckiser Group PLC (W.D. Va., No. 1:19-cv-00028)"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_71kysvmtvg",
+   "entity_kind": "company",
+   "hq_city": "SLOUGH",
+   "hq_state": "GB-SLG",
+   "identifiers": {
+    "cik": [
+     "0001420798"
+    ],
+    "lei": [
+     "5493003JFSMOJG48V108"
+    ],
+    "ticker": [
+     "RBGLY",
+     "RBGPF"
+    ]
+   },
+   "jurisdiction": "GB",
+   "legal_name": "RECKITT BENCKISER GROUP PLC",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "RECKITT BENCKISER GROUP PLC",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 1,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_71kysvmtvg",
+   "size": 58,
+   "slug": "reckitt-benckiser-group-plc",
+   "top": "RECKITT BENCKISER GROUP PLC",
+   "top_entity_id": "de_71kysvmtvg"
+  },
+  "match": {
+   "confidence": 0.8,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, distinctive name (RECKITT BENCKISER): legal name 'RECKITT BENCKISER GROUP PLC' of [de_71kysvmtvg]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_71kysvmtvg",
+    "name": "RECKITT BENCKISER GROUP PLC"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Reckitt Benckiser Group PLC",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "court_cases:vawd:1:19-cv-00028",
+  "stratum": "B:distinctive_name"
+ },
+ {
+  "case": {
    "agency": "NHTSA",
    "amount_kind": null,
    "event_date": "2026-04-30",
@@ -10210,90 +10282,6 @@
   "party_role": "manufacturer",
   "party_seq": 0,
   "record_id": "nhtsa_investigations:PE99057",
-  "stratum": "B:distinctive_name"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "04-2002-9985",
-   "enforcement_types": [
-    "EPCRA 325 Action For Penalty"
-   ],
-   "event_date": "2004-01-07",
-   "law_sections": [
-    "EPCRA 313: Toxic Chemical Release Reporting (TRI)"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=04-2002-9985",
-   "penalty_usd": null,
-   "programs": [
-    "Toxics Chemical Release Inventory (TRI)"
-   ],
-   "resolved_date": "2004-01-07",
-   "source": "epa_echo_cases",
-   "status": "Closed",
-   "statutes": [
-    "EPCRA"
-   ],
-   "title": "Electrolux Home Products",
-   "violation_types": [
-    "Violations Of Reporting Requirements",
-    "Toxic Release Inventory (Section 313)"
-   ]
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_afj4tptyzx",
-   "entity_kind": "company",
-   "hq_city": "CHARLOTTE",
-   "hq_state": "NC",
-   "identifiers": {},
-   "jurisdiction": null,
-   "legal_name": "ELECTROLUX HOME PRODUCTS, INC.",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "ELECTROLUX HOME PRODUCTS, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 1,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "FLETCHER",
-    "name": "ELECTROLUX MAJOR APPLIANCES",
-    "state": "NC"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_afj4tptyzx",
-   "size": 1,
-   "slug": "electrolux-home-products-inc",
-   "top": "ELECTROLUX HOME PRODUCTS, INC.",
-   "top_entity_id": "de_afj4tptyzx"
-  },
-  "match": {
-   "confidence": 0.8,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, distinctive name (ELECTROLUX HOME): legal name 'ELECTROLUX HOME PRODUCTS, INC.' of [de_afj4tptyzx]; no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_afj4tptyzx",
-    "name": "ELECTROLUX HOME PRODUCTS, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "ELECTROLUX HOME PRODUCTS",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:110429",
   "stratum": "B:distinctive_name"
  },
  {
@@ -16844,6 +16832,89 @@
  },
  {
   "case": {
+   "agency": "EEOC",
+   "amount_kind": null,
+   "event_date": "2025-01-17",
+   "official_url": "https://www.courtlistener.com/docket/69607855/equal-employment-opportunity-commission-v-the-kroger-co/",
+   "penalty_usd": null,
+   "resolved_date": "2026-08-14",
+   "source": "court_cases",
+   "status": "closed",
+   "title": "Equal Employment Opportunity Commission v. The Kroger Co. (N.D. Ga., No. 1:25-cv-00272)"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_wb8h38vjhm",
+   "entity_kind": "company",
+   "hq_city": "Cincinnati",
+   "hq_state": "OH",
+   "identifiers": {
+    "cik": [
+     "0000056873"
+    ],
+    "lei": [
+     "6CPEOKI6OYJ13Q6O7870"
+    ],
+    "ticker": [
+     "KR"
+    ]
+   },
+   "jurisdiction": "US-OH",
+   "legal_name": "THE KROGER CO.",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "KROGER CO",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "THE KROGER CO.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "trading",
+     "name": "Kroger Grocery and Baking",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": "5411",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_wb8h38vjhm",
+   "size": 1,
+   "slug": "the-kroger-co",
+   "top": "THE KROGER CO.",
+   "top_entity_id": "de_wb8h38vjhm"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, established single-word name: no other family carries the key 'KROGER', and ticker KR: legal name 'KROGER CO' of [de_wb8h38vjhm] (merged duplicate [de_qzzcqzbbgq]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_wb8h38vjhm",
+    "name": "THE KROGER CO."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "The Kroger Co.",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "court_cases:gand:1:25-cv-00272",
+  "stratum": "B:established_single"
+ },
+ {
+  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2018-05-10",
@@ -16994,89 +17065,6 @@
   "party_role": "manufacturer",
   "party_seq": 0,
   "record_id": "nhtsa_recalls:24V017000",
-  "stratum": "B:established_single"
- },
- {
-  "case": {
-   "agency": "FDA",
-   "amount_kind": null,
-   "event_date": "2020-08-05",
-   "official_url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22F-1290-2020%22",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "openfda_enforcement",
-   "status": "Terminated",
-   "title": "Class I recall F-1290-2020: DELI SOUTHWEST CHEESE SPREAD KIT in plastic tubs, all sizes."
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_wb8h38vjhm",
-   "entity_kind": "company",
-   "hq_city": "Cincinnati",
-   "hq_state": "OH",
-   "identifiers": {
-    "cik": [
-     "0000056873"
-    ],
-    "lei": [
-     "6CPEOKI6OYJ13Q6O7870"
-    ],
-    "ticker": [
-     "KR"
-    ]
-   },
-   "jurisdiction": "US-OH",
-   "legal_name": "THE KROGER CO.",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "KROGER CO",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "THE KROGER CO.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "trading",
-     "name": "Kroger Grocery and Baking",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": "5411",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_wb8h38vjhm",
-   "size": 1,
-   "slug": "the-kroger-co",
-   "top": "THE KROGER CO.",
-   "top_entity_id": "de_wb8h38vjhm"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, established single-word name: no other family carries the key 'KROGER', and ticker KR: legal name 'KROGER CO' of [de_wb8h38vjhm] (merged duplicate [de_qzzcqzbbgq]); party's own address Cincinnati, OH 45202-1141 = HQ of THE KROGER CO. [de_8cb6qdh9bd] CINCINNATI, OH 452021141",
-   "grade": "B",
-   "method": "name_address",
-   "owner_at_event": {
-    "entity_id": "de_wb8h38vjhm",
-    "name": "THE KROGER CO."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "The Kroger Co",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "openfda_enforcement:F-1290-2020",
   "stratum": "B:established_single"
  },
  {
@@ -19274,6 +19262,117 @@
   "case": {
    "agency": "EPA",
    "amount_kind": null,
+   "case_number": "04-2019-3765",
+   "enforcement_types": [
+    "CERCLA 122A/104A Agrmt For RI/FS"
+   ],
+   "event_date": "2019-04-11",
+   "law_sections": [
+    "CERCLA 122A: Agreement to Perform Work Under 104B"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=04-2019-3765",
+   "penalty_usd": null,
+   "programs": [
+    "CERCLA-Other"
+   ],
+   "resolved_date": "2019-04-11",
+   "source": "epa_echo_cases",
+   "status": "Final Order Issued",
+   "statutes": [
+    "CERCLA"
+   ],
+   "title": "B.F. GOODRICH SUPERFUND SITE (GOODRICH CORP.; POLYONE CORP.; WESTLAKE VINYLS, INC.) (BF GOODRICH"
+  },
+  "co_defendants": [
+   "GOODRICH CORPORATION",
+   "WESTLAKE VINYLS, INC."
+  ],
+  "co_defendants_total": 2,
+  "entity": {
+   "entity_id": "de_z6613p2dbt",
+   "entity_kind": "company",
+   "hq_city": "Avon Lake",
+   "hq_state": "OH",
+   "identifiers": {
+    "cik": [
+     "0001122976"
+    ],
+    "lei": [
+     "SM8L9RZYIB34LNTWO040"
+    ],
+    "ticker": [
+     "AVNT"
+    ]
+   },
+   "jurisdiction": "US-OH",
+   "legal_name": "AVIENT CORPORATION",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "POLYONE CORP",
+     "valid_from": "2000-09-06",
+     "valid_to": "2020-06-26"
+    },
+    {
+     "kind": "former",
+     "name": "POLYONE CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "AVIENT CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "AVIENT CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "2821",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "CALVERT CITY",
+    "name": "AVIENT CORPORATION/GOODRICH CORPORATION",
+    "state": "KY"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_z6613p2dbt",
+   "size": 5,
+   "slug": "avient-corporation",
+   "top": "AVIENT CORPORATION",
+   "top_entity_id": "de_z6613p2dbt"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'POLYONE CORP' (used 2000-09-06 to 2020-06-26; case dated 2019-04-11) of [de_z6613p2dbt] (merged duplicate [de_cpnhsh0c83]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_z6613p2dbt",
+    "name": "AVIENT CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "POLYONE CORPORATION",
+  "party_role": "defendant",
+  "party_seq": 1,
+  "record_id": "epa_echo_cases:3601900881",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": null,
    "case_number": "07-2004-0256",
    "enforcement_types": [
     "CERCLA 106 AO For Resp Action/Imm Haz",
@@ -19472,85 +19571,206 @@
  },
  {
   "case": {
-   "agency": "SEC",
+   "agency": "EPA",
    "amount_kind": null,
-   "event_date": "2006-09-28",
-   "official_url": "https://www.sec.gov/files/litigation/admin/2006/34-54529.pdf",
+   "case_number": "07-1998-0333",
+   "enforcement_types": [
+    "Civil Judicial Action"
+   ],
+   "event_date": "1997-12-16",
+   "law_sections": [
+    "CERCLA 107A: Cost Recovery"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=07-1998-0333",
    "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "Deutsche Investment Management Americas, Inc.; Deutsche Asset Management, Inc.; Scudder Distributors Inc."
+   "programs": [
+    "Cost Recovery/Financial"
+   ],
+   "resolved_date": "1998-07-31",
+   "source": "epa_echo_cases",
+   "status": "Closed",
+   "statutes": [
+    "CERCLA"
+   ],
+   "title": "CITY OF CLEAR LAKE, IOWA, KANSAS CITY POWER & LIGHT CO. AND"
   },
   "co_defendants": [
-   "Deutsche Asset Management, Inc.",
-   "Scudder Distributors Inc."
+   "CITY OF CLEAR LAKE",
+   "CENTEL CORPORATION"
   ],
   "co_defendants_total": 2,
   "entity": {
-   "entity_id": "de_3539tcp8p7",
+   "entity_id": "de_nhqms64k88",
    "entity_kind": "company",
-   "hq_city": "New York",
-   "hq_state": "NY",
+   "hq_city": "KANSAS CITY",
+   "hq_state": "MO",
    "identifiers": {
     "cik": [
-     "0001179124"
+     "0000054476"
     ],
     "lei": [
-     "CZ83K4EEEX8QVCT3B128"
+     "1128SIJQ26096WL7IO82"
     ]
    },
-   "jurisdiction": "US-DE",
-   "legal_name": "DWS Investment Management Americas, Inc.",
+   "jurisdiction": "US-MO",
+   "legal_name": "EVERGY METRO, INC.",
    "other_names": [
     {
      "kind": "former",
-     "name": "DEUTSCHE INVESTMENT MANAGEMENT AMERICAS INC",
-     "valid_from": "2002-08-14",
-     "valid_to": "2019-05-15"
+     "name": "KANSAS CITY POWER & LIGHT CO",
+     "valid_from": "1994-02-25",
+     "valid_to": "2019-08-07"
     },
     {
-     "kind": "legal",
-     "name": "DWS INVESTMENT MANAGEMENT AMERICAS, INC",
+     "kind": "former",
+     "name": "KANSAS CITY POWER & LIGHT COMPANY",
      "valid_from": null,
      "valid_to": null
     },
     {
      "kind": "legal",
-     "name": "DWS Investment Management Americas, Inc.",
+     "name": "EVERGY METRO, INC.",
      "valid_from": null,
      "valid_to": null
     }
    ],
    "other_names_total": 3,
-   "sic": null,
+   "sic": "4911",
    "status": "active"
   },
-  "facilities": [],
-  "facilities_total": 0,
+  "facilities": [
+   {
+    "city": "CLEAR LAKE",
+    "name": "CLEAR LAKE COAL TAR SITE",
+    "state": "IA"
+   }
+  ],
+  "facilities_total": 1,
   "family": {
-   "family_id": "df_7pq7gpr9z1",
-   "size": 277,
-   "slug": "deutsche-bank-aktiengesellschaft",
-   "top": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
-   "top_entity_id": "de_7pq7gpr9z1"
+   "family_id": "df_6s5p37tssg",
+   "size": 5,
+   "slug": "evergy-inc",
+   "top": "Evergy, Inc.",
+   "top_entity_id": "de_6s5p37tssg"
   },
   "match": {
    "confidence": 0.7,
    "decided_by": "rule:v12",
-   "evidence": "[event predates recorded ownership: chain to top since 2017-12-07] one candidate family, matched through a former name in use or retired by the case date: former name 'DEUTSCHE INVESTMENT MANAGEMENT AMERICAS INC' (used 2002-08-14 to 2019-05-15; case dated 2006-09-28) of [de_3539tcp8p7] (merged duplicate [de_rxdsgtm4ae]); no address or identifier corroboration",
+   "evidence": "[event predates recorded ownership: chain to top since 2018-08-01] one candidate family, matched through a former name in use or retired by the case date: former name 'KANSAS CITY POWER & LIGHT CO' (used 1994-02-25 to 2019-08-07; case dated 1997-12-16) of [de_nhqms64k88] (merged duplicate [de_659evsmqay]); no address or identifier corroboration",
    "grade": "B",
    "method": "name_only",
    "owner_at_event": {
-    "entity_id": "de_7pq7gpr9z1",
-    "name": "DEUTSCHE BANK AKTIENGESELLSCHAFT"
+    "entity_id": "de_6s5p37tssg",
+    "name": "Evergy, Inc."
    },
    "predates_recorded_ownership": true
   },
-  "party_name": "Deutsche Investment Management Americas, Inc.",
-  "party_role": "respondent",
+  "party_name": "KANSAS CITY POWER & LIGHT",
+  "party_role": "defendant",
+  "party_seq": 2,
+  "record_id": "epa_echo_cases:46172",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": "penalty",
+   "case_number": "07-2019-0019",
+   "enforcement_types": [
+    "CAA 113D1 Action For Penalty - 112(r) Expedited Settlement Program"
+   ],
+   "event_date": "2018-10-25",
+   "law_sections": [
+    "CAA 112[R][7]: Prevention of Accidental Release/Risk Management Plans (RMPs)"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=07-2019-0019",
+   "penalty_usd": 9500.0,
+   "programs": [
+    "Risk Management Program"
+   ],
+   "resolved_date": "2018-10-25",
+   "source": "epa_echo_cases",
+   "status": "Closed",
+   "statutes": [
+    "CAA"
+   ],
+   "title": "Kansas City Power and Light",
+   "violation_types": [
+    "Risk Management Plan (112(r)(7)) - CAA"
+   ]
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_nhqms64k88",
+   "entity_kind": "company",
+   "hq_city": "KANSAS CITY",
+   "hq_state": "MO",
+   "identifiers": {
+    "cik": [
+     "0000054476"
+    ],
+    "lei": [
+     "1128SIJQ26096WL7IO82"
+    ]
+   },
+   "jurisdiction": "US-MO",
+   "legal_name": "EVERGY METRO, INC.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "KANSAS CITY POWER & LIGHT CO",
+     "valid_from": "1994-02-25",
+     "valid_to": "2019-08-07"
+    },
+    {
+     "kind": "former",
+     "name": "KANSAS CITY POWER & LIGHT COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "EVERGY METRO, INC.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": "4911",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "LACYGNE",
+    "name": "LA CYGNE GENERATING STATION",
+    "state": "KS"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_6s5p37tssg",
+   "size": 5,
+   "slug": "evergy-inc",
+   "top": "Evergy, Inc.",
+   "top_entity_id": "de_6s5p37tssg"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'KANSAS CITY POWER & LIGHT CO' (used 1994-02-25 to 2019-08-07; case dated 2018-10-25) of [de_nhqms64k88] (merged duplicate [de_659evsmqay]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_6s5p37tssg",
+    "name": "Evergy, Inc."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "KANSAS CITY POWER AND LIGHT",
+  "party_role": "defendant",
   "party_seq": 0,
-  "record_id": "sec_enforcement:34-54529",
+  "record_id": "epa_echo_cases:3601621886",
   "stratum": "B:former_name"
  },
  {
@@ -20189,105 +20409,6 @@
   "party_role": "defendant",
   "party_seq": 5,
   "record_id": "epa_echo_cases:36292",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "SEC",
-   "amount_kind": null,
-   "event_date": "2000-05-10",
-   "official_url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/33-7857",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "The Dreyfus Corporation and others"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_t7v5rrhctm",
-   "entity_kind": "company",
-   "hq_city": "NEW YORK",
-   "hq_state": "NY",
-   "identifiers": {
-    "cik": [
-     "0000030163",
-     "0001011607"
-    ],
-    "lei": [
-     "54930067A504FBYASH16"
-    ]
-   },
-   "jurisdiction": "US-NY",
-   "legal_name": "BNY MELLON INVESTMENT ADVISER, INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "DREYFUS CORP",
-     "valid_from": "1994-02-10",
-     "valid_to": "2019-05-14"
-    },
-    {
-     "kind": "former",
-     "name": "DREYFUS CORP /NY",
-     "valid_from": "2002-03-29",
-     "valid_to": "2018-02-14"
-    },
-    {
-     "kind": "former",
-     "name": "JOHN G. NESBETT & CO. INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "THE DREYFUS CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "BNY MELLON INVESTMENT ADVISER, INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "BNY Mellon Investment Adviser, Inc.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 6,
-   "sic": "6282",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_p8y6b6aww1",
-   "size": 80,
-   "slug": "the-bank-of-new-york-mellon-corporation",
-   "top": "THE BANK OF NEW YORK MELLON CORPORATION",
-   "top_entity_id": "de_p8y6b6aww1"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'DREYFUS CORP' (used 1994-02-10 to 2019-05-14; case dated 2000-05-10) of [de_t7v5rrhctm] (merged duplicate [de_9k7b80cyfx]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_p8y6b6aww1",
-    "name": "THE BANK OF NEW YORK MELLON CORPORATION"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "The Dreyfus Corporation",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "sec_enforcement:33-7857",
   "stratum": "B:former_name"
  },
  {
@@ -21650,6 +21771,121 @@
  {
   "case": {
    "agency": "EPA",
+   "amount_kind": null,
+   "case_number": "05-2001-0470",
+   "enforcement_types": [
+    "CERCLA 122A/104A Agrmt For RI/FS"
+   ],
+   "event_date": "2002-07-02",
+   "law_sections": [
+    "CERCLA 122A: Agreement to Perform Work Under 104B",
+    "CERCLA 106A: Imminent & Substantial Endangerment Order"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=05-2001-0470",
+   "penalty_usd": null,
+   "programs": [
+    "CERCLA-Other"
+   ],
+   "resolved_date": "2002-07-02",
+   "source": "epa_echo_cases",
+   "status": "Final Order Issued",
+   "statutes": [
+    "CERCLA"
+   ],
+   "title": "FORD ROAD LANDFILL ADMIN ORDER ON CONSENT (CERCLA)"
+  },
+  "co_defendants": [
+   "BROWNING FERRIS INDUSTRIES OF OH C/O ALLIED WASTE",
+   "CHEVRON ENVIRONMENTAL MNGMT CO. AND KEWANEE INDST",
+   "FORD MOTOR COMPANY",
+   "GENERAL MOTORS COMPANY",
+   "GOODRICH CORPORATION"
+  ],
+  "co_defendants_total": 5,
+  "entity": {
+   "entity_id": "de_z6613p2dbt",
+   "entity_kind": "company",
+   "hq_city": "Avon Lake",
+   "hq_state": "OH",
+   "identifiers": {
+    "cik": [
+     "0001122976"
+    ],
+    "lei": [
+     "SM8L9RZYIB34LNTWO040"
+    ],
+    "ticker": [
+     "AVNT"
+    ]
+   },
+   "jurisdiction": "US-OH",
+   "legal_name": "AVIENT CORPORATION",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "POLYONE CORP",
+     "valid_from": "2000-09-06",
+     "valid_to": "2020-06-26"
+    },
+    {
+     "kind": "former",
+     "name": "POLYONE CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "AVIENT CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "AVIENT CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "2821",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "ELYRIA",
+    "name": "FORD RD IND LDFL",
+    "state": "OH"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_z6613p2dbt",
+   "size": 5,
+   "slug": "avient-corporation",
+   "top": "AVIENT CORPORATION",
+   "top_entity_id": "de_z6613p2dbt"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'POLYONE CORP' (used 2000-09-06 to 2020-06-26; case dated 2002-07-02) of [de_z6613p2dbt] (merged duplicate [de_cpnhsh0c83]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_z6613p2dbt",
+    "name": "AVIENT CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "POLYONE CORPORATION",
+  "party_role": "defendant",
+  "party_seq": 5,
+  "record_id": "epa_echo_cases:33104",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "EPA",
    "amount_kind": "penalty",
    "case_number": "06-2002-4529",
    "enforcement_types": [
@@ -21878,250 +22114,110 @@
  },
  {
   "case": {
-   "agency": "SEC",
+   "agency": "EPA",
    "amount_kind": null,
-   "event_date": "2003-03-18",
-   "official_url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/34-47528",
+   "case_number": "03-2006-6047",
+   "enforcement_types": [
+    "EPCRA 325 Action For Penalty"
+   ],
+   "event_date": "2006-09-26",
+   "law_sections": [
+    "EPCRA 313: Toxic Chemical Release Reporting (TRI)"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=03-2006-6047",
    "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "Household International, Inc."
+   "programs": [
+    "Toxics Chemical Release Inventory (TRI)"
+   ],
+   "resolved_date": "2006-09-26",
+   "source": "epa_echo_cases",
+   "status": "Final Order Issued",
+   "statutes": [
+    "EPCRA"
+   ],
+   "title": "POLYONE CORPORATION"
   },
   "co_defendants": [],
   "co_defendants_total": 0,
   "entity": {
-   "entity_id": "de_hmqr7zq95e",
+   "entity_id": "de_z6613p2dbt",
    "entity_kind": "company",
-   "hq_city": "CHICAGO",
-   "hq_state": "IL",
+   "hq_city": "Avon Lake",
+   "hq_state": "OH",
    "identifiers": {
     "cik": [
-     "0000354964"
+     "0001122976"
     ],
     "lei": [
-     "213800NQZ5NL1KSD7V45"
+     "SM8L9RZYIB34LNTWO040"
+    ],
+    "ticker": [
+     "AVNT"
     ]
    },
-   "jurisdiction": "US-DE",
-   "legal_name": "HSBC FINANCE CORPORATION",
+   "jurisdiction": "US-OH",
+   "legal_name": "AVIENT CORPORATION",
    "other_names": [
     {
      "kind": "former",
-     "name": "HOUSEHOLD INTERNATIONAL INC",
-     "valid_from": "1994-02-01",
-     "valid_to": "2004-12-15"
+     "name": "POLYONE CORP",
+     "valid_from": "2000-09-06",
+     "valid_to": "2020-06-26"
     },
     {
-     "kind": "legal",
-     "name": "HSBC FINANCE CORPORATION",
+     "kind": "former",
+     "name": "POLYONE CORPORATION",
      "valid_from": null,
      "valid_to": null
     },
     {
      "kind": "legal",
-     "name": "HSBC Finance Corp",
+     "name": "AVIENT CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "AVIENT CORPORATION",
      "valid_from": null,
      "valid_to": null
     }
    ],
-   "other_names_total": 3,
-   "sic": "6141",
+   "other_names_total": 4,
+   "sic": "2821",
    "status": "active"
   },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_hq9s8g41kt",
-   "size": 331,
-   "slug": "hsbc-holdings-plc",
-   "top": "HSBC HOLDINGS PLC",
-   "top_entity_id": "de_hq9s8g41kt"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "[event predates recorded ownership: chain to top since 2014-03-11] one candidate family, matched through a former name in use or retired by the case date: former name 'HOUSEHOLD INTERNATIONAL INC' (used 1994-02-01 to 2004-12-15; case dated 2003-03-18) of [de_hmqr7zq95e] (merged duplicate [de_p32k3pz434]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_hq9s8g41kt",
-    "name": "HSBC HOLDINGS PLC"
-   },
-   "predates_recorded_ownership": true
-  },
-  "party_name": "Household International, Inc.",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "sec_enforcement:34-47528",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "SEC",
-   "amount_kind": null,
-   "event_date": "2011-12-08",
-   "official_url": "https://www.sec.gov/files/litigation/admin/2011/34-65919.pdf",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "Morgan Asset Management, Inc.; Morgan Keegan & Company, Inc. and others"
-  },
-  "co_defendants": [
-   "Morgan Keegan & Company, Inc."
+  "facilities": [
+   {
+    "city": "BETHLEHEM",
+    "name": "POLYONE CORPORATION",
+    "state": "PA"
+   }
   ],
-  "co_defendants_total": 1,
-  "entity": {
-   "entity_id": "de_x8jjahjp48",
-   "entity_kind": "company",
-   "hq_city": "BIRMINGHAM",
-   "hq_state": "AL",
-   "identifiers": {
-    "cik": [
-     "0001082809"
-    ],
-    "lei": [
-     "2549002ZY9YR8SFUML86"
-    ]
-   },
-   "jurisdiction": "US-TN",
-   "legal_name": "REGIONS INVESTMENT MANAGEMENT, INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "MORGAN ASSET MANAGEMENT INC",
-     "valid_from": "1999-08-05",
-     "valid_to": "2009-05-11"
-    },
-    {
-     "kind": "legal",
-     "name": "REGIONS INVESTMENT MANAGEMENT, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 2,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
+  "facilities_total": 1,
   "family": {
-   "family_id": "df_0wzdmecrbm",
+   "family_id": "df_z6613p2dbt",
    "size": 5,
-   "slug": "regions-financial-corporation",
-   "top": "REGIONS FINANCIAL CORPORATION",
-   "top_entity_id": "de_0wzdmecrbm"
+   "slug": "avient-corporation",
+   "top": "AVIENT CORPORATION",
+   "top_entity_id": "de_z6613p2dbt"
   },
   "match": {
    "confidence": 0.7,
    "decided_by": "rule:v12",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'MORGAN ASSET MANAGEMENT INC' (used 1999-08-05 to 2009-05-11; case dated 2011-12-08) of [de_x8jjahjp48] (merged duplicate [de_vr6gh1dcx9]); no address or identifier corroboration",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'POLYONE CORP' (used 2000-09-06 to 2020-06-26; case dated 2006-09-26) of [de_z6613p2dbt] (merged duplicate [de_cpnhsh0c83]); no address or identifier corroboration",
    "grade": "B",
    "method": "name_only",
    "owner_at_event": {
-    "entity_id": "de_0wzdmecrbm",
-    "name": "REGIONS FINANCIAL CORPORATION"
+    "entity_id": "de_z6613p2dbt",
+    "name": "AVIENT CORPORATION"
    },
    "predates_recorded_ownership": false
   },
-  "party_name": "Morgan Asset Management, Inc.",
-  "party_role": "respondent",
+  "party_name": "POLYONE CORPORATION",
+  "party_role": "defendant",
   "party_seq": 0,
-  "record_id": "sec_enforcement:34-65919",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "BSEE",
-   "amount_kind": null,
-   "event_date": "2004-12-13",
-   "official_url": "https://www.data.bsee.gov/Company/INCs/Default.aspx",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "bsee_incs",
-   "status": null,
-   "title": "Incidents of noncompliance 2004: Cabot Oil & Gas Corporation (1 INCs)"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_g1p61gx7e5",
-   "entity_kind": "company",
-   "hq_city": "Houston",
-   "hq_state": "TX",
-   "identifiers": {
-    "cik": [
-     "0000858470"
-    ],
-    "lei": [
-     "FCNMH6O7VWU7LHXMK351"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "COTERRA ENERGY INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "CABOT OIL & GAS CORP",
-     "valid_from": "1994-05-12",
-     "valid_to": "2021-09-29"
-    },
-    {
-     "kind": "former",
-     "name": "CABOT OIL & GAS CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "COTERRA ENERGY INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "Coterra Energy Inc.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "trading",
-     "name": "Coterra",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 5,
-   "sic": "1311",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_sr25kzt0s1",
-   "size": 4,
-   "slug": "devon-energy-corporation",
-   "top": "DEVON ENERGY CORPORATION",
-   "top_entity_id": "de_sr25kzt0s1"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "[event predates recorded ownership: chain to top since 2026-05-07] one candidate family, matched through a former name in use or retired by the case date: former name 'CABOT OIL & GAS CORP' (used 1994-05-12 to 2021-09-29; case dated 2004-12-13) of [de_g1p61gx7e5] (merged duplicate [de_9epge0xjj3]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_sr25kzt0s1",
-    "name": "DEVON ENERGY CORPORATION"
-   },
-   "predates_recorded_ownership": true
-  },
-  "party_name": "Cabot Oil & Gas Corporation",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "bsee_incs:01355-2004",
+  "record_id": "epa_echo_cases:600012138",
   "stratum": "B:former_name"
  },
  {
@@ -24814,71 +24910,6 @@
  },
  {
   "case": {
-   "agency": "SEC",
-   "amount_kind": null,
-   "event_date": "2003-11-13",
-   "official_url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/ia-2192",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "Putnam Investment Management, LLC"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_bgtqgf0ayp",
-   "entity_kind": "company",
-   "hq_city": "Boston",
-   "hq_state": "MA",
-   "identifiers": {
-    "lei": [
-     "TW7V46VWZTCTIG3JPY88"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "PUTNAM INVESTMENT MANAGEMENT, LLC",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "PUTNAM INVESTMENT MANAGEMENT, LLC",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 1,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_fmfateqhkv",
-   "size": 58,
-   "slug": "franklin-templeton-inc",
-   "top": "Franklin Templeton, Inc.",
-   "top_entity_id": "de_fmfateqhkv"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "[event predates recorded ownership: chain to top since 2024-01-02] 2 candidate families, one substantial (ticker BEN in the family); 1 same-named single filings treated as duplicates (de_mtk52y40ef): legal name 'PUTNAM INVESTMENT MANAGEMENT, LLC' of [de_bgtqgf0ayp]; no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_fmfateqhkv",
-    "name": "Franklin Templeton, Inc."
-   },
-   "predates_recorded_ownership": true
-  },
-  "party_name": "Putnam Investment Management, LLC",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "sec_enforcement:IA-2192",
-  "stratum": "B:one_substantial"
- },
- {
-  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2019-07-25",
@@ -25805,6 +25836,71 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:84750",
+  "stratum": "B:one_substantial"
+ },
+ {
+  "case": {
+   "agency": "PHMSA",
+   "amount_kind": null,
+   "event_date": "1998-03-06",
+   "official_url": "https://primis.phmsa.dot.gov/enforcement-data/cases/closed",
+   "penalty_usd": null,
+   "resolved_date": "2002-04-09",
+   "source": "phmsa_enforcement",
+   "status": "CLOSED",
+   "title": "Notice of probable violation 319980002: AMERIGAS PROPANE INC ( EX CITIZENS GAS CO )"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_14f3w9tnp7",
+   "entity_kind": "company",
+   "hq_city": "King Of Prussia",
+   "hq_state": "PA",
+   "identifiers": {
+    "lei": [
+     "54930067BWVLHTSKML26"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "AMERIGAS PROPANE, L.P.",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "AMERIGAS PROPANE, L.P.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 1,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_x07bp972y1",
+   "size": 10,
+   "slug": "ugi-corporation",
+   "top": "UGI CORPORATION",
+   "top_entity_id": "de_x07bp972y1"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2021-06-07] 2 candidate families, one substantial (ticker UGI in the family); 1 same-named register entities elsewhere not taken as the party (de_9kzefv5njw): legal name 'AMERIGAS PROPANE, L.P.' of [de_14f3w9tnp7]; no address or identifier corroboration; 1 same-named register entry at the same HQ treated as duplicates (de_y07g22qtj8)",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_x07bp972y1",
+    "name": "UGI CORPORATION"
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "AMERIGAS PROPANE INC ( EX CITIZENS GAS CO )",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "phmsa_enforcement:319980002",
   "stratum": "B:one_substantial"
  }
 ]
