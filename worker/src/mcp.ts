@@ -272,7 +272,7 @@ async function toolSearch(deps: Deps, origin: string, a: Record<string, unknown>
   const r = await search(deps.assets, a.query, origin, deps.versionId, deps.now());
   if (!r.ok) return toolResult(r.message, { error: r.code }, true);
   const { results } = r.value;
-  const lines = results.map((h, i) => `${i + 1}. ${h.name} (slug: ${h.slug}; ${h.record_count} confirmed records; ${h.url})`);
+  const lines = results.map((h, i) => `${i + 1}. ${h.name} (slug: ${h.slug}; ${h.records_confirmed ?? h.record_count} confirmed records; ${h.url})`);
   const text = results.length ? `Companies matching "${a.query}":\n${lines.join("\n")}\nUse get_company_record with a slug for the records.` : `No company matches "${a.query}".`;
   return toolResult(text, { query: a.query, results: results.map(({ match: _m, ...h }) => h) });
 }
@@ -297,7 +297,7 @@ interface Company {
   display_name: string;
   tier: string;
   top_entity?: { name?: string; identifiers?: Record<string, string[]>; hq_city?: string | null; hq_state?: string | null };
-  totals?: { record_count?: number; penalty_total_usd?: number; possible_match_count?: number };
+  totals?: { record_count?: number; records_confirmed?: number; summaries?: number; penalty_total_usd?: number; possible_match_count?: number };
   records?: Rec[];
   records_not_shown?: number;
   possible_matches?: Rec[];
@@ -361,7 +361,7 @@ async function toolRecord(deps: Deps, origin: string, a: Record<string, unknown>
       tier: c.tier,
       ...urls,
     },
-    totals: { confirmed_record_count: t.record_count ?? 0, penalty_total_usd: t.penalty_total_usd ?? 0, possible_match_count: t.possible_match_count ?? 0 },
+    totals: { confirmed_record_count: t.records_confirmed ?? t.record_count ?? 0, summaries: t.summaries ?? 0, penalty_total_usd: t.penalty_total_usd ?? 0, possible_match_count: t.possible_match_count ?? 0 },
     grades: GRADE_TEXT,
     records,
     records_not_shown: recordsNotShown,
@@ -373,7 +373,7 @@ async function toolRecord(deps: Deps, origin: string, a: Record<string, unknown>
   };
   const parts = [
     `${c.display_name}${c.top_entity?.name && c.top_entity.name !== c.display_name ? ` (parent: ${c.top_entity.name})` : ""}`,
-    `Confirmed records (grades A and B): ${t.record_count ?? 0}; total penalties $${t.penalty_total_usd ?? 0}. Page: ${urls.url}`,
+    `Confirmed records (grades A and B): ${t.records_confirmed ?? t.record_count ?? 0}${t.summaries ? ` (+ ${t.summaries} summary rows, counted apart)` : ""}; total penalties $${t.penalty_total_usd ?? 0}. Page: ${urls.url}`,
     `Grades: ${GRADE_TEXT.A} ${GRADE_TEXT.B}`,
     "",
     "Records:",
@@ -388,9 +388,9 @@ async function toolRecord(deps: Deps, origin: string, a: Record<string, unknown>
 async function toolTop(deps: Deps, origin: string, a: Record<string, unknown>): Promise<ToolOut> {
   const raw = a.limit ?? 10;
   if (typeof raw !== "number" || !Number.isInteger(raw) || raw < 1 || raw > 100) return { error: { code: INVALID_PARAMS, message: "limit must be an integer from 1 to 100." } };
-  const list = await assetJson<Array<{ slug: string; name: string; record_count: number; penalty_total_usd: number }>>(deps.assets, "/api/v1/companies.json", deps.versionId, deps.now());
+  const list = await assetJson<Array<{ slug: string; name: string; record_count: number; records_confirmed?: number; penalty_total_usd: number }>>(deps.assets, "/api/v1/companies.json", deps.versionId, deps.now());
   if (!Array.isArray(list)) return toolResult("The company list is not available right now.", { error: "unavailable" }, true);
   const top = list.slice(0, raw).map((c) => ({ ...c, ...companyUrls(origin, c.slug, "page") }));
-  const text = top.map((c, i) => `${i + 1}. ${c.name} (slug: ${c.slug}): ${c.record_count} confirmed records, total penalties $${c.penalty_total_usd}. ${c.url}`).join("\n");
+  const text = top.map((c, i) => `${i + 1}. ${c.name} (slug: ${c.slug}): ${c.records_confirmed ?? c.record_count} confirmed records, total penalties $${c.penalty_total_usd}. ${c.url}`).join("\n");
   return toolResult(text || "No companies yet.", { companies: top });
 }

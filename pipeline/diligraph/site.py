@@ -193,6 +193,15 @@ SUMMARY_AGENCY_GROUP = {"OSHA": "Workplace and pay", "WHD": "Workplace and pay",
                         "MSHA": "Safety and recalls", "EPA": "Environment"}
 
 
+SAME_MATTER_LABEL = "Filed under more than one case number; counted once"
+
+
+def shown_records(c: dict) -> list[dict]:
+    """A family's confirmed records as rows on its page: a matter filed under several case numbers is one
+    row (the first; the others are listed under it, ``same_matter_records``)."""
+    return [r for r in c["records"] if not r.get("same_matter_as")]
+
+
 def is_employer_summary(r: dict) -> bool:
     return r.get("source") == "fastdol_cross_agency" or r.get("agency") == SUMMARY_AGENCY
 
@@ -202,8 +211,11 @@ def kind_of(r: dict) -> tuple[str, str, str]:
     return KINDS.get(r.get("source") or "", (r.get("agency") or "Public record", "Other", ""))
 
 
-def match_why(grade: str | None, method: str | None, evidence: str | None) -> str:
-    """Why a record is attached to a company, in plain words, from the grade, method and evidence of the match."""
+def match_why(grade: str | None, method: str | None, evidence: str | None, *, member: str | None = None,
+              is_top: bool | None = None) -> str:
+    """Why a record is attached to a company, in plain words, from the grade, method and evidence of the match.
+    member / is_top (the matched family member's name, and whether it is the family's top) make a name-only
+    B say which member carries the name: a subsidiary's name is weaker evidence than the parent's own."""
     ev = (evidence or "").strip()
     while ev.startswith("[") and "]" in ev:          # drop bracketed tags (ownership date, compiled list)
         ev = ev[ev.index("]") + 1:].lstrip()
@@ -226,7 +238,12 @@ def match_why(grade: str | None, method: str | None, evidence: str | None) -> st
     elif "matched through a former name" in low:
         why = "a former name of this company, in use on the date of the record"
     elif "distinctive name" in low:
-        why = "same distinctive name; no other company family has it"
+        why = ("same distinctive name; no other company family has it" if not member or is_top is not False
+               else f"same distinctive name as {member}, a subsidiary; no other company family has it")
+    elif member and is_top:
+        why = f"same name as {member}, the parent company; no other company family has it"
+    elif member and is_top is False:
+        why = f"same name as {member}, a subsidiary; no address to confirm"
     else:
         why = "same name; no other company family has it"
     if low.startswith("matched ignoring spacing"):
@@ -500,17 +517,29 @@ def letter_of(name: str) -> str:
     return k[0] if k and k[0].isalpha() else "0"
 
 
+def recs_of(f: dict) -> int:
+    """The "records" number of a family (or list row): ``records_confirmed`` (export._totals), the one
+    definition shown everywhere; ``record_count`` only for data written before it existed."""
+    return f.get("records_confirmed", f.get("record_count", 0))
+
+
+def _summ_note(f: dict) -> str:
+    """'+ N summaries' under a records number, never added in."""
+    n = f.get("summaries") or 0
+    return f'<br><span class="small muted">+ {n:,} {"summary" if n == 1 else "summaries"}</span>' if n else ""
+
+
 def _dir_table(listing: list[dict], *, start: int = 1) -> str:
-    top = max((f["record_count"] for f in listing), default=0)
+    top = max((recs_of(f) for f in listing), default=0)
     out = ['<div class="scroll"><table class="dir">\n<thead><tr><th scope="col" class="r">#</th>'
            '<th scope="col">Company family</th><th scope="col" class="r">Records</th>'
            '<th scope="col" class="barcol"><span class="vh">Share of the largest</span></th>'
            '<th scope="col" class="r">Penalties</th><th scope="col" class="r">Entities</th></tr></thead>\n<tbody>\n']
     for i, f in enumerate(listing, start):
-        out.append(f'<tr data-l="{letter_of(f["name"])}" data-i="{i}" data-r="{f["record_count"]}" '
+        out.append(f'<tr data-l="{letter_of(f["name"])}" data-i="{i}" data-r="{recs_of(f)}" '
                    f'data-p="{f["penalty_total_usd"] or 0:.0f}" data-k="{e(search_key(f["name"]))}"><td class="r n">{i}</td>'
                    f'<td><a href="/c/{e(f["slug"])}/">{e(nice_name(f["name"]))}</a></td>'
-                   f'<td class="r">{f["record_count"]:,}</td><td class="barcol">{share_svg(f["record_count"], top)}</td>'
+                   f'<td class="r">{recs_of(f):,}{_summ_note(f)}</td><td class="barcol">{share_svg(recs_of(f), top)}</td>'
                    f'<td class="r">{e(money(f["penalty_total_usd"]) or "none")}</td>'
                    f'<td class="r">{f.get("family_size") or ""}</td></tr>\n')
     out.append("</tbody>\n</table></div>\n")
@@ -919,6 +948,11 @@ def rows_html(rows: list[dict], top: str, table_id: str, members: dict | None = 
                 title += f'<br><a class="small" href="{e(r["more_url"])}" rel="noopener">Obligations on Decretal</a>'
         if r["status"] and not r.get("note_label"):
             title += f'<br><span class="small muted">Status: {e(r["status"])}</span>'
+        if r.get("same_matter_records"):
+            also = " · ".join(f'<a href="{e(o["official_url"])}" rel="noopener">{e(o["title"] or o["record_id"])}</a>'
+                              for o in r["same_matter_records"])
+            title += (f'<br><strong class="flag">{e(SAME_MATTER_LABEL)}</strong>'
+                      f'<br><span class="small muted">Also filed as: {also}</span>')
         m = members.get(r["matched_entity_id"])
         who = nice_name(r["matched_entity"] or (m or {}).get("name") or "")
         link = f'<a href="#{member_anchor(r["matched_entity_id"])}">{e(who)}</a>' if m else e(who)
@@ -1110,12 +1144,12 @@ def states_html(ctx: dict) -> str:
 def state_html(st: str, info: dict) -> str:
     name = STATES[st]
     fams = info["list"]
-    top = max((f["record_count"] for f in fams), default=0)
+    top = max((recs_of(f) for f in fams), default=0)
     rows = []
     for i, f in enumerate(fams, 1):
         rows.append(f'<tr><td class="r n">{i}</td><td><a href="{e(company_href(f["slug"], f["tier"]))}">'
                     f'{e(nice_name(f["name"]))}</a>{"<br><span class=\"small muted\">" + e(f["city"]) + "</span>" if f.get("city") else ""}</td>'
-                    f'<td class="r">{f["record_count"]:,}</td><td class="barcol">{share_svg(f["record_count"], top)}</td>'
+                    f'<td class="r">{recs_of(f):,}{_summ_note(f)}</td><td class="barcol">{share_svg(recs_of(f), top)}</td>'
                     f'<td class="r">{e(money(f["penalty_total_usd"]) or "none")}</td></tr>\n')
     more = (f'<p class="small muted after-note">The {len(fams):,} companies with the most records are listed, of '
             f'{info["families"]:,} in {e(name)}. Search finds the rest.</p>\n' if info["families"] > len(fams) else "")
@@ -1298,7 +1332,7 @@ def agencies_html(ctx: dict) -> str:
         rows = "".join(
             f'<tr data-i="{j}" data-n="{f["n"]}" data-p="{f["pen"] or 0}" data-k="{e(search_key(nice_name(f["name"])))}">'
             f'<td class="r n">{j}</td><td><a href="{e(company_href(f["slug"], f["tier"]))}">{e(nice_name(f["name"]))}'
-            f'</a></td><td class="r">{f["n"]:,}</td><td class="barcol">{share_svg(f["n"], top)}</td>'
+            f'</a></td><td class="r">{f["n"]:,}{_summ_note({"summaries": f.get("s")})}</td><td class="barcol">{share_svg(f["n"], top)}</td>'
             f'<td class="r">{e(money(f["pen"]) or "none")}</td></tr>\n' for j, f in enumerate(v["top"], 1))
         bars = _decade_bars(v.get("by_decade") or {})
         chart = (f'<figure class="tile ag-chart"><figcaption><h3>Records by decade</h3></figcaption>'
@@ -1310,12 +1344,15 @@ def agencies_html(ctx: dict) -> str:
         n_summ = summ.get("per_agency", {}).get(a, 0)
         summ_num = (f'<div><p class="numeral sm">{compact(n_summ)}</p><p class="small">employer summaries, '
                     f'<a href="#{aid}-summaries">counted apart</a></p></div>' if n_summ else "")
+        if v.get("summaries"):              # MSHA mine and BSEE operator-year summaries: a number apart
+            summ_num += (f'<div><p class="numeral sm">{compact(v["summaries"])}</p><p class="small">summary rows, '
+                         "counted apart</p></div>")
         panels.append(
             f'<section class="wrap sec tight ag-panel" id="{aid}" data-ag-panel aria-labelledby="h-{aid}">\n'
             '<div class="grid stack">\n<div class="span5">'
             f'<h2 class="mid" id="h-{aid}">{e(full)}</h2>'
             + (f'<p class="small muted side-note wide">{e(what)}</p>' if what else "")
-            + f'<div class="ag-nums{" n4" if n_summ else ""}">'
+            + f'<div class="ag-nums{" n4" if summ_num else ""}">'
             f'<div><p class="numeral sm">{compact(v["records"])}</p><p class="small">official records, confirmed</p></div>'
             f'<div><p class="numeral sm">{v["families"]:,}</p><p class="small">company families</p></div>'
             f'<div><p class="numeral sm">{e(compact(v["penalty_usd"], "$")) if v["penalty_usd"] else "none"}</p>'
@@ -1405,7 +1442,7 @@ def summaries_html(ctx: dict) -> str:
 
 def compare_html(ctx: dict | None = None) -> str:
     listing = sorted((ctx or {}).get("listing") or [], key=lambda f: search_key(nice_name(f["name"])))
-    options = "".join(f'<option value="{e(f["slug"])}">{e(nice_name(f["name"]))} ({f["record_count"]:,})</option>'
+    options = "".join(f'<option value="{e(f["slug"])}">{e(nice_name(f["name"]))} ({recs_of(f):,})</option>'
                       for f in listing)
     picker = ('<div class="pick" data-pick hidden>\n<label class="small label" for="pick">Pick from the '
               f'{len(listing):,} companies with the most records</label>\n'
@@ -1465,7 +1502,18 @@ def company_csv(c: dict) -> str:
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["company_family", "list", "event_date", "agency", "title", "status", "penalty_usd", "named_party",
-                "matched_entity", "match_grade", "before_recorded_ownership", "official_url", "source", "record_id"])
+                "matched_entity", "match_grade", "before_recorded_ownership", "official_url", "source", "record_id",
+                "counted_in_records"])
+
+    def why_not(kind, r):
+        """'yes' when the row counts in the page's records number (records_confirmed), else why not."""
+        if kind != "confirmed":
+            return "no: possible match"
+        if r.get("summary_label"):
+            return "no: summary, counted apart"
+        if r.get("same_matter_as"):
+            return f"no: same matter as {r['same_matter_as']}, amount counted once"
+        return "yes"
     def safe(v):
         v = "" if v is None else str(v)
         return "'" + v if v[:1] in ("=", "+", "-", "@") else v      # no spreadsheet formulas
@@ -1474,7 +1522,7 @@ def company_csv(c: dict) -> str:
             w.writerow([safe(c["display_name"]), kind, r["event_date"] or "", safe(r["agency"]), safe(r["title"]),
                         safe(r["status"]), "" if r["penalty_usd"] is None else r["penalty_usd"], safe(r["party_name"]),
                         safe(r["matched_entity"]), r["grade"], "yes" if r["predates_recorded_ownership"] else "",
-                        r["official_url"], r["source"], r["record_id"]])
+                        r["official_url"], r["source"], r["record_id"], why_not(kind, r)])
     return buf.getvalue()
 
 
@@ -1493,16 +1541,16 @@ def _open_obligations(status: str | None) -> int:
 
 def glance_facts(c: dict, ref_date: str | None = None) -> dict:
     """The facts at the top of a company page, all counted from the page's own data."""
-    recs = c["records"]
-    total = c["totals"]["record_count"]
-    own = sum(m["record_count"] for m in c["members"] if m["is_top"])
-    years = sorted(y for y in (_year(r["event_date"]) for r in recs) if y)
+    recs = shown_records(c)
+    total = recs_of(c["totals"])
+    own = sum(recs_of(m) for m in c["members"] if m["is_top"])
+    years = sorted(y for y in (_year(r["event_date"]) for r in recs if not r.get("summary_label")) if y)
     dated = [r for r in recs if _year(r["event_date"]) and (not ref_date or r["event_date"] <= ref_date)]
     ref = ref_date or (dated[0]["event_date"] if dated else None)
     big = sorted((r for r in recs if r["penalty_usd"] and not r.get("summary_label")),
                  key=lambda r: (-r["penalty_usd"], r["record_id"]))[:3]
-    agencies = sorted(((a, v["records"]) for a, v in c["totals"]["by_agency"].items() if a != SUMMARY_AGENCY),
-                      key=lambda kv: (-kv[1], kv[0]))
+    agencies = sorted(((a, recs_of(v)) for a, v in c["totals"]["by_agency"].items()
+                       if a != SUMMARY_AGENCY and recs_of(v)), key=lambda kv: (-kv[1], kv[0]))
     ftc = [r for r in recs if r.get("note_label")]
     summ = [r for r in recs if r.get("summary_label")]
     emp = [r for r in recs if is_employer_summary(r)]
@@ -1511,15 +1559,15 @@ def glance_facts(c: dict, ref_date: str | None = None) -> dict:
         for p in r.get("summary_parts") or []:
             emp_agencies[p["agency"]] = emp_agencies.get(p["agency"], 0) + 1
     return {"total": total, "own": own, "years": (years[0], years[-1]) if years else None,
-            "members_with": sum(1 for m in c["members"] if m["record_count"]),
-            "kids_with": sum(1 for m in c["members"] if m["record_count"] and not m["is_top"]),
+            "members_with": sum(1 for m in c["members"] if recs_of(m)),
+            "kids_with": sum(1 for m in c["members"] if recs_of(m) and not m["is_top"]),
             "size": c.get("family_size") or len(c["members"]) or 1, "big": big,
             "latest": dated[0] if dated else None, "ref": ref, "agencies": agencies[:3],
             "ftc": len(ftc), "ftc_open": sum(1 for r in ftc if _open_obligations(r["status"])),
             "ftc_url": next((r["more_url"] for r in ftc if r.get("more_url")), None),
             "possible": c["totals"]["possible_match_count"],
-            "summaries": len(summ), "employer": len(emp), "employer_agencies": emp_agencies,
-            "official": total - len(summ),
+            "summaries": c["totals"].get("summaries", len(summ)), "employer": len(emp), "employer_agencies": emp_agencies,
+            "official": total,
             "predates": sum(1 for r in recs if r["predates_recorded_ownership"])}
 
 
@@ -1595,7 +1643,7 @@ def _glance_html(c: dict, f: dict, name: str) -> str:
 
 def look_at(c: dict, f: dict, name: str) -> list[str]:
     """Three or four due diligence pointers, each computed from the page's data."""
-    recs = c["records"]
+    recs = shown_records(c)
     out = []
     by_kind: dict[str, set] = {}
     count: dict[str, int] = {}
@@ -1645,12 +1693,14 @@ def company_html(c: dict, ref_date: str | None = None) -> str:
     if place(top["hq_city"], top["hq_state"]):
         chips.append(place(top["hq_city"], top["hq_state"]))
     chips_html = "".join(f"<li>{e(x)}</li>" for x in chips)
-    dec = _decade_bars(t["by_decade"])
+    dec = _decade_bars(t["by_decade"], key="records_confirmed" if "records_confirmed" in t else "records")
+    n_summ = t.get("summaries") or 0
     if dec:
         tile = ('<figure class="tile blue"><figcaption><h2 class="tile-h">Confirmed records by decade</h2></figcaption>'
                 + bars_svg(dec, f"Confirmed records for {raw_name} by decade", height=190)
-                + f'<p class="capt">{t["record_count"]:,} confirmed records. Possible matches are not counted.</p>'
-                  "</figure>")
+                + f'<p class="capt">{recs_of(t):,} confirmed records'
+                + (f' + {n_summ:,} {"summary" if n_summ == 1 else "summaries"}, counted apart' if n_summ else "")
+                + ". Possible matches are not counted.</p></figure>")
     else:
         tile = ('<div class="tile blue"><h2 class="tile-h">No confirmed records</h2><p class="capt">Only possible '
                 "matches are on file for this company family. They are listed below.</p></div>")
@@ -1678,21 +1728,21 @@ def company_html(c: dict, ref_date: str | None = None) -> str:
                f'<div class="span9"><ol class="list look">\n{tips}</ol></div>\n</div>\n</section>\n')
 
     members = {m["entity_id"]: m for m in c["members"]}
-    kids = sorted((m for m in c["members"] if not m["is_top"] and m["record_count"]),
-                  key=lambda m: (-m["record_count"], m["name"]))
+    kids = sorted((m for m in c["members"] if not m["is_top"] and recs_of(m)),
+                  key=lambda m: (-recs_of(m), m["name"]))
     out.append('<section class="wrap rule sec tight" aria-labelledby="h-fam">\n<div class="grid stack">\n'
                '<div class="span3"><h2 class="mid" id="h-fam">Who owns whom</h2>'
                '<p class="small muted side-note">The family members named in these records. Ownership as reported '
                "to the entity registries, with the date each link was first recorded where one is given.</p></div>\n")
     if kids:
         out.append('<div class="span4 co-tree">'
-                   + tree_svg(nice_name(top["name"]), [(nice_name(m["name"]), f"{m['record_count']:,}") for m in kids[:4]],
+                   + tree_svg(nice_name(top["name"]), [(nice_name(m["name"]), f"{recs_of(m):,}") for m in kids[:4]],
                               f"Ownership sketch of {top['name']} and the companies named most often in its records")
                    + "</div>\n<div class=\"span5\">")
     else:
         out.append('<div class="span9">')
     out.append('<ol class="list members" data-fold-list>\n')
-    for i, m in enumerate(sorted(c["members"], key=lambda m: (not m["is_top"], -m["record_count"], m["name"])), 1):
+    for i, m in enumerate(sorted(c["members"], key=lambda m: (not m["is_top"], -recs_of(m), m["name"])), 1):
         bits = [relation(m)]
         if place(m["hq_city"], m["hq_state"]):
             bits.append(place(m["hq_city"], m["hq_state"]))
@@ -1702,7 +1752,9 @@ def company_html(c: dict, ref_date: str | None = None) -> str:
             bits.append("owned via " + " then ".join(nice_name(h["parent_name"]) for h in m["chain_to_top"]))
         if m["owned_since"]:
             bits.append(f"ownership recorded since {m['owned_since']}")
-        counts = f"{m['record_count']:,} record{'' if m['record_count'] == 1 else 's'}"
+        counts = f"{recs_of(m):,} record{'' if recs_of(m) == 1 else 's'}"
+        if m.get("summaries"):
+            counts += f" + {m['summaries']:,} {'summary' if m['summaries'] == 1 else 'summaries'}"
         if m["possible_match_count"]:
             counts += f", {m['possible_match_count']:,} possible"
         sub = f'<br><span class="small muted">{e("; ".join(bits))}</span>'
@@ -1710,7 +1762,8 @@ def company_html(c: dict, ref_date: str | None = None) -> str:
                    f'<span class="v">{e(counts)}</span></li>\n')
     out.append("</ol></div>\n</div>\n</section>\n")
 
-    timeline = years_svg(c["records"], f"Confirmed records for {raw_name} by year")
+    rows = shown_records(c)
+    timeline = years_svg(rows, f"Confirmed records for {raw_name} by year")
     if timeline:
         out.append('<section class="wrap rule sec tight" aria-labelledby="h-years">\n<div class="grid stack">\n'
                    '<div class="span3"><h2 class="mid" id="h-years">Records by year</h2><p class="small muted side-note">'
@@ -1721,10 +1774,10 @@ def company_html(c: dict, ref_date: str | None = None) -> str:
                "first. Each title links to the official record. Each row shows the family member it is attached "
                "to and why.</p></div>\n"
                '<div class="span9">\n')
-    if c["records"]:
-        out.append(kinds_html(c["records"]))
-        out.append(_filters(c["records"]))
-        out.append(rows_html(c["records"], name, "recs", members))
+    if rows:
+        out.append(kinds_html(rows))
+        out.append(_filters(rows))
+        out.append(rows_html(rows, name, "recs", members))
         out.append('<p class="small muted" data-count="recs" role="status" hidden></p>\n'
                    '<p class="more" data-more="recs" hidden><button type="button" class="box mist" data-step>Show more'
                    '</button><button type="button" class="text-btn" data-all>Show all</button></p>\n')
@@ -1764,8 +1817,8 @@ def company_html(c: dict, ref_date: str | None = None) -> str:
                f'<a class="text-link" href="/api/v1/company/{e(c["slug"])}.csv">Download the records as CSV</a><br>'
                f'<a class="text-link" href="/compare/?c={e(c["slug"])}">Compare with another company</a></p></div>\n'
                f'<div class="span9 prose">{how_made_html()}</div>\n</div>\n</section>\n')
-    desc = (f"{name} and its corporate family: who owns whom, and {t['record_count']:,} public "
-            f"record{'' if t['record_count'] == 1 else 's'} tied to any member, each linked to the official source.")
+    desc = (f"{name} and its corporate family: who owns whom, and {recs_of(t):,} public "
+            f"record{'' if recs_of(t) == 1 else 's'} tied to any member, each linked to the official source.")
     return page(name, "".join(out), description=desc, current="companies",
                 head=f'<link rel="alternate" type="application/json" href="/api/v1/company/{e(c["slug"])}.json">\n')
 
@@ -1947,12 +2000,19 @@ def docs_html() -> str:
         return (f'<tr><td class="nw"><code>{method}</code></td><td><code>{e(path)}</code></td><td>{what}</td>'
                 f"<td>{key}</td></tr>\n")
     static = (ep("GET", "/api/v1/index.json", "Build time, counts and the list of endpoints.", "no")
-              + ep("GET", "/api/v1/companies.json", "Every company family that has its own page.", "no")
+              + ep("GET", "/api/v1/companies.json", "Every company family that has its own page, with "
+                   "<code>records_confirmed</code> and <code>summaries</code>.", "no")
               + ep("GET", "/api/v1/company/{slug}.json", "One company family: totals, records, members, sources. Each record "
                    "has <code>match_why</code>; an employer summary also has <code>summary_parts</code>, its figures "
-                   "per agency.", "no")
+                   "per agency. In <code>totals</code>, <code>records_confirmed</code> is the records number the site "
+                   "shows: confirmed records (grades A and B) without summary rows and without the extra case numbers "
+                   "of one matter; <code>summaries</code> counts the summary rows apart. <code>record_count</code> "
+                   "keeps its older meaning (every confirmed row, summaries included). A record filed under more than "
+                   "one case number carries <code>same_matter_as</code> (the record it is counted with) and its "
+                   "amount counts once in <code>penalty_total_usd</code>.", "no")
               + ep("GET", "/api/v1/company/{slug}.csv", "The same company's confirmed and possible records as a "
-                   "spreadsheet file.", "no")
+                   "spreadsheet file. The column <code>counted_in_records</code> says which rows make up the "
+                   "records number, and why the others do not.", "no")
               + ep("GET", "/api/v1/tail/{hh}.json", "Smaller families, keyed by slug. <code>hh</code> is the first "
                    "two hex characters of the SHA-256 of the slug.", "no"))
     live = (ep("GET", "/api/v1/search?q=", "Name search. Up to 20 results with page and data links.", "optional")

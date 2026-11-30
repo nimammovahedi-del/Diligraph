@@ -67,7 +67,7 @@ class PinTests(unittest.TestCase):
         self.assertEqual((eid, grade), (b, "B"))
         self.assertTrue(ev.startswith("curated name pin: Orvell Tooling of Waco."))
         self.assertIn(f"lei:{lei(2)}", ev)
-        self.assertEqual(method_conf(con, r), [(b, "B", "name_only", 0.75, "rule:v11")])
+        self.assertEqual(method_conf(con, r), [(b, "B", "name_only", 0.75, "rule:v12")])
         self.assertEqual(stats["pins_applied"], {"ORVELL TOOLING": 2})
         self.assertEqual(stats["party_outcomes"]["B:name_pin"], 2)
         self.assertNotIn("C:several_families", stats["party_outcomes"])
@@ -80,7 +80,7 @@ class PinTests(unittest.TestCase):
         r = case(con, 3, ["QX DUPONT DE NEMOURS AND COMPANY, INC."])
         stats = run(con, [pin("QX DUPONT DE NEMOURS", "cik:0000030554")])
         self.assertEqual(stats["parties_with_no_candidate"], 0)
-        self.assertEqual(method_conf(con, r), [(dp, "B", "name_only", 0.75, "rule:v11")])
+        self.assertEqual(method_conf(con, r), [(dp, "B", "name_only", 0.75, "rule:v12")])
 
     def test_pin_follows_a_merge_to_the_surviving_entity(self):
         con = self.con

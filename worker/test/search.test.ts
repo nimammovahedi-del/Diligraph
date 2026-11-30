@@ -72,6 +72,7 @@ test("GET /api/v1/search returns ranked hits with page and data URLs", async () 
     slug: "big-parent-inc",
     tier: "page",
     record_count: 3,
+    records_confirmed: 3,
     url: `${ORIGIN}/c/big-parent-inc/`,
     api_url: `${ORIGIN}/api/v1/company/big-parent-inc.json`,
   });

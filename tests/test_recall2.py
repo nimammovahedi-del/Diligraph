@@ -220,7 +220,7 @@ class FormerNameTests(unittest.TestCase):
         self.assertIn("undated former name of an established family (family of 7 entities)", ev)
         self.assertEqual(grades(con, r4), [(lone, "C")])         # undated, not established
         self.assertEqual(mstats["former_name_only"]["former_only_undated_established"], 1)
-        self.assertEqual(match.DECIDED_BY, "rule:v11")
+        self.assertEqual(match.DECIDED_BY, "rule:v12")
 
 
 if __name__ == "__main__":

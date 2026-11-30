@@ -123,8 +123,10 @@ class ExportTests(unittest.TestCase):
                          ["epa_echo_cases:1", "epa_echo_cases:2", "epa_echo_cases:3"])
         self.assertEqual(c["totals"]["record_count"], 3)
         self.assertEqual(c["totals"]["penalty_total_usd"], 1057.5)
-        self.assertEqual(c["totals"]["by_decade"]["2010s"], {"records": 2, "penalty_usd": 57.5})
-        self.assertEqual(c["totals"]["by_agency"], {"unknown": {"records": 3, "penalty_usd": 1057.5}})
+        self.assertEqual(c["totals"]["by_decade"]["2010s"], {"records": 2, "records_confirmed": 2, "summaries": 0,
+                                                           "penalty_usd": 57.5})
+        self.assertEqual(c["totals"]["by_agency"], {"unknown": {"records": 3, "records_confirmed": 3, "summaries": 0,
+                                                                   "penalty_usd": 1057.5}})
         kid = next(m for m in c["members"] if m["entity_id"] == self.e["kid"])
         self.assertEqual(kid["owned_since"], "2016-01-01")
         self.assertEqual(kid["chain_to_top"][0]["parent_name"], "Big Parent Inc")
@@ -263,7 +265,7 @@ class ExportTests(unittest.TestCase):
     def test_search_finds_a_company_by_former_name(self):
         out, _ = self.export()
         hits = self.lookup(out, "Old Big Oil")
-        self.assertEqual(hits, [["Old Big Oil Corp", self.slug("big"), "page", 3]])
+        self.assertEqual(hits, [["Old Big Oil Corp", self.slug("big"), "page", 3, 3]])
         self.assertEqual(self.lookup(out, "big kid")[0][1], self.slug("big"))     # member with records
         self.assertEqual(self.lookup(out, "middling")[0][1:3], [self.slug("mid"), "tail"])
         self.assertEqual(self.lookup(out, "<script>")[0][1], self.slug("hostile"))
