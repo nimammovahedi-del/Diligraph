@@ -35,7 +35,7 @@ HOW_MADE = (
 )
 # ---- the words the site uses to describe itself, in one place (the product name is config.PRODUCT)
 TAGLINE = "Company families and their public records"
-HEADLINE = "See who owns a company and what the public record says"
+HEADLINE = "Every company and its subsidiaries, on the record"
 PITCH = ("Look up any company to see its whole corporate family in one place, who owns whom, plus every public "
          "record tied to any member, explained in plain words.")
 ABOUT = ("A free lookup of company families: who owns whom, and the public records from government sources tied "
