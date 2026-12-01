@@ -9850,7 +9850,7 @@
    "resolved_date": null,
    "source": "nhtsa_recalls",
    "status": null,
-   "title": "Grand Design RV, LLC recall 26V276000: STRUCTURE:CRITICAL FASTENERS"
+   "title": "Grand Design RV, LLC recall 26V276000: EQUIPMENT:ELECTRICAL:ACCESSORY GENERATOR:SOLAR PANEL"
   },
   "co_defendants": [],
   "co_defendants_total": 0,
@@ -16464,101 +16464,6 @@
  },
  {
   "case": {
-   "agency": "FTC",
-   "amount_kind": null,
-   "event_date": "2025-01-17",
-   "official_url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/221-0158-pepsico-inc-ftc-v",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "ftc_cases",
-   "status": "Closed",
-   "title": "PepsiCo Inc., FTC v."
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_d3ht7dfnzd",
-   "entity_kind": "company",
-   "hq_city": "Harrison",
-   "hq_state": "NY",
-   "identifiers": {
-    "cik": [
-     "0000077476"
-    ],
-    "lei": [
-     "FJSUNZKFNQ5YPJ5OT455"
-    ],
-    "ticker": [
-     "PEP"
-    ]
-   },
-   "jurisdiction": "US-NC",
-   "legal_name": "PepsiCo, Inc.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "SliceCo, Inc.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "PEPSICO INC",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "PEPSICO, INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "PepsiCo, Inc.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "trading",
-     "name": "Pepsi",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 5,
-   "sic": "2080",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_d3ht7dfnzd",
-   "size": 42,
-   "slug": "pepsico-inc",
-   "top": "PepsiCo, Inc.",
-   "top_entity_id": "de_d3ht7dfnzd"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, established single-word name: no other family carries the key 'PEPSICO', and ticker PEP: legal name 'PEPSICO INC' of [de_d3ht7dfnzd] (merged duplicate [de_7b8210bzah]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_d3ht7dfnzd",
-    "name": "PepsiCo, Inc."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "PepsiCo Inc.",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "ftc_cases:87267",
-  "stratum": "B:established_single"
- },
- {
-  "case": {
    "agency": "SEC",
    "amount_kind": null,
    "event_date": "2024-10-22",
@@ -17728,103 +17633,211 @@
  },
  {
   "case": {
-   "agency": "FTC",
-   "amount_kind": null,
-   "event_date": "2014-03-27",
-   "official_url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/112-3108-apple-inc",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "ftc_cases",
-   "status": null,
-   "title": "Apple Inc."
+   "agency": "EPA",
+   "amount_kind": "penalty",
+   "case_number": "04-2025-6001",
+   "enforcement_types": [
+    "TSCA 16 Action For Penalty"
+   ],
+   "event_date": "2024-12-11",
+   "law_sections": [
+    "TSCA 8B: Failure To Comply With Invention Update Rule",
+    "TSCA 8: Reporting & Retention of Information"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=04-2025-6001",
+   "penalty_usd": 212480.0,
+   "programs": [
+    "Existing Chemicals"
+   ],
+   "resolved_date": "2024-12-11",
+   "source": "epa_echo_cases",
+   "status": "Final Order Issued",
+   "statutes": [
+    "TSCA"
+   ],
+   "title": "ALBEMARLE CORPORATION",
+   "violation_types": [
+    "Section 8 (B) Inventory Update"
+   ]
   },
   "co_defendants": [],
   "co_defendants_total": 0,
   "entity": {
-   "entity_id": "de_kshxce8b0p",
+   "entity_id": "de_4fnq21jh9j",
    "entity_kind": "company",
-   "hq_city": "Cupertino",
-   "hq_state": "CA",
+   "hq_city": "Charlotte",
+   "hq_state": "NC",
    "identifiers": {
     "cik": [
-     "0000320193"
+     "0000915913"
     ],
     "lei": [
-     "HWUPKR0MPOU8FGXBT394"
+     "HDBLS2Q6GV1LSKQPBS54"
     ],
     "ticker": [
-     "AAPL"
+     "ALB",
+     "ALB-PA"
     ]
    },
-   "jurisdiction": "US-CA",
-   "legal_name": "Apple Inc.",
+   "jurisdiction": "US-VA",
+   "legal_name": "Albemarle Corporation",
    "other_names": [
     {
-     "kind": "former",
-     "name": "APPLE COMPUTER INC",
-     "valid_from": "1994-01-26",
-     "valid_to": "2007-01-04"
-    },
-    {
-     "kind": "former",
-     "name": "APPLE COMPUTER INC/ FA",
-     "valid_from": "1997-07-28",
-     "valid_to": "1997-07-28"
-    },
-    {
-     "kind": "former",
-     "name": "APPLE INC",
-     "valid_from": "2007-01-10",
-     "valid_to": "2019-08-05"
-    },
-    {
-     "kind": "former",
-     "name": "Apple Computer, Inc.",
+     "kind": "legal",
+     "name": "ALBEMARLE CORP",
      "valid_from": null,
      "valid_to": null
     },
     {
      "kind": "legal",
-     "name": "APPLE INC.",
+     "name": "ALBEMARLE CORPORATION",
      "valid_from": null,
      "valid_to": null
     },
     {
      "kind": "legal",
-     "name": "Apple Inc.",
+     "name": "Albemarle Corporation",
      "valid_from": null,
      "valid_to": null
     }
    ],
-   "other_names_total": 6,
-   "sic": "3571",
+   "other_names_total": 3,
+   "sic": "2821",
    "status": "active"
   },
-  "facilities": [],
-  "facilities_total": 0,
+  "facilities": [
+   {
+    "city": "CHARLOTTE",
+    "name": "ALBERMARLE CORPORATION",
+    "state": "NC"
+   }
+  ],
+  "facilities_total": 1,
   "family": {
-   "family_id": "df_kshxce8b0p",
-   "size": 21,
-   "slug": "apple-inc",
-   "top": "Apple Inc.",
-   "top_entity_id": "de_kshxce8b0p"
+   "family_id": "df_4fnq21jh9j",
+   "size": 10,
+   "slug": "albemarle-corporation",
+   "top": "Albemarle Corporation",
+   "top_entity_id": "de_4fnq21jh9j"
   },
   "match": {
    "confidence": 0.75,
    "decided_by": "rule:v12",
-   "evidence": "one candidate family, established single-word name: no other family carries the key 'APPLE', and ticker AAPL: legal name 'APPLE INC.' of [de_kshxce8b0p] (merged duplicate [de_ddx1308nrc]); no address or identifier corroboration",
+   "evidence": "one candidate family, established single-word name: no other family carries the key 'ALBEMARLE', and ticker ALB: legal name 'ALBEMARLE CORP' of [de_4fnq21jh9j] (merged duplicate [de_6x4sphk101]); facility 'ALBERMARLE CORPORATION' at CHARLOTTE, NC 28290 = HQ of ALBEMARLE CORPORATION [de_112arrmxv7] CHARLOTTE, NC 28209",
    "grade": "B",
-   "method": "name_only",
+   "method": "name_address",
    "owner_at_event": {
-    "entity_id": "de_kshxce8b0p",
-    "name": "Apple Inc."
+    "entity_id": "de_4fnq21jh9j",
+    "name": "Albemarle Corporation"
    },
    "predates_recorded_ownership": false
   },
-  "party_name": "Apple Inc.",
+  "party_name": "ALBEMARLE CORPORATION",
   "party_role": "defendant",
   "party_seq": 0,
-  "record_id": "ftc_cases:31338",
+  "record_id": "epa_echo_cases:3604197639",
+  "stratum": "B:established_single"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": null,
+   "case_number": "05-2009-0060",
+   "enforcement_types": [
+    "FIFRA 13A AO For Stop Sale,Use,Or Removal"
+   ],
+   "event_date": "2009-05-19",
+   "law_sections": [
+    "FIFRA 12A1B: Claim Difference"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=05-2009-0060",
+   "penalty_usd": null,
+   "programs": [
+    "Label, Composition & Other Registration Issues (Not Antimicrobial)"
+   ],
+   "resolved_date": "2009-05-19",
+   "source": "epa_echo_cases",
+   "status": "Final Order Issued",
+   "statutes": [
+    "FIFRA"
+   ],
+   "title": "The Scotts Company d/b/a The Ortho Group",
+   "violation_types": [
+    "Labeling information"
+   ]
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_c7r145f6ec",
+   "entity_kind": "company",
+   "hq_city": "COLUMBUS",
+   "hq_state": "OH",
+   "identifiers": {
+    "cik": [
+     "0001479879"
+    ],
+    "lei": [
+     "549300OP9KSO5GFHEB82"
+    ]
+   },
+   "jurisdiction": "US-OH",
+   "legal_name": "THE SCOTTS COMPANY LLC",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "O.M. Scott and Sons Company",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "Scotts Co LLC",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "THE SCOTTS COMPANY LLC",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "MARYSVILLE",
+    "name": "THE ORTHO BUSINESS GROUP D/B/A THE SCOTTS COMPANY",
+    "state": "OH"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_4mm89jt5sk",
+   "size": 2,
+   "slug": "the-scotts-miracle-gro-company",
+   "top": "THE SCOTTS MIRACLE-GRO COMPANY",
+   "top_entity_id": "de_4mm89jt5sk"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2023-07-10] one candidate family, established single-word name: no other family carries the key 'SCOTTS', and ticker SMG: legal name 'Scotts Co LLC' of [de_c7r145f6ec] (merged duplicate [de_99tpxsr273]); facility 'THE ORTHO BUSINESS GROUP D/B/A THE SCOTTS COMPANY' at MARYSVILLE, OH 43041 = HQ of SCOTTS MIRACLE-GRO CO [de_77twv3gred] MARYSVILL…",
+   "grade": "B",
+   "method": "name_address",
+   "owner_at_event": {
+    "entity_id": "de_4mm89jt5sk",
+    "name": "THE SCOTTS MIRACLE-GRO COMPANY"
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "The Scotts Company d/b/a The Ortho Group",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:1400045557",
   "stratum": "B:established_single"
  },
  {
@@ -19972,95 +19985,6 @@
  },
  {
   "case": {
-   "agency": "FTC",
-   "amount_kind": null,
-   "event_date": "2015-02-11",
-   "official_url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/091-0075-schering-plough-corporation-matter",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "ftc_cases",
-   "status": null,
-   "title": "Schering-Plough Corporation, , In the Matter of"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_qsg6w7n37s",
-   "entity_kind": "company",
-   "hq_city": "Rahway",
-   "hq_state": "NJ",
-   "identifiers": {
-    "cik": [
-     "0000310158"
-    ],
-    "lei": [
-     "4YV9Y5M8S0BRK1RP0397"
-    ],
-    "ticker": [
-     "MRK"
-    ]
-   },
-   "jurisdiction": "US-NJ",
-   "legal_name": "MERCK & CO., INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "Merck & Co. Inc.",
-     "valid_from": "2009-11-04",
-     "valid_to": "2014-12-09"
-    },
-    {
-     "kind": "former",
-     "name": "SCHERING PLOUGH CORP",
-     "valid_from": "1994-12-29",
-     "valid_to": "2009-10-29"
-    },
-    {
-     "kind": "legal",
-     "name": "MERCK & CO., INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "Merck & Co., Inc.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "2834",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_qsg6w7n37s",
-   "size": 19,
-   "slug": "merck-and-co-inc",
-   "top": "MERCK & CO., INC.",
-   "top_entity_id": "de_qsg6w7n37s"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'SCHERING PLOUGH CORP' (used 1994-12-29 to 2009-10-29; case dated 2015-02-11) of [de_qsg6w7n37s] (merged duplicate [de_587bb08w0q]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_qsg6w7n37s",
-    "name": "MERCK & CO., INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Schering-Plough Corporation",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "ftc_cases:31477",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
    "agency": "EPA",
    "amount_kind": null,
    "case_number": "05-2003-0445",
@@ -20615,6 +20539,125 @@
   "case": {
    "agency": "EPA",
    "amount_kind": null,
+   "case_number": "02-1999-0023",
+   "enforcement_types": [
+    "Civil Judicial Action"
+   ],
+   "event_date": "1999-09-30",
+   "law_sections": [
+    "CERCLA 107A: Cost Recovery",
+    "CERCLA 122G: Administrative De Minimis Settlement"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=02-1999-0023",
+   "penalty_usd": null,
+   "programs": [
+    "CERCLA-Other",
+    "Cost Recovery/Financial"
+   ],
+   "resolved_date": "2002-08-22",
+   "source": "epa_echo_cases",
+   "status": "Closed",
+   "statutes": [
+    "CERCLA"
+   ],
+   "title": "ALCO SCRAP CO ET AL"
+  },
+  "co_defendants": [
+   "ALCO SCRAP CO",
+   "ALLIED WASTE PRODUCTS INC",
+   "ANSAM METALS CORP",
+   "ASSOCIATED LEAD NKA AL DIVESTITURES",
+   "ATKINS WASTE MATERIALS",
+   "BELMONT METALS INC",
+   "BRANDYWINE RECYCLERS INC",
+   "BROOKFIELD AUTO WRECKER INC"
+  ],
+  "co_defendants_total": 72,
+  "entity": {
+   "entity_id": "de_c1asggn4ax",
+   "entity_kind": "company",
+   "hq_city": "Camden",
+   "hq_state": "NJ",
+   "identifiers": {
+    "cik": [
+     "0000016732"
+    ],
+    "lei": [
+     "5493007JDSMX8Z5Z1902"
+    ],
+    "ticker": [
+     "CPB"
+    ]
+   },
+   "jurisdiction": "US-NJ",
+   "legal_name": "THE CAMPBELL'S COMPANY",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "CAMPBELL SOUP CO",
+     "valid_from": "1994-12-14",
+     "valid_to": "2024-11-12"
+    },
+    {
+     "kind": "former",
+     "name": "CAMPBELL SOUP COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "CAMPBELL'S Co",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "THE CAMPBELL'S COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "2000",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "PEDRICKTOWN",
+    "name": "NATIONAL SMELTING OF NEW JERSEY INCORPORATED",
+    "state": "NJ"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_c1asggn4ax",
+   "size": 4,
+   "slug": "the-campbell-s-company",
+   "top": "THE CAMPBELL'S COMPANY",
+   "top_entity_id": "de_c1asggn4ax"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'CAMPBELL SOUP CO' (used 1994-12-14 to 2024-11-12; case dated 1999-09-30) of [de_c1asggn4ax] (merged duplicate [de_v9j2psx1v0]); no address or identifier corroboration; 1 same-named register entry at the same HQ treated as duplicates (de_exxve0y7vf)",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_c1asggn4ax",
+    "name": "THE CAMPBELL'S COMPANY"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "CAMPBELL SOUP COMPANY",
+  "party_role": "defendant",
+  "party_seq": 8,
+  "record_id": "epa_echo_cases:6821",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": null,
    "case_number": "03-1999-0085",
    "enforcement_types": [
     "CERCLA 106 AO For Resp Action/Imm Haz"
@@ -21049,107 +21092,6 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "sec_enforcement:LR-18740",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "CPSC",
-   "amount_kind": null,
-   "event_date": "2004-08-19",
-   "official_url": "https://www.cpsc.gov/Recalls/2004/CPSC-Apple-Announce-Recall-of-PowerBook-Computer-Batteries-",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "cpsc_recalls",
-   "status": null,
-   "title": "CPSC, Apple Announce Recall of PowerBook Computer Batteries"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_kshxce8b0p",
-   "entity_kind": "company",
-   "hq_city": "Cupertino",
-   "hq_state": "CA",
-   "identifiers": {
-    "cik": [
-     "0000320193"
-    ],
-    "lei": [
-     "HWUPKR0MPOU8FGXBT394"
-    ],
-    "ticker": [
-     "AAPL"
-    ]
-   },
-   "jurisdiction": "US-CA",
-   "legal_name": "Apple Inc.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "APPLE COMPUTER INC",
-     "valid_from": "1994-01-26",
-     "valid_to": "2007-01-04"
-    },
-    {
-     "kind": "former",
-     "name": "APPLE COMPUTER INC/ FA",
-     "valid_from": "1997-07-28",
-     "valid_to": "1997-07-28"
-    },
-    {
-     "kind": "former",
-     "name": "APPLE INC",
-     "valid_from": "2007-01-10",
-     "valid_to": "2019-08-05"
-    },
-    {
-     "kind": "former",
-     "name": "Apple Computer, Inc.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "APPLE INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "Apple Inc.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 6,
-   "sic": "3571",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_kshxce8b0p",
-   "size": 21,
-   "slug": "apple-inc",
-   "top": "Apple Inc.",
-   "top_entity_id": "de_kshxce8b0p"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'APPLE COMPUTER INC' (used 1994-01-26 to 2007-01-04; case dated 2004-08-19) of [de_kshxce8b0p] (merged duplicate [de_qdazy2ht6x]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_kshxce8b0p",
-    "name": "Apple Inc."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Apple Computer Inc.",
-  "party_role": "manufacturer",
-  "party_seq": 0,
-  "record_id": "cpsc_recalls:04201",
   "stratum": "B:former_name"
  },
  {
@@ -22222,6 +22164,117 @@
  },
  {
   "case": {
+   "agency": "EPA",
+   "amount_kind": null,
+   "case_number": "03-1996-0171",
+   "enforcement_types": [
+    "CERCLA 106 AO For Resp Action/Imm Haz"
+   ],
+   "event_date": "1996-05-03",
+   "law_sections": [
+    "CERCLA 106: Imminent & Substantial Endangerment Order"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=03-1996-0171",
+   "penalty_usd": null,
+   "programs": [
+    "To Support Conversion"
+   ],
+   "resolved_date": "1996-05-30",
+   "source": "epa_echo_cases",
+   "status": "Closed",
+   "statutes": [
+    "CERCLA"
+   ],
+   "title": "FIKE/ARTEL"
+  },
+  "co_defendants": [
+   "ALBANY INTERNATIONAL CORP",
+   "ALLIED SIGNAL INC",
+   "AQUA-FLO COMPANY, INC",
+   "ARISTECH CHEMICAL CORPORATION",
+   "ATLANTIC RICHFIELD COMPANY",
+   "ATOMERGIC CHEMETALS CORP",
+   "BAXTER INTERNATIONAL, INC",
+   "BAYER CORPORATION"
+  ],
+  "co_defendants_total": 50,
+  "entity": {
+   "entity_id": "de_qsg6w7n37s",
+   "entity_kind": "company",
+   "hq_city": "Rahway",
+   "hq_state": "NJ",
+   "identifiers": {
+    "cik": [
+     "0000310158"
+    ],
+    "lei": [
+     "4YV9Y5M8S0BRK1RP0397"
+    ],
+    "ticker": [
+     "MRK"
+    ]
+   },
+   "jurisdiction": "US-NJ",
+   "legal_name": "MERCK & CO., INC.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "Merck & Co. Inc.",
+     "valid_from": "2009-11-04",
+     "valid_to": "2014-12-09"
+    },
+    {
+     "kind": "former",
+     "name": "SCHERING PLOUGH CORP",
+     "valid_from": "1994-12-29",
+     "valid_to": "2009-10-29"
+    },
+    {
+     "kind": "legal",
+     "name": "MERCK & CO., INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "Merck & Co., Inc.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "2834",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_qsg6w7n37s",
+   "size": 19,
+   "slug": "merck-and-co-inc",
+   "top": "MERCK & CO., INC.",
+   "top_entity_id": "de_qsg6w7n37s"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'SCHERING PLOUGH CORP' (used 1994-12-29 to 2009-10-29; case dated 1996-05-03) of [de_qsg6w7n37s] (merged duplicate [de_587bb08w0q]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_qsg6w7n37s",
+    "name": "MERCK & CO., INC."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "SCHERING-PLOUGH CORP",
+  "party_role": "defendant",
+  "party_seq": 45,
+  "record_id": "epa_echo_cases:17332",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2019-07-19",
@@ -22480,74 +22533,6 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "fedreg_consent_decrees:2012-3975",
-  "stratum": "B:one_substantial"
- },
- {
-  "case": {
-   "agency": "SEC",
-   "amount_kind": null,
-   "event_date": "2019-02-07",
-   "official_url": "https://www.sec.gov/files/litigation/admin/2019/34-85075.pdf",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "Design, Inc.; Fu Lu Cai Productions Ltd. (n/k/a Alfa Star Energy Ltd.) Heavy Earth Resources, Inc.; Horne International, Inc. and others"
-  },
-  "co_defendants": [
-   "Fu Lu Cai Productions Ltd. (n/k/a Alfa Star Energy Ltd.) Heavy Earth Resources, Inc.",
-   "Horne International, Inc."
-  ],
-  "co_defendants_total": 2,
-  "entity": {
-   "entity_id": "de_n6a5y8r120",
-   "entity_kind": "company",
-   "hq_city": "WILMINGTON",
-   "hq_state": "DE",
-   "identifiers": {
-    "lei": [
-     "9845000BD467666E3930"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "Design, LLC",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "Design, LLC",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 1,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_hs1ty3dkk9",
-   "size": 51,
-   "slug": "alphabet-inc",
-   "top": "ALPHABET INC.",
-   "top_entity_id": "de_hs1ty3dkk9"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "2 candidate families, one substantial (ticker GOOG in the family); 1 same-named register entities elsewhere not taken as the party (de_vgak2x3q2g): legal name 'Design, LLC' of [de_n6a5y8r120]; no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_hs1ty3dkk9",
-    "name": "ALPHABET INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Design, Inc.",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "sec_enforcement:34-85075",
   "stratum": "B:one_substantial"
  },
  {
@@ -23575,7 +23560,7 @@
    "resolved_date": null,
    "source": "nhtsa_recalls",
    "status": null,
-   "title": "Cummins, Inc. recall 21E033000: STEERING"
+   "title": "Cummins, Inc. recall 21E033000: POWER TRAIN"
   },
   "co_defendants": [],
   "co_defendants_total": 0,
@@ -25901,6 +25886,95 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "phmsa_enforcement:319980002",
+  "stratum": "B:one_substantial"
+ },
+ {
+  "case": {
+   "agency": "OSHA",
+   "amount_kind": "penalty",
+   "event_date": "2022-04-13",
+   "official_url": "https://www.osha.gov/ords/imis/establishment.inspection_detail?id=345895627",
+   "penalty_usd": 191430.0,
+   "resolved_date": "2022-10-31",
+   "source": "dol_osha",
+   "status": null,
+   "title": "DOLLAR TREE STORES, INC."
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_ccrz2g34rx",
+   "entity_kind": "company",
+   "hq_city": "Chesapeake",
+   "hq_state": "VA",
+   "identifiers": {
+    "cik": [
+     "0000935703"
+    ],
+    "lei": [
+     "549300PMSTQITB1WHR43"
+    ],
+    "ticker": [
+     "DLTR"
+    ]
+   },
+   "jurisdiction": "US-VA",
+   "legal_name": "DOLLAR TREE, INC.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "DOLLAR TREE INC",
+     "valid_from": "2008-02-01",
+     "valid_to": "2019-07-12"
+    },
+    {
+     "kind": "former",
+     "name": "DOLLAR TREE STORES INC",
+     "valid_from": "1996-12-09",
+     "valid_to": "2008-03-28"
+    },
+    {
+     "kind": "legal",
+     "name": "DOLLAR TREE STORES, INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "DOLLAR TREE, INC.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "5331",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_ccrz2g34rx",
+   "size": 1,
+   "slug": "dollar-tree-inc",
+   "top": "DOLLAR TREE, INC.",
+   "top_entity_id": "de_ccrz2g34rx"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "2 candidate families, one substantial (ticker DLTR); 1 same-named single filings treated as duplicates (de_yf2fr5ttxm): legal name 'DOLLAR TREE STORES, INC.' of [de_ccrz2g34rx] (merged duplicate [de_eeakrn6wxp]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_ccrz2g34rx",
+    "name": "DOLLAR TREE, INC."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "DOLLAR TREE STORES, INC.",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "dol_osha:345895627",
   "stratum": "B:one_substantial"
  }
 ]
