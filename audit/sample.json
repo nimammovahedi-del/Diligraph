@@ -5223,7 +5223,7 @@
   "facilities_total": 1,
   "family": {
    "family_id": "df_x25bt3j7pd",
-   "size": 58,
+   "size": 57,
    "slug": "general-electric-company",
    "top": "GENERAL ELECTRIC COMPANY",
    "top_entity_id": "de_x25bt3j7pd"
@@ -6793,7 +6793,7 @@
     ]
    },
    "jurisdiction": "US-DE",
-   "legal_name": "LeMaitre Vascular, Inc.",
+   "legal_name": "LEMAITRE VASCULAR, INC.",
    "other_names": [
     {
      "kind": "legal",
@@ -6803,7 +6803,7 @@
     },
     {
      "kind": "legal",
-     "name": "LeMaitre Vascular, Inc.",
+     "name": "LEMAITRE VASCULAR, INC.",
      "valid_from": null,
      "valid_to": null
     }
@@ -6818,18 +6818,18 @@
    "family_id": "df_3davwpz5k9",
    "size": 1,
    "slug": "lemaitre-vascular-inc",
-   "top": "LeMaitre Vascular, Inc.",
+   "top": "LEMAITRE VASCULAR, INC.",
    "top_entity_id": "de_3davwpz5k9"
   },
   "match": {
    "confidence": 0.9,
    "decided_by": "rule:v12",
-   "evidence": "one candidate family, corroborated: legal name 'LEMAITRE VASCULAR INC' of [de_3davwpz5k9] (merged duplicate [de_90g2cgm219]); party's own address Burlington, MA 01803-4413 = HQ of LeMaitre Vascular, Inc. [de_3davwpz5k9] Burlington, MA 01803; 1 same-named register entry at the same HQ treated as duplicates (de_ksy5fpk098)",
+   "evidence": "one candidate family, corroborated: legal name 'LEMAITRE VASCULAR INC' of [de_3davwpz5k9] (merged duplicate [de_90g2cgm219]); party's own address Burlington, MA 01803-4413 = HQ of LEMAITRE VASCULAR, INC. [de_3davwpz5k9] Burlington, MA 01803; 1 same-named register entry at the same HQ treated as duplicates (de_ksy5fpk098)",
    "grade": "A",
    "method": "name_address",
    "owner_at_event": {
     "entity_id": "de_3davwpz5k9",
-    "name": "LeMaitre Vascular, Inc."
+    "name": "LEMAITRE VASCULAR, INC."
    },
    "predates_recorded_ownership": false
   },
@@ -14590,7 +14590,7 @@
      "kind": "former",
      "name": "PFIZER INC",
      "valid_from": "1994-03-18",
-     "valid_to": "2026-11-16"
+     "valid_to": "2026-12-01"
     },
     {
      "kind": "legal",
@@ -14850,7 +14850,7 @@
      "kind": "former",
      "name": "PFIZER INC",
      "valid_from": "1994-03-18",
-     "valid_to": "2026-11-16"
+     "valid_to": "2026-12-01"
     },
     {
      "kind": "legal",
@@ -19788,6 +19788,89 @@
  },
  {
   "case": {
+   "agency": "SEC",
+   "amount_kind": null,
+   "event_date": "2006-09-28",
+   "official_url": "https://www.sec.gov/files/litigation/admin/2006/34-54529.pdf",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "sec_enforcement",
+   "status": null,
+   "title": "Deutsche Investment Management Americas, Inc.; Deutsche Asset Management, Inc.; Scudder Distributors Inc."
+  },
+  "co_defendants": [
+   "Deutsche Asset Management, Inc.",
+   "Scudder Distributors Inc."
+  ],
+  "co_defendants_total": 2,
+  "entity": {
+   "entity_id": "de_3539tcp8p7",
+   "entity_kind": "company",
+   "hq_city": "New York",
+   "hq_state": "NY",
+   "identifiers": {
+    "cik": [
+     "0001179124"
+    ],
+    "lei": [
+     "CZ83K4EEEX8QVCT3B128"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "DWS Investment Management Americas, Inc.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "DEUTSCHE INVESTMENT MANAGEMENT AMERICAS INC",
+     "valid_from": "2002-08-14",
+     "valid_to": "2019-05-15"
+    },
+    {
+     "kind": "legal",
+     "name": "DWS INVESTMENT MANAGEMENT AMERICAS, INC",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "DWS Investment Management Americas, Inc.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_7pq7gpr9z1",
+   "size": 277,
+   "slug": "deutsche-bank-aktiengesellschaft",
+   "top": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
+   "top_entity_id": "de_7pq7gpr9z1"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2017-12-07] one candidate family, matched through a former name in use or retired by the case date: former name 'DEUTSCHE INVESTMENT MANAGEMENT AMERICAS INC' (used 2002-08-14 to 2019-05-15; case dated 2006-09-28) of [de_3539tcp8p7] (merged duplicate [de_rxdsgtm4ae]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_7pq7gpr9z1",
+    "name": "DEUTSCHE BANK AKTIENGESELLSCHAFT"
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "Deutsche Investment Management Americas, Inc.",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "sec_enforcement:34-54529",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
    "agency": "EPA",
    "amount_kind": null,
    "case_number": "04-2000-0814",
@@ -20339,6 +20422,105 @@
   "case": {
    "agency": "SEC",
    "amount_kind": null,
+   "event_date": "2000-05-10",
+   "official_url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/33-7857",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "sec_enforcement",
+   "status": null,
+   "title": "The Dreyfus Corporation and others"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_t7v5rrhctm",
+   "entity_kind": "company",
+   "hq_city": "NEW YORK",
+   "hq_state": "NY",
+   "identifiers": {
+    "cik": [
+     "0000030163",
+     "0001011607"
+    ],
+    "lei": [
+     "54930067A504FBYASH16"
+    ]
+   },
+   "jurisdiction": "US-NY",
+   "legal_name": "BNY MELLON INVESTMENT ADVISER, INC.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "DREYFUS CORP",
+     "valid_from": "1994-02-10",
+     "valid_to": "2019-05-14"
+    },
+    {
+     "kind": "former",
+     "name": "DREYFUS CORP /NY",
+     "valid_from": "2002-03-29",
+     "valid_to": "2018-02-14"
+    },
+    {
+     "kind": "former",
+     "name": "JOHN G. NESBETT & CO. INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "THE DREYFUS CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "BNY MELLON INVESTMENT ADVISER, INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "BNY Mellon Investment Adviser, Inc.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 6,
+   "sic": "6282",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_p8y6b6aww1",
+   "size": 80,
+   "slug": "the-bank-of-new-york-mellon-corporation",
+   "top": "THE BANK OF NEW YORK MELLON CORPORATION",
+   "top_entity_id": "de_p8y6b6aww1"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'DREYFUS CORP' (used 1994-02-10 to 2019-05-14; case dated 2000-05-10) of [de_t7v5rrhctm] (merged duplicate [de_9k7b80cyfx]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_p8y6b6aww1",
+    "name": "THE BANK OF NEW YORK MELLON CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "The Dreyfus Corporation",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "sec_enforcement:33-7857",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "SEC",
+   "amount_kind": null,
    "event_date": "2026-09-25",
    "official_url": "https://www.sec.gov/files/litigation/admin/2026/34-106497.pdf",
    "penalty_usd": null,
@@ -20533,125 +20715,6 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:7479",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "02-1999-0023",
-   "enforcement_types": [
-    "Civil Judicial Action"
-   ],
-   "event_date": "1999-09-30",
-   "law_sections": [
-    "CERCLA 107A: Cost Recovery",
-    "CERCLA 122G: Administrative De Minimis Settlement"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=02-1999-0023",
-   "penalty_usd": null,
-   "programs": [
-    "CERCLA-Other",
-    "Cost Recovery/Financial"
-   ],
-   "resolved_date": "2002-08-22",
-   "source": "epa_echo_cases",
-   "status": "Closed",
-   "statutes": [
-    "CERCLA"
-   ],
-   "title": "ALCO SCRAP CO ET AL"
-  },
-  "co_defendants": [
-   "ALCO SCRAP CO",
-   "ALLIED WASTE PRODUCTS INC",
-   "ANSAM METALS CORP",
-   "ASSOCIATED LEAD NKA AL DIVESTITURES",
-   "ATKINS WASTE MATERIALS",
-   "BELMONT METALS INC",
-   "BRANDYWINE RECYCLERS INC",
-   "BROOKFIELD AUTO WRECKER INC"
-  ],
-  "co_defendants_total": 72,
-  "entity": {
-   "entity_id": "de_c1asggn4ax",
-   "entity_kind": "company",
-   "hq_city": "Camden",
-   "hq_state": "NJ",
-   "identifiers": {
-    "cik": [
-     "0000016732"
-    ],
-    "lei": [
-     "5493007JDSMX8Z5Z1902"
-    ],
-    "ticker": [
-     "CPB"
-    ]
-   },
-   "jurisdiction": "US-NJ",
-   "legal_name": "THE CAMPBELL'S COMPANY",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "CAMPBELL SOUP CO",
-     "valid_from": "1994-12-14",
-     "valid_to": "2024-11-12"
-    },
-    {
-     "kind": "former",
-     "name": "CAMPBELL SOUP COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "CAMPBELL'S Co",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "THE CAMPBELL'S COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "2000",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "PEDRICKTOWN",
-    "name": "NATIONAL SMELTING OF NEW JERSEY INCORPORATED",
-    "state": "NJ"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_c1asggn4ax",
-   "size": 4,
-   "slug": "the-campbell-s-company",
-   "top": "THE CAMPBELL'S COMPANY",
-   "top_entity_id": "de_c1asggn4ax"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'CAMPBELL SOUP CO' (used 1994-12-14 to 2024-11-12; case dated 1999-09-30) of [de_c1asggn4ax] (merged duplicate [de_v9j2psx1v0]); no address or identifier corroboration; 1 same-named register entry at the same HQ treated as duplicates (de_exxve0y7vf)",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_c1asggn4ax",
-    "name": "THE CAMPBELL'S COMPANY"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "CAMPBELL SOUP COMPANY",
-  "party_role": "defendant",
-  "party_seq": 8,
-  "record_id": "epa_echo_cases:6821",
   "stratum": "B:former_name"
  },
  {
@@ -22164,117 +22227,6 @@
  },
  {
   "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "03-1996-0171",
-   "enforcement_types": [
-    "CERCLA 106 AO For Resp Action/Imm Haz"
-   ],
-   "event_date": "1996-05-03",
-   "law_sections": [
-    "CERCLA 106: Imminent & Substantial Endangerment Order"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=03-1996-0171",
-   "penalty_usd": null,
-   "programs": [
-    "To Support Conversion"
-   ],
-   "resolved_date": "1996-05-30",
-   "source": "epa_echo_cases",
-   "status": "Closed",
-   "statutes": [
-    "CERCLA"
-   ],
-   "title": "FIKE/ARTEL"
-  },
-  "co_defendants": [
-   "ALBANY INTERNATIONAL CORP",
-   "ALLIED SIGNAL INC",
-   "AQUA-FLO COMPANY, INC",
-   "ARISTECH CHEMICAL CORPORATION",
-   "ATLANTIC RICHFIELD COMPANY",
-   "ATOMERGIC CHEMETALS CORP",
-   "BAXTER INTERNATIONAL, INC",
-   "BAYER CORPORATION"
-  ],
-  "co_defendants_total": 50,
-  "entity": {
-   "entity_id": "de_qsg6w7n37s",
-   "entity_kind": "company",
-   "hq_city": "Rahway",
-   "hq_state": "NJ",
-   "identifiers": {
-    "cik": [
-     "0000310158"
-    ],
-    "lei": [
-     "4YV9Y5M8S0BRK1RP0397"
-    ],
-    "ticker": [
-     "MRK"
-    ]
-   },
-   "jurisdiction": "US-NJ",
-   "legal_name": "MERCK & CO., INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "Merck & Co. Inc.",
-     "valid_from": "2009-11-04",
-     "valid_to": "2014-12-09"
-    },
-    {
-     "kind": "former",
-     "name": "SCHERING PLOUGH CORP",
-     "valid_from": "1994-12-29",
-     "valid_to": "2009-10-29"
-    },
-    {
-     "kind": "legal",
-     "name": "MERCK & CO., INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "Merck & Co., Inc.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "2834",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_qsg6w7n37s",
-   "size": 19,
-   "slug": "merck-and-co-inc",
-   "top": "MERCK & CO., INC.",
-   "top_entity_id": "de_qsg6w7n37s"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'SCHERING PLOUGH CORP' (used 1994-12-29 to 2009-10-29; case dated 1996-05-03) of [de_qsg6w7n37s] (merged duplicate [de_587bb08w0q]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_qsg6w7n37s",
-    "name": "MERCK & CO., INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "SCHERING-PLOUGH CORP",
-  "party_role": "defendant",
-  "party_seq": 45,
-  "record_id": "epa_echo_cases:17332",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2019-07-19",
@@ -23152,7 +23104,7 @@
   "facilities_total": 1,
   "family": {
    "family_id": "df_x25bt3j7pd",
-   "size": 58,
+   "size": 57,
    "slug": "general-electric-company",
    "top": "GENERAL ELECTRIC COMPANY",
    "top_entity_id": "de_x25bt3j7pd"
@@ -23724,7 +23676,7 @@
   "facilities_total": 1,
   "family": {
    "family_id": "df_x25bt3j7pd",
-   "size": 58,
+   "size": 57,
    "slug": "general-electric-company",
    "top": "GENERAL ELECTRIC COMPANY",
    "top_entity_id": "de_x25bt3j7pd"
@@ -24895,6 +24847,71 @@
  },
  {
   "case": {
+   "agency": "SEC",
+   "amount_kind": null,
+   "event_date": "2003-11-13",
+   "official_url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/ia-2192",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "sec_enforcement",
+   "status": null,
+   "title": "Putnam Investment Management, LLC"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_bgtqgf0ayp",
+   "entity_kind": "company",
+   "hq_city": "Boston",
+   "hq_state": "MA",
+   "identifiers": {
+    "lei": [
+     "TW7V46VWZTCTIG3JPY88"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "PUTNAM INVESTMENT MANAGEMENT, LLC",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "PUTNAM INVESTMENT MANAGEMENT, LLC",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 1,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_fmfateqhkv",
+   "size": 58,
+   "slug": "franklin-templeton-inc",
+   "top": "Franklin Templeton, Inc.",
+   "top_entity_id": "de_fmfateqhkv"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2024-01-02] 2 candidate families, one substantial (ticker BEN in the family); 1 same-named single filings treated as duplicates (de_mtk52y40ef): legal name 'PUTNAM INVESTMENT MANAGEMENT, LLC' of [de_bgtqgf0ayp]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_fmfateqhkv",
+    "name": "Franklin Templeton, Inc."
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "Putnam Investment Management, LLC",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "sec_enforcement:IA-2192",
+  "stratum": "B:one_substantial"
+ },
+ {
+  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2019-07-25",
@@ -25886,95 +25903,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "phmsa_enforcement:319980002",
-  "stratum": "B:one_substantial"
- },
- {
-  "case": {
-   "agency": "OSHA",
-   "amount_kind": "penalty",
-   "event_date": "2022-04-13",
-   "official_url": "https://www.osha.gov/ords/imis/establishment.inspection_detail?id=345895627",
-   "penalty_usd": 191430.0,
-   "resolved_date": "2022-10-31",
-   "source": "dol_osha",
-   "status": null,
-   "title": "DOLLAR TREE STORES, INC."
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_ccrz2g34rx",
-   "entity_kind": "company",
-   "hq_city": "Chesapeake",
-   "hq_state": "VA",
-   "identifiers": {
-    "cik": [
-     "0000935703"
-    ],
-    "lei": [
-     "549300PMSTQITB1WHR43"
-    ],
-    "ticker": [
-     "DLTR"
-    ]
-   },
-   "jurisdiction": "US-VA",
-   "legal_name": "DOLLAR TREE, INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "DOLLAR TREE INC",
-     "valid_from": "2008-02-01",
-     "valid_to": "2019-07-12"
-    },
-    {
-     "kind": "former",
-     "name": "DOLLAR TREE STORES INC",
-     "valid_from": "1996-12-09",
-     "valid_to": "2008-03-28"
-    },
-    {
-     "kind": "legal",
-     "name": "DOLLAR TREE STORES, INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "DOLLAR TREE, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "5331",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_ccrz2g34rx",
-   "size": 1,
-   "slug": "dollar-tree-inc",
-   "top": "DOLLAR TREE, INC.",
-   "top_entity_id": "de_ccrz2g34rx"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "2 candidate families, one substantial (ticker DLTR); 1 same-named single filings treated as duplicates (de_yf2fr5ttxm): legal name 'DOLLAR TREE STORES, INC.' of [de_ccrz2g34rx] (merged duplicate [de_eeakrn6wxp]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_ccrz2g34rx",
-    "name": "DOLLAR TREE, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "DOLLAR TREE STORES, INC.",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "dol_osha:345895627",
   "stratum": "B:one_substantial"
  }
 ]
