@@ -17156,6 +17156,83 @@
  },
  {
   "case": {
+   "agency": "DOJ",
+   "amount_kind": null,
+   "event_date": "2024-03-19",
+   "official_url": "https://www.federalregister.gov/documents/2024/03/19/2024-05746/notice-lodging-of-proposed-consent-decree-under-the-comprehensive-environmental-response",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "fedreg_consent_decrees",
+   "status": null,
+   "title": "Notice Lodging of Proposed Consent Decree Under the Comprehensive Environmental Response, Compensation and Liability Act"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_kx243fna2q",
+   "entity_kind": "company",
+   "hq_city": "SAINT LOUIS",
+   "hq_state": "MO",
+   "identifiers": {
+    "cik": [
+     "0001002910"
+    ],
+    "lei": [
+     "XRZQ5S7HYJFPHJ78L959"
+    ],
+    "ticker": [
+     "AEE"
+    ]
+   },
+   "jurisdiction": "US-MO",
+   "legal_name": "AMEREN CORPORATION",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "AMEREN CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "AMEREN CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 2,
+   "sic": "4931",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_kx243fna2q",
+   "size": 3,
+   "slug": "ameren-corporation",
+   "top": "AMEREN CORPORATION",
+   "top_entity_id": "de_kx243fna2q"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, established single-word name: no other family carries the key 'AMEREN', and ticker AEE: legal name 'AMEREN CORP' of [de_kx243fna2q] (merged duplicate [de_xhfg1rrq3y]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_kx243fna2q",
+    "name": "AMEREN CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Ameren Corporation",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "fedreg_consent_decrees:2024-05746",
+  "stratum": "B:established_single"
+ },
+ {
+  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2024-11-18",
@@ -17736,108 +17813,6 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:3604197639",
-  "stratum": "B:established_single"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "05-2009-0060",
-   "enforcement_types": [
-    "FIFRA 13A AO For Stop Sale,Use,Or Removal"
-   ],
-   "event_date": "2009-05-19",
-   "law_sections": [
-    "FIFRA 12A1B: Claim Difference"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=05-2009-0060",
-   "penalty_usd": null,
-   "programs": [
-    "Label, Composition & Other Registration Issues (Not Antimicrobial)"
-   ],
-   "resolved_date": "2009-05-19",
-   "source": "epa_echo_cases",
-   "status": "Final Order Issued",
-   "statutes": [
-    "FIFRA"
-   ],
-   "title": "The Scotts Company d/b/a The Ortho Group",
-   "violation_types": [
-    "Labeling information"
-   ]
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_c7r145f6ec",
-   "entity_kind": "company",
-   "hq_city": "COLUMBUS",
-   "hq_state": "OH",
-   "identifiers": {
-    "cik": [
-     "0001479879"
-    ],
-    "lei": [
-     "549300OP9KSO5GFHEB82"
-    ]
-   },
-   "jurisdiction": "US-OH",
-   "legal_name": "THE SCOTTS COMPANY LLC",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "O.M. Scott and Sons Company",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "Scotts Co LLC",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "THE SCOTTS COMPANY LLC",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "MARYSVILLE",
-    "name": "THE ORTHO BUSINESS GROUP D/B/A THE SCOTTS COMPANY",
-    "state": "OH"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_4mm89jt5sk",
-   "size": 2,
-   "slug": "the-scotts-miracle-gro-company",
-   "top": "THE SCOTTS MIRACLE-GRO COMPANY",
-   "top_entity_id": "de_4mm89jt5sk"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v12",
-   "evidence": "[event predates recorded ownership: chain to top since 2023-07-10] one candidate family, established single-word name: no other family carries the key 'SCOTTS', and ticker SMG: legal name 'Scotts Co LLC' of [de_c7r145f6ec] (merged duplicate [de_99tpxsr273]); facility 'THE ORTHO BUSINESS GROUP D/B/A THE SCOTTS COMPANY' at MARYSVILLE, OH 43041 = HQ of SCOTTS MIRACLE-GRO CO [de_77twv3gred] MARYSVILL…",
-   "grade": "B",
-   "method": "name_address",
-   "owner_at_event": {
-    "entity_id": "de_4mm89jt5sk",
-    "name": "THE SCOTTS MIRACLE-GRO COMPANY"
-   },
-   "predates_recorded_ownership": true
-  },
-  "party_name": "The Scotts Company d/b/a The Ortho Group",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:1400045557",
   "stratum": "B:established_single"
  },
  {
@@ -19068,6 +19043,126 @@
   "case": {
    "agency": "EPA",
    "amount_kind": null,
+   "case_number": "05-1995-0272",
+   "enforcement_types": [
+    "CAA 113A Admin Compliance Order (Non-Penalty)"
+   ],
+   "event_date": "1994-03-02",
+   "law_sections": [
+    "CAA 111: New Source Performance Standards"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=05-1995-0272",
+   "penalty_usd": null,
+   "programs": [
+    "New Source Performance Standards"
+   ],
+   "resolved_date": "1994-03-02",
+   "source": "epa_echo_cases",
+   "status": "Closed",
+   "statutes": [
+    "CAA"
+   ],
+   "title": "CENTRAL ILLINOIS PUBLIC SERVICE COMPANY",
+   "violation_types": [
+    "New Source Performance Standard"
+   ]
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_y62hyvymvm",
+   "entity_kind": "company",
+   "hq_city": "COLLINSVILLE",
+   "hq_state": "IL",
+   "identifiers": {
+    "cik": [
+     "0000018654"
+    ],
+    "lei": [
+     "RC71E2BZ6UOMFPDJSE79"
+    ],
+    "ticker": [
+     "AILIH",
+     "AILIM",
+     "AILIN",
+     "AILIO",
+     "AILIP",
+     "AILLI",
+     "AILLM",
+     "AILLN",
+     "AILLO",
+     "AILLP"
+    ]
+   },
+   "jurisdiction": "US-IL",
+   "legal_name": "AMEREN ILLINOIS COMPANY",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "CENTRAL ILLINOIS PUBLIC SERVICE CO",
+     "valid_from": "1994-02-28",
+     "valid_to": "2010-09-13"
+    },
+    {
+     "kind": "former",
+     "name": "CENTRAL ILLINOIS PUBLIC SERVICE COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "AMEREN ILLINOIS COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "Ameren Illinois Co",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "4931",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "WAUCONDA",
+    "name": "WAUCONDA SAND & GRAVEL",
+    "state": "IL"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_kx243fna2q",
+   "size": 3,
+   "slug": "ameren-corporation",
+   "top": "AMEREN CORPORATION",
+   "top_entity_id": "de_kx243fna2q"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2012-11-23] one candidate family, matched through a former name in use or retired by the case date: former name 'CENTRAL ILLINOIS PUBLIC SERVICE CO' (used 1994-02-28 to 2010-09-13; case dated 1994-03-02) of [de_y62hyvymvm] (merged duplicate [de_994hn56zrr]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_kx243fna2q",
+    "name": "AMEREN CORPORATION"
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "CENTRAL ILLINOIS PUBLIC SERVICE COMPANY",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:29269",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": null,
    "case_number": "05-2003-0415",
    "enforcement_types": [
     "CERCLA 106 AO For Resp Action/Imm Haz"
@@ -19788,89 +19883,6 @@
  },
  {
   "case": {
-   "agency": "SEC",
-   "amount_kind": null,
-   "event_date": "2006-09-28",
-   "official_url": "https://www.sec.gov/files/litigation/admin/2006/34-54529.pdf",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "Deutsche Investment Management Americas, Inc.; Deutsche Asset Management, Inc.; Scudder Distributors Inc."
-  },
-  "co_defendants": [
-   "Deutsche Asset Management, Inc.",
-   "Scudder Distributors Inc."
-  ],
-  "co_defendants_total": 2,
-  "entity": {
-   "entity_id": "de_3539tcp8p7",
-   "entity_kind": "company",
-   "hq_city": "New York",
-   "hq_state": "NY",
-   "identifiers": {
-    "cik": [
-     "0001179124"
-    ],
-    "lei": [
-     "CZ83K4EEEX8QVCT3B128"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "DWS Investment Management Americas, Inc.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "DEUTSCHE INVESTMENT MANAGEMENT AMERICAS INC",
-     "valid_from": "2002-08-14",
-     "valid_to": "2019-05-15"
-    },
-    {
-     "kind": "legal",
-     "name": "DWS INVESTMENT MANAGEMENT AMERICAS, INC",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "DWS Investment Management Americas, Inc.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_7pq7gpr9z1",
-   "size": 277,
-   "slug": "deutsche-bank-aktiengesellschaft",
-   "top": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
-   "top_entity_id": "de_7pq7gpr9z1"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "[event predates recorded ownership: chain to top since 2017-12-07] one candidate family, matched through a former name in use or retired by the case date: former name 'DEUTSCHE INVESTMENT MANAGEMENT AMERICAS INC' (used 2002-08-14 to 2019-05-15; case dated 2006-09-28) of [de_3539tcp8p7] (merged duplicate [de_rxdsgtm4ae]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_7pq7gpr9z1",
-    "name": "DEUTSCHE BANK AKTIENGESELLSCHAFT"
-   },
-   "predates_recorded_ownership": true
-  },
-  "party_name": "Deutsche Investment Management Americas, Inc.",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "sec_enforcement:34-54529",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
    "agency": "EPA",
    "amount_kind": null,
    "case_number": "04-2000-0814",
@@ -20422,105 +20434,6 @@
   "case": {
    "agency": "SEC",
    "amount_kind": null,
-   "event_date": "2000-05-10",
-   "official_url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/33-7857",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "The Dreyfus Corporation and others"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_t7v5rrhctm",
-   "entity_kind": "company",
-   "hq_city": "NEW YORK",
-   "hq_state": "NY",
-   "identifiers": {
-    "cik": [
-     "0000030163",
-     "0001011607"
-    ],
-    "lei": [
-     "54930067A504FBYASH16"
-    ]
-   },
-   "jurisdiction": "US-NY",
-   "legal_name": "BNY MELLON INVESTMENT ADVISER, INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "DREYFUS CORP",
-     "valid_from": "1994-02-10",
-     "valid_to": "2019-05-14"
-    },
-    {
-     "kind": "former",
-     "name": "DREYFUS CORP /NY",
-     "valid_from": "2002-03-29",
-     "valid_to": "2018-02-14"
-    },
-    {
-     "kind": "former",
-     "name": "JOHN G. NESBETT & CO. INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "THE DREYFUS CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "BNY MELLON INVESTMENT ADVISER, INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "BNY Mellon Investment Adviser, Inc.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 6,
-   "sic": "6282",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_p8y6b6aww1",
-   "size": 80,
-   "slug": "the-bank-of-new-york-mellon-corporation",
-   "top": "THE BANK OF NEW YORK MELLON CORPORATION",
-   "top_entity_id": "de_p8y6b6aww1"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'DREYFUS CORP' (used 1994-02-10 to 2019-05-14; case dated 2000-05-10) of [de_t7v5rrhctm] (merged duplicate [de_9k7b80cyfx]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_p8y6b6aww1",
-    "name": "THE BANK OF NEW YORK MELLON CORPORATION"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "The Dreyfus Corporation",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "sec_enforcement:33-7857",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "SEC",
-   "amount_kind": null,
    "event_date": "2026-09-25",
    "official_url": "https://www.sec.gov/files/litigation/admin/2026/34-106497.pdf",
    "penalty_usd": null,
@@ -20715,6 +20628,125 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:7479",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": null,
+   "case_number": "02-1999-0023",
+   "enforcement_types": [
+    "Civil Judicial Action"
+   ],
+   "event_date": "1999-09-30",
+   "law_sections": [
+    "CERCLA 107A: Cost Recovery",
+    "CERCLA 122G: Administrative De Minimis Settlement"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=02-1999-0023",
+   "penalty_usd": null,
+   "programs": [
+    "CERCLA-Other",
+    "Cost Recovery/Financial"
+   ],
+   "resolved_date": "2002-08-22",
+   "source": "epa_echo_cases",
+   "status": "Closed",
+   "statutes": [
+    "CERCLA"
+   ],
+   "title": "ALCO SCRAP CO ET AL"
+  },
+  "co_defendants": [
+   "ALCO SCRAP CO",
+   "ALLIED WASTE PRODUCTS INC",
+   "ANSAM METALS CORP",
+   "ASSOCIATED LEAD NKA AL DIVESTITURES",
+   "ATKINS WASTE MATERIALS",
+   "BELMONT METALS INC",
+   "BRANDYWINE RECYCLERS INC",
+   "BROOKFIELD AUTO WRECKER INC"
+  ],
+  "co_defendants_total": 72,
+  "entity": {
+   "entity_id": "de_c1asggn4ax",
+   "entity_kind": "company",
+   "hq_city": "Camden",
+   "hq_state": "NJ",
+   "identifiers": {
+    "cik": [
+     "0000016732"
+    ],
+    "lei": [
+     "5493007JDSMX8Z5Z1902"
+    ],
+    "ticker": [
+     "CPB"
+    ]
+   },
+   "jurisdiction": "US-NJ",
+   "legal_name": "THE CAMPBELL'S COMPANY",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "CAMPBELL SOUP CO",
+     "valid_from": "1994-12-14",
+     "valid_to": "2024-11-12"
+    },
+    {
+     "kind": "former",
+     "name": "CAMPBELL SOUP COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "CAMPBELL'S Co",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "THE CAMPBELL'S COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "2000",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "PEDRICKTOWN",
+    "name": "NATIONAL SMELTING OF NEW JERSEY INCORPORATED",
+    "state": "NJ"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_c1asggn4ax",
+   "size": 4,
+   "slug": "the-campbell-s-company",
+   "top": "THE CAMPBELL'S COMPANY",
+   "top_entity_id": "de_c1asggn4ax"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'CAMPBELL SOUP CO' (used 1994-12-14 to 2024-11-12; case dated 1999-09-30) of [de_c1asggn4ax] (merged duplicate [de_v9j2psx1v0]); no address or identifier corroboration; 1 same-named register entry at the same HQ treated as duplicates (de_exxve0y7vf)",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_c1asggn4ax",
+    "name": "THE CAMPBELL'S COMPANY"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "CAMPBELL SOUP COMPANY",
+  "party_role": "defendant",
+  "party_seq": 8,
+  "record_id": "epa_echo_cases:6821",
   "stratum": "B:former_name"
  },
  {
@@ -24847,71 +24879,6 @@
  },
  {
   "case": {
-   "agency": "SEC",
-   "amount_kind": null,
-   "event_date": "2003-11-13",
-   "official_url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/ia-2192",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "sec_enforcement",
-   "status": null,
-   "title": "Putnam Investment Management, LLC"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_bgtqgf0ayp",
-   "entity_kind": "company",
-   "hq_city": "Boston",
-   "hq_state": "MA",
-   "identifiers": {
-    "lei": [
-     "TW7V46VWZTCTIG3JPY88"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "PUTNAM INVESTMENT MANAGEMENT, LLC",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "PUTNAM INVESTMENT MANAGEMENT, LLC",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 1,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_fmfateqhkv",
-   "size": 58,
-   "slug": "franklin-templeton-inc",
-   "top": "Franklin Templeton, Inc.",
-   "top_entity_id": "de_fmfateqhkv"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "[event predates recorded ownership: chain to top since 2024-01-02] 2 candidate families, one substantial (ticker BEN in the family); 1 same-named single filings treated as duplicates (de_mtk52y40ef): legal name 'PUTNAM INVESTMENT MANAGEMENT, LLC' of [de_bgtqgf0ayp]; no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_fmfateqhkv",
-    "name": "Franklin Templeton, Inc."
-   },
-   "predates_recorded_ownership": true
-  },
-  "party_name": "Putnam Investment Management, LLC",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "sec_enforcement:IA-2192",
-  "stratum": "B:one_substantial"
- },
- {
-  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2019-07-25",
@@ -25903,6 +25870,95 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "phmsa_enforcement:319980002",
+  "stratum": "B:one_substantial"
+ },
+ {
+  "case": {
+   "agency": "OSHA",
+   "amount_kind": "penalty",
+   "event_date": "2022-04-13",
+   "official_url": "https://www.osha.gov/ords/imis/establishment.inspection_detail?id=345895627",
+   "penalty_usd": 191430.0,
+   "resolved_date": "2022-10-31",
+   "source": "dol_osha",
+   "status": null,
+   "title": "DOLLAR TREE STORES, INC."
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_ccrz2g34rx",
+   "entity_kind": "company",
+   "hq_city": "Chesapeake",
+   "hq_state": "VA",
+   "identifiers": {
+    "cik": [
+     "0000935703"
+    ],
+    "lei": [
+     "549300PMSTQITB1WHR43"
+    ],
+    "ticker": [
+     "DLTR"
+    ]
+   },
+   "jurisdiction": "US-VA",
+   "legal_name": "DOLLAR TREE, INC.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "DOLLAR TREE INC",
+     "valid_from": "2008-02-01",
+     "valid_to": "2019-07-12"
+    },
+    {
+     "kind": "former",
+     "name": "DOLLAR TREE STORES INC",
+     "valid_from": "1996-12-09",
+     "valid_to": "2008-03-28"
+    },
+    {
+     "kind": "legal",
+     "name": "DOLLAR TREE STORES, INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "DOLLAR TREE, INC.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "5331",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_ccrz2g34rx",
+   "size": 1,
+   "slug": "dollar-tree-inc",
+   "top": "DOLLAR TREE, INC.",
+   "top_entity_id": "de_ccrz2g34rx"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "2 candidate families, one substantial (ticker DLTR); 1 same-named single filings treated as duplicates (de_yf2fr5ttxm): legal name 'DOLLAR TREE STORES, INC.' of [de_ccrz2g34rx] (merged duplicate [de_eeakrn6wxp]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_ccrz2g34rx",
+    "name": "DOLLAR TREE, INC."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "DOLLAR TREE STORES, INC.",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "dol_osha:345895627",
   "stratum": "B:one_substantial"
  }
 ]
