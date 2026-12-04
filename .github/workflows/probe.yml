@@ -19,6 +19,6 @@ jobs:
         run: |
           git config user.name "probe-bot"; git config user.email "probe@users.noreply.github.com"
           rm -f results/imr.csv
-          git add -A results out 2>/dev/null || true
+          mkdir -p results out; git add -A results out
           git commit -m "probe results [skip ci]" || exit 0
           git push

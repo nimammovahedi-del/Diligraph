@@ -70,4 +70,4 @@ for u in ["https://www.dfs.ny.gov/robots.txt", "https://www.dfs.ny.gov/sitemap.x
     time.sleep(2)
 out["ny"] = ny
 json.dump(out, open("results/summary.json", "w"), indent=1, default=str)
-print(json.dumps({k: v for k, v in out.items() if k != "csv_sample"}, indent=1, default=str)[:20000])
+print(json.dumps({k: v for k, v in out.items() if not k.startswith("ckan") and k != "csv_sample"}, indent=1, default=str)[:30000])
