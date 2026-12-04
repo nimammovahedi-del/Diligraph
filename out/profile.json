@@ -1,0 +1,1333 @@
+{
+ "bytes": 85409358,
+ "rows": 42749,
+ "cols": [
+  "ReferenceID",
+  "ReportYear",
+  "DiagnosisCategory",
+  "DiagnosisSubCategory",
+  "TreatmentCategory",
+  "TreatmentSubCategory",
+  "Determination",
+  "Type",
+  "AgeRange",
+  "PatientGender",
+  "IMRType",
+  "DaysToReview",
+  "DaysToAdopt",
+  "Findings"
+ ],
+ "cols_profile": {
+  "ReferenceID": {
+   "distinct": 42710,
+   "maxlen": 10,
+   "avglen": 10,
+   "top": [
+    [
+     "EI26-46809",
+     2
+    ],
+    [
+     "EI26-46808",
+     2
+    ],
+    [
+     "EI26-46807",
+     2
+    ],
+    [
+     "EI26-46806",
+     2
+    ],
+    [
+     "MN26-46659",
+     2
+    ],
+    [
+     "MN26-46658",
+     2
+    ],
+    [
+     "MN26-46657",
+     2
+    ],
+    [
+     "MN26-46656",
+     2
+    ],
+    [
+     "MN17-26789",
+     2
+    ],
+    [
+     "EI16-23294",
+     2
+    ],
+    [
+     "MN16-22472",
+     2
+    ],
+    [
+     "EI15-20947",
+     2
+    ],
+    [
+     "MN15-20615",
+     2
+    ],
+    [
+     "EI15-20370",
+     2
+    ],
+    [
+     "EI14-19144",
+     2
+    ],
+    [
+     "UR13-15728",
+     2
+    ],
+    [
+     "MN13-15159",
+     2
+    ],
+    [
+     "MN12-13451",
+     2
+    ],
+    [
+     "MN12-13415",
+     2
+    ],
+    [
+     "MN12-13404",
+     2
+    ],
+    [
+     "MN10-11087",
+     2
+    ],
+    [
+     "MN09-9451",
+     2
+    ],
+    [
+     "EI09-9170",
+     2
+    ],
+    [
+     "MN09-9154",
+     2
+    ],
+    [
+     "MN08-8636",
+     2
+    ],
+    [
+     "MN04-3488",
+     2
+    ],
+    [
+     "MN03-3246",
+     2
+    ],
+    [
+     "EI03-3155",
+     2
+    ],
+    [
+     "MN03-2966",
+     2
+    ],
+    [
+     "MN03-2934",
+     2
+    ]
+   ]
+  },
+  "ReportYear": {
+   "distinct": 26,
+   "maxlen": 4,
+   "avglen": 4,
+   "top": [
+    [
+     "2016",
+     3055
+    ],
+    [
+     "2017",
+     2954
+    ],
+    [
+     "2025",
+     2730
+    ],
+    [
+     "2024",
+     2715
+    ],
+    [
+     "2018",
+     2683
+    ],
+    [
+     "2019",
+     2331
+    ],
+    [
+     "2023",
+     2246
+    ],
+    [
+     "2020",
+     2197
+    ],
+    [
+     "2021",
+     2133
+    ],
+    [
+     "2015",
+     2079
+    ],
+    [
+     "2022",
+     1776
+    ],
+    [
+     "2008",
+     1521
+    ],
+    [
+     "2010",
+     1453
+    ],
+    [
+     "2011",
+     1435
+    ],
+    [
+     "2014",
+     1433
+    ],
+    [
+     "2009",
+     1432
+    ],
+    [
+     "2007",
+     1342
+    ],
+    [
+     "2012",
+     1203
+    ],
+    [
+     "2013",
+     1197
+    ],
+    [
+     "2006",
+     1080
+    ],
+    [
+     "2005",
+     959
+    ],
+    [
+     "2004",
+     788
+    ],
+    [
+     "2003",
+     738
+    ],
+    [
+     "2002",
+     695
+    ],
+    [
+     "2026",
+     546
+    ],
+    [
+     "2001",
+     28
+    ]
+   ]
+  },
+  "DiagnosisCategory": {
+   "distinct": 48,
+   "maxlen": 20,
+   "avglen": 16,
+   "top": [
+    [
+     "Orth/Musculoskeletal",
+     7337
+    ],
+    [
+     "Mental Disorder",
+     6120
+    ],
+    [
+     "Cancer",
+     3709
+    ],
+    [
+     "Endocrine/Metabolic",
+     3342
+    ],
+    [
+     "CNS/ Neuromusc Dis",
+     3304
+    ],
+    [
+     "Cardiac/Circ Problem",
+     2158
+    ],
+    [
+     "Digestive System/ GI",
+     1857
+    ],
+    [
+     "Infectious Disease",
+     1795
+    ],
+    [
+     "Autism Spectrum",
+     1390
+    ],
+    [
+     "Skin Disorders",
+     1311
+    ],
+    [
+     "OB-GYN/ Pregnancy",
+     1080
+    ],
+    [
+     "Pediatrics",
+     1062
+    ],
+    [
+     "GU/ Kidney Disorder",
+     992
+    ],
+    [
+     "Immuno Disorders",
+     960
+    ],
+    [
+     "Morbid Obesity",
+     948
+    ],
+    [
+     "Respiratory System",
+     896
+    ],
+    [
+     "Prevention/Good Hlth",
+     819
+    ],
+    [
+     "Ears/Nose/Throat",
+     702
+    ],
+    [
+     "Vision",
+     417
+    ],
+    [
+     "Foot Disorder",
+     397
+    ],
+    [
+     "Genetic Diseases",
+     350
+    ],
+    [
+     "Trauma/ Injuries",
+     334
+    ],
+    [
+     "Blood Related Disord",
+     203
+    ],
+    [
+     "Chron Pain Synd",
+     193
+    ],
+    [
+     "Dental Problems",
+     160
+    ],
+    [
+     "Post Surgical Comp",
+     155
+    ],
+    [
+     "Not Applicable",
+     148
+    ],
+    [
+     "Endo/Metabolic",
+     140
+    ],
+    [
+     "Musculoskeletal",
+     99
+    ],
+    [
+     "Pregnancy/Childbirth",
+     88
+    ]
+   ]
+  },
+  "DiagnosisSubCategory": {
+   "distinct": 533,
+   "maxlen": 38,
+   "avglen": 11,
+   "top": [
+    [
+     "Other",
+     6781
+    ],
+    [
+     "Back Pain",
+     1473
+    ],
+    [
+     "Hepatitis",
+     1376
+    ],
+    [
+     "Osteoarthritis",
+     1334
+    ],
+    [
+     "Obesity",
+     1326
+    ],
+    [
+     "Not Applicable",
+     1160
+    ],
+    [
+     "Depression",
+     1124
+    ],
+    [
+     "Autism-PDD-NOS",
+     891
+    ],
+    [
+     "Diabetes",
+     834
+    ],
+    [
+     "Breast",
+     808
+    ],
+    [
+     "Vertebral Disc Prob",
+     796
+    ],
+    [
+     "Migraine",
+     639
+    ],
+    [
+     "Prostate",
+     619
+    ],
+    [
+     "Depression - Severe",
+     592
+    ],
+    [
+     "Substance Abuse",
+     566
+    ],
+    [
+     "Anxiety",
+     502
+    ],
+    [
+     "Knee Problem",
+     492
+    ],
+    [
+     "Eating Disorder",
+     474
+    ],
+    [
+     "Bipolar Disorder",
+     454
+    ],
+    [
+     "Autistic Disorder",
+     419
+    ],
+    [
+     "Delayed Speech",
+     412
+    ],
+    [
+     "Substance Use Disorder",
+     391
+    ],
+    [
+     "Female Breast Dis",
+     390
+    ],
+    [
+     "Multiple Sclerosis",
+     378
+    ],
+    [
+     "Hypertension",
+     377
+    ],
+    [
+     "Knee Problem/Pain",
+     376
+    ],
+    [
+     "Psoriasis",
+     354
+    ],
+    [
+     "ADHD",
+     348
+    ],
+    [
+     "Growth Horm Def",
+     314
+    ],
+    [
+     "Cardiac/Heart Prob",
+     296
+    ]
+   ]
+  },
+  "TreatmentCategory": {
+   "distinct": 58,
+   "maxlen": 29,
+   "avglen": 13,
+   "top": [
+    [
+     "Pharmacy",
+     11948
+    ],
+    [
+     "Diag Imag & Screen",
+     5994
+    ],
+    [
+     "Mental Health",
+     4835
+    ],
+    [
+     "DME",
+     2679
+    ],
+    [
+     "Pain Management",
+     1827
+    ],
+    [
+     "Orthopedic Proc",
+     1676
+    ],
+    [
+     "Cancer Care",
+     1625
+    ],
+    [
+     "Gen Surg Proc",
+     1453
+    ],
+    [
+     "Rehab/ Svc - Outpt",
+     1384
+    ],
+    [
+     "Reconstr/Plast Proc",
+     1310
+    ],
+    [
+     "Elect/Therm/Radfreq",
+     1115
+    ],
+    [
+     "Autism Related Tx",
+     1040
+    ],
+    [
+     "Diag/ MD Eval",
+     776
+    ],
+    [
+     "Emergency/Urg Care",
+     620
+    ],
+    [
+     "Rehab/Svcs SNF Inpt",
+     521
+    ],
+    [
+     "Cardio-Vasc Proc",
+     505
+    ],
+    [
+     "Special Proc",
+     499
+    ],
+    [
+     "Ear-Nose-Thro Proc",
+     490
+    ],
+    [
+     "Alternative Tx",
+     414
+    ],
+    [
+     "Acute Med Svc Inpt",
+     341
+    ],
+    [
+     "Ob-Gyn Proc",
+     292
+    ],
+    [
+     "Neurosurgery Proc",
+     171
+    ],
+    [
+     "Dent/Orthodont Proc",
+     168
+    ],
+    [
+     "Chiropractic Care",
+     158
+    ],
+    [
+     "Home Health Care",
+     153
+    ],
+    [
+     "Vision Services",
+     113
+    ],
+    [
+     "Urology Proc",
+     105
+    ],
+    [
+     "Surgery",
+     83
+    ],
+    [
+     "Transportation",
+     65
+    ],
+    [
+     "Ophthalmology Proc",
+     65
+    ]
+   ]
+  },
+  "TreatmentSubCategory": {
+   "distinct": 499,
+   "maxlen": 30,
+   "avglen": 11,
+   "top": [
+    [
+     "Other",
+     8333
+    ],
+    [
+     "Weight Control",
+     1582
+    ],
+    [
+     "RTC",
+     1390
+    ],
+    [
+     "Anti-virals",
+     1351
+    ],
+    [
+     "MRI",
+     1070
+    ],
+    [
+     "RTC/ Admit",
+     1061
+    ],
+    [
+     "Lab Work",
+     1017
+    ],
+    [
+     "Speech Therapy",
+     973
+    ],
+    [
+     "Hormones",
+     971
+    ],
+    [
+     "Viscosupp Injection",
+     844
+    ],
+    [
+     "Mammography",
+     784
+    ],
+    [
+     "Genetic/Genomic Test",
+     582
+    ],
+    [
+     "Biologics",
+     527
+    ],
+    [
+     "Skin Treatment",
+     519
+    ],
+    [
+     "Botox Injection",
+     518
+    ],
+    [
+     "Appld Behav Analysis",
+     481
+    ],
+    [
+     "Emergency Room",
+     471
+    ],
+    [
+     "Pain Medication",
+     459
+    ],
+    [
+     "CT Scan",
+     433
+    ],
+    [
+     "PET Scan",
+     424
+    ],
+    [
+     "Physical Therapy",
+     417
+    ],
+    [
+     "Arthritis Rx",
+     400
+    ],
+    [
+     "Partial Hospital",
+     386
+    ],
+    [
+     "IVIG Therapy",
+     385
+    ],
+    [
+     "Non-FDA Approved Use",
+     384
+    ],
+    [
+     "Acute Psych/ Admit",
+     363
+    ],
+    [
+     "SCP Consult Refer",
+     348
+    ],
+    [
+     "TMS",
+     321
+    ],
+    [
+     "Radiofreq Ablat",
+     317
+    ],
+    [
+     "Proton Beam",
+     315
+    ]
+   ]
+  },
+  "Determination": {
+   "distinct": 2,
+   "maxlen": 34,
+   "avglen": 32,
+   "top": [
+    [
+     "Overturned Decision of Health Plan",
+     22445
+    ],
+    [
+     "Upheld Decision of Health Plan",
+     20304
+    ]
+   ]
+  },
+  "Type": {
+   "distinct": 3,
+   "maxlen": 28,
+   "avglen": 20,
+   "top": [
+    [
+     "Medical Necessity",
+     31504
+    ],
+    [
+     "Experimental/Investigational",
+     10476
+    ],
+    [
+     "Urgent Care",
+     769
+    ]
+   ]
+  },
+  "AgeRange": {
+   "distinct": 8,
+   "maxlen": 8,
+   "avglen": 8,
+   "top": [
+    [
+     "51 to 64",
+     15566
+    ],
+    [
+     "41 to 50",
+     7796
+    ],
+    [
+     "31 to 40",
+     5684
+    ],
+    [
+     "11 to 20",
+     4381
+    ],
+    [
+     "21 to 30",
+     3852
+    ],
+    [
+     "0 to 10",
+     2926
+    ],
+    [
+     "65+",
+     1853
+    ],
+    [
+     "",
+     691
+    ]
+   ]
+  },
+  "PatientGender": {
+   "distinct": 4,
+   "maxlen": 6,
+   "avglen": 5,
+   "top": [
+    [
+     "Female",
+     24100
+    ],
+    [
+     "Male",
+     17862
+    ],
+    [
+     "",
+     691
+    ],
+    [
+     "Other",
+     96
+    ]
+   ]
+  },
+  "IMRType": {
+   "distinct": 2,
+   "maxlen": 9,
+   "avglen": 8,
+   "top": [
+    [
+     "Standard",
+     30208
+    ],
+    [
+     "Expedited",
+     12541
+    ]
+   ]
+  },
+  "DaysToReview": {
+   "distinct": 109,
+   "maxlen": 3,
+   "avglen": 2,
+   "top": [
+    [
+     "21",
+     8993
+    ],
+    [
+     "20",
+     2408
+    ],
+    [
+     "3",
+     2173
+    ],
+    [
+     "7",
+     2077
+    ],
+    [
+     "4",
+     1757
+    ],
+    [
+     "5",
+     1495
+    ],
+    [
+     "22",
+     1491
+    ],
+    [
+     "2",
+     1484
+    ],
+    [
+     "6",
+     1445
+    ],
+    [
+     "14",
+     1374
+    ],
+    [
+     "19",
+     1193
+    ],
+    [
+     "13",
+     1120
+    ],
+    [
+     "18",
+     1116
+    ],
+    [
+     "8",
+     1055
+    ],
+    [
+     "15",
+     1051
+    ],
+    [
+     "17",
+     961
+    ],
+    [
+     "12",
+     863
+    ],
+    [
+     "16",
+     854
+    ],
+    [
+     "9",
+     802
+    ],
+    [
+     "10",
+     802
+    ],
+    [
+     "11",
+     798
+    ],
+    [
+     "1",
+     744
+    ],
+    [
+     "",
+     691
+    ],
+    [
+     "24",
+     632
+    ],
+    [
+     "23",
+     584
+    ],
+    [
+     "25",
+     554
+    ],
+    [
+     "27",
+     500
+    ],
+    [
+     "26",
+     453
+    ],
+    [
+     "28",
+     450
+    ],
+    [
+     "29",
+     269
+    ]
+   ]
+  },
+  "DaysToAdopt": {
+   "distinct": 227,
+   "maxlen": 3,
+   "avglen": 2,
+   "top": [
+    [
+     "35",
+     1589
+    ],
+    [
+     "42",
+     1478
+    ],
+    [
+     "36",
+     1461
+    ],
+    [
+     "37",
+     1248
+    ],
+    [
+     "43",
+     1175
+    ],
+    [
+     "14",
+     1143
+    ],
+    [
+     "34",
+     1116
+    ],
+    [
+     "41",
+     1114
+    ],
+    [
+     "38",
+     1057
+    ],
+    [
+     "13",
+     949
+    ],
+    [
+     "40",
+     933
+    ],
+    [
+     "39",
+     921
+    ],
+    [
+     "49",
+     896
+    ],
+    [
+     "29",
+     885
+    ],
+    [
+     "28",
+     875
+    ],
+    [
+     "31",
+     868
+    ],
+    [
+     "44",
+     862
+    ],
+    [
+     "15",
+     836
+    ],
+    [
+     "30",
+     791
+    ],
+    [
+     "32",
+     783
+    ],
+    [
+     "48",
+     778
+    ],
+    [
+     "45",
+     741
+    ],
+    [
+     "33",
+     704
+    ],
+    [
+     "12",
+     699
+    ],
+    [
+     "11",
+     698
+    ],
+    [
+     "21",
+     692
+    ],
+    [
+     "46",
+     682
+    ],
+    [
+     "47",
+     660
+    ],
+    [
+     "50",
+     658
+    ],
+    [
+     "27",
+     629
+    ]
+   ]
+  },
+  "Findings": {
+   "distinct": 42640,
+   "maxlen": 6996,
+   "avglen": 1812,
+   "top": null
+  }
+ },
+ "samples": [
+  {
+   "ReferenceID": "EI22-37876",
+   "ReportYear": "2022",
+   "DiagnosisCategory": "Cardiac/Circ Problem",
+   "DiagnosisSubCategory": "Blood Clot",
+   "TreatmentCategory": "Diag Imag & Screen",
+   "TreatmentSubCategory": "Genetic/Genomic Test",
+   "Determination": "Upheld Decision of Health Plan",
+   "Type": "Experimental/Investigational",
+   "AgeRange": "51 to 64",
+   "PatientGender": "Female",
+   "IMRType": "Standard",
+   "DaysToReview": "32",
+   "DaysToAdopt": "51",
+   "Findings": "Nature of Statutory Criteria/Case Summary: An enrollee has requested reimbursement for Factor V Leiden genetic testing. Per the National Institute for Health and Care Excellence (NICE) guidelines, Factor V Leiden genetic testing is recommended in specific clinical settings and is not recommended for routine use in all patients with venous thromboembolism. The records indicate that this patient was approximately 50-years-old at the time of her venous thromboembolism following a surgical procedure, which is a known complication of surgery. The provided notes do not indicate recurrent thrombosis thereafter, thrombosis in unusual vascular beds, or low activated protein C resistance activity. The patient also denied a family history of venous thromboembolism. Overall, Factor V testing is generally not indicated in a patient over 50 years of age, with no known family history of venous thromboembolism, following a single provoked episode of venous thromboembolism (Zhang, et al.; De Stefano and Rossi). For these reasons, the Factor V Leiden genetic testing was not likely to be more beneficial for treatment of the patient\u2019s medical condition than any available standard therapy.Findings: Two of the three physician reviewers found the services at issue were not likely to be more beneficial for evaluation of the patient\u2019s medical condition than any available standard therapy.Final Result: The reviewers determined that the services at issue were not likely to be more beneficial for evaluation of the patient\u2019s medical condition than any available standard therapy. Therefore, the Health Plan\u2019s denial should be upheld. Credentials/Qualifications: Physician reviewer 1 is board certified in clinical genetics with subspecialty certification in clinical cytogenetics and is actively practicing. Physician reviewer 2 is board certified in clinical genetics and genomics and is actively practicing. Physician reviewer 3 is board certified in clinical genetics and genomics with subspecialty certification in clinical biochemical genetics and is actively practicing. The reviewers are experts in the treatment of the enrollee\u2019s medical condition and knowledgeable about the proposed treatment through recent or current actual clinical experience treating those with the same or a similar medical condition. "
+  },
+  {
+   "ReferenceID": "EI07-7327",
+   "ReportYear": "2007",
+   "DiagnosisCategory": "Orth/Musculoskeletal",
+   "DiagnosisSubCategory": "Neck Problem",
+   "TreatmentCategory": "Orthopedic Proc",
+   "TreatmentSubCategory": "Artificial Disc Repl",
+   "Determination": "Upheld Decision of Health Plan",
+   "Type": "Experimental/Investigational",
+   "AgeRange": "51 to 64",
+   "PatientGender": "Female",
+   "IMRType": "Standard",
+   "DaysToReview": "24",
+   "DaysToAdopt": "47",
+   "Findings": "A 60-year-old female enrollee has requested artificial disc replacement for the treatment of her cervical stenosis. Findings:  Two physician reviewers found that the proposed procedure is experimental without established long-term safety and efficacy. Available data does not demonstrate an advantage to disc replacement over fusion. There is no clinical indication demonstrating the artificial disc replacement was the best treatment option for this patient. The literature demonstrates anterior cervical discectomy and fusion has an excellent track record of long-term outcomes in this setting."
+  },
+  {
+   "ReferenceID": "MN24-42549",
+   "ReportYear": "2024",
+   "DiagnosisCategory": "Endocrine/Metabolic",
+   "DiagnosisSubCategory": "Obesity",
+   "TreatmentCategory": "Pharmacy",
+   "TreatmentSubCategory": "Weight Control",
+   "Determination": "Overturned Decision of Health Plan",
+   "Type": "Medical Necessity",
+   "AgeRange": "41 to 50",
+   "PatientGender": "Female",
+   "IMRType": "Expedited",
+   "DaysToReview": "5",
+   "DaysToAdopt": "15",
+   "Findings": "Findings:  The physician reviewer found that the patient has requested authorization and coverage for Wegovy pen. The American Association of Clinical Endocrinologists (AACE) emphasizes that excessive adiposity can become dysfunctional and predispose the individual to the development of many medical complications, including diabetes mellitus and non-alcoholic fatty liver disease, among other chronic conditions. Pharmacotherapy for weight loss may be used for patients with a body mass index (BMI) greater than or equal to 30 kg/m\u00b2 or with a BMI greater than or equal to 27 kg/m\u00b2 with adiposity-related complications, in conjunction with medical nutrition therapy, physical activity, and psychological interventions. Researchers note that using semaglutide led to an average of 14.9% weight loss over 68 weeks, compared to 2.4% in the placebo group. Shi and colleagues reported that semaglutide, a glucagon-like peptide-1 (GLP-1) receptor agonist, showed substantially larger benefits than other drugs, with a similar risk of adverse events as other drugs, for the likelihood of weight loss of five percent or more. In this case, the patient has a BMI greater than 30 kg/m\u00b2 and has failed to achieve meaningful weight loss with lifestyle modifications and caloric restriction. In this clinical setting, given that current medical literature supports the use of pharmacotherapy along with lifestyle modifications and behavioral therapy, the requested medication is medically indicated. Therefore, Wegovy pen is medically necessary for the treatment of this patient.Final Result: The reviewer determined that the requested medication is medically necessary for treatment of the patient\u2019s medical condition. Therefore, the Health Plan\u2019s denial should be overturned.Credentials/Qualifications: The reviewer is board certified in endocrinology, diabetes, and metabolism and is actively practicing. The reviewer is an expert in the treatment of the enrollee\u2019s medical condition and knowledgeable about the proposed treatment through recent or current actual clinical experience treating those with the same or a similar medical condition. "
+  },
+  {
+   "ReferenceID": "EI18-29961",
+   "ReportYear": "2018",
+   "DiagnosisCategory": "Digestive System/ GI",
+   "DiagnosisSubCategory": "Crohns Disease",
+   "TreatmentCategory": "Diag Imag & Screen",
+   "TreatmentSubCategory": "Lab Work",
+   "Determination": "Overturned Decision of Health Plan",
+   "Type": "Experimental/Investigational",
+   "AgeRange": "0 to 10",
+   "PatientGender": "Male",
+   "IMRType": "Expedited",
+   "DaysToReview": "3",
+   "DaysToAdopt": "12",
+   "Findings": "Nature of Statutory Criteria/Case Summary: The parent of an enrollee has requested reimbursement for laboratory services provided by Prometheus Laboratories (CPT code 84999 Prometheus Anser IFX test) and prospective authorization and coverage for laboratory services to be provided by Prometheus Laboratories every four to eight weeks (CPT code 84999 Prometheus Anser IFX test).Findings:  Two of the three physician reviewers found that there is sufficient support for the services at issue in this clinical setting. This test can potentially prevent patients from having a flare and may allow patients to avoid unnecessary medications. This test provides information regarding the drug level as well as antibody formation. If the drug level is low, it can be increased potentially before a patient starts to have increased symptoms. If there are symptoms, this test can help decide if the patient needs an increased dose or needs to change medications. Therefore, laboratory services provided by Prometheus Laboratories (CPT code 84999 Prometheus Anser IFX test) and future laboratory services to be provided by Prometheus Laboratories every four to eight weeks (CPT code 84999 Prometheus Anser IFX test) were and are likely to be superior over other methods of evaluating this patient. Final Result: The reviewers determined that the services at issue were and are likely to be more beneficial for evaluation of the patient\u2019s medical condition than any available standard therapy. Therefore, the Health Plan\u2019s denial should be overturned.Credentials/Qualifications: Physician reviewers 1, 2 and 3 are board certified in pediatrics with sub-specialty certification in pediatric gastroenterology and are actively practicing. The reviewers are experts in the treatment of the enrollee\u2019s medical condition and knowledgeable about the proposed treatment through recent or current actual clinical experience treating those with the same or a similar medical condition."
+  },
+  {
+   "ReferenceID": "MN23-38955",
+   "ReportYear": "2023",
+   "DiagnosisCategory": "Orth/Musculoskeletal",
+   "DiagnosisSubCategory": "Back Pain",
+   "TreatmentCategory": "Pharmacy",
+   "TreatmentSubCategory": "Sedatives/ Hypnotics",
+   "Determination": "Upheld Decision of Health Plan",
+   "Type": "Medical Necessity",
+   "AgeRange": "51 to 64",
+   "PatientGender": "Male",
+   "IMRType": "Expedited",
+   "DaysToReview": "6",
+   "DaysToAdopt": "14",
+   "Findings": "Nature of Statutory Criteria/Case Summary: The patient has requested authorization and coverage for temazepam 30 mg capsule, one every evening as needed, Ambien CR and/or Vicodin 5 mg tablet, one tablet twice a day.Findings:  The physician reviewer found that the records provided for review, this patient presents with neck pain due to cervical disc degeneration. The patient has requested treatment with temazepam, Ambien, and Vicodin. The patient is noted to have comorbid anxiety, insomnia, and reactive airway disease, as well as gastroesophageal reflux disease (GERD) and mild obstructive sleep apnea (OSA). Overall, combination treatment consisting of temazepam, the Ambien and Vicodin can cause significant morbidity. Per the medical literature, the combination of opioids including Vicodin, with benzodiazepines such as temazepam, can result in life-threatening respiratory depression. The authors noted that the Centers for Disease Control and Prevention (CDC) guidelines have \u201curged clinicians to avoid concurrent prescription of opioids and benzodiazepines whenever possible.\u201d In addition, this patient has comorbid reactive airway disease and mild OSA, which do not support treatment with the requested medications, and would place the patient at increased risk for respiratory depression. Furthermore, the patient\u2019s records do not support an indication for any of the requested medications individually. All told, the requested temazepam 30 mg capsule, one every evening as needed, Ambien CR and Vicodin 5 mg tablet, one tablet twice a day are not medically necessary for treatment of this patient. Final Result: The reviewer determined that the requested medications are not medically necessary for treatment of the patient\u2019s medical condition. Therefore, the Health Plan\u2019s denial should be upheld. Credentials/Qualifications: The reviewer is board certified in sleep medicine with subspecialty certification in addiction medicine and is actively practicing. The reviewer is an expert in the treatment of the enrollee\u2019s medical condition and knowledgeable about the proposed treatment through recent or current actual clinical experience treating those with the same or a similar medical condition. "
+  },
+  {
+   "ReferenceID": "MN11-12169",
+   "ReportYear": "2011",
+   "DiagnosisCategory": "Autism Spectrum",
+   "DiagnosisSubCategory": "Asperger Syndrome",
+   "TreatmentCategory": "Autism Related Tx",
+   "TreatmentSubCategory": "Speech Therapy",
+   "Determination": "Overturned Decision of Health Plan",
+   "Type": "Medical Necessity",
+   "AgeRange": "0 to 10",
+   "PatientGender": "Female",
+   "IMRType": "Standard",
+   "DaysToReview": "29",
+   "DaysToAdopt": "50",
+   "Findings": "The parent of an 8-year-old female enrollee has requested speech therapy once per week for 30 minutes for treatment of the enrollee\u2019s Asperger\u2019s syndrome. Findings: The physician reviewer found that Asperger\u2019s syndrome includes significant social skills deficits with fair communication skills and marked circumscribed interests. Children with Asperger\u2019s syndrome are typically severely socially impaired especially when exposed to peers. Language deficits are often one of the core aspects of Asperger\u2019s syndrome and speech therapy provides professional help and guidance in appropriate communication development. Goldstein reviewed communication interventions in peer-reviewed research articles published over the past 20 years and found that the evidence supported the claim that effective interventions exist to teach communication skills to children with autism spectrum disorder. Language skills can make a significant difference in the ability of autistic children to control their environment and has a profound impact on their functional abilities function on a daily basis. The guidelines established by the National Research Council (2001) include \u201cbuilding spontaneous functional communication skills as a core aspect of effective treatment for children with autism at all ages and levels of disability.\u201d Given this patient\u2019s level of disability within pragmatics and socialization, the requested speech therapy is medically necessary."
+  },
+  {
+   "ReferenceID": "MN13-15190",
+   "ReportYear": "2013",
+   "DiagnosisCategory": "Endocrine/Metabolic",
+   "DiagnosisSubCategory": "Growth Horm Def",
+   "TreatmentCategory": "Pharmacy",
+   "TreatmentSubCategory": "Hormones",
+   "Determination": "Overturned Decision of Health Plan",
+   "Type": "Medical Necessity",
+   "AgeRange": "0 to 10",
+   "PatientGender": "Male",
+   "IMRType": "Standard",
+   "DaysToReview": "9",
+   "DaysToAdopt": "27",
+   "Findings": "The parent of a two-year-old male enrollee has requested growth hormone therapy (Norditropin) for treatment of the enrollee\u2019s growth hormone deficiency.  Findings:  The physician reviewer found that growth hormone deficiency is suspected in children with moderate to severe growth failure. A definitive diagnosis is typically made when there is little to no response of growth hormone to provocation testing. IGF-1 levels should be used in conjunction with bone age determination because there is overlap of IGF-1 values for growth hormone deficient and normally developing children during infancy and early childhood. Although this patient could have hypopituitarism (growth hormone deficiency), it has not been adequately documented based on current recommendations for diagnosis. His height as of the said date was greater than 2.5 standard deviations below the mean, which supports a diagnosis of severe idiopathic short stature. According to the FDA, growth hormone is indicated for treatment of severe idiopathic (non-growth hormone deficient) short stature when the patient\u2019s height is more than 2.25 standard deviations below the mean for age and gender. Thus, recombinant growth hormone therapy is medically necessary and appropriate for this patient. "
+  },
+  {
+   "ReferenceID": "MN12-13687",
+   "ReportYear": "2012",
+   "DiagnosisCategory": "Mental Disorder",
+   "DiagnosisSubCategory": "Depression",
+   "TreatmentCategory": "Mental Health",
+   "TreatmentSubCategory": "RTC/ Admit",
+   "Determination": "Overturned Decision of Health Plan",
+   "Type": "Medical Necessity",
+   "AgeRange": "11 to 20",
+   "PatientGender": "Male",
+   "IMRType": "Standard",
+   "DaysToReview": "",
+   "DaysToAdopt": "27",
+   "Findings": "The parent of a 16-year-old male enrollee has requested reimbursement for the residential care services for treatment of the enrollee\u2019s depression.  Findings:  The physician reviewer found that current standards of psychiatric practice recommend that patients be placed in the least restrictive treatment setting that is likely to be safe and effective. In general and if feasible, community intervention settings are thought to offer optimization of treatment gains. However, some adolescent patients with psychiatric conditions require treatment at a more intensive level of care. The American Academy of Child and Adolescent Psychiatry\u2019s practice parameters for the treatment of depression state, \u201cthe clinician, together with the child and parents, should evaluate the appropriate intensity and restrictiveness of care. The decision for that level of care will depend primarily on level of function and safety to self and others, which in turn are determined by the severity of depression, presence of suicidal and/or homicidal symptoms, psychosis, substance dependence, agitation, child\u2019s and parents\u2019 adherence to treatment, parental psychopathology and family environment.\u201d Ultimately the interpretation and application of clinical guidelines and patient placement criteria falls upon physicians and therapists working directly with the patient population. In this particular case, the patient was not engaging in care in the outpatient setting.  It is more than likely that the recommendation for intensive outpatient services or partial programming would have yielded similar results, as the patient would have likely refused participation. Clearly, he was in need of care, but did not meet acute inpatient criteria and was failing outpatient efforts.  Considering this presentation, coupled with strained parent-child relations, 24-hour supervision and the comprehensive assessment and treatment afforded by residential programming represented an appropriate placement and one that is consistent with good medical practice in the United States.  However, after approximately three weeks there was no significant addictive pathology or enduring functionally impairing anxiety or mood symptoms noted. Furthermore, the patient did not pose an imminent threat to self or others. Accordingly, discharge to intensive outpatient services could have been safely and appropriately pursued.  A discharge date at approximatley three weeks would have been reasonable to facilitate a smooth transition to the next level of care. In conclusion, the services at issue were medically necessary for treatment of the patient\u2019s medical condition for three weeks, but not after. Therefore, the Health Plan\u2019s denial should be partially overturned. "
+  },
+  {
+   "ReferenceID": "MN02-655",
+   "ReportYear": "2002",
+   "DiagnosisCategory": "Cancer",
+   "DiagnosisSubCategory": "Other",
+   "TreatmentCategory": "Elect/Therm/Radfreq",
+   "TreatmentSubCategory": "Radiation Therapy",
+   "Determination": "Overturned Decision of Health Plan",
+   "Type": "Medical Necessity",
+   "AgeRange": "",
+   "PatientGender": "",
+   "IMRType": "Expedited",
+   "DaysToReview": "4",
+   "DaysToAdopt": "13",
+   "Findings": "A 58-year-old female enrollee requested authorization and coverage of intensity modulated radiation therapy (IMRT) for treatment post salivary gland adenocarcinoma.  The health plan denied the enrollee&#8217;s request indicating that the requested treatment is not medically necessary.Three physician reviewers performed a medical necessity Independent Medical Review.  Two of the three physician reviewers overturned the health plan&#8217;s denial on the basis that the requested IMRT is medically necessary."
+  },
+  {
+   "ReferenceID": "UR16-21796",
+   "ReportYear": "2016",
+   "DiagnosisCategory": "Cancer",
+   "DiagnosisSubCategory": "Other",
+   "TreatmentCategory": "Diag/ MD Eval",
+   "TreatmentSubCategory": "Other",
+   "Determination": "Upheld Decision of Health Plan",
+   "Type": "Urgent Care",
+   "AgeRange": "65+",
+   "PatientGender": "Male",
+   "IMRType": "Standard",
+   "DaysToReview": "48",
+   "DaysToAdopt": "94",
+   "Findings": "Nature of Statutory Criteria/Case Summary:   An enrollee has requested left radical nephrectomy and related services on an emergent or urgent basis. Findings:  The physician reviewer found that the submitted documentation does not demonstrate the patient was experiencing an emergency medical condition. In this case, the patient presented for a left radical nephrectomy due to a renal mass found on imaging. Emergency surgery was not recommended at the time the mass was found or on follow-up shortly thereafter. The patient was given various treatment options and decided to undergo left radical nephrectomy. At that time, the patient was not experiencing acute symptomatology that was likely to place his health in serious jeopardy, cause serious impairment to body functions or cause serious dysfunction to a body organ or part without surgical intervention. All told, based on the documentation provided for review the patient\u2019s symptoms did not meet prudent layperson criteria for emergency services on the dates in question.  Further, it has not been established that criteria for urgently needed services were met. The documentation submitted for review fails to demonstrate signs or symptoms of infection or injury that would require immediate treatment. Moreover, the patient was given the option of returning home for treatment by his provider. In this case, treatment could have been delayed until he returned home where he could have been safely treated. There was no indication that a prudent layperson in a similar situation would have believed immediate medical attention was necessary to prevent serious deterioration of one\u2019s health. Further, there was no evidence that his condition was deteriorating or that he was in acute distress. In sum, based on the patient\u2019s clinical presentation he did not meet prudent layperson criteria for urgently needed services. As such, the Health Plan\u2019s denial should be upheld.  Final Result: The reviewer determined that the patient\u2019s symptoms did not meet prudent layperson criteria for emergency care or urgently needed services. Therefore, the Health Plan\u2019s denial should be upheld.  Credentials/Qualifications: The reviewer is board certified in urology and is actively practicing. The reviewer is an expert in the treatment of the enrollee\u2019s medical condition and knowledgeable about the proposed treatment through recent or current actual clinical experience treating those with the same or a similar medical condition.  "
+  },
+  {
+   "ReferenceID": "MN20-32919",
+   "ReportYear": "2020",
+   "DiagnosisCategory": "Immuno Disorders",
+   "DiagnosisSubCategory": "Other",
+   "TreatmentCategory": "Pharmacy",
+   "TreatmentSubCategory": "Biologics",
+   "Determination": "Overturned Decision of Health Plan",
+   "Type": "Medical Necessity",
+   "AgeRange": "21 to 30",
+   "PatientGender": "Female",
+   "IMRType": "Standard",
+   "DaysToReview": "19",
+   "DaysToAdopt": "47",
+   "Findings": "The enrollee is requesting authorization and coverage for Anakinra (Kineret). The enrollee has an auto-inflammatory disorder, not otherwise specified, that includes symptoms of recurring fevers, swollen lymph nodes, nausea and vomiting. She began anakinra and the enrollee reports the anakinra has helped her symptoms significantly because she has experienced fewer disease flares, what flares she does experience are less severe, and she can continue to participate in school and work when experiencing a flare; which had not been possible in the past. The auto-inflammatory disorders are a rare family of disorders; usually starting in childhood. This enrollee is now an adult. Large trials of treatment are not available for most auto-inflammatory disorders. Anakinra is approved for one of these, cryopyrin-associated auto-inflammatory syndromes. It is used in many of the other auto-inflammatory disorders as well. Literature reports effective therapies are available for many of the syndromes, including colchicine, interleukin 1 blockade, and anti-tumor necrosis factor therapies. Interleukin 1 blockers, such as anakinra, are recognized as effective treatments for auto-inflammatory disorders, and the enrollee should be continued on it.Final Result: The reviewer determined that the requested service is medically necessary for the treatment of the enrollee\u2019s medical condition. \tCredentials/Qualifications: The physician reviewer is board certified in rheumatology and is actively practicing. The reviewer is an expert in the treatment of the enrollee\u2019s medical condition and knowledgeable about the proposed treatment through recent or current actual clinical experience treating those with the same or similar medical condition."
+  },
+  {
+   "ReferenceID": "MN23-40532",
+   "ReportYear": "2023",
+   "DiagnosisCategory": "Mental Disorder",
+   "DiagnosisSubCategory": "Alcohol Use Disorder",
+   "TreatmentCategory": "Mental Health",
+   "TreatmentSubCategory": "RTC",
+   "Determination": "Overturned Decision of Health Plan",
+   "Type": "Medical Necessity",
+   "AgeRange": "41 to 50",
+   "PatientGender": "Female",
+   "IMRType": "Expedited",
+   "DaysToReview": "7",
+   "DaysToAdopt": "15",
+   "Findings": "Findings:  The physician reviewer found that Nature of Statutory Criteria/Case Summary: The patient has requested reimbursement and prospective authorization and coverage for residential treatment center (RTC) services (ASAM 3.1). Per the American Society of Addiction Medicine (ASAM) criteria, this patient meets Level 3.1 criteria for RTC services for the period under review. ASAM criteria focuses on six dimensions to determine the appropriate level of care, which includes: (1) intoxication and withdrawal potential; (2) biomedical conditions; (3) emotional, behavioral, and cognitive conditions; (4) readiness to change; (5) relapse, continued use, or continued problem potential; and (6) recovery environment.For dimension 1, the patient has no signs or symptoms of withdrawal. In this case, the patient has had no symptoms of withdrawal after detoxification was completed. Given these findings, the patient meets ASAM 3.1 requirements for this dimension.For dimension 2, the patient\u2019s biomedical problems, if any, have been stable and do not require medical or nurse monitoring, and the patient can self-administer any prescribed medications. In this case, the patient has had no acute medical problems during her treatment. Given these findings, the patient meets ASAM 3.1 requirements for this dimension.For dimension 3, the patient\u2019s mental status is assessed as sufficiently stable to allow the patient to participate in the therapeutic interventions provided at this level of care and to benefit from treatment. The patient\u2019s symptoms and functional limitations, when considered in the context of the patient\u2019s home environment, are sufficiently severe that the patient is assessed as not likely to maintain mental stability and/or abstinence if treatment is provided in a non-residential setting. The patient was started on medication for post-traumatic stress disorder (PTSD), depression, and anxiety while at the RTC. Given these findings, the patient meets ASAM 3.1 requirements for this dimension.For dimension 4, the patient\u2019s perspective impairs the patient\u2019s ability to make behavior changes without the support of a structured environment. In addition, interventions have been assessed as not likely to succeed in an outpatient setting. In this case, the provider noted that the patient\u2019s high-risk behaviors include driving under the influence, gambling, overspending, poor decision-making, poor diet, unprotected sex, and using at school and work. The patient has lost custody of all three of her children and is trying to regain custody of them. Given these findings, the patient meets ASAM 3.1 requirements for this dimension.For dimension 5, the patient demonstrates limited coping skills to address relapse triggers and urges and/or deteriorating mental functioning. Thus, the patient is in imminent danger of relapse, with dangerous emotional, behavioral, or cognitive consequences, and needs 24-hour structure to help apply recovery and coping skills. In this case, the patient lives in a home she owns but shares it with a significant other of 20 months. She reports that he is a relapse trigger to her drinking, and they have relationship issues related to their addictions. Given these findings, the patient meets ASAM 3.1 requirements for this dimension.For dimension 6, the patient lacks social contacts or has high-risk social contacts that jeopardize the patient\u2019s recovery, or the patient\u2019s social network is characterized by significant social isolation and withdrawal. Continued exposure to the patient\u2019s school, work, or living environment makes recovery unlikely, and the patient has insufficient resources and skills to maintain an adequate level of functioning outside of a 24-hour supportive environment. In this case, the patient reported that she was ready for change, and this was her first attempt at an RTC. She reported that she wanted to get sober to regain custody of her children. The patient recognized that her current home environment was not healthy for her children. She was willing to attend outpatient treatment but was not willing to break up with her significant other who she reported was her `best friend.` Given these findings, the patient meets ASAM 3.1 requirements for this dimension.Using the ASAM Level 3.1 criteria, this patient meets all six-dimensional criteria for medical necessity and therefore qualifies for ASAM Level 3.1 treatment for the time period under review. In addition, the RTC services were and are in accordance with the generally accepted standards of mental health and substance use disorder care, clinically appropriate in terms of type, frequency, extent, site, and duration, and not primarily for the convenience of the patient or provider. For these reasons, the RTC services (ASAM 3.1) were and are medically necessary for the treatment of this patient.Final Result: The reviewer determined that the services at issue were and are medically necessary for the treatment of the patient\u2019s medical condition. Therefore, the Health Plan\u2019s denial should be overturned.Credentials/Qualifications: The reviewer is board certified in psychiatry with subspecialty certification in addiction medicine and is actively practicing. The reviewer is an expert in the treatment of the patient\u2019s medical condition and knowledgeable about the proposed treatment through recent or current actual clinical experience treating those with the same or a similar medical condition."
+  }
+ ]
+}
