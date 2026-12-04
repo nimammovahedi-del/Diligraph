@@ -1,0 +1,24 @@
+name: waf-probe
+on:
+  push:
+    branches: [claude/project-thread-2q0sy6]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 probe/probe.py
+        if: hashFiles('probe/run.flag') != ''
+      - run: python3 probe/build.py
+        if: hashFiles('probe/build.flag') != ''
+      - name: commit results
+        run: |
+          git config user.name "probe-bot"; git config user.email "probe@users.noreply.github.com"
+          rm -f results/imr.csv
+          git add -A results out 2>/dev/null || true
+          git commit -m "probe results [skip ci]" || exit 0
+          git push
