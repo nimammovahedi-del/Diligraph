@@ -2,23 +2,23 @@
  "names": [
   {
    "key": "US POSTAL SERVICE",
-   "hidden_rows": 835,
+   "hidden_rows": 836,
    "as_written": "US. POSTAL SERVICE",
    "entities_total": 0,
    "entities": [],
-   "parties": 835,
+   "parties": 836,
    "parties_by_best_grade": {
-    "none": 835
+    "none": 836
    },
    "c_evidence_top": [],
    "ab_evidence_top": [],
    "parties_by_source": {
     "dol_osha": {
      "grades": {
-      "none": 39
+      "none": 40
      },
      "states": {
-      "CA": 6,
+      "CA": 7,
       "NJ": 4,
       "AL": 3,
       "OH": 3,
@@ -678,10 +678,10 @@
     "de_9dpsx7e1nk | UNITED PARCEL SERVICE, INC. | gleif_lei | active | US-DE | Wilmington, DE | lei:D01LMJZU09ULLNCY6Z23 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:survivor of de_v2t328vq1v",
     "de_v2t328vq1v | UNITED PARCEL SERVICE INC | sec_edgar | merged->de_9dpsx7e1nk | US-DE | ATLANTA, GA | cik:0001090727,ticker:UPS | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:merged:name"
    ],
-   "parties": 447,
+   "parties": 449,
    "parties_by_best_grade": {
     "A": 7,
-    "B": 100,
+    "B": 102,
     "C": 340
    },
    "c_evidence_top": [
@@ -694,7 +694,7 @@
     {
      "grade": "B",
      "evidence": "curated name pin: United Parcel Service is the parcel delivery company UPS; the group pare",
-     "matches": 100
+     "matches": 102
     },
     {
      "grade": "A",
@@ -717,10 +717,10 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 20
+      "B": 22
      },
      "states": {
-      "CA": 3,
+      "CA": 4,
       "MA": 3,
       "TX": 3,
       "DE": 2,
@@ -802,7 +802,7 @@
     {
      "entity": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "grade": "B",
-     "matches": 100,
+     "matches": 102,
      "sources": "gleif_lei",
      "family_top": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "family_size": 19,
@@ -1293,9 +1293,9 @@
    "as_written": "Walmart, Inc.",
    "entities_total": 3,
    "entities": [
-    "de_dn8j5yf25m | WALMART INC. | gleif_lei | active | US-DE | WILMINGTON, DE | lei:Y87794H0US1R65VBXU25 | names:legal | family df_dn8j5yf25m top de_dn8j5yf25m size 10 | resolve:survivor of de_tvpzah41sj,de_xdhc5zxjyg",
-    "de_tvpzah41sj | WALMART INC. | dol_form5500 | merged->de_dn8j5yf25m | - | BENTONVILLE, AR | - | names:legal | family df_dn8j5yf25m top de_dn8j5yf25m size 10 | resolve:merged:ein",
-    "de_xdhc5zxjyg | Walmart Inc. | sec_edgar | merged->de_dn8j5yf25m | US-DE | BENTONVILLE, AR | cik:0000104169,ticker:WMT | names:legal,former | family df_dn8j5yf25m top de_dn8j5yf25m size 10 | resolve:merged:name"
+    "de_dn8j5yf25m | WALMART INC. | gleif_lei | active | US-DE | WILMINGTON, DE | lei:Y87794H0US1R65VBXU25 | names:legal | family df_dn8j5yf25m top de_dn8j5yf25m size 9 | resolve:survivor of de_tvpzah41sj,de_xdhc5zxjyg",
+    "de_tvpzah41sj | WALMART INC. | dol_form5500 | merged->de_dn8j5yf25m | - | BENTONVILLE, AR | - | names:legal | family df_dn8j5yf25m top de_dn8j5yf25m size 9 | resolve:merged:ein",
+    "de_xdhc5zxjyg | Walmart Inc. | sec_edgar | merged->de_dn8j5yf25m | US-DE | BENTONVILLE, AR | cik:0000104169,ticker:WMT | names:legal,former | family df_dn8j5yf25m top de_dn8j5yf25m size 9 | resolve:merged:name"
    ],
    "parties": 263,
    "parties_by_best_grade": {
@@ -1426,7 +1426,7 @@
      "matches": 200,
      "sources": "gleif_lei",
      "family_top": "de_dn8j5yf25m WALMART INC.",
-     "family_size": 10,
+     "family_size": 9,
      "is_top": true,
      "depth": 0,
      "rule": "[compiled employer list"
@@ -1437,7 +1437,7 @@
      "matches": 63,
      "sources": "gleif_lei",
      "family_top": "de_dn8j5yf25m WALMART INC.",
-     "family_size": 10,
+     "family_size": 9,
      "is_top": true,
      "depth": 0,
      "rule": "one candidate family, established single-word name"
@@ -2435,6 +2435,121 @@
    "matched_entities": []
   },
   {
+   "key": "HEALTHCARE SERVICES GROUP",
+   "hidden_rows": 146,
+   "as_written": "Healthcare Services Group, Inc.",
+   "entities_total": 4,
+   "entities": [
+    "de_22hkmfph8c | Healthcare Services Group, Inc. | gleif_lei | active | US | Bensalem, PA | lei:529900GVZ1D2FBYMS719 | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:survivor of de_8cm91kx6r1,de_j8547yzq6f",
+    "de_8cm91kx6r1 | HEALTHCARE SERVICES GROUP INC | sec_edgar | merged->de_22hkmfph8c | US-PA | BENSALEM, PA | cik:0000731012,ticker:HCSG | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:merged:unique_name",
+    "de_j8547yzq6f | HEALTHCARE SERVICES GROUP, INC. | dol_form5500 | merged->de_22hkmfph8c | - | BENSALEM, PA | - | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:merged:ein",
+    "de_nedy0z3awm | HOSPITAL SERVICES GROUP, INC. | dol_form5500 | active | - | JEFFERSON CITY, MO | - | names:trading | family df_nedy0z3awm top de_nedy0z3awm size 1 | resolve:-"
+   ],
+   "parties": 148,
+   "parties_by_best_grade": {
+    "A": 2,
+    "C": 146
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'HEALTHCARE SERVICES GROUP INC' of [de_22hkmfph8c] (merge",
+     "matches": 146
+    },
+    {
+     "evidence": "2 candidate families: trading name 'HEALTHCARE SERVICES GROUP' of [de_nedy0z3awm]; no addr",
+     "matches": 146
+    }
+   ],
+   "ab_evidence_top": [
+    {
+     "grade": "A",
+     "evidence": "2 candidate families, only this one corroborated; the other 1 located elsewhere (de_nedy0z",
+     "matches": 2
+    }
+   ],
+   "parties_by_source": {
+    "dol_osha": {
+     "grades": {
+      "C": 5
+     },
+     "states": {
+      "CA": 2,
+      "CT": 1,
+      "IL": 1,
+      "NV": 1
+     }
+    },
+    "dol_whd": {
+     "grades": {
+      "A": 1
+     },
+     "states": {
+      "PA": 1
+     }
+    },
+    "eeoc_press": {
+     "grades": {
+      "C": 1
+     },
+     "states": {}
+    },
+    "fastdol_cross_agency": {
+     "grades": {
+      "A": 1,
+      "C": 139
+     },
+     "states": {
+      "CA": 16,
+      "OR": 14,
+      "TX": 14,
+      "MA": 13,
+      "MN": 11
+     }
+    },
+    "sec_enforcement": {
+     "grades": {
+      "C": 1
+     },
+     "states": {}
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_22hkmfph8c Healthcare Services Group, Inc.",
+     "grade": "C",
+     "matches": 146,
+     "sources": "gleif_lei",
+     "family_top": "de_22hkmfph8c Healthcare Services Group, Inc.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "2 candidate families"
+    },
+    {
+     "entity": "de_nedy0z3awm HOSPITAL SERVICES GROUP, INC.",
+     "grade": "C",
+     "matches": 146,
+     "sources": "dol_form5500",
+     "family_top": "de_nedy0z3awm HOSPITAL SERVICES GROUP, INC.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "2 candidate families"
+    },
+    {
+     "entity": "de_22hkmfph8c Healthcare Services Group, Inc.",
+     "grade": "A",
+     "matches": 2,
+     "sources": "gleif_lei",
+     "family_top": "de_22hkmfph8c Healthcare Services Group, Inc.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "2 candidate families, only this one corroborated; the other 1 located elsewhere (de_nedy0\u2026"
+    }
+   ]
+  },
+  {
    "key": "SAFEWAY",
    "hidden_rows": 146,
    "as_written": "Safeway, Inc.",
@@ -2542,120 +2657,6 @@
      "is_top": true,
      "depth": 0,
      "rule": "curated name pin"
-    }
-   ]
-  },
-  {
-   "key": "HEALTHCARE SERVICES GROUP",
-   "hidden_rows": 145,
-   "as_written": "Healthcare Services Group, Inc.",
-   "entities_total": 4,
-   "entities": [
-    "de_22hkmfph8c | Healthcare Services Group, Inc. | gleif_lei | active | US | Bensalem, PA | lei:529900GVZ1D2FBYMS719 | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:survivor of de_8cm91kx6r1,de_j8547yzq6f",
-    "de_8cm91kx6r1 | HEALTHCARE SERVICES GROUP INC | sec_edgar | merged->de_22hkmfph8c | US-PA | BENSALEM, PA | cik:0000731012,ticker:HCSG | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:merged:unique_name",
-    "de_j8547yzq6f | HEALTHCARE SERVICES GROUP, INC. | dol_form5500 | merged->de_22hkmfph8c | - | BENSALEM, PA | - | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:merged:ein",
-    "de_nedy0z3awm | HOSPITAL SERVICES GROUP, INC. | dol_form5500 | active | - | JEFFERSON CITY, MO | - | names:trading | family df_nedy0z3awm top de_nedy0z3awm size 1 | resolve:-"
-   ],
-   "parties": 147,
-   "parties_by_best_grade": {
-    "A": 2,
-    "C": 145
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'HEALTHCARE SERVICES GROUP INC' of [de_22hkmfph8c] (merge",
-     "matches": 145
-    },
-    {
-     "evidence": "2 candidate families: trading name 'HEALTHCARE SERVICES GROUP' of [de_nedy0z3awm]; no addr",
-     "matches": 145
-    }
-   ],
-   "ab_evidence_top": [
-    {
-     "grade": "A",
-     "evidence": "2 candidate families, only this one corroborated; the other 1 located elsewhere (de_nedy0z",
-     "matches": 2
-    }
-   ],
-   "parties_by_source": {
-    "dol_osha": {
-     "grades": {
-      "C": 4
-     },
-     "states": {
-      "CA": 2,
-      "IL": 1,
-      "NV": 1
-     }
-    },
-    "dol_whd": {
-     "grades": {
-      "A": 1
-     },
-     "states": {
-      "PA": 1
-     }
-    },
-    "eeoc_press": {
-     "grades": {
-      "C": 1
-     },
-     "states": {}
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "A": 1,
-      "C": 139
-     },
-     "states": {
-      "CA": 16,
-      "OR": 14,
-      "TX": 14,
-      "MA": 13,
-      "MN": 11
-     }
-    },
-    "sec_enforcement": {
-     "grades": {
-      "C": 1
-     },
-     "states": {}
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_22hkmfph8c Healthcare Services Group, Inc.",
-     "grade": "C",
-     "matches": 145,
-     "sources": "gleif_lei",
-     "family_top": "de_22hkmfph8c Healthcare Services Group, Inc.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "2 candidate families"
-    },
-    {
-     "entity": "de_nedy0z3awm HOSPITAL SERVICES GROUP, INC.",
-     "grade": "C",
-     "matches": 145,
-     "sources": "dol_form5500",
-     "family_top": "de_nedy0z3awm HOSPITAL SERVICES GROUP, INC.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "2 candidate families"
-    },
-    {
-     "entity": "de_22hkmfph8c Healthcare Services Group, Inc.",
-     "grade": "A",
-     "matches": 2,
-     "sources": "gleif_lei",
-     "family_top": "de_22hkmfph8c Healthcare Services Group, Inc.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "2 candidate families, only this one corroborated; the other 1 located elsewhere (de_nedy0\u2026"
     }
    ]
   },
@@ -3249,7 +3250,7 @@
   },
   {
    "key": "MONSANTO",
-   "hidden_rows": 130,
+   "hidden_rows": 131,
    "as_written": "Monsanto",
    "entities_total": 3,
    "entities": [
@@ -3257,19 +3258,19 @@
     "de_qn6prfb0fk | PHARMACIA CORP /DE/ | sec_edgar | active | US-DE | PEAPACK, NJ | cik:0000067686 | names:former | family df_qn6prfb0fk top de_qn6prfb0fk size 1 | resolve:refused:only_non_us_namesakes",
     "de_w80zyn9tgj | MONSANTO COMPANY | gleif_lei | active | US-DE | Saint Louis, MO | lei:NONUZEX43GHIPSVDD938 | names:legal | family df_pbbjpfhdgc top de_pbbjpfhdgc size 110 | resolve:survivor of de_c0sbmw1tws | chain: ultimate_parent: MONSANTO COMPANY [de_w80zyn9tgj] -> Bayer Aktiengesellschaft [de_pbbjpfhdgc] 2019-09-03..open conf 0.95 gleif_rr"
    ],
-   "parties": 177,
+   "parties": 178,
    "parties_by_best_grade": {
     "B": 47,
-    "C": 130
+    "C": 131
    },
    "c_evidence_top": [
     {
      "evidence": "2 candidate families: former name 'MONSANTO CO' (used 1994-03-14 to 2000-02-11; case dated",
-     "matches": 130
+     "matches": 131
     },
     {
      "evidence": "2 candidate families: legal name 'MONSANTO CO /NEW/' of [de_w80zyn9tgj] (merged duplicate ",
-     "matches": 130
+     "matches": 131
     }
    ],
    "ab_evidence_top": [
@@ -3285,6 +3286,14 @@
     }
    ],
    "parties_by_source": {
+    "dol_osha": {
+     "grades": {
+      "C": 1
+     },
+     "states": {
+      "WV": 1
+     }
+    },
     "epa_echo_cases": {
      "grades": {
       "B": 41,
@@ -3330,7 +3339,7 @@
     {
      "entity": "de_qn6prfb0fk PHARMACIA CORP /DE/",
      "grade": "C",
-     "matches": 130,
+     "matches": 131,
      "sources": "sec_edgar",
      "family_top": "de_qn6prfb0fk PHARMACIA CORP /DE/",
      "family_size": 1,
@@ -3341,7 +3350,7 @@
     {
      "entity": "de_w80zyn9tgj MONSANTO COMPANY",
      "grade": "C",
-     "matches": 130,
+     "matches": 131,
      "sources": "gleif_lei",
      "family_top": "de_pbbjpfhdgc Bayer Aktiengesellschaft",
      "family_size": 110,
@@ -3713,9 +3722,9 @@
     "de_p9b3v2chas | INTERNATIONAL PAPER COMPANY | dol_form5500 | merged->de_3t7es9cszf | - | MEMPHIS, TN | - | names:legal | family df_3t7es9cszf top de_3t7es9cszf size 4 | resolve:merged:ein",
     "de_qztz32ah8a | INTERNATIONAL PAPER CO | sec_edgar | active | - | -, - | cik:0001283246 | names:legal | no family row (standalone) | resolve:refused:key_on_several_sec (gleif de_3t7es9cszf)"
    ],
-   "parties": 260,
+   "parties": 261,
    "parties_by_best_grade": {
-    "B": 144,
+    "B": 145,
     "C": 116
    },
    "c_evidence_top": [
@@ -3737,7 +3746,7 @@
     {
      "grade": "B",
      "evidence": "3 candidate families, one substantial (ticker INPAP); 1 same-named register entities elsew",
-     "matches": 8
+     "matches": 9
     }
    ],
    "parties_by_source": {
@@ -3787,13 +3796,21 @@
       "B": 2
      },
      "states": {}
+    },
+    "nlrb_cases": {
+     "grades": {
+      "B": 1
+     },
+     "states": {
+      "MS": 1
+     }
     }
    },
    "matched_entities": [
     {
      "entity": "de_3t7es9cszf INTERNATIONAL PAPER COMPANY",
      "grade": "B",
-     "matches": 144,
+     "matches": 145,
      "sources": "gleif_lei",
      "family_top": "de_3t7es9cszf INTERNATIONAL PAPER COMPANY",
      "family_size": 4,
@@ -3966,9 +3983,9 @@
     "de_qzzcqzbbgq | KROGER CO | sec_edgar | merged->de_wb8h38vjhm | US-OH | CINCINNATI, OH | cik:0000056873,ticker:KR | names:legal | family df_wb8h38vjhm top de_wb8h38vjhm size 1 | resolve:merged:name",
     "de_wb8h38vjhm | THE KROGER CO. | gleif_lei | active | US-OH | Cincinnati, OH | lei:6CPEOKI6OYJ13Q6O7870 | names:legal | family df_wb8h38vjhm top de_wb8h38vjhm size 1 | resolve:survivor of de_8cb6qdh9bd,de_qzzcqzbbgq"
    ],
-   "parties": 229,
+   "parties": 231,
    "parties_by_best_grade": {
-    "B": 116,
+    "B": 118,
     "C": 113
    },
    "c_evidence_top": [
@@ -3981,7 +3998,7 @@
     {
      "grade": "B",
      "evidence": "one candidate family, established single-word name: no other family carries the key 'KROGE",
-     "matches": 116
+     "matches": 118
     }
    ],
    "parties_by_source": {
@@ -4051,6 +4068,14 @@
       "VA": 8
      }
     },
+    "nlrb_cases": {
+     "grades": {
+      "B": 2
+     },
+     "states": {
+      "OH": 2
+     }
+    },
     "openfda_enforcement": {
      "grades": {
       "B": 84
@@ -4064,7 +4089,7 @@
     {
      "entity": "de_wb8h38vjhm THE KROGER CO.",
      "grade": "B",
-     "matches": 116,
+     "matches": 118,
      "sources": "gleif_lei",
      "family_top": "de_wb8h38vjhm THE KROGER CO.",
      "family_size": 1,
@@ -4736,7 +4761,7 @@
    "as_written": "Wal-Mart Stores, Inc.",
    "entities_total": 1,
    "entities": [
-    "de_xdhc5zxjyg | Walmart Inc. | sec_edgar | merged->de_dn8j5yf25m | US-DE | BENTONVILLE, AR | cik:0000104169,ticker:WMT | names:former | family df_dn8j5yf25m top de_dn8j5yf25m size 10 | resolve:merged:name"
+    "de_xdhc5zxjyg | Walmart Inc. | sec_edgar | merged->de_dn8j5yf25m | US-DE | BENTONVILLE, AR | cik:0000104169,ticker:WMT | names:former | family df_dn8j5yf25m top de_dn8j5yf25m size 9 | resolve:merged:name"
    ],
    "parties": 192,
    "parties_by_best_grade": {
@@ -4829,7 +4854,7 @@
      "matches": 105,
      "sources": "gleif_lei",
      "family_top": "de_dn8j5yf25m WALMART INC.",
-     "family_size": 10,
+     "family_size": 9,
      "is_top": true,
      "depth": 0,
      "rule": "[compiled employer list"
@@ -4840,7 +4865,7 @@
      "matches": 87,
      "sources": "gleif_lei",
      "family_top": "de_dn8j5yf25m WALMART INC.",
-     "family_size": 10,
+     "family_size": 9,
      "is_top": true,
      "depth": 0,
      "rule": "curated name pin"
@@ -5784,7 +5809,7 @@
      "matches": 96,
      "sources": "gleif_lei",
      "family_top": "de_dn8j5yf25m WALMART INC.",
-     "family_size": 10,
+     "family_size": 9,
      "is_top": true,
      "depth": 0,
      "rule": "[compiled employer list"
@@ -5795,12 +5820,67 @@
      "matches": 3,
      "sources": "gleif_lei",
      "family_top": "de_dn8j5yf25m WALMART INC.",
-     "family_size": 10,
+     "family_size": 9,
      "is_top": true,
      "depth": 0,
      "rule": "curated name pin"
     }
    ]
+  },
+  {
+   "key": "SECURITAS SECURITY SERVICES US",
+   "hidden_rows": 95,
+   "as_written": "Securitas Security Services, USA",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 95,
+   "parties_by_best_grade": {
+    "none": 95
+   },
+   "c_evidence_top": [],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "dol_osha": {
+     "grades": {
+      "none": 3
+     },
+     "states": {
+      "CA": 3
+     }
+    },
+    "dol_whd": {
+     "grades": {
+      "none": 5
+     },
+     "states": {
+      "HI": 2,
+      "AK": 1,
+      "OK": 1,
+      "WV": 1
+     }
+    },
+    "fastdol_cross_agency": {
+     "grades": {
+      "none": 86
+     },
+     "states": {
+      "CA": 44,
+      "FL": 6,
+      "MI": 5,
+      "OR": 5,
+      "AK": 3
+     }
+    },
+    "nlrb_cases": {
+     "grades": {
+      "none": 1
+     },
+     "states": {
+      "WA": 1
+     }
+    }
+   },
+   "matched_entities": []
   },
   {
    "key": "WATTS REGULATOR",
@@ -6329,61 +6409,6 @@
      },
      "states": {
       "PA": 93
-     }
-    }
-   },
-   "matched_entities": []
-  },
-  {
-   "key": "SECURITAS SECURITY SERVICES US",
-   "hidden_rows": 93,
-   "as_written": "Securitas Security Services, USA",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 93,
-   "parties_by_best_grade": {
-    "none": 93
-   },
-   "c_evidence_top": [],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "dol_osha": {
-     "grades": {
-      "none": 1
-     },
-     "states": {
-      "CA": 1
-     }
-    },
-    "dol_whd": {
-     "grades": {
-      "none": 5
-     },
-     "states": {
-      "HI": 2,
-      "AK": 1,
-      "OK": 1,
-      "WV": 1
-     }
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "none": 86
-     },
-     "states": {
-      "CA": 44,
-      "FL": 6,
-      "MI": 5,
-      "OR": 5,
-      "AK": 3
-     }
-    },
-    "nlrb_cases": {
-     "grades": {
-      "none": 1
-     },
-     "states": {
-      "WA": 1
      }
     }
    },
@@ -7279,6 +7304,54 @@
    "matched_entities": []
   },
   {
+   "key": "U S POSTAL SERVICE",
+   "hidden_rows": 87,
+   "as_written": "U.S POSTAL SERVICE",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 87,
+   "parties_by_best_grade": {
+    "none": 87
+   },
+   "c_evidence_top": [],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "dol_osha": {
+     "grades": {
+      "none": 5
+     },
+     "states": {
+      "AL": 2,
+      "CA": 2,
+      "MO": 1
+     }
+    },
+    "epa_echo_cases": {
+     "grades": {
+      "none": 3
+     },
+     "states": {
+      "AZ": 1,
+      "MD": 1,
+      "VA": 1
+     }
+    },
+    "fastdol_cross_agency": {
+     "grades": {
+      "none": 79
+     },
+     "states": {
+      "NC": 12,
+      "OR": 12,
+      "IL": 11,
+      "NY": 6,
+      "CA": 5
+     }
+    }
+   },
+   "matched_entities": []
+  },
+  {
    "key": "FIRST STUDENT",
    "hidden_rows": 86,
    "as_written": "First Student, Inc.",
@@ -7496,54 +7569,6 @@
      "rule": "3 candidate families"
     }
    ]
-  },
-  {
-   "key": "U S POSTAL SERVICE",
-   "hidden_rows": 86,
-   "as_written": "U.S POSTAL SERVICE",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 86,
-   "parties_by_best_grade": {
-    "none": 86
-   },
-   "c_evidence_top": [],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "dol_osha": {
-     "grades": {
-      "none": 4
-     },
-     "states": {
-      "AL": 2,
-      "CA": 1,
-      "MO": 1
-     }
-    },
-    "epa_echo_cases": {
-     "grades": {
-      "none": 3
-     },
-     "states": {
-      "AZ": 1,
-      "MD": 1,
-      "VA": 1
-     }
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "none": 79
-     },
-     "states": {
-      "NC": 12,
-      "OR": 12,
-      "IL": 11,
-      "NY": 6,
-      "CA": 5
-     }
-    }
-   },
-   "matched_entities": []
   },
   {
    "key": "FANNIN COUNTY HOSPITAL AUTHORITY",
@@ -8107,10 +8132,10 @@
     "de_db8bypr7cd | BIMBO BAKERIES USA, INC. | gleif_lei | active | US-DE | HORSHAM, PA | lei:549300HOXXHHT7926W92 | names:legal | family df_m9624v1sbg top de_m9624v1sbg size 44 | resolve:- | chain: ultimate_parent: BIMBO BAKERIES USA, INC. [de_db8bypr7cd] -> GRUPO BIMBO S A B DE C V [de_m9624v1sbg] 2021-04-28..open conf 0.95 gleif_rr",
     "de_hdatnde804 | BIMBO BAKERIES USA INC | fmcsa_census | active | - | CONSHOHOCKEN, PA | - | names:legal | no family row (standalone) | resolve:-"
    ],
-   "parties": 98,
+   "parties": 99,
    "parties_by_best_grade": {
     "A": 8,
-    "B": 10,
+    "B": 11,
     "C": 80
    },
    "c_evidence_top": [
@@ -8131,12 +8156,12 @@
     },
     {
      "grade": "B",
-     "evidence": "2 candidate families, one substantial (family of 44 entities); 1 same-named register entit",
-     "matches": 4
+     "evidence": "[event predates recorded ownership: chain to top since 2021-04-28] 2 candidate families, o",
+     "matches": 5
     },
     {
      "grade": "B",
-     "evidence": "[event predates recorded ownership: chain to top since 2021-04-28] 2 candidate families, o",
+     "evidence": "2 candidate families, one substantial (family of 44 entities); 1 same-named register entit",
      "matches": 4
     },
     {
@@ -8148,10 +8173,10 @@
    "parties_by_source": {
     "dol_osha": {
      "grades": {
-      "B": 4
+      "B": 5
      },
      "states": {
-      "CA": 3,
+      "CA": 4,
       "NY": 1
      }
     },
@@ -8210,7 +8235,7 @@
     {
      "entity": "de_db8bypr7cd BIMBO BAKERIES USA, INC.",
      "grade": "B",
-     "matches": 10,
+     "matches": 11,
      "sources": "gleif_lei",
      "family_top": "de_m9624v1sbg GRUPO BIMBO S A B DE C V",
      "family_size": 44,
@@ -13092,6 +13117,50 @@
    ]
   },
   {
+   "key": "BRIDGESTONE FIRESTONE",
+   "hidden_rows": 57,
+   "as_written": "Bridgestone/Firestone, Inc.",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 57,
+   "parties_by_best_grade": {
+    "none": 57
+   },
+   "c_evidence_top": [],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "dol_osha": {
+     "grades": {
+      "none": 1
+     },
+     "states": {
+      "IL": 1
+     }
+    },
+    "epa_echo_cases": {
+     "grades": {
+      "none": 55
+     },
+     "states": {
+      "FL": 7,
+      "IL": 6,
+      "PA": 4,
+      "MA": 3,
+      "NC": 3
+     }
+    },
+    "fastdol_cross_agency": {
+     "grades": {
+      "none": 1
+     },
+     "states": {
+      "IL": 1
+     }
+    }
+   },
+   "matched_entities": []
+  },
+  {
    "key": "CYTEC INDUSTRIES",
    "hidden_rows": 57,
    "as_written": "Cytec Industries, Inc.",
@@ -13308,42 +13377,6 @@
      },
      "states": {
       "TX": 57
-     }
-    }
-   },
-   "matched_entities": []
-  },
-  {
-   "key": "BRIDGESTONE FIRESTONE",
-   "hidden_rows": 56,
-   "as_written": "Bridgestone/Firestone, Inc.",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 56,
-   "parties_by_best_grade": {
-    "none": 56
-   },
-   "c_evidence_top": [],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "epa_echo_cases": {
-     "grades": {
-      "none": 55
-     },
-     "states": {
-      "FL": 7,
-      "IL": 6,
-      "PA": 4,
-      "MA": 3,
-      "NC": 3
-     }
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "none": 1
-     },
-     "states": {
-      "IL": 1
      }
     }
    },
