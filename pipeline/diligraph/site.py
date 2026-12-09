@@ -1989,8 +1989,9 @@ def method_html(sources: list[dict], stats: dict) -> str:
                          ("match", "Check", "The match is compared with the official record", ""),
                          ("cite", "Fix", "Removed or regraded, or a company reply added", "")],
                         "How a correction is handled")
-            + '<p class="small muted after-note">A contact address for corrections will be listed here. Until then '
-              "this is a preview build.</p></div>\n</div></section>\n")
+            + '<p class="small muted after-note">Spot a wrong match? Email '
+              '<a href="mailto:contactunvault@gmail.com">contactunvault@gmail.com</a> with the company and the record.</p>'
+              "</div>\n</div></section>\n")
     return page("Method", body, current="method",
                 description=f"How {config.PRODUCT} collects public records, ties them to company families, grades each match, and what it does not cover.")
 
