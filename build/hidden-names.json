@@ -2,27 +2,27 @@
  "names": [
   {
    "key": "US POSTAL SERVICE",
-   "hidden_rows": 855,
+   "hidden_rows": 863,
    "as_written": "US. POSTAL SERVICE",
    "entities_total": 0,
    "entities": [],
-   "parties": 855,
+   "parties": 863,
    "parties_by_best_grade": {
-    "none": 855
+    "none": 863
    },
    "c_evidence_top": [],
    "ab_evidence_top": [],
    "parties_by_source": {
     "dol_osha": {
      "grades": {
-      "none": 59
+      "none": 67
      },
      "states": {
-      "CA": 8,
-      "TN": 6,
-      "AL": 4,
-      "IA": 4,
-      "NJ": 4
+      "CA": 9,
+      "TN": 7,
+      "VA": 7,
+      "AL": 5,
+      "IA": 5
      }
     },
     "epa_echo_cases": {
@@ -686,10 +686,10 @@
     "de_9dpsx7e1nk | UNITED PARCEL SERVICE, INC. | gleif_lei | active | US-DE | Wilmington, DE | lei:D01LMJZU09ULLNCY6Z23 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:survivor of de_v2t328vq1v",
     "de_v2t328vq1v | UNITED PARCEL SERVICE INC | sec_edgar | merged->de_9dpsx7e1nk | US-DE | ATLANTA, GA | cik:0001090727,ticker:UPS | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:merged:name"
    ],
-   "parties": 453,
+   "parties": 456,
    "parties_by_best_grade": {
     "A": 7,
-    "B": 106,
+    "B": 109,
     "C": 340
    },
    "c_evidence_top": [
@@ -702,7 +702,7 @@
     {
      "grade": "B",
      "evidence": "curated name pin: United Parcel Service is the parcel delivery company UPS; the group pare",
-     "matches": 106
+     "matches": 109
     },
     {
      "grade": "A",
@@ -725,14 +725,14 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 24
+      "B": 27
      },
      "states": {
       "CA": 5,
+      "TX": 4,
       "MA": 3,
-      "TX": 3,
       "DE": 2,
-      "ME": 2
+      "KS": 2
      }
     },
     "dol_whd": {
@@ -810,7 +810,7 @@
     {
      "entity": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "grade": "B",
-     "matches": 106,
+     "matches": 109,
      "sources": "gleif_lei",
      "family_top": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "family_size": 19,
@@ -1305,9 +1305,9 @@
     "de_tvpzah41sj | WALMART INC. | dol_form5500 | merged->de_dn8j5yf25m | - | BENTONVILLE, AR | - | names:legal | family df_dn8j5yf25m top de_dn8j5yf25m size 9 | resolve:merged:ein",
     "de_xdhc5zxjyg | Walmart Inc. | sec_edgar | merged->de_dn8j5yf25m | US-DE | BENTONVILLE, AR | cik:0000104169,ticker:WMT | names:legal,former | family df_dn8j5yf25m top de_dn8j5yf25m size 9 | resolve:merged:name"
    ],
-   "parties": 263,
+   "parties": 265,
    "parties_by_best_grade": {
-    "B": 63,
+    "B": 65,
     "C": 200
    },
    "c_evidence_top": [
@@ -1320,7 +1320,7 @@
     {
      "grade": "B",
      "evidence": "one candidate family, established single-word name: no other family carries the key 'WALMA",
-     "matches": 63
+     "matches": 65
     }
    ],
    "parties_by_source": {
@@ -1338,7 +1338,7 @@
     },
     "court_cases": {
      "grades": {
-      "B": 5
+      "B": 6
      },
      "states": {}
     },
@@ -1356,10 +1356,11 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 1
+      "B": 2
      },
      "states": {
-      "NV": 1
+      "NV": 1,
+      "TX": 1
      }
     },
     "eeoc_press": {
@@ -1442,7 +1443,7 @@
     {
      "entity": "de_dn8j5yf25m WALMART INC.",
      "grade": "B",
-     "matches": 63,
+     "matches": 65,
      "sources": "gleif_lei",
      "family_top": "de_dn8j5yf25m WALMART INC.",
      "family_size": 9,
@@ -1521,21 +1522,21 @@
   },
   {
    "key": "AKORN",
-   "hidden_rows": 183,
+   "hidden_rows": 184,
    "as_written": "Akorn, Inc.",
    "entities_total": 2,
    "entities": [
     "de_kmpc9c1rzk | Akorn, Inc. | gleif_lei | inactive | US-LA | Lake Forest, IL | lei:549300REUQNNF5W5TA64 | names:legal | family df_kmpc9c1rzk top de_kmpc9c1rzk size 1 | resolve:survivor of de_tyf0r465p3",
     "de_tyf0r465p3 | AKORN INC | sec_edgar | merged->de_kmpc9c1rzk | US-LA | LAKE FOREST, IL | cik:0000003116 | names:legal | family df_kmpc9c1rzk top de_kmpc9c1rzk size 1 | resolve:merged:name"
    ],
-   "parties": 183,
+   "parties": 184,
    "parties_by_best_grade": {
-    "C": 183
+    "C": 184
    },
    "c_evidence_top": [
     {
      "evidence": "one candidate family, single-word name: legal name 'AKORN INC' of [de_kmpc9c1rzk] (merged ",
-     "matches": 183
+     "matches": 184
     }
    ],
    "ab_evidence_top": [],
@@ -1558,7 +1559,7 @@
     },
     "sec_enforcement": {
      "grades": {
-      "C": 1
+      "C": 2
      },
      "states": {}
     }
@@ -1567,7 +1568,7 @@
     {
      "entity": "de_kmpc9c1rzk Akorn, Inc.",
      "grade": "C",
-     "matches": 183,
+     "matches": 184,
      "sources": "gleif_lei",
      "family_top": "de_kmpc9c1rzk Akorn, Inc.",
      "family_size": 1,
@@ -1863,23 +1864,23 @@
   },
   {
    "key": "SCA PHARMACEUTICALS",
-   "hidden_rows": 164,
+   "hidden_rows": 165,
    "as_written": "SCA Pharmaceuticals, LLC.",
    "entities_total": 0,
    "entities": [],
-   "parties": 164,
+   "parties": 165,
    "parties_by_best_grade": {
-    "none": 164
+    "none": 165
    },
    "c_evidence_top": [],
    "ab_evidence_top": [],
    "parties_by_source": {
     "dol_osha": {
      "grades": {
-      "none": 1
+      "none": 2
      },
      "states": {
-      "CT": 1
+      "CT": 2
      }
     },
     "openfda_enforcement": {
@@ -2079,9 +2080,9 @@
     "de_t3cwe67nj2 | Target Corporation | gleif_lei | active | US-MN | Minneapolis, MN | lei:8WDDFXB5T1Z6J0XC1L66 | names:legal | family df_t3cwe67nj2 top de_t3cwe67nj2 size 3 | resolve:survivor of de_nzjss8bnfn,de_v6yj5b1gep",
     "de_v6yj5b1gep | TARGET CORPORATION | dol_form5500 | merged->de_t3cwe67nj2 | - | BROOKLYN PARK, MN | - | names:legal | family df_t3cwe67nj2 top de_t3cwe67nj2 size 3 | resolve:merged:ein"
    ],
-   "parties": 466,
+   "parties": 468,
    "parties_by_best_grade": {
-    "B": 308,
+    "B": 310,
     "C": 158
    },
    "c_evidence_top": [
@@ -2111,7 +2112,7 @@
     {
      "grade": "B",
      "evidence": "3 candidate families, one substantial (ticker TGT); 2 same-named register entities elsewhe",
-     "matches": 19
+     "matches": 21
     }
    ],
    "parties_by_source": {
@@ -2135,14 +2136,14 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 18
+      "B": 20
      },
      "states": {
       "MA": 7,
       "NY": 4,
       "CT": 2,
       "ME": 2,
-      "MO": 1
+      "RI": 2
      }
     },
     "eeoc_press": {
@@ -2204,7 +2205,7 @@
     {
      "entity": "de_t3cwe67nj2 Target Corporation",
      "grade": "B",
-     "matches": 308,
+     "matches": 310,
      "sources": "gleif_lei",
      "family_top": "de_t3cwe67nj2 Target Corporation",
      "family_size": 3,
@@ -2422,7 +2423,7 @@
   },
   {
    "key": "HEALTHCARE SERVICES GROUP",
-   "hidden_rows": 148,
+   "hidden_rows": 151,
    "as_written": "Healthcare Services Group, Inc.",
    "entities_total": 4,
    "entities": [
@@ -2431,19 +2432,19 @@
     "de_j8547yzq6f | HEALTHCARE SERVICES GROUP, INC. | dol_form5500 | merged->de_22hkmfph8c | - | BENSALEM, PA | - | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:merged:ein",
     "de_nedy0z3awm | HOSPITAL SERVICES GROUP, INC. | dol_form5500 | active | - | JEFFERSON CITY, MO | - | names:trading | family df_nedy0z3awm top de_nedy0z3awm size 1 | resolve:-"
    ],
-   "parties": 150,
+   "parties": 153,
    "parties_by_best_grade": {
     "A": 2,
-    "C": 148
+    "C": 151
    },
    "c_evidence_top": [
     {
      "evidence": "2 candidate families: legal name 'HEALTHCARE SERVICES GROUP INC' of [de_22hkmfph8c] (merge",
-     "matches": 148
+     "matches": 151
     },
     {
      "evidence": "2 candidate families: trading name 'HEALTHCARE SERVICES GROUP' of [de_nedy0z3awm]; no addr",
-     "matches": 148
+     "matches": 151
     }
    ],
    "ab_evidence_top": [
@@ -2456,13 +2457,13 @@
    "parties_by_source": {
     "dol_osha": {
      "grades": {
-      "C": 7
+      "C": 8
      },
      "states": {
       "CA": 2,
+      "IL": 2,
       "AR": 1,
       "CT": 1,
-      "IL": 1,
       "NJ": 1
      }
     },
@@ -2495,7 +2496,7 @@
     },
     "sec_enforcement": {
      "grades": {
-      "C": 1
+      "C": 3
      },
      "states": {}
     }
@@ -2504,7 +2505,7 @@
     {
      "entity": "de_22hkmfph8c Healthcare Services Group, Inc.",
      "grade": "C",
-     "matches": 148,
+     "matches": 151,
      "sources": "gleif_lei",
      "family_top": "de_22hkmfph8c Healthcare Services Group, Inc.",
      "family_size": 1,
@@ -2515,7 +2516,7 @@
     {
      "entity": "de_nedy0z3awm HOSPITAL SERVICES GROUP, INC.",
      "grade": "C",
-     "matches": 148,
+     "matches": 151,
      "sources": "dol_form5500",
      "family_top": "de_nedy0z3awm HOSPITAL SERVICES GROUP, INC.",
      "family_size": 1,
@@ -3306,9 +3307,9 @@
     "de_qn6prfb0fk | PHARMACIA CORP /DE/ | sec_edgar | active | US-DE | PEAPACK, NJ | cik:0000067686 | names:former | family df_qn6prfb0fk top de_qn6prfb0fk size 1 | resolve:refused:only_non_us_namesakes",
     "de_w80zyn9tgj | MONSANTO COMPANY | gleif_lei | active | US-DE | Saint Louis, MO | lei:NONUZEX43GHIPSVDD938 | names:legal | family df_pbbjpfhdgc top de_pbbjpfhdgc size 110 | resolve:survivor of de_c0sbmw1tws | chain: ultimate_parent: MONSANTO COMPANY [de_w80zyn9tgj] -> Bayer Aktiengesellschaft [de_pbbjpfhdgc] 2019-09-03..open conf 0.95 gleif_rr"
    ],
-   "parties": 178,
+   "parties": 179,
    "parties_by_best_grade": {
-    "B": 47,
+    "B": 48,
     "C": 131
    },
    "c_evidence_top": [
@@ -3325,7 +3326,7 @@
     {
      "grade": "B",
      "evidence": "[event predates recorded ownership: chain to top since 2019-09-03] 2 candidate families, o",
-     "matches": 41
+     "matches": 42
     },
     {
      "grade": "B",
@@ -3372,7 +3373,7 @@
     },
     "sec_enforcement": {
      "grades": {
-      "B": 3
+      "B": 4
      },
      "states": {}
     },
@@ -3409,7 +3410,7 @@
     {
      "entity": "de_w80zyn9tgj MONSANTO COMPANY",
      "grade": "B",
-     "matches": 47,
+     "matches": 48,
      "sources": "gleif_lei",
      "family_top": "de_pbbjpfhdgc Bayer Aktiengesellschaft",
      "family_size": 110,
@@ -3477,10 +3478,10 @@
     "de_6wfkh84dcc | DOLLAR GENERAL CORPORATION | dol_form5500 | merged->de_5nwkx3fc27 | - | GOODLETTSVILLE, TN | - | names:legal | family df_5nwkx3fc27 top de_5nwkx3fc27 size 1 | resolve:merged:ein",
     "de_zmhkfdea8v | DOLLAR GENERAL CORP | sec_edgar | merged->de_5nwkx3fc27 | US-TN | GOODLETTSVILLE, TN | cik:0000029534,ticker:DG | names:legal | family df_5nwkx3fc27 top de_5nwkx3fc27 size 1 | resolve:merged:name"
    ],
-   "parties": 214,
+   "parties": 216,
    "parties_by_best_grade": {
     "A": 31,
-    "B": 58,
+    "B": 60,
     "C": 125
    },
    "c_evidence_top": [
@@ -3493,7 +3494,7 @@
     {
      "grade": "B",
      "evidence": "one candidate family, established name: no other family carries the key 'DOLLAR GENERAL', ",
-     "matches": 58
+     "matches": 60
     },
     {
      "grade": "A",
@@ -3522,7 +3523,7 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 41
+      "B": 43
      },
      "states": {
       "PA": 12,
@@ -3603,7 +3604,7 @@
     {
      "entity": "de_5nwkx3fc27 DOLLAR GENERAL CORPORATION",
      "grade": "B",
-     "matches": 58,
+     "matches": 60,
      "sources": "gleif_lei",
      "family_top": "de_5nwkx3fc27 DOLLAR GENERAL CORPORATION",
      "family_size": 1,
@@ -3740,9 +3741,9 @@
     "de_p9b3v2chas | INTERNATIONAL PAPER COMPANY | dol_form5500 | merged->de_3t7es9cszf | - | MEMPHIS, TN | - | names:legal | family df_3t7es9cszf top de_3t7es9cszf size 4 | resolve:merged:ein",
     "de_qztz32ah8a | INTERNATIONAL PAPER CO | sec_edgar | active | - | -, - | cik:0001283246 | names:legal | no family row (standalone) | resolve:refused:key_on_several_sec (gleif de_3t7es9cszf)"
    ],
-   "parties": 264,
+   "parties": 265,
    "parties_by_best_grade": {
-    "B": 148,
+    "B": 149,
     "C": 116
    },
    "c_evidence_top": [
@@ -3764,16 +3765,16 @@
     {
      "grade": "B",
      "evidence": "3 candidate families, one substantial (ticker INPAP); 1 same-named register entities elsew",
-     "matches": 12
+     "matches": 13
     }
    ],
    "parties_by_source": {
     "dol_osha": {
      "grades": {
-      "B": 11
+      "B": 12
      },
      "states": {
-      "ME": 3,
+      "ME": 4,
       "MS": 2,
       "TX": 2,
       "VA": 2,
@@ -3829,7 +3830,7 @@
     {
      "entity": "de_3t7es9cszf INTERNATIONAL PAPER COMPANY",
      "grade": "B",
-     "matches": 148,
+     "matches": 149,
      "sources": "gleif_lei",
      "family_top": "de_3t7es9cszf INTERNATIONAL PAPER COMPANY",
      "family_size": 4,
@@ -4199,9 +4200,9 @@
     "de_qwzwn06yey | OTIS ELEVATOR COMPANY LIMITED | gleif_lei | active | FJ | SUVA, FJ-12 | lei:549300BYQWI3HCTTII40 | names:legal | family df_2tsx37vhs2 top de_2tsx37vhs2 size 54 | resolve:- | chain: ultimate_parent: OTIS ELEVATOR COMPANY LIMITED [de_qwzwn06yey] -> OTIS WORLDWIDE CORPORATION [de_2tsx37vhs2] 2020-12-08..open conf 0.95 gleif_rr",
     "de_v6bze89t5e | OTIS ELEVATOR CO (INDIA)LTD | gleif_lei | active | IN | MUMBAI, IN-MH | lei:335800VZ3YV1BFB7LZ64 | names:legal,former | family df_2tsx37vhs2 top de_2tsx37vhs2 size 54 | resolve:- | chain: ultimate_parent: OTIS ELEVATOR CO (INDIA)LTD [de_v6bze89t5e] -> OTIS WORLDWIDE CORPORATION [de_2tsx37vhs2] 2020-04-02..open conf 0.95 gleif_rr"
    ],
-   "parties": 121,
+   "parties": 122,
    "parties_by_best_grade": {
-    "B": 10,
+    "B": 11,
     "C": 111
    },
    "c_evidence_top": [
@@ -4214,7 +4215,7 @@
     {
      "grade": "B",
      "evidence": "[event predates recorded ownership: chain to top since 2020-04-03] 2 candidate families, o",
-     "matches": 7
+     "matches": 8
     },
     {
      "grade": "B",
@@ -4234,6 +4235,14 @@
       "B": 1
      },
      "states": {}
+    },
+    "dol_osha": {
+     "grades": {
+      "B": 1
+     },
+     "states": {
+      "MA": 1
+     }
     },
     "epa_echo_cases": {
      "grades": {
@@ -4274,7 +4283,7 @@
     {
      "entity": "de_06gcrvsbg8 OTIS ELEVATOR COMPANY",
      "grade": "B",
-     "matches": 10,
+     "matches": 11,
      "sources": "gleif_lei",
      "family_top": "de_2tsx37vhs2 OTIS WORLDWIDE CORPORATION",
      "family_size": 54,
@@ -4782,9 +4791,9 @@
    "entities": [
     "de_xdhc5zxjyg | Walmart Inc. | sec_edgar | merged->de_dn8j5yf25m | US-DE | BENTONVILLE, AR | cik:0000104169,ticker:WMT | names:former | family df_dn8j5yf25m top de_dn8j5yf25m size 9 | resolve:merged:name"
    ],
-   "parties": 192,
+   "parties": 193,
    "parties_by_best_grade": {
-    "B": 87,
+    "B": 88,
     "C": 105
    },
    "c_evidence_top": [
@@ -4797,7 +4806,7 @@
     {
      "grade": "B",
      "evidence": "curated name pin: Wal-Mart Stores, Inc. is the former name of Walmart Inc. ('WAL MART STOR",
-     "matches": 87
+     "matches": 88
     }
    ],
    "parties_by_source": {
@@ -4809,9 +4818,10 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 1
+      "B": 2
      },
      "states": {
+      "DE": 1,
       "FL": 1
      }
     },
@@ -4881,7 +4891,7 @@
     {
      "entity": "de_dn8j5yf25m WALMART INC.",
      "grade": "B",
-     "matches": 87,
+     "matches": 88,
      "sources": "gleif_lei",
      "family_top": "de_dn8j5yf25m WALMART INC.",
      "family_size": 9,
@@ -5848,6 +5858,137 @@
    ]
   },
   {
+   "key": "KERRY",
+   "hidden_rows": 95,
+   "as_written": "Kerry, Inc.",
+   "entities_total": 3,
+   "entities": [
+    "de_57rw0wxqyq | KERRY INC. | dol_form5500 | active | - | BELOIT, WI | - | names:legal | family df_57rw0wxqyq top de_57rw0wxqyq size 1 | resolve:-",
+    "de_fnjnr5xjxz | KERRY INC. | gleif_lei | active | US-DE | BELOIT, WI | lei:254900WC09LFTFJ6YC87 | names:legal | family df_0g0npj85zt top de_0g0npj85zt size 9 | resolve:- | chain: ultimate_parent: KERRY INC. [de_fnjnr5xjxz] -> KERRY GROUP PUBLIC LIMITED COMPANY [de_0g0npj85zt] 1983-10-05..open conf 0.95 gleif_rr",
+    "de_t5wr4xckmf | THE KERRY COMPANY, INC. | dol_form5500 | active | - | ALLISON PARK, PA | - | names:legal | family df_t5wr4xckmf top de_t5wr4xckmf size 1 | resolve:-"
+   ],
+   "parties": 95,
+   "parties_by_best_grade": {
+    "C": 95
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'THE KERRY COMPANY, INC.' of [de_t5wr4xckmf]; no address ",
+     "matches": 84
+    },
+    {
+     "evidence": "2 candidate families: legal name 'KERRY INC.' of [de_fnjnr5xjxz]; party's own address Belo",
+     "matches": 68
+    },
+    {
+     "evidence": "2 candidate families: legal name 'KERRY INC.' of [de_fnjnr5xjxz]; no address or identifier",
+     "matches": 14
+    },
+    {
+     "evidence": "3 candidate families: legal name 'KERRY INC.' of [de_57rw0wxqyq]; no address or identifier",
+     "matches": 11
+    }
+   ],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "doj_corporate_crime": {
+     "grades": {
+      "C": 2
+     },
+     "states": {}
+    },
+    "doj_press": {
+     "grades": {
+      "C": 1
+     },
+     "states": {}
+    },
+    "dol_osha": {
+     "grades": {
+      "C": 3
+     },
+     "states": {
+      "GA": 2,
+      "MO": 1
+     }
+    },
+    "epa_echo_cases": {
+     "grades": {
+      "C": 5
+     },
+     "states": {
+      "WI": 3,
+      "GA": 1,
+      "IL": 1
+     }
+    },
+    "fastdol_cross_agency": {
+     "grades": {
+      "C": 12
+     },
+     "states": {
+      "WI": 6,
+      "IL": 3,
+      "MO": 2,
+      "CA": 1
+     }
+    },
+    "fda_warning_letters": {
+     "grades": {
+      "C": 2
+     },
+     "states": {
+      "WI": 1
+     }
+    },
+    "openfda_enforcement": {
+     "grades": {
+      "C": 70
+     },
+     "states": {
+      "WI": 68,
+      "GA": 1,
+      "IL": 1
+     }
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_fnjnr5xjxz KERRY INC.",
+     "grade": "C",
+     "matches": 95,
+     "sources": "gleif_lei",
+     "family_top": "de_0g0npj85zt KERRY GROUP PUBLIC LIMITED COMPANY",
+     "family_size": 9,
+     "is_top": false,
+     "depth": 1,
+     "rule": "2 candidate families"
+    },
+    {
+     "entity": "de_t5wr4xckmf THE KERRY COMPANY, INC.",
+     "grade": "C",
+     "matches": 95,
+     "sources": "dol_form5500",
+     "family_top": "de_t5wr4xckmf THE KERRY COMPANY, INC.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "2 candidate families"
+    },
+    {
+     "entity": "de_57rw0wxqyq KERRY INC.",
+     "grade": "C",
+     "matches": 11,
+     "sources": "dol_form5500",
+     "family_top": "de_57rw0wxqyq KERRY INC.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "3 candidate families"
+    }
+   ]
+  },
+  {
    "key": "SECURITAS SECURITY SERVICES US",
    "hidden_rows": 95,
    "as_written": "Securitas Security Services, USA",
@@ -6009,9 +6150,9 @@
     "de_ss617kybf9 | JOHNSON CONTROLS INC | sec_edgar | merged->de_z8h33s560q | US-WI | MILWAUKEE, WI | cik:0000053669 | names:legal | family df_a2k1jfrqcw top de_a2k1jfrqcw size 3 | resolve:merged:name | chain: ultimate_parent: JOHNSON CONTROLS, INC. [de_z8h33s560q] -> JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026 [de_a2k1jfrqcw] 2012-06-27..open conf 0.95 gleif_rr",
     "de_z8h33s560q | JOHNSON CONTROLS, INC. | gleif_lei | active | US-WI | MILWAUKEE, WI | lei:3LB2NG8VUULSCV2NO430 | names:legal | family df_a2k1jfrqcw top de_a2k1jfrqcw size 3 | resolve:survivor of de_5b9hx51ajc,de_ss617kybf9 | chain: ultimate_parent: JOHNSON CONTROLS, INC. [de_z8h33s560q] -> JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026 [de_a2k1jfrqcw] 2012-06-27..open conf 0.95 gleif_rr"
    ],
-   "parties": 152,
+   "parties": 153,
    "parties_by_best_grade": {
-    "B": 58,
+    "B": 59,
     "C": 94
    },
    "c_evidence_top": [
@@ -6024,7 +6165,7 @@
     {
      "grade": "B",
      "evidence": "[event predates recorded ownership: chain to top since 2012-06-27] curated name pin: Johns",
-     "matches": 39
+     "matches": 40
     },
     {
      "grade": "B",
@@ -6041,10 +6182,11 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 1
+      "B": 2
      },
      "states": {
-      "KY": 1
+      "KY": 1,
+      "TX": 1
      }
     },
     "eeoc_press": {
@@ -6126,144 +6268,13 @@
     {
      "entity": "de_z8h33s560q JOHNSON CONTROLS, INC.",
      "grade": "B",
-     "matches": 58,
+     "matches": 59,
      "sources": "gleif_lei",
      "family_top": "de_a2k1jfrqcw JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026",
      "family_size": 3,
      "is_top": false,
      "depth": 1,
      "rule": "[event predates recorded ownership"
-    }
-   ]
-  },
-  {
-   "key": "KERRY",
-   "hidden_rows": 94,
-   "as_written": "Kerry, Inc.",
-   "entities_total": 3,
-   "entities": [
-    "de_57rw0wxqyq | KERRY INC. | dol_form5500 | active | - | BELOIT, WI | - | names:legal | family df_57rw0wxqyq top de_57rw0wxqyq size 1 | resolve:-",
-    "de_fnjnr5xjxz | KERRY INC. | gleif_lei | active | US-DE | BELOIT, WI | lei:254900WC09LFTFJ6YC87 | names:legal | family df_0g0npj85zt top de_0g0npj85zt size 9 | resolve:- | chain: ultimate_parent: KERRY INC. [de_fnjnr5xjxz] -> KERRY GROUP PUBLIC LIMITED COMPANY [de_0g0npj85zt] 1983-10-05..open conf 0.95 gleif_rr",
-    "de_t5wr4xckmf | THE KERRY COMPANY, INC. | dol_form5500 | active | - | ALLISON PARK, PA | - | names:legal | family df_t5wr4xckmf top de_t5wr4xckmf size 1 | resolve:-"
-   ],
-   "parties": 94,
-   "parties_by_best_grade": {
-    "C": 94
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'THE KERRY COMPANY, INC.' of [de_t5wr4xckmf]; no address ",
-     "matches": 84
-    },
-    {
-     "evidence": "2 candidate families: legal name 'KERRY INC.' of [de_fnjnr5xjxz]; party's own address Belo",
-     "matches": 68
-    },
-    {
-     "evidence": "2 candidate families: legal name 'KERRY INC.' of [de_fnjnr5xjxz]; no address or identifier",
-     "matches": 14
-    },
-    {
-     "evidence": "3 candidate families: legal name 'KERRY INC.' of [de_57rw0wxqyq]; no address or identifier",
-     "matches": 10
-    }
-   ],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "doj_corporate_crime": {
-     "grades": {
-      "C": 2
-     },
-     "states": {}
-    },
-    "doj_press": {
-     "grades": {
-      "C": 1
-     },
-     "states": {}
-    },
-    "dol_osha": {
-     "grades": {
-      "C": 2
-     },
-     "states": {
-      "GA": 1,
-      "MO": 1
-     }
-    },
-    "epa_echo_cases": {
-     "grades": {
-      "C": 5
-     },
-     "states": {
-      "WI": 3,
-      "GA": 1,
-      "IL": 1
-     }
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "C": 12
-     },
-     "states": {
-      "WI": 6,
-      "IL": 3,
-      "MO": 2,
-      "CA": 1
-     }
-    },
-    "fda_warning_letters": {
-     "grades": {
-      "C": 2
-     },
-     "states": {
-      "WI": 1
-     }
-    },
-    "openfda_enforcement": {
-     "grades": {
-      "C": 70
-     },
-     "states": {
-      "WI": 68,
-      "GA": 1,
-      "IL": 1
-     }
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_fnjnr5xjxz KERRY INC.",
-     "grade": "C",
-     "matches": 94,
-     "sources": "gleif_lei",
-     "family_top": "de_0g0npj85zt KERRY GROUP PUBLIC LIMITED COMPANY",
-     "family_size": 9,
-     "is_top": false,
-     "depth": 1,
-     "rule": "2 candidate families"
-    },
-    {
-     "entity": "de_t5wr4xckmf THE KERRY COMPANY, INC.",
-     "grade": "C",
-     "matches": 94,
-     "sources": "dol_form5500",
-     "family_top": "de_t5wr4xckmf THE KERRY COMPANY, INC.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "2 candidate families"
-    },
-    {
-     "entity": "de_57rw0wxqyq KERRY INC.",
-     "grade": "C",
-     "matches": 10,
-     "sources": "dol_form5500",
-     "family_top": "de_57rw0wxqyq KERRY INC.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "3 candidate families"
     }
    ]
   },
@@ -6536,6 +6547,56 @@
       "none": 92
      },
      "states": {}
+    }
+   },
+   "matched_entities": []
+  },
+  {
+   "key": "U S POSTAL SERVICE",
+   "hidden_rows": 92,
+   "as_written": "U.S POSTAL SERVICE",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 92,
+   "parties_by_best_grade": {
+    "none": 92
+   },
+   "c_evidence_top": [],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "dol_osha": {
+     "grades": {
+      "none": 10
+     },
+     "states": {
+      "AL": 3,
+      "CA": 2,
+      "OR": 2,
+      "FL": 1,
+      "MO": 1
+     }
+    },
+    "epa_echo_cases": {
+     "grades": {
+      "none": 3
+     },
+     "states": {
+      "AZ": 1,
+      "MD": 1,
+      "VA": 1
+     }
+    },
+    "fastdol_cross_agency": {
+     "grades": {
+      "none": 79
+     },
+     "states": {
+      "NC": 12,
+      "OR": 12,
+      "IL": 11,
+      "NY": 6,
+      "CA": 5
+     }
     }
    },
    "matched_entities": []
@@ -6815,56 +6876,6 @@
      "rule": "curated name pin"
     }
    ]
-  },
-  {
-   "key": "U S POSTAL SERVICE",
-   "hidden_rows": 90,
-   "as_written": "U.S POSTAL SERVICE",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 90,
-   "parties_by_best_grade": {
-    "none": 90
-   },
-   "c_evidence_top": [],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "dol_osha": {
-     "grades": {
-      "none": 8
-     },
-     "states": {
-      "AL": 3,
-      "CA": 2,
-      "FL": 1,
-      "MO": 1,
-      "OR": 1
-     }
-    },
-    "epa_echo_cases": {
-     "grades": {
-      "none": 3
-     },
-     "states": {
-      "AZ": 1,
-      "MD": 1,
-      "VA": 1
-     }
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "none": 79
-     },
-     "states": {
-      "NC": 12,
-      "OR": 12,
-      "IL": 11,
-      "NY": 6,
-      "CA": 5
-     }
-    }
-   },
-   "matched_entities": []
   },
   {
    "key": "WACO",
@@ -8933,32 +8944,8 @@
    ]
   },
   {
-   "key": "PITA PAL FOODS",
-   "hidden_rows": 75,
-   "as_written": "Pita Pal Foods LP",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 75,
-   "parties_by_best_grade": {
-    "none": 75
-   },
-   "c_evidence_top": [],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "openfda_enforcement": {
-     "grades": {
-      "none": 75
-     },
-     "states": {
-      "TX": 75
-     }
-    }
-   },
-   "matched_entities": []
-  },
-  {
    "key": "ASHLAND",
-   "hidden_rows": 74,
+   "hidden_rows": 75,
    "as_written": "Ashland, Inc.",
    "entities_total": 6,
    "entities": [
@@ -8969,26 +8956,26 @@
     "de_maf68aw3hf | ASHLAND INC. | sec_edgar | active | US-DE | WILMINGTON, DE | cik:0001674862,ticker:ASH | names:legal,former | family df_maf68aw3hf top de_maf68aw3hf size 1 | resolve:survivor of de_fg94bj9den",
     "de_r0x22fmcvs | ASHLAND LLC | gleif_lei | active | US-KY | Wilmington, DE | lei:6O4MRU8C1MS0K34UQF79 | names:legal,former | family df_r0x22fmcvs top de_r0x22fmcvs size 1 | resolve:survivor of de_522mxg2wns"
    ],
-   "parties": 74,
+   "parties": 75,
    "parties_by_best_grade": {
-    "C": 74
+    "C": 75
    },
    "c_evidence_top": [
     {
      "evidence": "4 candidate families: legal name 'ASHLAND INC.' of [de_2f3w6bv2n3]; no address or identifi",
-     "matches": 74
+     "matches": 75
     },
     {
      "evidence": "4 candidate families: legal name 'ASHLAND INC.' of [de_maf68aw3hf] (merged duplicate [de_f",
-     "matches": 74
+     "matches": 75
     },
     {
      "evidence": "4 candidate families: legal name 'ASHLAND LLC' of [de_r0x22fmcvs] (merged duplicate [de_52",
-     "matches": 74
+     "matches": 75
     },
     {
      "evidence": "4 candidate families: legal name 'ASHLAND INC' of [de_7yn9h93y42]; no address or identifie",
-     "matches": 73
+     "matches": 74
     }
    ],
    "ab_evidence_top": [],
@@ -9019,13 +9006,19 @@
       "NJ": 1,
       "OH": 1
      }
+    },
+    "sec_enforcement": {
+     "grades": {
+      "C": 1
+     },
+     "states": {}
     }
    },
    "matched_entities": [
     {
      "entity": "de_2f3w6bv2n3 ASHLAND INC.",
      "grade": "C",
-     "matches": 74,
+     "matches": 75,
      "sources": "gleif_lei",
      "family_top": "de_2f3w6bv2n3 ASHLAND INC.",
      "family_size": 13,
@@ -9036,7 +9029,7 @@
     {
      "entity": "de_7yn9h93y42 ASHLAND INC",
      "grade": "C",
-     "matches": 74,
+     "matches": 75,
      "sources": "sec_edgar",
      "family_top": "de_7yn9h93y42 ASHLAND INC",
      "family_size": 1,
@@ -9047,7 +9040,7 @@
     {
      "entity": "de_maf68aw3hf ASHLAND INC.",
      "grade": "C",
-     "matches": 74,
+     "matches": 75,
      "sources": "sec_edgar",
      "family_top": "de_maf68aw3hf ASHLAND INC.",
      "family_size": 1,
@@ -9058,7 +9051,7 @@
     {
      "entity": "de_r0x22fmcvs ASHLAND LLC",
      "grade": "C",
-     "matches": 74,
+     "matches": 75,
      "sources": "gleif_lei",
      "family_top": "de_r0x22fmcvs ASHLAND LLC",
      "family_size": 1,
@@ -9067,6 +9060,30 @@
      "rule": "4 candidate families"
     }
    ]
+  },
+  {
+   "key": "PITA PAL FOODS",
+   "hidden_rows": 75,
+   "as_written": "Pita Pal Foods LP",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 75,
+   "parties_by_best_grade": {
+    "none": 75
+   },
+   "c_evidence_top": [],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "openfda_enforcement": {
+     "grades": {
+      "none": 75
+     },
+     "states": {
+      "TX": 75
+     }
+    }
+   },
+   "matched_entities": []
   },
   {
    "key": "COOPER INDUSTRIES",
@@ -9078,7 +9095,7 @@
     "de_e12gzvzaa9 | Cooper Industries Unlimited Co | sec_edgar | active | - | DUBLIN 4, - | cik:0001584296 | names:former | no family row (standalone) | resolve:refused:namesakes_contradicted",
     "de_jmtc9qve2w | Cooper Industries plc | sec_edgar | active | - | DUBLIN 2, - | cik:0001141982 | names:legal,former | no family row (standalone) | resolve:refused:namesakes_contradicted",
     "de_m020ryqyh0 | Cooper Industries, Ltd. | sec_edgar | active | - | HOUSTON, TX | cik:0001505206 | names:legal | no family row (standalone) | resolve:refused:only_non_us_namesakes",
-    "de_qa5ecv4v3b | COOPER INDUSTRIES (ELECTRICAL) INC. | gleif_lei | active | CA-ON | Mississauga, CA-ON | lei:549300M2CB50TFDHZJ95 | names:legal | family df_y50qrc5yap top de_y50qrc5yap size 48 | resolve:- | chain: ultimate_parent: COOPER INDUSTRIES (ELECTRICAL) INC. [de_qa5ecv4v3b] -> EATON CORPORATION PUBLIC LIMITED COMPANY [de_y50qrc5yap] 2018-03-05..open conf 0.95 gleif_rr",
+    "de_qa5ecv4v3b | COOPER INDUSTRIES (ELECTRICAL) INC. | gleif_lei | active | CA-ON | Mississauga, CA-ON | lei:549300M2CB50TFDHZJ95 | names:legal | family df_y50qrc5yap top de_y50qrc5yap size 40 | resolve:- | chain: ultimate_parent: COOPER INDUSTRIES (ELECTRICAL) INC. [de_qa5ecv4v3b] -> EATON CORPORATION PUBLIC LIMITED COMPANY [de_y50qrc5yap] 2018-03-05..open conf 0.95 gleif_rr",
     "de_y4sywt6c8r | EATON HOLDING (UK) II LIMITED | gleif_lei | active | GB | ROYAL LEAMINGTON SPA, GB-WAR | lei:549300OPUII9JSU1JF44 | names:former | no family row (standalone) | resolve:- | chain: - ; ignored stale: direct_parent: EATON HOLDING (UK) II LIMITED [de_y4sywt6c8r] -> EATON ELECTRIC HOLDINGS LLC [de_4xeaeap9zx] 2021-11-17..open conf 0.3 gleif_rr ; ultimate_parent: EATON HOLDING (UK) II LIMITED [de_y4sywt6c8r] -> EATON CORPORATION PUBLIC LIMITED COMPANY [de_y50qrc5yap] 2017-11-01..open conf 0.3 gleif_rr",
     "de_zq5b9k7qj1 | COOPER INDUSTRIES INC | sec_edgar | active | US-OH | HOUSTON, TX | cik:0000024454 | names:legal | no family row (standalone) | resolve:refused:only_non_us_namesakes"
    ],
@@ -10653,6 +10670,110 @@
    "matched_entities": []
   },
   {
+   "key": "WR GRACE",
+   "hidden_rows": 68,
+   "as_written": "WR Grace Co.",
+   "entities_total": 5,
+   "entities": [
+    "de_771hzj5h5x | W.R. GRACE & CO. | dol_form5500 | active | - | COLUMBIA, MD | - | names:legal | family df_771hzj5h5x top de_771hzj5h5x size 1 | resolve:refused:ein_name_differs (gleif de_h5rdfhffnf)",
+    "de_gypge3ht3r | SEALED AIR CORP/DE | sec_edgar | merged->de_xqen6m5k68 | US-DE | CHARLOTTE, NC | cik:0001012100 | names:former | family df_xqen6m5k68 top de_xqen6m5k68 size 6 | resolve:merged:name",
+    "de_ksg30dj9fs | W.R. GRACE & CO. | dol_form5500 | active | - | COLUMBIA, MD | - | names:legal | family df_ksg30dj9fs top de_ksg30dj9fs size 1 | resolve:refused:ein_name_differs (gleif de_bbvykw28fq)",
+    "de_mbh31d0032 | GCP APPLIED TECHNOLOGIES FRANCE SAS | gleif_lei | inactive | FR | COLUMBIA, MD | lei:5493001QGN5K841DVW80 | names:former | family df_mbh31d0032 top de_mbh31d0032 size 1 | resolve:-",
+    "de_whpxhqnncr | W.R. GRACE (THAILAND) LIMITED | gleif_lei | active | TH | COLUMBIA, MD | lei:549300T3D4ISK8SW2P08 | names:legal | family df_whpxhqnncr top de_whpxhqnncr size 1 | resolve:-"
+   ],
+   "parties": 68,
+   "parties_by_best_grade": {
+    "C": 55,
+    "none": 13
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "5 candidate families: former name 'WR GRACE & CO/DE' (used 1996-11-19 to 1998-03-30; case ",
+     "matches": 55
+    },
+    {
+     "evidence": "5 candidate families: legal name 'W.R. GRACE & CO.' of [de_771hzj5h5x]; no address or iden",
+     "matches": 55
+    },
+    {
+     "evidence": "5 candidate families: legal name 'W.R. GRACE & CO.' of [de_ksg30dj9fs]; no address or iden",
+     "matches": 55
+    },
+    {
+     "evidence": "5 candidate families: legal name 'W.R. GRACE (THAILAND) LIMITED' of [de_whpxhqnncr]; no ad",
+     "matches": 55
+    }
+   ],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "epa_echo_cases": {
+     "grades": {
+      "C": 52,
+      "none": 13
+     },
+     "states": {
+      "NY": 10,
+      "MT": 9,
+      "MA": 8,
+      "SC": 6,
+      "FL": 5
+     }
+    },
+    "sec_enforcement": {
+     "grades": {
+      "C": 3
+     },
+     "states": {}
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_771hzj5h5x W.R. GRACE & CO.",
+     "grade": "C",
+     "matches": 55,
+     "sources": "dol_form5500",
+     "family_top": "de_771hzj5h5x W.R. GRACE & CO.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "5 candidate families"
+    },
+    {
+     "entity": "de_ksg30dj9fs W.R. GRACE & CO.",
+     "grade": "C",
+     "matches": 55,
+     "sources": "dol_form5500",
+     "family_top": "de_ksg30dj9fs W.R. GRACE & CO.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "5 candidate families"
+    },
+    {
+     "entity": "de_mbh31d0032 GCP APPLIED TECHNOLOGIES FRANCE SAS",
+     "grade": "C",
+     "matches": 55,
+     "sources": "gleif_lei",
+     "family_top": "de_mbh31d0032 GCP APPLIED TECHNOLOGIES FRANCE SAS",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "5 candidate families"
+    },
+    {
+     "entity": "de_whpxhqnncr W.R. GRACE (THAILAND) LIMITED",
+     "grade": "C",
+     "matches": 55,
+     "sources": "gleif_lei",
+     "family_top": "de_whpxhqnncr W.R. GRACE (THAILAND) LIMITED",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "5 candidate families"
+    }
+   ]
+  },
+  {
    "key": "ARAMARK",
    "hidden_rows": 67,
    "as_written": "Aramark, Inc.",
@@ -10872,10 +10993,10 @@
     "de_a5hr6phh4a | HOME DEPOT U.S.A., INC. | gleif_lei | active | US-DE | Atlanta, GA | lei:549300FEMQDH6Q0NT330 | names:legal | family df_a5hr6phh4a top de_a5hr6phh4a size 1 | resolve:-",
     "de_vaabp9ck84 | HOME DEPOT USA, INC. | dol_form5500 | active | - | ATLANTA, GA | - | names:legal | no family row (standalone) | resolve:-"
    ],
-   "parties": 86,
+   "parties": 87,
    "parties_by_best_grade": {
     "A": 3,
-    "B": 17,
+    "B": 18,
     "C": 66
    },
    "c_evidence_top": [
@@ -10888,7 +11009,7 @@
     {
      "grade": "B",
      "evidence": "curated name pin: Home Depot U.S.A., Inc. is the US operating company of The Home Depot. (",
-     "matches": 17
+     "matches": 18
     },
     {
      "grade": "A",
@@ -10911,14 +11032,14 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 6
+      "B": 7
      },
      "states": {
       "MA": 2,
       "CA": 1,
       "FL": 1,
       "NY": 1,
-      "VI": 1
+      "TX": 1
      }
     },
     "epa_echo_cases": {
@@ -10970,7 +11091,7 @@
     {
      "entity": "de_a5hr6phh4a HOME DEPOT U.S.A., INC.",
      "grade": "B",
-     "matches": 17,
+     "matches": 18,
      "sources": "gleif_lei",
      "family_top": "de_a5hr6phh4a HOME DEPOT U.S.A., INC.",
      "family_size": 1,
@@ -11075,110 +11196,6 @@
      "is_top": true,
      "depth": 0,
      "rule": "2 candidate families"
-    }
-   ]
-  },
-  {
-   "key": "WR GRACE",
-   "hidden_rows": 66,
-   "as_written": "WR Grace Co.",
-   "entities_total": 5,
-   "entities": [
-    "de_771hzj5h5x | W.R. GRACE & CO. | dol_form5500 | active | - | COLUMBIA, MD | - | names:legal | family df_771hzj5h5x top de_771hzj5h5x size 1 | resolve:refused:ein_name_differs (gleif de_h5rdfhffnf)",
-    "de_gypge3ht3r | SEALED AIR CORP/DE | sec_edgar | merged->de_xqen6m5k68 | US-DE | CHARLOTTE, NC | cik:0001012100 | names:former | family df_xqen6m5k68 top de_xqen6m5k68 size 6 | resolve:merged:name",
-    "de_ksg30dj9fs | W.R. GRACE & CO. | dol_form5500 | active | - | COLUMBIA, MD | - | names:legal | family df_ksg30dj9fs top de_ksg30dj9fs size 1 | resolve:refused:ein_name_differs (gleif de_bbvykw28fq)",
-    "de_mbh31d0032 | GCP APPLIED TECHNOLOGIES FRANCE SAS | gleif_lei | inactive | FR | COLUMBIA, MD | lei:5493001QGN5K841DVW80 | names:former | family df_mbh31d0032 top de_mbh31d0032 size 1 | resolve:-",
-    "de_whpxhqnncr | W.R. GRACE (THAILAND) LIMITED | gleif_lei | active | TH | COLUMBIA, MD | lei:549300T3D4ISK8SW2P08 | names:legal | family df_whpxhqnncr top de_whpxhqnncr size 1 | resolve:-"
-   ],
-   "parties": 66,
-   "parties_by_best_grade": {
-    "C": 53,
-    "none": 13
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "5 candidate families: former name 'WR GRACE & CO/DE' (used 1996-11-19 to 1998-03-30; case ",
-     "matches": 53
-    },
-    {
-     "evidence": "5 candidate families: legal name 'W.R. GRACE & CO.' of [de_771hzj5h5x]; no address or iden",
-     "matches": 53
-    },
-    {
-     "evidence": "5 candidate families: legal name 'W.R. GRACE & CO.' of [de_ksg30dj9fs]; no address or iden",
-     "matches": 53
-    },
-    {
-     "evidence": "5 candidate families: legal name 'W.R. GRACE (THAILAND) LIMITED' of [de_whpxhqnncr]; no ad",
-     "matches": 53
-    }
-   ],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "epa_echo_cases": {
-     "grades": {
-      "C": 52,
-      "none": 13
-     },
-     "states": {
-      "NY": 10,
-      "MT": 9,
-      "MA": 8,
-      "SC": 6,
-      "FL": 5
-     }
-    },
-    "sec_enforcement": {
-     "grades": {
-      "C": 1
-     },
-     "states": {}
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_771hzj5h5x W.R. GRACE & CO.",
-     "grade": "C",
-     "matches": 53,
-     "sources": "dol_form5500",
-     "family_top": "de_771hzj5h5x W.R. GRACE & CO.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "5 candidate families"
-    },
-    {
-     "entity": "de_ksg30dj9fs W.R. GRACE & CO.",
-     "grade": "C",
-     "matches": 53,
-     "sources": "dol_form5500",
-     "family_top": "de_ksg30dj9fs W.R. GRACE & CO.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "5 candidate families"
-    },
-    {
-     "entity": "de_mbh31d0032 GCP APPLIED TECHNOLOGIES FRANCE SAS",
-     "grade": "C",
-     "matches": 53,
-     "sources": "gleif_lei",
-     "family_top": "de_mbh31d0032 GCP APPLIED TECHNOLOGIES FRANCE SAS",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "5 candidate families"
-    },
-    {
-     "entity": "de_whpxhqnncr W.R. GRACE (THAILAND) LIMITED",
-     "grade": "C",
-     "matches": 53,
-     "sources": "gleif_lei",
-     "family_top": "de_whpxhqnncr W.R. GRACE (THAILAND) LIMITED",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "5 candidate families"
     }
    ]
   },
@@ -11448,10 +11465,10 @@
     "de_9txerx85xk | ASPLUNDH TREE EXPERT, LLC | dol_form5500 | active | - | WILLOW GROVE, PA | - | names:legal | no family row (standalone) | resolve:-",
     "de_zy4b2m5c3z | Asplundh Tree Expert, LLC | gleif_lei | active | US-PA | Philadelphia, PA | lei:549300R0YQTCFHYAL481 | names:legal,former | family df_zy4b2m5c3z top de_zy4b2m5c3z size 1 | resolve:-"
    ],
-   "parties": 75,
+   "parties": 76,
    "parties_by_best_grade": {
     "A": 2,
-    "B": 10,
+    "B": 11,
     "C": 63
    },
    "c_evidence_top": [
@@ -11464,7 +11481,7 @@
     {
      "grade": "B",
      "evidence": "curated name pin: Asplundh Tree Expert is the vegetation management company of Willow Grov",
-     "matches": 10
+     "matches": 11
     },
     {
      "grade": "A",
@@ -11481,9 +11498,10 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 3
+      "B": 4
      },
      "states": {
+      "DE": 1,
       "MN": 1,
       "PA": 1,
       "WV": 1
@@ -11536,7 +11554,7 @@
     {
      "entity": "de_zy4b2m5c3z Asplundh Tree Expert, LLC",
      "grade": "B",
-     "matches": 10,
+     "matches": 11,
      "sources": "gleif_lei",
      "family_top": "de_zy4b2m5c3z Asplundh Tree Expert, LLC",
      "family_size": 1,
@@ -12918,10 +12936,10 @@
     "de_gk0725wjvc | TYSON FOODS, INC. | gleif_lei | active | US-DE | Springdale, AR | lei:WD6L6041MNRW1JE49D58 | names:legal | family df_gk0725wjvc top de_gk0725wjvc size 6 | resolve:survivor of de_cfqjgypybd",
     "de_hzn95ewa1n | TYSON FOODS, INC. | dol_form5500 | active | - | SPRINGDALE, AR | - | names:legal | no family row (standalone) | resolve:refused:ein_on_several_sec"
    ],
-   "parties": 114,
+   "parties": 116,
    "parties_by_best_grade": {
     "A": 4,
-    "B": 52,
+    "B": 54,
     "C": 58
    },
    "c_evidence_top": [
@@ -12938,12 +12956,12 @@
     {
      "grade": "B",
      "evidence": "one candidate family, established name: no other family carries the key 'TYSON FOODS', and",
-     "matches": 46
+     "matches": 47
     },
     {
      "grade": "B",
      "evidence": "3 candidate families, one substantial (ticker TSN); 2 same-named register entities elsewhe",
-     "matches": 6
+     "matches": 7
     },
     {
      "grade": "A",
@@ -12972,12 +12990,13 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 3
+      "B": 4
      },
      "states": {
       "AR": 1,
       "KS": 1,
-      "KY": 1
+      "KY": 1,
+      "MO": 1
      }
     },
     "dol_whd": {
@@ -13044,7 +13063,7 @@
     },
     "sec_enforcement": {
      "grades": {
-      "B": 2
+      "B": 3
      },
      "states": {}
     },
@@ -13070,7 +13089,7 @@
     {
      "entity": "de_gk0725wjvc TYSON FOODS, INC.",
      "grade": "B",
-     "matches": 52,
+     "matches": 54,
      "sources": "gleif_lei",
      "family_top": "de_gk0725wjvc TYSON FOODS, INC.",
      "family_size": 6,
