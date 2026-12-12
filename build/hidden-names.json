@@ -2,27 +2,27 @@
  "names": [
   {
    "key": "US POSTAL SERVICE",
-   "hidden_rows": 876,
+   "hidden_rows": 886,
    "as_written": "US. POSTAL SERVICE",
    "entities_total": 0,
    "entities": [],
-   "parties": 876,
+   "parties": 886,
    "parties_by_best_grade": {
-    "none": 876
+    "none": 886
    },
    "c_evidence_top": [],
    "ab_evidence_top": [],
    "parties_by_source": {
     "dol_osha": {
      "grades": {
-      "none": 80
+      "none": 90
      },
      "states": {
       "CA": 9,
-      "IA": 7,
-      "TN": 7,
+      "IA": 8,
+      "TN": 8,
       "VA": 7,
-      "NJ": 6
+      "AL": 6
      }
     },
     "epa_echo_cases": {
@@ -521,20 +521,20 @@
   },
   {
    "key": "UNITED STATES POSTAL SERVICE",
-   "hidden_rows": 392,
+   "hidden_rows": 393,
    "as_written": "United States Postal service",
    "entities_total": 0,
    "entities": [],
-   "parties": 392,
+   "parties": 393,
    "parties_by_best_grade": {
-    "none": 392
+    "none": 393
    },
    "c_evidence_top": [],
    "ab_evidence_top": [],
    "parties_by_source": {
     "dol_osha": {
      "grades": {
-      "none": 11
+      "none": 12
      },
      "states": {
       "DE": 2,
@@ -686,10 +686,10 @@
     "de_9dpsx7e1nk | UNITED PARCEL SERVICE, INC. | gleif_lei | active | US-DE | Wilmington, DE | lei:D01LMJZU09ULLNCY6Z23 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:survivor of de_v2t328vq1v",
     "de_v2t328vq1v | UNITED PARCEL SERVICE INC | sec_edgar | merged->de_9dpsx7e1nk | US-DE | ATLANTA, GA | cik:0001090727,ticker:UPS | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:merged:name"
    ],
-   "parties": 461,
+   "parties": 464,
    "parties_by_best_grade": {
     "A": 7,
-    "B": 114,
+    "B": 117,
     "C": 340
    },
    "c_evidence_top": [
@@ -702,7 +702,7 @@
     {
      "grade": "B",
      "evidence": "curated name pin: United Parcel Service is the parcel delivery company UPS; the group pare",
-     "matches": 114
+     "matches": 117
     },
     {
      "grade": "A",
@@ -725,7 +725,7 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 30
+      "B": 32
      },
      "states": {
       "CA": 5,
@@ -778,7 +778,7 @@
     "nlrb_cases": {
      "grades": {
       "A": 4,
-      "B": 35
+      "B": 36
      },
      "states": {
       "GA": 5,
@@ -810,7 +810,7 @@
     {
      "entity": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "grade": "B",
-     "matches": 114,
+     "matches": 117,
      "sources": "gleif_lei",
      "family_top": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "family_size": 19,
@@ -885,17 +885,25 @@
   },
   {
    "key": "USPS",
-   "hidden_rows": 300,
+   "hidden_rows": 301,
    "as_written": "USPS (United States Postal Service)",
    "entities_total": 0,
    "entities": [],
-   "parties": 300,
+   "parties": 301,
    "parties_by_best_grade": {
-    "none": 300
+    "none": 301
    },
    "c_evidence_top": [],
    "ab_evidence_top": [],
    "parties_by_source": {
+    "dol_osha": {
+     "grades": {
+      "none": 1
+     },
+     "states": {
+      "OH": 1
+     }
+    },
     "epa_echo_cases": {
      "grades": {
       "none": 1
@@ -1305,9 +1313,9 @@
     "de_tvpzah41sj | WALMART INC. | dol_form5500 | merged->de_dn8j5yf25m | - | BENTONVILLE, AR | - | names:legal | family df_dn8j5yf25m top de_dn8j5yf25m size 9 | resolve:merged:ein",
     "de_xdhc5zxjyg | Walmart Inc. | sec_edgar | merged->de_dn8j5yf25m | US-DE | BENTONVILLE, AR | cik:0000104169,ticker:WMT | names:legal,former | family df_dn8j5yf25m top de_dn8j5yf25m size 9 | resolve:merged:name"
    ],
-   "parties": 265,
+   "parties": 268,
    "parties_by_best_grade": {
-    "B": 65,
+    "B": 68,
     "C": 200
    },
    "c_evidence_top": [
@@ -1320,7 +1328,7 @@
     {
      "grade": "B",
      "evidence": "one candidate family, established single-word name: no other family carries the key 'WALMA",
-     "matches": 65
+     "matches": 68
     }
    ],
    "parties_by_source": {
@@ -1338,7 +1346,7 @@
     },
     "court_cases": {
      "grades": {
-      "B": 6
+      "B": 7
      },
      "states": {}
     },
@@ -1356,10 +1364,12 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 2
+      "B": 4
      },
      "states": {
+      "NJ": 1,
       "NV": 1,
+      "OH": 1,
       "TX": 1
      }
     },
@@ -1443,7 +1453,7 @@
     {
      "entity": "de_dn8j5yf25m WALMART INC.",
      "grade": "B",
-     "matches": 65,
+     "matches": 68,
      "sources": "gleif_lei",
      "family_top": "de_dn8j5yf25m WALMART INC.",
      "family_size": 9,
@@ -1522,21 +1532,21 @@
   },
   {
    "key": "AKORN",
-   "hidden_rows": 183,
+   "hidden_rows": 184,
    "as_written": "Akorn, Inc.",
    "entities_total": 2,
    "entities": [
     "de_kmpc9c1rzk | Akorn, Inc. | gleif_lei | inactive | US-LA | Lake Forest, IL | lei:549300REUQNNF5W5TA64 | names:legal | family df_kmpc9c1rzk top de_kmpc9c1rzk size 1 | resolve:survivor of de_tyf0r465p3",
     "de_tyf0r465p3 | AKORN INC | sec_edgar | merged->de_kmpc9c1rzk | US-LA | LAKE FOREST, IL | cik:0000003116 | names:legal | family df_kmpc9c1rzk top de_kmpc9c1rzk size 1 | resolve:merged:name"
    ],
-   "parties": 183,
+   "parties": 184,
    "parties_by_best_grade": {
-    "C": 183
+    "C": 184
    },
    "c_evidence_top": [
     {
      "evidence": "one candidate family, single-word name: legal name 'AKORN INC' of [de_kmpc9c1rzk] (merged ",
-     "matches": 183
+     "matches": 184
     }
    ],
    "ab_evidence_top": [],
@@ -1559,7 +1569,7 @@
     },
     "sec_enforcement": {
      "grades": {
-      "C": 1
+      "C": 2
      },
      "states": {}
     }
@@ -1568,7 +1578,7 @@
     {
      "entity": "de_kmpc9c1rzk Akorn, Inc.",
      "grade": "C",
-     "matches": 183,
+     "matches": 184,
      "sources": "gleif_lei",
      "family_top": "de_kmpc9c1rzk Akorn, Inc.",
      "family_size": 1,
@@ -2423,7 +2433,7 @@
   },
   {
    "key": "HEALTHCARE SERVICES GROUP",
-   "hidden_rows": 149,
+   "hidden_rows": 151,
    "as_written": "Healthcare Services Group, Inc.",
    "entities_total": 4,
    "entities": [
@@ -2432,19 +2442,19 @@
     "de_j8547yzq6f | HEALTHCARE SERVICES GROUP, INC. | dol_form5500 | merged->de_22hkmfph8c | - | BENSALEM, PA | - | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:merged:ein",
     "de_nedy0z3awm | HOSPITAL SERVICES GROUP, INC. | dol_form5500 | active | - | JEFFERSON CITY, MO | - | names:trading | family df_nedy0z3awm top de_nedy0z3awm size 1 | resolve:-"
    ],
-   "parties": 151,
+   "parties": 153,
    "parties_by_best_grade": {
     "A": 2,
-    "C": 149
+    "C": 151
    },
    "c_evidence_top": [
     {
      "evidence": "2 candidate families: legal name 'HEALTHCARE SERVICES GROUP INC' of [de_22hkmfph8c] (merge",
-     "matches": 149
+     "matches": 151
     },
     {
      "evidence": "2 candidate families: trading name 'HEALTHCARE SERVICES GROUP' of [de_nedy0z3awm]; no addr",
-     "matches": 149
+     "matches": 151
     }
    ],
    "ab_evidence_top": [
@@ -2496,7 +2506,7 @@
     },
     "sec_enforcement": {
      "grades": {
-      "C": 1
+      "C": 3
      },
      "states": {}
     }
@@ -2505,7 +2515,7 @@
     {
      "entity": "de_22hkmfph8c Healthcare Services Group, Inc.",
      "grade": "C",
-     "matches": 149,
+     "matches": 151,
      "sources": "gleif_lei",
      "family_top": "de_22hkmfph8c Healthcare Services Group, Inc.",
      "family_size": 1,
@@ -2516,7 +2526,7 @@
     {
      "entity": "de_nedy0z3awm HOSPITAL SERVICES GROUP, INC.",
      "grade": "C",
-     "matches": 149,
+     "matches": 151,
      "sources": "dol_form5500",
      "family_top": "de_nedy0z3awm HOSPITAL SERVICES GROUP, INC.",
      "family_size": 1,
@@ -3315,9 +3325,9 @@
     "de_qn6prfb0fk | PHARMACIA CORP /DE/ | sec_edgar | active | US-DE | PEAPACK, NJ | cik:0000067686 | names:former | family df_qn6prfb0fk top de_qn6prfb0fk size 1 | resolve:refused:only_non_us_namesakes",
     "de_w80zyn9tgj | MONSANTO COMPANY | gleif_lei | active | US-DE | Saint Louis, MO | lei:NONUZEX43GHIPSVDD938 | names:legal | family df_pbbjpfhdgc top de_pbbjpfhdgc size 110 | resolve:survivor of de_c0sbmw1tws | chain: ultimate_parent: MONSANTO COMPANY [de_w80zyn9tgj] -> Bayer Aktiengesellschaft [de_pbbjpfhdgc] 2019-09-03..open conf 0.95 gleif_rr"
    ],
-   "parties": 178,
+   "parties": 179,
    "parties_by_best_grade": {
-    "B": 47,
+    "B": 48,
     "C": 131
    },
    "c_evidence_top": [
@@ -3334,7 +3344,7 @@
     {
      "grade": "B",
      "evidence": "[event predates recorded ownership: chain to top since 2019-09-03] 2 candidate families, o",
-     "matches": 41
+     "matches": 42
     },
     {
      "grade": "B",
@@ -3381,7 +3391,7 @@
     },
     "sec_enforcement": {
      "grades": {
-      "B": 3
+      "B": 4
      },
      "states": {}
     },
@@ -3418,7 +3428,7 @@
     {
      "entity": "de_w80zyn9tgj MONSANTO COMPANY",
      "grade": "B",
-     "matches": 47,
+     "matches": 48,
      "sources": "gleif_lei",
      "family_top": "de_pbbjpfhdgc Bayer Aktiengesellschaft",
      "family_size": 110,
@@ -3749,9 +3759,9 @@
     "de_p9b3v2chas | INTERNATIONAL PAPER COMPANY | dol_form5500 | merged->de_3t7es9cszf | - | MEMPHIS, TN | - | names:legal | family df_3t7es9cszf top de_3t7es9cszf size 4 | resolve:merged:ein",
     "de_qztz32ah8a | INTERNATIONAL PAPER CO | sec_edgar | active | - | -, - | cik:0001283246 | names:legal | family df_qztz32ah8a top de_qztz32ah8a size 1 | resolve:refused:key_on_several_sec (gleif de_3t7es9cszf)"
    ],
-   "parties": 266,
+   "parties": 269,
    "parties_by_best_grade": {
-    "B": 150,
+    "B": 153,
     "C": 116
    },
    "c_evidence_top": [
@@ -3773,17 +3783,17 @@
     {
      "grade": "B",
      "evidence": "3 candidate families, one substantial (ticker INPAP); 1 same-named register entities elsew",
-     "matches": 14
+     "matches": 17
     }
    ],
    "parties_by_source": {
     "dol_osha": {
      "grades": {
-      "B": 13
+      "B": 16
      },
      "states": {
       "ME": 4,
-      "GA": 2,
+      "GA": 3,
       "MS": 2,
       "TX": 2,
       "VA": 2
@@ -3838,7 +3848,7 @@
     {
      "entity": "de_3t7es9cszf INTERNATIONAL PAPER COMPANY",
      "grade": "B",
-     "matches": 150,
+     "matches": 153,
      "sources": "gleif_lei",
      "family_top": "de_3t7es9cszf INTERNATIONAL PAPER COMPANY",
      "family_size": 4,
@@ -4481,6 +4491,131 @@
    ]
   },
   {
+   "key": "MARATHON OIL",
+   "hidden_rows": 108,
+   "as_written": "Marathon Oil Corp.",
+   "entities_total": 5,
+   "entities": [
+    "de_1hqaw5q1xe | MARATHON OIL COMPANY | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | family df_1hqaw5q1xe top de_1hqaw5q1xe size 1 | resolve:-",
+    "de_1y50khcsht | MARATHON OIL CO/NEW | sec_edgar | active | US-OH | HOUSTON, TX | cik:0000357293 | names:legal | family df_1y50khcsht top de_1y50khcsht size 1 | resolve:refused:several_gleif_candidates",
+    "de_k4jadn2b7g | Marathon Oil Corporation | gleif_lei | active | US-DE | Houston, TX | lei:1FRVQX2CRLGC1XLP5727 | names:legal | family df_k4jadn2b7g top de_k4jadn2b7g size 2 | resolve:survivor of de_qwmk4rggk0",
+    "de_qwmk4rggk0 | MARATHON OIL CORP | sec_edgar | merged->de_k4jadn2b7g | US-DE | HOUSTON, TX | cik:0000101778 | names:legal | family df_k4jadn2b7g top de_k4jadn2b7g size 2 | resolve:merged:name",
+    "de_z1x3t3hhnr | Marathon Oil Company | gleif_lei | active | US-OH | Houston, TX | lei:NOV753JOSQG5LMY3ET80 | names:legal | family df_z1x3t3hhnr top de_z1x3t3hhnr size 1 | resolve:- | chain: - ; ignored stale: direct_parent: Marathon Oil Company [de_z1x3t3hhnr] -> Marathon Oil Corporation [de_k4jadn2b7g] 1990-12-31..open conf 0.3 gleif_rr ; ultimate_parent: Marathon Oil Company [de_z1x3t3hhnr] -> Marathon Oil Corporation [de_k4jadn2b7g] 1990-12-31..open conf 0.3 gleif_rr"
+   ],
+   "parties": 108,
+   "parties_by_best_grade": {
+    "C": 108
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "3 candidate families: legal name 'MARATHON OIL CORP' of [de_k4jadn2b7g] (merged duplicate ",
+     "matches": 105
+    },
+    {
+     "evidence": "3 candidate families: legal name 'MARATHON OIL CO/NEW' of [de_1y50khcsht]; no address or i",
+     "matches": 100
+    },
+    {
+     "evidence": "3 candidate families: legal name 'Marathon Oil Company' of [de_z1x3t3hhnr]; no address or ",
+     "matches": 100
+    },
+    {
+     "evidence": "3 candidate families: legal name 'MARATHON OIL CO/NEW' of [de_1y50khcsht]; facility 'MARAT",
+     "matches": 3
+    }
+   ],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "bsee_incs": {
+     "grades": {
+      "C": 32
+     },
+     "states": {}
+    },
+    "dol_osha": {
+     "grades": {
+      "C": 2
+     },
+     "states": {
+      "IL": 1,
+      "IN": 1
+     }
+    },
+    "dol_whd": {
+     "grades": {
+      "C": 1
+     },
+     "states": {
+      "OK": 1
+     }
+    },
+    "epa_echo_cases": {
+     "grades": {
+      "C": 66
+     },
+     "states": {
+      "IL": 15,
+      "TX": 11,
+      "LA": 5,
+      "WY": 5,
+      "FL": 4
+     }
+    },
+    "phmsa_enforcement": {
+     "grades": {
+      "C": 7
+     },
+     "states": {}
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_1y50khcsht MARATHON OIL CO/NEW",
+     "grade": "C",
+     "matches": 108,
+     "sources": "sec_edgar",
+     "family_top": "de_1y50khcsht MARATHON OIL CO/NEW",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "3 candidate families"
+    },
+    {
+     "entity": "de_k4jadn2b7g Marathon Oil Corporation",
+     "grade": "C",
+     "matches": 108,
+     "sources": "gleif_lei",
+     "family_top": "de_k4jadn2b7g Marathon Oil Corporation",
+     "family_size": 2,
+     "is_top": true,
+     "depth": 0,
+     "rule": "3 candidate families"
+    },
+    {
+     "entity": "de_z1x3t3hhnr Marathon Oil Company",
+     "grade": "C",
+     "matches": 108,
+     "sources": "gleif_lei",
+     "family_top": "de_z1x3t3hhnr Marathon Oil Company",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "3 candidate families"
+    },
+    {
+     "entity": "de_1hqaw5q1xe MARATHON OIL COMPANY",
+     "grade": "C",
+     "matches": 3,
+     "sources": "dol_form5500",
+     "family_top": "de_1hqaw5q1xe MARATHON OIL COMPANY",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "4 candidate families"
+    }
+   ]
+  },
+  {
    "key": "SOUTHERN CALIFORNIA EDISON",
    "hidden_rows": 108,
    "as_written": "SOUTHERN CALIFORNIA EDISON COMPANY",
@@ -4636,130 +4771,6 @@
      "is_top": true,
      "depth": 0,
      "rule": "one candidate family, corroborated"
-    }
-   ]
-  },
-  {
-   "key": "MARATHON OIL",
-   "hidden_rows": 107,
-   "as_written": "Marathon Oil Corp.",
-   "entities_total": 5,
-   "entities": [
-    "de_1hqaw5q1xe | MARATHON OIL COMPANY | dol_form5500 | active | - | HOUSTON, TX | - | names:legal | family df_1hqaw5q1xe top de_1hqaw5q1xe size 1 | resolve:-",
-    "de_1y50khcsht | MARATHON OIL CO/NEW | sec_edgar | active | US-OH | HOUSTON, TX | cik:0000357293 | names:legal | family df_1y50khcsht top de_1y50khcsht size 1 | resolve:refused:several_gleif_candidates",
-    "de_k4jadn2b7g | Marathon Oil Corporation | gleif_lei | active | US-DE | Houston, TX | lei:1FRVQX2CRLGC1XLP5727 | names:legal | family df_k4jadn2b7g top de_k4jadn2b7g size 2 | resolve:survivor of de_qwmk4rggk0",
-    "de_qwmk4rggk0 | MARATHON OIL CORP | sec_edgar | merged->de_k4jadn2b7g | US-DE | HOUSTON, TX | cik:0000101778 | names:legal | family df_k4jadn2b7g top de_k4jadn2b7g size 2 | resolve:merged:name",
-    "de_z1x3t3hhnr | Marathon Oil Company | gleif_lei | active | US-OH | Houston, TX | lei:NOV753JOSQG5LMY3ET80 | names:legal | family df_z1x3t3hhnr top de_z1x3t3hhnr size 1 | resolve:- | chain: - ; ignored stale: direct_parent: Marathon Oil Company [de_z1x3t3hhnr] -> Marathon Oil Corporation [de_k4jadn2b7g] 1990-12-31..open conf 0.3 gleif_rr ; ultimate_parent: Marathon Oil Company [de_z1x3t3hhnr] -> Marathon Oil Corporation [de_k4jadn2b7g] 1990-12-31..open conf 0.3 gleif_rr"
-   ],
-   "parties": 107,
-   "parties_by_best_grade": {
-    "C": 107
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "3 candidate families: legal name 'MARATHON OIL CORP' of [de_k4jadn2b7g] (merged duplicate ",
-     "matches": 105
-    },
-    {
-     "evidence": "3 candidate families: legal name 'MARATHON OIL CO/NEW' of [de_1y50khcsht]; no address or i",
-     "matches": 100
-    },
-    {
-     "evidence": "3 candidate families: legal name 'Marathon Oil Company' of [de_z1x3t3hhnr]; no address or ",
-     "matches": 100
-    },
-    {
-     "evidence": "3 candidate families: legal name 'MARATHON OIL CO/NEW' of [de_1y50khcsht]; facility 'MARAT",
-     "matches": 3
-    }
-   ],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "bsee_incs": {
-     "grades": {
-      "C": 32
-     },
-     "states": {}
-    },
-    "dol_osha": {
-     "grades": {
-      "C": 1
-     },
-     "states": {
-      "IL": 1
-     }
-    },
-    "dol_whd": {
-     "grades": {
-      "C": 1
-     },
-     "states": {
-      "OK": 1
-     }
-    },
-    "epa_echo_cases": {
-     "grades": {
-      "C": 66
-     },
-     "states": {
-      "IL": 15,
-      "TX": 11,
-      "LA": 5,
-      "WY": 5,
-      "FL": 4
-     }
-    },
-    "phmsa_enforcement": {
-     "grades": {
-      "C": 7
-     },
-     "states": {}
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_1y50khcsht MARATHON OIL CO/NEW",
-     "grade": "C",
-     "matches": 107,
-     "sources": "sec_edgar",
-     "family_top": "de_1y50khcsht MARATHON OIL CO/NEW",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "3 candidate families"
-    },
-    {
-     "entity": "de_k4jadn2b7g Marathon Oil Corporation",
-     "grade": "C",
-     "matches": 107,
-     "sources": "gleif_lei",
-     "family_top": "de_k4jadn2b7g Marathon Oil Corporation",
-     "family_size": 2,
-     "is_top": true,
-     "depth": 0,
-     "rule": "3 candidate families"
-    },
-    {
-     "entity": "de_z1x3t3hhnr Marathon Oil Company",
-     "grade": "C",
-     "matches": 107,
-     "sources": "gleif_lei",
-     "family_top": "de_z1x3t3hhnr Marathon Oil Company",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "3 candidate families"
-    },
-    {
-     "entity": "de_1hqaw5q1xe MARATHON OIL COMPANY",
-     "grade": "C",
-     "matches": 2,
-     "sources": "dol_form5500",
-     "family_top": "de_1hqaw5q1xe MARATHON OIL COMPANY",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "4 candidate families"
     }
    ]
   },
@@ -5804,6 +5815,112 @@
    ]
   },
   {
+   "key": "SECURITAS SECURITY SERVICES US",
+   "hidden_rows": 96,
+   "as_written": "Securitas Security Services, USA",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 96,
+   "parties_by_best_grade": {
+    "none": 96
+   },
+   "c_evidence_top": [],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "dol_osha": {
+     "grades": {
+      "none": 3
+     },
+     "states": {
+      "CA": 3
+     }
+    },
+    "dol_whd": {
+     "grades": {
+      "none": 5
+     },
+     "states": {
+      "HI": 2,
+      "AK": 1,
+      "OK": 1,
+      "WV": 1
+     }
+    },
+    "fastdol_cross_agency": {
+     "grades": {
+      "none": 86
+     },
+     "states": {
+      "CA": 44,
+      "FL": 6,
+      "MI": 5,
+      "OR": 5,
+      "AK": 3
+     }
+    },
+    "nlrb_cases": {
+     "grades": {
+      "none": 2
+     },
+     "states": {
+      "CA": 1,
+      "WA": 1
+     }
+    }
+   },
+   "matched_entities": []
+  },
+  {
+   "key": "U S POSTAL SERVICE",
+   "hidden_rows": 96,
+   "as_written": "U.S POSTAL SERVICE",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 96,
+   "parties_by_best_grade": {
+    "none": 96
+   },
+   "c_evidence_top": [],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "dol_osha": {
+     "grades": {
+      "none": 14
+     },
+     "states": {
+      "CA": 4,
+      "AL": 3,
+      "OR": 2,
+      "FL": 1,
+      "IA": 1
+     }
+    },
+    "epa_echo_cases": {
+     "grades": {
+      "none": 3
+     },
+     "states": {
+      "AZ": 1,
+      "MD": 1,
+      "VA": 1
+     }
+    },
+    "fastdol_cross_agency": {
+     "grades": {
+      "none": 79
+     },
+     "states": {
+      "NC": 12,
+      "OR": 12,
+      "IL": 11,
+      "NY": 6,
+      "CA": 5
+     }
+    }
+   },
+   "matched_entities": []
+  },
+  {
    "key": "WAL MART",
    "hidden_rows": 96,
    "as_written": "Wal-mart",
@@ -6009,61 +6126,6 @@
    ]
   },
   {
-   "key": "SECURITAS SECURITY SERVICES US",
-   "hidden_rows": 95,
-   "as_written": "Securitas Security Services, USA",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 95,
-   "parties_by_best_grade": {
-    "none": 95
-   },
-   "c_evidence_top": [],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "dol_osha": {
-     "grades": {
-      "none": 3
-     },
-     "states": {
-      "CA": 3
-     }
-    },
-    "dol_whd": {
-     "grades": {
-      "none": 5
-     },
-     "states": {
-      "HI": 2,
-      "AK": 1,
-      "OK": 1,
-      "WV": 1
-     }
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "none": 86
-     },
-     "states": {
-      "CA": 44,
-      "FL": 6,
-      "MI": 5,
-      "OR": 5,
-      "AK": 3
-     }
-    },
-    "nlrb_cases": {
-     "grades": {
-      "none": 1
-     },
-     "states": {
-      "WA": 1
-     }
-    }
-   },
-   "matched_entities": []
-  },
-  {
    "key": "WATTS REGULATOR",
    "hidden_rows": 95,
    "as_written": "Watts Regulator Company",
@@ -6170,9 +6232,9 @@
     "de_ss617kybf9 | JOHNSON CONTROLS INC | sec_edgar | merged->de_z8h33s560q | US-WI | MILWAUKEE, WI | cik:0000053669 | names:legal | family df_a2k1jfrqcw top de_a2k1jfrqcw size 3 | resolve:merged:name | chain: ultimate_parent: JOHNSON CONTROLS, INC. [de_z8h33s560q] -> JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026 [de_a2k1jfrqcw] 2012-06-27..open conf 0.95 gleif_rr",
     "de_z8h33s560q | JOHNSON CONTROLS, INC. | gleif_lei | active | US-WI | MILWAUKEE, WI | lei:3LB2NG8VUULSCV2NO430 | names:legal | family df_a2k1jfrqcw top de_a2k1jfrqcw size 3 | resolve:survivor of de_5b9hx51ajc,de_ss617kybf9 | chain: ultimate_parent: JOHNSON CONTROLS, INC. [de_z8h33s560q] -> JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026 [de_a2k1jfrqcw] 2012-06-27..open conf 0.95 gleif_rr"
    ],
-   "parties": 154,
+   "parties": 155,
    "parties_by_best_grade": {
-    "B": 60,
+    "B": 61,
     "C": 94
    },
    "c_evidence_top": [
@@ -6185,7 +6247,7 @@
     {
      "grade": "B",
      "evidence": "[event predates recorded ownership: chain to top since 2012-06-27] curated name pin: Johns",
-     "matches": 41
+     "matches": 42
     },
     {
      "grade": "B",
@@ -6202,9 +6264,10 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 3
+      "B": 4
      },
      "states": {
+      "IL": 1,
       "KY": 1,
       "OH": 1,
       "TX": 1
@@ -6289,7 +6352,7 @@
     {
      "entity": "de_z8h33s560q JOHNSON CONTROLS, INC.",
      "grade": "B",
-     "matches": 60,
+     "matches": 61,
      "sources": "gleif_lei",
      "family_top": "de_a2k1jfrqcw JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026",
      "family_size": 3,
@@ -6511,56 +6574,6 @@
    ]
   },
   {
-   "key": "U S POSTAL SERVICE",
-   "hidden_rows": 93,
-   "as_written": "U.S POSTAL SERVICE",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 93,
-   "parties_by_best_grade": {
-    "none": 93
-   },
-   "c_evidence_top": [],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "dol_osha": {
-     "grades": {
-      "none": 11
-     },
-     "states": {
-      "AL": 3,
-      "CA": 3,
-      "OR": 2,
-      "FL": 1,
-      "MO": 1
-     }
-    },
-    "epa_echo_cases": {
-     "grades": {
-      "none": 3
-     },
-     "states": {
-      "AZ": 1,
-      "MD": 1,
-      "VA": 1
-     }
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "none": 79
-     },
-     "states": {
-      "NC": 12,
-      "OR": 12,
-      "IL": 11,
-      "NY": 6,
-      "CA": 5
-     }
-    }
-   },
-   "matched_entities": []
-  },
-  {
    "key": "UNION OIL COMPANY OF CALIFORNIA",
    "hidden_rows": 93,
    "as_written": "Union Oil Company of California dba Unocal",
@@ -6708,7 +6721,7 @@
    "entities_total": 3,
    "entities": [
     "de_3xgk8m98dg | Encore Medical, L.P. | sec_edgar | active | US-DE | AUSTIN, TX | cik:0001313131 | names:legal | family df_3xgk8m98dg top de_3xgk8m98dg size 1 | resolve:-",
-    "de_b4beq8j1f6 | Encore Medical, Inc. | sec_edgar | active | US-MN | EAGAN, MN | cik:0001838003,ticker:EMI | names:legal | family df_b4beq8j1f6 top de_b4beq8j1f6 size 1 | resolve:-",
+    "de_b4beq8j1f6 | Encore Medical, Inc. | sec_edgar | active | US-MN | EAGAN, MN | cik:0001838003 | names:legal | family df_b4beq8j1f6 top de_b4beq8j1f6 size 1 | resolve:-",
     "de_pj0g3j7953 | ReAble Therapeutics, Inc. | sec_edgar | active | US-DE | AUSTIN, TX | cik:0000944763 | names:former | family df_pj0g3j7953 top de_pj0g3j7953 size 1 | resolve:-"
    ],
    "parties": 91,
@@ -8765,9 +8778,9 @@
     "de_5qt766k1mb | Lowe's Home Centers, LLC | gleif_lei | active | US-NC | Mooresville, NC | lei:2549005PPTYOB1GCXU35 | names:legal | family df_0wtwbvxawa top de_0wtwbvxawa size 2 | resolve:- | chain: ultimate_parent: Lowe's Home Centers, LLC [de_5qt766k1mb] -> Lowe's Companies, Inc. [de_0wtwbvxawa] 2024-02-03..open conf 0.95 gleif_rr",
     "de_sebhwxebtd | LOWE'S HOME CENTERS LLC | fmcsa_census | active | - | MOORESVILLE, NC | - | names:legal | family df_sebhwxebtd top de_sebhwxebtd size 1 | resolve:-"
    ],
-   "parties": 92,
+   "parties": 93,
    "parties_by_best_grade": {
-    "B": 16,
+    "B": 17,
     "C": 76
    },
    "c_evidence_top": [
@@ -8784,7 +8797,7 @@
     {
      "grade": "B",
      "evidence": "[event predates recorded ownership: chain to top since 2024-02-03] one candidate family, d",
-     "matches": 11
+     "matches": 12
     },
     {
      "grade": "B",
@@ -8800,7 +8813,7 @@
    "parties_by_source": {
     "court_cases": {
      "grades": {
-      "B": 1
+      "B": 2
      },
      "states": {}
     },
@@ -8865,7 +8878,7 @@
     {
      "entity": "de_5qt766k1mb Lowe's Home Centers, LLC",
      "grade": "B",
-     "matches": 16,
+     "matches": 17,
      "sources": "gleif_lei",
      "family_top": "de_0wtwbvxawa Lowe's Companies, Inc.",
      "family_size": 2,
@@ -8977,32 +8990,8 @@
    ]
   },
   {
-   "key": "PITA PAL FOODS",
-   "hidden_rows": 75,
-   "as_written": "Pita Pal Foods LP",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 75,
-   "parties_by_best_grade": {
-    "none": 75
-   },
-   "c_evidence_top": [],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "openfda_enforcement": {
-     "grades": {
-      "none": 75
-     },
-     "states": {
-      "TX": 75
-     }
-    }
-   },
-   "matched_entities": []
-  },
-  {
    "key": "ASHLAND",
-   "hidden_rows": 74,
+   "hidden_rows": 75,
    "as_written": "Ashland, Inc.",
    "entities_total": 6,
    "entities": [
@@ -9013,26 +9002,26 @@
     "de_maf68aw3hf | ASHLAND INC. | sec_edgar | active | US-DE | WILMINGTON, DE | cik:0001674862,ticker:ASH | names:legal,former | family df_maf68aw3hf top de_maf68aw3hf size 1 | resolve:survivor of de_fg94bj9den",
     "de_r0x22fmcvs | ASHLAND LLC | gleif_lei | active | US-KY | Wilmington, DE | lei:6O4MRU8C1MS0K34UQF79 | names:legal,former | family df_r0x22fmcvs top de_r0x22fmcvs size 1 | resolve:survivor of de_522mxg2wns"
    ],
-   "parties": 74,
+   "parties": 75,
    "parties_by_best_grade": {
-    "C": 74
+    "C": 75
    },
    "c_evidence_top": [
     {
      "evidence": "4 candidate families: legal name 'ASHLAND INC.' of [de_2f3w6bv2n3]; no address or identifi",
-     "matches": 74
+     "matches": 75
     },
     {
      "evidence": "4 candidate families: legal name 'ASHLAND INC.' of [de_maf68aw3hf] (merged duplicate [de_f",
-     "matches": 74
+     "matches": 75
     },
     {
      "evidence": "4 candidate families: legal name 'ASHLAND LLC' of [de_r0x22fmcvs] (merged duplicate [de_52",
-     "matches": 74
+     "matches": 75
     },
     {
      "evidence": "4 candidate families: legal name 'ASHLAND INC' of [de_7yn9h93y42]; no address or identifie",
-     "matches": 73
+     "matches": 74
     }
    ],
    "ab_evidence_top": [],
@@ -9063,13 +9052,19 @@
       "NJ": 1,
       "OH": 1
      }
+    },
+    "sec_enforcement": {
+     "grades": {
+      "C": 1
+     },
+     "states": {}
     }
    },
    "matched_entities": [
     {
      "entity": "de_2f3w6bv2n3 ASHLAND INC.",
      "grade": "C",
-     "matches": 74,
+     "matches": 75,
      "sources": "gleif_lei",
      "family_top": "de_2f3w6bv2n3 ASHLAND INC.",
      "family_size": 13,
@@ -9080,7 +9075,7 @@
     {
      "entity": "de_7yn9h93y42 ASHLAND INC",
      "grade": "C",
-     "matches": 74,
+     "matches": 75,
      "sources": "sec_edgar",
      "family_top": "de_7yn9h93y42 ASHLAND INC",
      "family_size": 1,
@@ -9091,7 +9086,7 @@
     {
      "entity": "de_maf68aw3hf ASHLAND INC.",
      "grade": "C",
-     "matches": 74,
+     "matches": 75,
      "sources": "sec_edgar",
      "family_top": "de_maf68aw3hf ASHLAND INC.",
      "family_size": 1,
@@ -9102,7 +9097,7 @@
     {
      "entity": "de_r0x22fmcvs ASHLAND LLC",
      "grade": "C",
-     "matches": 74,
+     "matches": 75,
      "sources": "gleif_lei",
      "family_top": "de_r0x22fmcvs ASHLAND LLC",
      "family_size": 1,
@@ -9111,6 +9106,30 @@
      "rule": "4 candidate families"
     }
    ]
+  },
+  {
+   "key": "PITA PAL FOODS",
+   "hidden_rows": 75,
+   "as_written": "Pita Pal Foods LP",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 75,
+   "parties_by_best_grade": {
+    "none": 75
+   },
+   "c_evidence_top": [],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "openfda_enforcement": {
+     "grades": {
+      "none": 75
+     },
+     "states": {
+      "TX": 75
+     }
+    }
+   },
+   "matched_entities": []
   },
   {
    "key": "COOPER INDUSTRIES",
@@ -9733,6 +9752,143 @@
    "matched_entities": []
   },
   {
+   "key": "DANA",
+   "hidden_rows": 71,
+   "as_written": "Dana Incorporated",
+   "entities_total": 7,
+   "entities": [
+    "de_371f33qsdn | DANA INCORPORATED | gleif_lei | active | US-DE | Maumee, OH | lei:KVWHW7YLZPFJM8QYNJ51 | names:legal | family df_371f33qsdn top de_371f33qsdn size 27 | resolve:survivor of de_dj9kn321be",
+    "de_dj9kn321be | DANA Inc | sec_edgar | merged->de_371f33qsdn | US-DE | MAUMEE, OH | cik:0000026780,ticker:DAN | names:legal,former | family df_371f33qsdn top de_371f33qsdn size 27 | resolve:merged:name",
+    "de_dzpvg6504r | DANA LIMITED | gleif_lei | active | US-OH | Maumee, OH | lei:549300Q2QFG9Q2IJ7S57 | names:legal | family df_dzpvg6504r top de_dzpvg6504r size 1 | resolve:-",
+    "de_evwc0yztsj | DANA-CO, LLC | dol_form5500 | active | - | NEW YORK, NY | - | names:legal | family df_evwc0yztsj top de_evwc0yztsj size 1 | resolve:-",
+    "de_kztzv61wcf | DANA LIMITED | dol_form5500 | active | - | MAUMEE, OH | - | names:legal | family df_kztzv61wcf top de_kztzv61wcf size 1 | resolve:-",
+    "de_s5e0b4c6sh | DANA GMBH | gleif_lei | active | DE | NEU-ULM, DE-BY | lei:549300B8P7Q3MQNTF234 | names:legal | family df_371f33qsdn top de_371f33qsdn size 27 | resolve:- | chain: ultimate_parent: DANA GMBH [de_s5e0b4c6sh] -> DANA INCORPORATED [de_371f33qsdn] 2003-05-27..open conf 0.95 gleif_rr",
+    "de_yjtdzcb588 | THE DANA COMPANY | dol_form5500 | active | - | DES MOINES, IA | - | names:legal | family df_yjtdzcb588 top de_yjtdzcb588 size 1 | resolve:-"
+   ],
+   "parties": 84,
+   "parties_by_best_grade": {
+    "C": 84
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "4 candidate families: legal name 'DANA INCORPORATED' of [de_371f33qsdn]; no address or ide",
+     "matches": 77
+    },
+    {
+     "evidence": "4 candidate families: legal name 'DANA LIMITED' of [de_dzpvg6504r]; no address or identifi",
+     "matches": 77
+    },
+    {
+     "evidence": "4 candidate families: legal name 'DANA-CO, LLC' of [de_evwc0yztsj]; no address or identifi",
+     "matches": 77
+    },
+    {
+     "evidence": "4 candidate families: legal name 'THE DANA COMPANY' of [de_yjtdzcb588]; no address or iden",
+     "matches": 77
+    }
+   ],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "dol_osha": {
+     "grades": {
+      "C": 1
+     },
+     "states": {
+      "MI": 1
+     }
+    },
+    "epa_echo_cases": {
+     "grades": {
+      "C": 62
+     },
+     "states": {
+      "IN": 12,
+      "MI": 9,
+      "IL": 8,
+      "PA": 8,
+      "CT": 4
+     }
+    },
+    "fastdol_cross_agency": {
+     "grades": {
+      "C": 7
+     },
+     "states": {
+      "MI": 3,
+      "OH": 2,
+      "IN": 1,
+      "PA": 1
+     }
+    },
+    "nhtsa_investigations": {
+     "grades": {
+      "C": 4
+     },
+     "states": {}
+    },
+    "nhtsa_recalls": {
+     "grades": {
+      "C": 9
+     },
+     "states": {}
+    },
+    "nlrb_cases": {
+     "grades": {
+      "C": 1
+     },
+     "states": {
+      "IN": 1
+     }
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_371f33qsdn DANA INCORPORATED",
+     "grade": "C",
+     "matches": 84,
+     "sources": "gleif_lei",
+     "family_top": "de_371f33qsdn DANA INCORPORATED",
+     "family_size": 27,
+     "is_top": true,
+     "depth": 0,
+     "rule": "4 candidate families"
+    },
+    {
+     "entity": "de_dzpvg6504r DANA LIMITED",
+     "grade": "C",
+     "matches": 84,
+     "sources": "gleif_lei",
+     "family_top": "de_dzpvg6504r DANA LIMITED",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "4 candidate families"
+    },
+    {
+     "entity": "de_evwc0yztsj DANA-CO, LLC",
+     "grade": "C",
+     "matches": 84,
+     "sources": "dol_form5500",
+     "family_top": "de_evwc0yztsj DANA-CO, LLC",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "4 candidate families"
+    },
+    {
+     "entity": "de_yjtdzcb588 THE DANA COMPANY",
+     "grade": "C",
+     "matches": 84,
+     "sources": "dol_form5500",
+     "family_top": "de_yjtdzcb588 THE DANA COMPANY",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "4 candidate families"
+    }
+   ]
+  },
+  {
    "key": "RELIABLE REXALL A COMPOUNDING PHARMACY",
    "hidden_rows": 71,
    "as_written": "Reliable Rexall-A Compounding Pharmacy",
@@ -9850,135 +10006,6 @@
      "is_top": true,
      "depth": 0,
      "rule": "2 candidate families"
-    }
-   ]
-  },
-  {
-   "key": "DANA",
-   "hidden_rows": 70,
-   "as_written": "Dana Incorporated",
-   "entities_total": 7,
-   "entities": [
-    "de_371f33qsdn | DANA INCORPORATED | gleif_lei | active | US-DE | Maumee, OH | lei:KVWHW7YLZPFJM8QYNJ51 | names:legal | family df_371f33qsdn top de_371f33qsdn size 27 | resolve:survivor of de_dj9kn321be",
-    "de_dj9kn321be | DANA Inc | sec_edgar | merged->de_371f33qsdn | US-DE | MAUMEE, OH | cik:0000026780,ticker:DAN | names:legal,former | family df_371f33qsdn top de_371f33qsdn size 27 | resolve:merged:name",
-    "de_dzpvg6504r | DANA LIMITED | gleif_lei | active | US-OH | Maumee, OH | lei:549300Q2QFG9Q2IJ7S57 | names:legal | family df_dzpvg6504r top de_dzpvg6504r size 1 | resolve:-",
-    "de_evwc0yztsj | DANA-CO, LLC | dol_form5500 | active | - | NEW YORK, NY | - | names:legal | family df_evwc0yztsj top de_evwc0yztsj size 1 | resolve:-",
-    "de_kztzv61wcf | DANA LIMITED | dol_form5500 | active | - | MAUMEE, OH | - | names:legal | family df_kztzv61wcf top de_kztzv61wcf size 1 | resolve:-",
-    "de_s5e0b4c6sh | DANA GMBH | gleif_lei | active | DE | NEU-ULM, DE-BY | lei:549300B8P7Q3MQNTF234 | names:legal | family df_371f33qsdn top de_371f33qsdn size 27 | resolve:- | chain: ultimate_parent: DANA GMBH [de_s5e0b4c6sh] -> DANA INCORPORATED [de_371f33qsdn] 2003-05-27..open conf 0.95 gleif_rr",
-    "de_yjtdzcb588 | THE DANA COMPANY | dol_form5500 | active | - | DES MOINES, IA | - | names:legal | family df_yjtdzcb588 top de_yjtdzcb588 size 1 | resolve:-"
-   ],
-   "parties": 83,
-   "parties_by_best_grade": {
-    "C": 83
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "4 candidate families: legal name 'DANA INCORPORATED' of [de_371f33qsdn]; no address or ide",
-     "matches": 77
-    },
-    {
-     "evidence": "4 candidate families: legal name 'DANA LIMITED' of [de_dzpvg6504r]; no address or identifi",
-     "matches": 77
-    },
-    {
-     "evidence": "4 candidate families: legal name 'DANA-CO, LLC' of [de_evwc0yztsj]; no address or identifi",
-     "matches": 77
-    },
-    {
-     "evidence": "4 candidate families: legal name 'THE DANA COMPANY' of [de_yjtdzcb588]; no address or iden",
-     "matches": 77
-    }
-   ],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "epa_echo_cases": {
-     "grades": {
-      "C": 62
-     },
-     "states": {
-      "IN": 12,
-      "MI": 9,
-      "IL": 8,
-      "PA": 8,
-      "CT": 4
-     }
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "C": 7
-     },
-     "states": {
-      "MI": 3,
-      "OH": 2,
-      "IN": 1,
-      "PA": 1
-     }
-    },
-    "nhtsa_investigations": {
-     "grades": {
-      "C": 4
-     },
-     "states": {}
-    },
-    "nhtsa_recalls": {
-     "grades": {
-      "C": 9
-     },
-     "states": {}
-    },
-    "nlrb_cases": {
-     "grades": {
-      "C": 1
-     },
-     "states": {
-      "IN": 1
-     }
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_371f33qsdn DANA INCORPORATED",
-     "grade": "C",
-     "matches": 83,
-     "sources": "gleif_lei",
-     "family_top": "de_371f33qsdn DANA INCORPORATED",
-     "family_size": 27,
-     "is_top": true,
-     "depth": 0,
-     "rule": "4 candidate families"
-    },
-    {
-     "entity": "de_dzpvg6504r DANA LIMITED",
-     "grade": "C",
-     "matches": 83,
-     "sources": "gleif_lei",
-     "family_top": "de_dzpvg6504r DANA LIMITED",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "4 candidate families"
-    },
-    {
-     "entity": "de_evwc0yztsj DANA-CO, LLC",
-     "grade": "C",
-     "matches": 83,
-     "sources": "dol_form5500",
-     "family_top": "de_evwc0yztsj DANA-CO, LLC",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "4 candidate families"
-    },
-    {
-     "entity": "de_yjtdzcb588 THE DANA COMPANY",
-     "grade": "C",
-     "matches": 83,
-     "sources": "dol_form5500",
-     "family_top": "de_yjtdzcb588 THE DANA COMPANY",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "4 candidate families"
     }
    ]
   },
@@ -10697,6 +10724,110 @@
    "matched_entities": []
   },
   {
+   "key": "WR GRACE",
+   "hidden_rows": 68,
+   "as_written": "WR Grace Co.",
+   "entities_total": 5,
+   "entities": [
+    "de_771hzj5h5x | W.R. GRACE & CO. | dol_form5500 | active | - | COLUMBIA, MD | - | names:legal | family df_771hzj5h5x top de_771hzj5h5x size 1 | resolve:refused:ein_name_differs (gleif de_h5rdfhffnf)",
+    "de_gypge3ht3r | SEALED AIR CORP/DE | sec_edgar | merged->de_xqen6m5k68 | US-DE | CHARLOTTE, NC | cik:0001012100 | names:former | family df_xqen6m5k68 top de_xqen6m5k68 size 6 | resolve:merged:name",
+    "de_ksg30dj9fs | W.R. GRACE & CO. | dol_form5500 | active | - | COLUMBIA, MD | - | names:legal | family df_ksg30dj9fs top de_ksg30dj9fs size 1 | resolve:refused:ein_name_differs (gleif de_bbvykw28fq)",
+    "de_mbh31d0032 | GCP APPLIED TECHNOLOGIES FRANCE SAS | gleif_lei | inactive | FR | COLUMBIA, MD | lei:5493001QGN5K841DVW80 | names:former | family df_mbh31d0032 top de_mbh31d0032 size 1 | resolve:-",
+    "de_whpxhqnncr | W.R. GRACE (THAILAND) LIMITED | gleif_lei | active | TH | COLUMBIA, MD | lei:549300T3D4ISK8SW2P08 | names:legal | family df_whpxhqnncr top de_whpxhqnncr size 1 | resolve:-"
+   ],
+   "parties": 68,
+   "parties_by_best_grade": {
+    "C": 55,
+    "none": 13
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "5 candidate families: former name 'WR GRACE & CO/DE' (used 1996-11-19 to 1998-03-30; case ",
+     "matches": 55
+    },
+    {
+     "evidence": "5 candidate families: legal name 'W.R. GRACE & CO.' of [de_771hzj5h5x]; no address or iden",
+     "matches": 55
+    },
+    {
+     "evidence": "5 candidate families: legal name 'W.R. GRACE & CO.' of [de_ksg30dj9fs]; no address or iden",
+     "matches": 55
+    },
+    {
+     "evidence": "5 candidate families: legal name 'W.R. GRACE (THAILAND) LIMITED' of [de_whpxhqnncr]; no ad",
+     "matches": 55
+    }
+   ],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "epa_echo_cases": {
+     "grades": {
+      "C": 52,
+      "none": 13
+     },
+     "states": {
+      "NY": 10,
+      "MT": 9,
+      "MA": 8,
+      "SC": 6,
+      "FL": 5
+     }
+    },
+    "sec_enforcement": {
+     "grades": {
+      "C": 3
+     },
+     "states": {}
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_771hzj5h5x W.R. GRACE & CO.",
+     "grade": "C",
+     "matches": 55,
+     "sources": "dol_form5500",
+     "family_top": "de_771hzj5h5x W.R. GRACE & CO.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "5 candidate families"
+    },
+    {
+     "entity": "de_ksg30dj9fs W.R. GRACE & CO.",
+     "grade": "C",
+     "matches": 55,
+     "sources": "dol_form5500",
+     "family_top": "de_ksg30dj9fs W.R. GRACE & CO.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "5 candidate families"
+    },
+    {
+     "entity": "de_mbh31d0032 GCP APPLIED TECHNOLOGIES FRANCE SAS",
+     "grade": "C",
+     "matches": 55,
+     "sources": "gleif_lei",
+     "family_top": "de_mbh31d0032 GCP APPLIED TECHNOLOGIES FRANCE SAS",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "5 candidate families"
+    },
+    {
+     "entity": "de_whpxhqnncr W.R. GRACE (THAILAND) LIMITED",
+     "grade": "C",
+     "matches": 55,
+     "sources": "gleif_lei",
+     "family_top": "de_whpxhqnncr W.R. GRACE (THAILAND) LIMITED",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "5 candidate families"
+    }
+   ]
+  },
+  {
    "key": "ARAMARK",
    "hidden_rows": 67,
    "as_written": "Aramark, Inc.",
@@ -10916,10 +11047,10 @@
     "de_a5hr6phh4a | HOME DEPOT U.S.A., INC. | gleif_lei | active | US-DE | Atlanta, GA | lei:549300FEMQDH6Q0NT330 | names:legal | family df_a5hr6phh4a top de_a5hr6phh4a size 1 | resolve:-",
     "de_vaabp9ck84 | HOME DEPOT USA, INC. | dol_form5500 | active | - | ATLANTA, GA | - | names:legal | no family row (standalone) | resolve:-"
    ],
-   "parties": 88,
+   "parties": 89,
    "parties_by_best_grade": {
     "A": 3,
-    "B": 19,
+    "B": 20,
     "C": 66
    },
    "c_evidence_top": [
@@ -10932,7 +11063,7 @@
     {
      "grade": "B",
      "evidence": "curated name pin: Home Depot U.S.A., Inc. is the US operating company of The Home Depot. (",
-     "matches": 19
+     "matches": 20
     },
     {
      "grade": "A",
@@ -10955,14 +11086,14 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 8
+      "B": 9
      },
      "states": {
       "MA": 2,
+      "AK": 1,
       "CA": 1,
       "FL": 1,
-      "IL": 1,
-      "NY": 1
+      "IL": 1
      }
     },
     "epa_echo_cases": {
@@ -11014,7 +11145,7 @@
     {
      "entity": "de_a5hr6phh4a HOME DEPOT U.S.A., INC.",
      "grade": "B",
-     "matches": 19,
+     "matches": 20,
      "sources": "gleif_lei",
      "family_top": "de_a5hr6phh4a HOME DEPOT U.S.A., INC.",
      "family_size": 1,
@@ -11303,104 +11434,6 @@
     }
    },
    "matched_entities": []
-  },
-  {
-   "key": "WR GRACE",
-   "hidden_rows": 65,
-   "as_written": "WR Grace Co.",
-   "entities_total": 5,
-   "entities": [
-    "de_771hzj5h5x | W.R. GRACE & CO. | dol_form5500 | active | - | COLUMBIA, MD | - | names:legal | family df_771hzj5h5x top de_771hzj5h5x size 1 | resolve:refused:ein_name_differs (gleif de_h5rdfhffnf)",
-    "de_gypge3ht3r | SEALED AIR CORP/DE | sec_edgar | merged->de_xqen6m5k68 | US-DE | CHARLOTTE, NC | cik:0001012100 | names:former | family df_xqen6m5k68 top de_xqen6m5k68 size 6 | resolve:merged:name",
-    "de_ksg30dj9fs | W.R. GRACE & CO. | dol_form5500 | active | - | COLUMBIA, MD | - | names:legal | family df_ksg30dj9fs top de_ksg30dj9fs size 1 | resolve:refused:ein_name_differs (gleif de_bbvykw28fq)",
-    "de_mbh31d0032 | GCP APPLIED TECHNOLOGIES FRANCE SAS | gleif_lei | inactive | FR | COLUMBIA, MD | lei:5493001QGN5K841DVW80 | names:former | family df_mbh31d0032 top de_mbh31d0032 size 1 | resolve:-",
-    "de_whpxhqnncr | W.R. GRACE (THAILAND) LIMITED | gleif_lei | active | TH | COLUMBIA, MD | lei:549300T3D4ISK8SW2P08 | names:legal | family df_whpxhqnncr top de_whpxhqnncr size 1 | resolve:-"
-   ],
-   "parties": 65,
-   "parties_by_best_grade": {
-    "C": 52,
-    "none": 13
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "5 candidate families: former name 'WR GRACE & CO/DE' (used 1996-11-19 to 1998-03-30; case ",
-     "matches": 52
-    },
-    {
-     "evidence": "5 candidate families: legal name 'W.R. GRACE & CO.' of [de_771hzj5h5x]; no address or iden",
-     "matches": 52
-    },
-    {
-     "evidence": "5 candidate families: legal name 'W.R. GRACE & CO.' of [de_ksg30dj9fs]; no address or iden",
-     "matches": 52
-    },
-    {
-     "evidence": "5 candidate families: legal name 'W.R. GRACE (THAILAND) LIMITED' of [de_whpxhqnncr]; no ad",
-     "matches": 52
-    }
-   ],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "epa_echo_cases": {
-     "grades": {
-      "C": 52,
-      "none": 13
-     },
-     "states": {
-      "NY": 10,
-      "MT": 9,
-      "MA": 8,
-      "SC": 6,
-      "FL": 5
-     }
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_771hzj5h5x W.R. GRACE & CO.",
-     "grade": "C",
-     "matches": 52,
-     "sources": "dol_form5500",
-     "family_top": "de_771hzj5h5x W.R. GRACE & CO.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "5 candidate families"
-    },
-    {
-     "entity": "de_ksg30dj9fs W.R. GRACE & CO.",
-     "grade": "C",
-     "matches": 52,
-     "sources": "dol_form5500",
-     "family_top": "de_ksg30dj9fs W.R. GRACE & CO.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "5 candidate families"
-    },
-    {
-     "entity": "de_mbh31d0032 GCP APPLIED TECHNOLOGIES FRANCE SAS",
-     "grade": "C",
-     "matches": 52,
-     "sources": "gleif_lei",
-     "family_top": "de_mbh31d0032 GCP APPLIED TECHNOLOGIES FRANCE SAS",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "5 candidate families"
-    },
-    {
-     "entity": "de_whpxhqnncr W.R. GRACE (THAILAND) LIMITED",
-     "grade": "C",
-     "matches": 52,
-     "sources": "gleif_lei",
-     "family_top": "de_whpxhqnncr W.R. GRACE (THAILAND) LIMITED",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "5 candidate families"
-    }
-   ]
   },
   {
    "key": "MICROBIOLOGICS",
@@ -12109,6 +12142,96 @@
     }
    },
    "matched_entities": []
+  },
+  {
+   "key": "HENKELS AND MCCOY",
+   "hidden_rows": 60,
+   "as_written": "Henkels & McCoy, Inc.",
+   "entities_total": 2,
+   "entities": [
+    "de_adzxrcgh1g | HENKELS & MCCOY INC | fmcsa_census | active | - | BLUE BELL, PA | - | names:legal | family df_adzxrcgh1g top de_adzxrcgh1g size 1 | resolve:-",
+    "de_k49q8ef2ys | PRECISION TRANSPORT COMPANY LLC | fmcsa_census | active | - | EAU CLAIRE, WI | - | names:trading | family df_k49q8ef2ys top de_k49q8ef2ys size 1 | resolve:-"
+   ],
+   "parties": 60,
+   "parties_by_best_grade": {
+    "C": 60
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'HENKELS & MCCOY INC' of [de_adzxrcgh1g]; no address or i",
+     "matches": 60
+    },
+    {
+     "evidence": "2 candidate families: trading name 'HENKELS & MCCOY' of [de_k49q8ef2ys]; no address or ide",
+     "matches": 60
+    }
+   ],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "dol_osha": {
+     "grades": {
+      "C": 5
+     },
+     "states": {
+      "NJ": 3,
+      "CA": 1,
+      "OH": 1
+     }
+    },
+    "dol_whd": {
+     "grades": {
+      "C": 1
+     },
+     "states": {
+      "PA": 1
+     }
+    },
+    "epa_echo_cases": {
+     "grades": {
+      "C": 2
+     },
+     "states": {
+      "IN": 1,
+      "PA": 1
+     }
+    },
+    "fastdol_cross_agency": {
+     "grades": {
+      "C": 52
+     },
+     "states": {
+      "CA": 17,
+      "MI": 11,
+      "NJ": 7,
+      "PA": 7,
+      "IL": 4
+     }
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_adzxrcgh1g HENKELS & MCCOY INC",
+     "grade": "C",
+     "matches": 60,
+     "sources": "fmcsa_census",
+     "family_top": "de_adzxrcgh1g HENKELS & MCCOY INC",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "2 candidate families"
+    },
+    {
+     "entity": "de_k49q8ef2ys PRECISION TRANSPORT COMPANY LLC",
+     "grade": "C",
+     "matches": 60,
+     "sources": "fmcsa_census",
+     "family_top": "de_k49q8ef2ys PRECISION TRANSPORT COMPANY LLC",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "2 candidate families"
+    }
+   ]
   },
   {
    "key": "MAXIM CRANE WORKS",
@@ -12958,10 +13081,10 @@
     "de_gk0725wjvc | TYSON FOODS, INC. | gleif_lei | active | US-DE | Springdale, AR | lei:WD6L6041MNRW1JE49D58 | names:legal | family df_gk0725wjvc top de_gk0725wjvc size 6 | resolve:survivor of de_cfqjgypybd",
     "de_hzn95ewa1n | TYSON FOODS, INC. | dol_form5500 | active | - | SPRINGDALE, AR | - | names:legal | no family row (standalone) | resolve:refused:ein_on_several_sec"
    ],
-   "parties": 118,
+   "parties": 120,
    "parties_by_best_grade": {
     "A": 4,
-    "B": 56,
+    "B": 58,
     "C": 58
    },
    "c_evidence_top": [
@@ -12978,12 +13101,12 @@
     {
      "grade": "B",
      "evidence": "one candidate family, established name: no other family carries the key 'TYSON FOODS', and",
-     "matches": 46
+     "matches": 47
     },
     {
      "grade": "B",
      "evidence": "3 candidate families, one substantial (ticker TSN); 2 same-named register entities elsewhe",
-     "matches": 10
+     "matches": 11
     },
     {
      "grade": "A",
@@ -13012,14 +13135,14 @@
     },
     "dol_osha": {
      "grades": {
-      "B": 7
+      "B": 8
      },
      "states": {
+      "NE": 2,
       "AR": 1,
       "KS": 1,
       "KY": 1,
-      "MO": 1,
-      "NE": 1
+      "MO": 1
      }
     },
     "dol_whd": {
@@ -13086,7 +13209,7 @@
     },
     "sec_enforcement": {
      "grades": {
-      "B": 2
+      "B": 3
      },
      "states": {}
     },
@@ -13100,6 +13223,17 @@
    "matched_entities": [
     {
      "entity": "de_gk0725wjvc TYSON FOODS, INC.",
+     "grade": "B",
+     "matches": 58,
+     "sources": "gleif_lei",
+     "family_top": "de_gk0725wjvc TYSON FOODS, INC.",
+     "family_size": 6,
+     "is_top": true,
+     "depth": 0,
+     "rule": "3 candidate families, one substantial (ticker TSN); 2 same-named register entities elsewh\u2026"
+    },
+    {
+     "entity": "de_gk0725wjvc TYSON FOODS, INC.",
      "grade": "C",
      "matches": 58,
      "sources": "gleif_lei",
@@ -13108,17 +13242,6 @@
      "is_top": true,
      "depth": 0,
      "rule": "[compiled employer list"
-    },
-    {
-     "entity": "de_gk0725wjvc TYSON FOODS, INC.",
-     "grade": "B",
-     "matches": 56,
-     "sources": "gleif_lei",
-     "family_top": "de_gk0725wjvc TYSON FOODS, INC.",
-     "family_size": 6,
-     "is_top": true,
-     "depth": 0,
-     "rule": "3 candidate families, one substantial (ticker TSN); 2 same-named register entities elsewh\u2026"
     },
     {
      "entity": "de_gk0725wjvc TYSON FOODS, INC.",
@@ -13348,95 +13471,6 @@
     }
    },
    "matched_entities": []
-  },
-  {
-   "key": "HENKELS AND MCCOY",
-   "hidden_rows": 57,
-   "as_written": "Henkels & McCoy, Inc.",
-   "entities_total": 2,
-   "entities": [
-    "de_adzxrcgh1g | HENKELS & MCCOY INC | fmcsa_census | active | - | BLUE BELL, PA | - | names:legal | family df_adzxrcgh1g top de_adzxrcgh1g size 1 | resolve:-",
-    "de_k49q8ef2ys | PRECISION TRANSPORT COMPANY LLC | fmcsa_census | active | - | EAU CLAIRE, WI | - | names:trading | family df_k49q8ef2ys top de_k49q8ef2ys size 1 | resolve:-"
-   ],
-   "parties": 57,
-   "parties_by_best_grade": {
-    "C": 57
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'HENKELS & MCCOY INC' of [de_adzxrcgh1g]; no address or i",
-     "matches": 57
-    },
-    {
-     "evidence": "2 candidate families: trading name 'HENKELS & MCCOY' of [de_k49q8ef2ys]; no address or ide",
-     "matches": 57
-    }
-   ],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "dol_osha": {
-     "grades": {
-      "C": 2
-     },
-     "states": {
-      "NJ": 1,
-      "OH": 1
-     }
-    },
-    "dol_whd": {
-     "grades": {
-      "C": 1
-     },
-     "states": {
-      "PA": 1
-     }
-    },
-    "epa_echo_cases": {
-     "grades": {
-      "C": 2
-     },
-     "states": {
-      "IN": 1,
-      "PA": 1
-     }
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "C": 52
-     },
-     "states": {
-      "CA": 17,
-      "MI": 11,
-      "NJ": 7,
-      "PA": 7,
-      "IL": 4
-     }
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_adzxrcgh1g HENKELS & MCCOY INC",
-     "grade": "C",
-     "matches": 57,
-     "sources": "fmcsa_census",
-     "family_top": "de_adzxrcgh1g HENKELS & MCCOY INC",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "2 candidate families"
-    },
-    {
-     "entity": "de_k49q8ef2ys PRECISION TRANSPORT COMPANY LLC",
-     "grade": "C",
-     "matches": 57,
-     "sources": "fmcsa_census",
-     "family_top": "de_k49q8ef2ys PRECISION TRANSPORT COMPANY LLC",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "2 candidate families"
-    }
-   ]
   },
   {
    "key": "PREFERRED PHARMACEUTICALS",

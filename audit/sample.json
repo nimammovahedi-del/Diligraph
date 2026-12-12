@@ -2880,127 +2880,6 @@
  },
  {
   "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "03-1994-0046",
-   "enforcement_types": [
-    "Pre-Referral Negotiation"
-   ],
-   "event_date": "1996-07-30",
-   "law_sections": [
-    "CERCLA 106A: Imminent & Substantial Endangerment Order",
-    "CERCLA 122G: Administrative De Minimis Settlement",
-    "CERCLA 107A: Cost Recovery"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=03-1994-0046",
-   "penalty_usd": null,
-   "programs": [
-    "CERCLA-Other",
-    "Cost Recovery/Financial",
-    "Response Action by PRP"
-   ],
-   "resolved_date": "1998-12-30",
-   "source": "epa_echo_cases",
-   "status": "Settlement Present",
-   "statutes": [
-    "CERCLA"
-   ],
-   "title": "AIR PRODUCTS"
-  },
-  "co_defendants": [
-   "BOISE CASCADE CORP",
-   "DAY-TIMERS INC F/K/A DORNEY PRINTING",
-   "FULLER CO",
-   "GAF CORP",
-   "GENERAL ELECTRIC CO",
-   "GENERAL MACHINE CORP",
-   "HOUGHTON INTERNATIONAL F/K/A E.F. HOUGHT",
-   "INGERSOLL-RAND CO"
-  ],
-  "co_defendants_total": 55,
-  "entity": {
-   "entity_id": "de_cpgx3m3cyy",
-   "entity_kind": "company",
-   "hq_city": "ALLENTOWN",
-   "hq_state": "PA",
-   "identifiers": {
-    "cik": [
-     "0000002969"
-    ],
-    "lei": [
-     "7QEON6Y1RL5XR3R1W237"
-    ],
-    "ticker": [
-     "APD"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "AIR PRODUCTS AND CHEMICALS, INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "AIR PRODUCTS & CHEMICALS INC /DE/",
-     "valid_from": "1994-03-15",
-     "valid_to": "2022-04-07"
-    },
-    {
-     "kind": "legal",
-     "name": "AIR PRODUCTS AND CHEMICALS, INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "Air Products & Chemicals, Inc.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "trading",
-     "name": "Air Products",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "2810",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "ALLENTOWN",
-    "name": "NOVAK LANDFILL",
-    "state": "PA"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_cpgx3m3cyy",
-   "size": 67,
-   "slug": "air-products-and-chemicals-inc",
-   "top": "AIR PRODUCTS AND CHEMICALS, INC.",
-   "top_entity_id": "de_cpgx3m3cyy"
-  },
-  "match": {
-   "confidence": 0.9,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, corroborated: legal name 'AIR PRODUCTS AND CHEMICALS, INC.' of [de_cpgx3m3cyy]; facility 'NOVAK LANDFILL' at ALLENTOWN, PA 18105 = HQ of AIR PRODUCTS (SINGAPORE) ENERGY PTE. LTD. [de_0rgdpjdv8e] Allentown, PA 18106",
-   "grade": "A",
-   "method": "name_address",
-   "owner_at_event": {
-    "entity_id": "de_cpgx3m3cyy",
-    "name": "AIR PRODUCTS AND CHEMICALS, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "AIR PRODUCTS AND CHEMICALS INC",
-  "party_role": "defendant",
-  "party_seq": 26,
-  "record_id": "epa_echo_cases:16558",
-  "stratum": "A"
- },
- {
-  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2025-12-09",
@@ -7453,6 +7332,89 @@
  },
  {
   "case": {
+   "agency": "FDA",
+   "amount_kind": null,
+   "event_date": "2025-04-03",
+   "official_url": "https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-1657-2025%22",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "openfda_enforcement",
+   "status": "Ongoing",
+   "title": "Class II recall Z-1657-2025: MAGEC 2 Rod, 5.0mm 90mm Standard; Version/Model: MC2-5090S;"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_52371fgjt1",
+   "entity_kind": "company",
+   "hq_city": "Audubon",
+   "hq_state": "PA",
+   "identifiers": {
+    "cik": [
+     "0001237831"
+    ],
+    "lei": [
+     "5299003M2P4CIK0RF205"
+    ],
+    "ticker": [
+     "GMED"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "GLOBUS MEDICAL, INC.",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "GLOBUS MEDICAL INC",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "GLOBUS MEDICAL INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "GLOBUS MEDICAL, INC.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": "3841",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_52371fgjt1",
+   "size": 3,
+   "slug": "globus-medical-inc",
+   "top": "GLOBUS MEDICAL, INC.",
+   "top_entity_id": "de_52371fgjt1"
+  },
+  "match": {
+   "confidence": 0.9,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, corroborated: legal name 'GLOBUS MEDICAL INC' of [de_52371fgjt1] (merged duplicate [de_kfph7h8d95]); party's own address West Norriton, PA 19403-5214 = HQ of GLOBUS MEDICAL, INC. [de_52371fgjt1] Audubon, PA 19403",
+   "grade": "A",
+   "method": "name_address",
+   "owner_at_event": {
+    "entity_id": "de_52371fgjt1",
+    "name": "GLOBUS MEDICAL, INC."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Globus Medical, Inc.",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "openfda_enforcement:Z-1657-2025",
+  "stratum": "A"
+ },
+ {
+  "case": {
    "agency": "DOJ",
    "amount_kind": null,
    "event_date": "2025-09-10",
@@ -10688,108 +10650,6 @@
  {
   "case": {
    "agency": "EPA",
-   "amount_kind": "penalty",
-   "case_number": "07-2002-0108",
-   "enforcement_types": [
-    "FIFRA 14A Action For Penalty"
-   ],
-   "event_date": "2002-03-22",
-   "law_sections": [
-    "FIFRA 12A2F: Restricted Usage"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=07-2002-0108",
-   "penalty_usd": 11000.0,
-   "programs": [
-    "Label, Composition & Other Registration Issues (Not Antimicrobial)"
-   ],
-   "resolved_date": "2002-04-29",
-   "source": "epa_echo_cases",
-   "status": "Closed",
-   "statutes": [
-    "FIFRA"
-   ],
-   "title": "TRACTOR SUPPLY COMPANY"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_a7ksvf47rz",
-   "entity_kind": "company",
-   "hq_city": "Brentwood",
-   "hq_state": "TN",
-   "identifiers": {
-    "cik": [
-     "0000916365"
-    ],
-    "lei": [
-     "549300OJ9VZHZRO6I137"
-    ],
-    "ticker": [
-     "TSCO"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "TRACTOR SUPPLY COMPANY",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "Tractor Supply Company, Inc.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "TRACTOR SUPPLY CO /DE/",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "TRACTOR SUPPLY COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": "5200",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "WICHITA",
-    "name": "TRACTOR SUPPLY CO",
-    "state": "KS"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_a7ksvf47rz",
-   "size": 1,
-   "slug": "tractor-supply-company",
-   "top": "TRACTOR SUPPLY COMPANY",
-   "top_entity_id": "de_a7ksvf47rz"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, established name: no other family carries the key 'TRACTOR SUPPLY', and ticker TSCO; carried by a member with its own ticker TSCO: legal name 'TRACTOR SUPPLY CO /DE/' of [de_a7ksvf47rz] (merged duplicate [de_c6y1s87z85]); no address or identifier corroboration; 1 same-named register entry at the same HQ treated as duplicates (de_6mz3ddn92d)",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_a7ksvf47rz",
-    "name": "TRACTOR SUPPLY COMPANY"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "TRACTOR SUPPLY COMPANY",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:47569",
-  "stratum": "B:established_name"
- },
- {
-  "case": {
-   "agency": "EPA",
    "amount_kind": null,
    "case_number": "02-2019-2032",
    "enforcement_types": [
@@ -12075,89 +11935,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "openfda_enforcement:H-0504-2026",
-  "stratum": "B:established_name"
- },
- {
-  "case": {
-   "agency": "CPSC",
-   "amount_kind": null,
-   "event_date": "2025-07-17",
-   "official_url": "https://www.cpsc.gov/Recalls/2025/Tractor-Supply-Recalls-Traveller-Aluminum-Loading-Ramps-Due-to-Fall-Hazard",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "cpsc_recalls",
-   "status": null,
-   "title": "Tractor Supply Recalls Traveller Aluminum Loading Ramps Due to Fall Hazard"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_a7ksvf47rz",
-   "entity_kind": "company",
-   "hq_city": "Brentwood",
-   "hq_state": "TN",
-   "identifiers": {
-    "cik": [
-     "0000916365"
-    ],
-    "lei": [
-     "549300OJ9VZHZRO6I137"
-    ],
-    "ticker": [
-     "TSCO"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "TRACTOR SUPPLY COMPANY",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "Tractor Supply Company, Inc.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "TRACTOR SUPPLY CO /DE/",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "TRACTOR SUPPLY COMPANY",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": "5200",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_a7ksvf47rz",
-   "size": 1,
-   "slug": "tractor-supply-company",
-   "top": "TRACTOR SUPPLY COMPANY",
-   "top_entity_id": "de_a7ksvf47rz"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, established name: no other family carries the key 'TRACTOR SUPPLY', and ticker TSCO; carried by a member with its own ticker TSCO: legal name 'TRACTOR SUPPLY CO /DE/' of [de_a7ksvf47rz] (merged duplicate [de_c6y1s87z85]); no address or identifier corroboration; 1 same-named register entry at the same HQ treated as duplicates (de_6mz3ddn92d)",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_a7ksvf47rz",
-    "name": "TRACTOR SUPPLY COMPANY"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Tractor Supply Company",
-  "party_role": "importer",
-  "party_seq": 0,
-  "record_id": "cpsc_recalls:25387",
   "stratum": "B:established_name"
  },
  {
@@ -14265,6 +14042,123 @@
   "case": {
    "agency": "EPA",
    "amount_kind": null,
+   "case_number": "04-2002-9064",
+   "enforcement_types": [
+    "Civil Judicial Action"
+   ],
+   "event_date": "2002-05-03",
+   "law_sections": [
+    "CERCLA 107A: Cost Recovery"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=04-2002-9064",
+   "penalty_usd": null,
+   "programs": [
+    "Cost Recovery/Financial"
+   ],
+   "resolved_date": "2004-12-06",
+   "source": "epa_echo_cases",
+   "status": "Concluded",
+   "statutes": [
+    "CERCLA"
+   ],
+   "title": "MARZONE, INC./CHEVRON CHEMICAL CO."
+  },
+  "co_defendants": [
+   "BOISE CASCADE CORP.",
+   "CHEVRON CHEMICAL CO.",
+   "CHEVRON ENVIRONMENTAL MANAGEMENT CO.",
+   "CHEVRON U.S.A., INC.",
+   "EL PASO CORPORATION",
+   "EL PASO TENNESSEE PIPELINE COMPANY",
+   "EPEC POLYMERS, INC.",
+   "ESTECH, INC."
+  ],
+  "co_defendants_total": 21,
+  "entity": {
+   "entity_id": "de_cpgx3m3cyy",
+   "entity_kind": "company",
+   "hq_city": "ALLENTOWN",
+   "hq_state": "PA",
+   "identifiers": {
+    "cik": [
+     "0000002969"
+    ],
+    "lei": [
+     "7QEON6Y1RL5XR3R1W237"
+    ],
+    "ticker": [
+     "APD"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "AIR PRODUCTS AND CHEMICALS, INC.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "AIR PRODUCTS & CHEMICALS INC /DE/",
+     "valid_from": "1994-03-15",
+     "valid_to": "2022-04-07"
+    },
+    {
+     "kind": "legal",
+     "name": "AIR PRODUCTS AND CHEMICALS, INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "Air Products & Chemicals, Inc.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "trading",
+     "name": "Air Products",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "2810",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "TIFTON",
+    "name": "MARZONE, INC./CHEVRON CHEMICAL COMPANY SUPERFUND SITE",
+    "state": "GA"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_cpgx3m3cyy",
+   "size": 67,
+   "slug": "air-products-and-chemicals-inc",
+   "top": "AIR PRODUCTS AND CHEMICALS, INC.",
+   "top_entity_id": "de_cpgx3m3cyy"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, established name: no other family carries the key 'AIR PRODUCTS AND CHEMICALS', and ticker APD; carried by the family's top entity: legal name 'AIR PRODUCTS AND CHEMICALS, INC.' of [de_cpgx3m3cyy]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_cpgx3m3cyy",
+    "name": "AIR PRODUCTS AND CHEMICALS, INC."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "AIR PRODUCTS & CHEMICALS, INC.",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:86544",
+  "stratum": "B:established_name"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": null,
    "case_number": "04-1993-0008",
    "enforcement_types": [
     "Civil Judicial Action"
@@ -14366,6 +14260,110 @@
   "party_role": "defendant",
   "party_seq": 32,
   "record_id": "epa_echo_cases:20779",
+  "stratum": "B:established_name"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": null,
+   "case_number": "08-1988-0002",
+   "enforcement_types": [
+    "CERCLA 104E5A AO For Access And/Or Info"
+   ],
+   "event_date": "1987-12-15",
+   "law_sections": [
+    "CERCLA 122D3: Violation of Existing AO or CD",
+    "CERCLA 104A: CERCLA 104(a)"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=08-1988-0002",
+   "penalty_usd": null,
+   "programs": [
+    "CERCLA-Other"
+   ],
+   "resolved_date": "1987-12-15",
+   "source": "epa_echo_cases",
+   "status": "Closed",
+   "statutes": [
+    "CERCLA"
+   ],
+   "title": "DOW CHEMICAL COMPANY"
+  },
+  "co_defendants": [
+   "DOWELL-SCHLUMBERGER, IN.",
+   "KNENERGY, INC."
+  ],
+  "co_defendants_total": 2,
+  "entity": {
+   "entity_id": "de_jbajy6mvz1",
+   "entity_kind": "company",
+   "hq_city": "MIDLAND",
+   "hq_state": "MI",
+   "identifiers": {
+    "cik": [
+     "0000029915",
+     "0000936498"
+    ],
+    "lei": [
+     "ZQUIP1CSZO8LXRBSOU78"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "THE DOW CHEMICAL COMPANY",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "DOW CHEMICAL CO",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "DOW CHEMICAL CO /DE/",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "THE DOW CHEMICAL COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": "2821",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "EVANSVILLE",
+    "name": "DOW CHEMICAL CO",
+    "state": "WY"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_fg1ht0a3fc",
+   "size": 62,
+   "slug": "dow-inc",
+   "top": "DOW INC.",
+   "top_entity_id": "de_fg1ht0a3fc"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2018-08-30] one candidate family, established name: no other family carries the key 'DOW CHEMICAL', and family of 62 entities; carried by a member named after the family (DOW INC.): legal name 'DOW CHEMICAL CO' of [de_jbajy6mvz1] (merged duplicate [de_fceewnzgn3]); no address or identifier corroboration; 1 same-named register entry at the sam…",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_fg1ht0a3fc",
+    "name": "DOW INC."
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "DOW CHEMICAL COMPANY",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:48139",
   "stratum": "B:established_name"
  },
  {
@@ -15806,130 +15804,6 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:3602174763",
-  "stratum": "B:established_single"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": "penalty",
-   "case_number": "01-2012-2015",
-   "enforcement_types": [
-    "CWA 309G2B AO For Class II Penalties"
-   ],
-   "event_date": "2012-08-14",
-   "law_sections": [
-    "CWA 301/402: NPDES Permit Violations"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=01-2012-2015",
-   "penalty_usd": 48000.0,
-   "programs": [
-    "NPDES - Pretreatment"
-   ],
-   "resolved_date": "2012-10-11",
-   "source": "epa_echo_cases",
-   "status": "Final Order Issued",
-   "statutes": [
-    "CWA"
-   ],
-   "title": "UNIFIRST CORP",
-   "violation_types": [
-    "Failure To Notify",
-    "Pretreatment Violation"
-   ]
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_xkcn1v5e1m",
-   "entity_kind": "company",
-   "hq_city": "Wilmington",
-   "hq_state": "MA",
-   "identifiers": {
-    "cik": [
-     "0000717954"
-    ],
-    "lei": [
-     "5493003XBTNWBC8UK019"
-    ],
-    "ticker": [
-     "UNF"
-    ]
-   },
-   "jurisdiction": "US-MA",
-   "legal_name": "UniFirst Corporation",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "INTERSTATE INDUSTRIAL UNIFORM RENTAL SERVICE, INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "INTERSTATE OVERALL SERVICE CORP.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "INTERSTATE UNIFORM SERVICES CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "UNIFIRST CORP",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "UNIFIRST CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "UniFirst Corporation",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 6,
-   "sic": "7200",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "LEBANON",
-    "name": "UNIFIRST CORP",
-    "state": "NH"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_xkcn1v5e1m",
-   "size": 1,
-   "slug": "unifirst-corporation",
-   "top": "UniFirst Corporation",
-   "top_entity_id": "de_xkcn1v5e1m"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, established single-word name: no other family carries the key 'UNIFIRST', and ticker UNF: legal name 'UNIFIRST CORP' of [de_xkcn1v5e1m] (merged duplicate [de_96ckjjns5p]); no address or identifier corroboration; 1 same-named register entry at the same HQ treated as duplicates (de_0sep3satbp)",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_xkcn1v5e1m",
-    "name": "UniFirst Corporation"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "UNIFIRST CORP",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:2600077438",
   "stratum": "B:established_single"
  },
  {
@@ -17905,6 +17779,108 @@
  },
  {
   "case": {
+   "agency": "EPA",
+   "amount_kind": null,
+   "case_number": "05-2009-0060",
+   "enforcement_types": [
+    "FIFRA 13A AO For Stop Sale,Use,Or Removal"
+   ],
+   "event_date": "2009-05-19",
+   "law_sections": [
+    "FIFRA 12A1B: Claim Difference"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=05-2009-0060",
+   "penalty_usd": null,
+   "programs": [
+    "Label, Composition & Other Registration Issues (Not Antimicrobial)"
+   ],
+   "resolved_date": "2009-05-19",
+   "source": "epa_echo_cases",
+   "status": "Final Order Issued",
+   "statutes": [
+    "FIFRA"
+   ],
+   "title": "The Scotts Company d/b/a The Ortho Group",
+   "violation_types": [
+    "Labeling information"
+   ]
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_c7r145f6ec",
+   "entity_kind": "company",
+   "hq_city": "COLUMBUS",
+   "hq_state": "OH",
+   "identifiers": {
+    "cik": [
+     "0001479879"
+    ],
+    "lei": [
+     "549300OP9KSO5GFHEB82"
+    ]
+   },
+   "jurisdiction": "US-OH",
+   "legal_name": "THE SCOTTS COMPANY LLC",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "O.M. Scott and Sons Company",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "Scotts Co LLC",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "THE SCOTTS COMPANY LLC",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "MARYSVILLE",
+    "name": "THE ORTHO BUSINESS GROUP D/B/A THE SCOTTS COMPANY",
+    "state": "OH"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_4mm89jt5sk",
+   "size": 2,
+   "slug": "the-scotts-miracle-gro-company",
+   "top": "THE SCOTTS MIRACLE-GRO COMPANY",
+   "top_entity_id": "de_4mm89jt5sk"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2023-07-10] one candidate family, established single-word name: no other family carries the key 'SCOTTS', and ticker SMG: legal name 'Scotts Co LLC' of [de_c7r145f6ec] (merged duplicate [de_99tpxsr273]); facility 'THE ORTHO BUSINESS GROUP D/B/A THE SCOTTS COMPANY' at MARYSVILLE, OH 43041 = HQ of SCOTTS MIRACLE-GRO CO [de_77twv3gred] MARYSVILL…",
+   "grade": "B",
+   "method": "name_address",
+   "owner_at_event": {
+    "entity_id": "de_4mm89jt5sk",
+    "name": "THE SCOTTS MIRACLE-GRO COMPANY"
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "The Scotts Company d/b/a The Ortho Group",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:1400045557",
+  "stratum": "B:established_single"
+ },
+ {
+  "case": {
    "agency": "SEC",
    "amount_kind": null,
    "event_date": "2021-11-23",
@@ -18196,111 +18172,6 @@
   "party_role": "defendant",
   "party_seq": 3,
   "record_id": "epa_echo_cases:24406",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": "penalty",
-   "case_number": "06-2003-4381",
-   "enforcement_types": [
-    "CWA 311B6B1 AO For Class I Penalty - SPCC Expedited Settlement Program"
-   ],
-   "event_date": "2003-09-10",
-   "law_sections": [
-    "CWA 311J: SPCC and/or Federal Response Plan Violations"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=06-2003-4381",
-   "penalty_usd": 550.0,
-   "programs": [
-    "SPCC"
-   ],
-   "resolved_date": "2003-11-04",
-   "source": "epa_echo_cases",
-   "status": "Closed",
-   "statutes": [
-    "CWA"
-   ],
-   "title": "Darling International, Inc.",
-   "violation_types": [
-    "Failure To Have Adequate SPCC Plan"
-   ]
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_j8p1n43pf2",
-   "entity_kind": "company",
-   "hq_city": "Irving",
-   "hq_state": "TX",
-   "identifiers": {
-    "cik": [
-     "0000916540"
-    ],
-    "lei": [
-     "L1N0SPPKS7EXZYUMZ898"
-    ],
-    "ticker": [
-     "DAR"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "DARLING INGREDIENTS INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "DARLING INTERNATIONAL INC",
-     "valid_from": "1995-11-29",
-     "valid_to": "2014-03-31"
-    },
-    {
-     "kind": "legal",
-     "name": "DARLING INGREDIENTS INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "DARLING INGREDIENTS, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": "2070",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "HOUSTON",
-    "name": "DARLING INTERNATIONAL, INC.",
-    "state": "TX"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_j8p1n43pf2",
-   "size": 26,
-   "slug": "darling-ingredients-inc",
-   "top": "DARLING INGREDIENTS INC.",
-   "top_entity_id": "de_j8p1n43pf2"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'DARLING INTERNATIONAL INC' (used 1995-11-29 to 2014-03-31; case dated 2003-09-10) of [de_j8p1n43pf2] (merged duplicate [de_cjr3bz83kt]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_j8p1n43pf2",
-    "name": "DARLING INGREDIENTS INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Darling International, Inc.",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:103044",
   "stratum": "B:former_name"
  },
  {
@@ -19083,111 +18954,6 @@
   "case": {
    "agency": "EPA",
    "amount_kind": null,
-   "case_number": "05-2000-0663",
-   "enforcement_types": [
-    "CAA 113A Admin Compliance Order (Non-Penalty)"
-   ],
-   "event_date": "1999-12-03",
-   "law_sections": [
-    "CAA 110: Implementation Plan for National Primary and Secondary Ambient Air Quality Standards"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=05-2000-0663",
-   "penalty_usd": null,
-   "programs": [
-    "State Implementation Plan for National Primary and Secondary Ambient Air Quality Standards"
-   ],
-   "resolved_date": "1999-12-03",
-   "source": "epa_echo_cases",
-   "status": "Closed",
-   "statutes": [
-    "CAA"
-   ],
-   "title": "DARLING INT'L (FORMERLY AW STADLER)",
-   "violation_types": [
-    "Air Emissions Not Otherwise Specified"
-   ]
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_j8p1n43pf2",
-   "entity_kind": "company",
-   "hq_city": "Irving",
-   "hq_state": "TX",
-   "identifiers": {
-    "cik": [
-     "0000916540"
-    ],
-    "lei": [
-     "L1N0SPPKS7EXZYUMZ898"
-    ],
-    "ticker": [
-     "DAR"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "DARLING INGREDIENTS INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "DARLING INTERNATIONAL INC",
-     "valid_from": "1995-11-29",
-     "valid_to": "2014-03-31"
-    },
-    {
-     "kind": "legal",
-     "name": "DARLING INGREDIENTS INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "DARLING INGREDIENTS, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": "2070",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "CLEVELAND",
-    "name": "DARLING INTERNATIONAL INCORPORATED",
-    "state": "OH"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_j8p1n43pf2",
-   "size": 26,
-   "slug": "darling-ingredients-inc",
-   "top": "DARLING INGREDIENTS INC.",
-   "top_entity_id": "de_j8p1n43pf2"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'DARLING INTERNATIONAL INC' (used 1995-11-29 to 2014-03-31; case dated 1999-12-03) of [de_j8p1n43pf2] (merged duplicate [de_cjr3bz83kt]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_j8p1n43pf2",
-    "name": "DARLING INGREDIENTS INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "DARLING INT'L (FORMERLY AW STADLER)",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:32656",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
    "case_number": "03-2000-0666",
    "enforcement_types": [
     "CERCLA 106 AO For Resp Action/Imm Haz"
@@ -19832,6 +19598,89 @@
  },
  {
   "case": {
+   "agency": "SEC",
+   "amount_kind": null,
+   "event_date": "2006-09-28",
+   "official_url": "https://www.sec.gov/files/litigation/admin/2006/34-54529.pdf",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "sec_enforcement",
+   "status": null,
+   "title": "Deutsche Investment Management Americas, Inc.; Deutsche Asset Management, Inc.; Scudder Distributors Inc."
+  },
+  "co_defendants": [
+   "Deutsche Asset Management, Inc.",
+   "Scudder Distributors Inc."
+  ],
+  "co_defendants_total": 2,
+  "entity": {
+   "entity_id": "de_3539tcp8p7",
+   "entity_kind": "company",
+   "hq_city": "New York",
+   "hq_state": "NY",
+   "identifiers": {
+    "cik": [
+     "0001179124"
+    ],
+    "lei": [
+     "CZ83K4EEEX8QVCT3B128"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "DWS Investment Management Americas, Inc.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "DEUTSCHE INVESTMENT MANAGEMENT AMERICAS INC",
+     "valid_from": "2002-08-14",
+     "valid_to": "2019-05-15"
+    },
+    {
+     "kind": "legal",
+     "name": "DWS INVESTMENT MANAGEMENT AMERICAS, INC",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "DWS Investment Management Americas, Inc.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_7pq7gpr9z1",
+   "size": 280,
+   "slug": "deutsche-bank-aktiengesellschaft",
+   "top": "DEUTSCHE BANK AKTIENGESELLSCHAFT",
+   "top_entity_id": "de_7pq7gpr9z1"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2017-12-07] one candidate family, matched through a former name in use or retired by the case date: former name 'DEUTSCHE INVESTMENT MANAGEMENT AMERICAS INC' (used 2002-08-14 to 2019-05-15; case dated 2006-09-28) of [de_3539tcp8p7] (merged duplicate [de_rxdsgtm4ae]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_7pq7gpr9z1",
+    "name": "DEUTSCHE BANK AKTIENGESELLSCHAFT"
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "Deutsche Investment Management Americas, Inc.",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "sec_enforcement:34-54529",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
    "agency": "EPA",
    "amount_kind": null,
    "case_number": "04-2000-0814",
@@ -20377,6 +20226,105 @@
   "party_role": "defendant",
   "party_seq": 5,
   "record_id": "epa_echo_cases:36292",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "SEC",
+   "amount_kind": null,
+   "event_date": "2000-05-10",
+   "official_url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/33-7857",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "sec_enforcement",
+   "status": null,
+   "title": "The Dreyfus Corporation and others"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_t7v5rrhctm",
+   "entity_kind": "company",
+   "hq_city": "NEW YORK",
+   "hq_state": "NY",
+   "identifiers": {
+    "cik": [
+     "0000030163",
+     "0001011607"
+    ],
+    "lei": [
+     "54930067A504FBYASH16"
+    ]
+   },
+   "jurisdiction": "US-NY",
+   "legal_name": "BNY MELLON INVESTMENT ADVISER, INC.",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "DREYFUS CORP",
+     "valid_from": "1994-02-10",
+     "valid_to": "2019-05-14"
+    },
+    {
+     "kind": "former",
+     "name": "DREYFUS CORP /NY",
+     "valid_from": "2002-03-29",
+     "valid_to": "2018-02-14"
+    },
+    {
+     "kind": "former",
+     "name": "JOHN G. NESBETT & CO. INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "THE DREYFUS CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "BNY MELLON INVESTMENT ADVISER, INC.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "BNY Mellon Investment Adviser, Inc.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 6,
+   "sic": "6282",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_p8y6b6aww1",
+   "size": 80,
+   "slug": "the-bank-of-new-york-mellon-corporation",
+   "top": "THE BANK OF NEW YORK MELLON CORPORATION",
+   "top_entity_id": "de_p8y6b6aww1"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'DREYFUS CORP' (used 1994-02-10 to 2019-05-14; case dated 2000-05-10) of [de_t7v5rrhctm] (merged duplicate [de_9k7b80cyfx]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_p8y6b6aww1",
+    "name": "THE BANK OF NEW YORK MELLON CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "The Dreyfus Corporation",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "sec_enforcement:33-7857",
   "stratum": "B:former_name"
  },
  {
@@ -21868,6 +21816,86 @@
   "case": {
    "agency": "SEC",
    "amount_kind": null,
+   "event_date": "2003-03-18",
+   "official_url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/34-47528",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "sec_enforcement",
+   "status": null,
+   "title": "Household International, Inc."
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_hmqr7zq95e",
+   "entity_kind": "company",
+   "hq_city": "CHICAGO",
+   "hq_state": "IL",
+   "identifiers": {
+    "cik": [
+     "0000354964"
+    ],
+    "lei": [
+     "213800NQZ5NL1KSD7V45"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "HSBC FINANCE CORPORATION",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "HOUSEHOLD INTERNATIONAL INC",
+     "valid_from": "1994-02-01",
+     "valid_to": "2004-12-15"
+    },
+    {
+     "kind": "legal",
+     "name": "HSBC FINANCE CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "HSBC Finance Corp",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": "6141",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_hq9s8g41kt",
+   "size": 331,
+   "slug": "hsbc-holdings-plc",
+   "top": "HSBC HOLDINGS PLC",
+   "top_entity_id": "de_hq9s8g41kt"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2014-03-11] one candidate family, matched through a former name in use or retired by the case date: former name 'HOUSEHOLD INTERNATIONAL INC' (used 1994-02-01 to 2004-12-15; case dated 2003-03-18) of [de_hmqr7zq95e] (merged duplicate [de_p32k3pz434]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_hq9s8g41kt",
+    "name": "HSBC HOLDINGS PLC"
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "Household International, Inc.",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "sec_enforcement:34-47528",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "SEC",
+   "amount_kind": null,
    "event_date": "2011-12-08",
    "official_url": "https://www.sec.gov/files/litigation/admin/2011/34-65919.pdf",
    "penalty_usd": null,
@@ -22141,117 +22169,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "bsee_incs:01355-2004",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "05-2007-0102",
-   "enforcement_types": [
-    "EPCRA 325 Action For Penalty"
-   ],
-   "event_date": "2007-06-28",
-   "law_sections": [
-    "EPCRA 313: Toxic Chemical Release Reporting (TRI)"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=05-2007-0102",
-   "penalty_usd": null,
-   "programs": [
-    "Toxics Chemical Release Inventory (TRI)"
-   ],
-   "resolved_date": "2007-06-28",
-   "source": "epa_echo_cases",
-   "status": "Closed",
-   "statutes": [
-    "EPCRA"
-   ],
-   "title": "Thermo Electron Notice of Violation",
-   "violation_types": [
-    "Failure To Report Information As Required"
-   ]
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_ptk1x98a93",
-   "entity_kind": "company",
-   "hq_city": "Waltham",
-   "hq_state": "MA",
-   "identifiers": {
-    "cik": [
-     "0000097745"
-    ],
-    "lei": [
-     "HCHV7422L5HDJZCRFL38"
-    ],
-    "ticker": [
-     "TMO"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "THERMO FISHER SCIENTIFIC INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "THERMO ELECTRON CORP",
-     "valid_from": "1994-02-18",
-     "valid_to": "2006-11-03"
-    },
-    {
-     "kind": "former",
-     "name": "Thermo Electron Corporation",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "former",
-     "name": "Thermo Electron Engineering Corporation",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "THERMO FISHER SCIENTIFIC INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "3829",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "MARIETTA",
-    "name": "THERMO ELECTRON CORPORATION",
-    "state": "OH"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_ptk1x98a93",
-   "size": 30,
-   "slug": "thermo-fisher-scientific-inc",
-   "top": "THERMO FISHER SCIENTIFIC INC.",
-   "top_entity_id": "de_ptk1x98a93"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'THERMO ELECTRON CORP' (used 1994-02-18 to 2006-11-03; case dated 2007-06-28) of [de_ptk1x98a93] (merged duplicate [de_1ssxw6gzd7]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_ptk1x98a93",
-    "name": "THERMO FISHER SCIENTIFIC INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Thermo Electron Corporation",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:600055289",
   "stratum": "B:former_name"
  },
  {
@@ -22888,7 +22805,7 @@
    "resolved_date": null,
    "source": "nhtsa_recalls",
    "status": null,
-   "title": "General Motors LLC recall 20V254000: STEERING"
+   "title": "General Motors LLC recall 20V254000: STEERING:ELECTRIC POWER ASSIST SYSTEM"
   },
   "co_defendants": [],
   "co_defendants_total": 0,
@@ -24876,6 +24793,71 @@
  },
  {
   "case": {
+   "agency": "SEC",
+   "amount_kind": null,
+   "event_date": "2003-11-13",
+   "official_url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/ia-2192",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "sec_enforcement",
+   "status": null,
+   "title": "Putnam Investment Management, LLC"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_bgtqgf0ayp",
+   "entity_kind": "company",
+   "hq_city": "Boston",
+   "hq_state": "MA",
+   "identifiers": {
+    "lei": [
+     "TW7V46VWZTCTIG3JPY88"
+    ]
+   },
+   "jurisdiction": "US-DE",
+   "legal_name": "PUTNAM INVESTMENT MANAGEMENT, LLC",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "PUTNAM INVESTMENT MANAGEMENT, LLC",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 1,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_fmfateqhkv",
+   "size": 58,
+   "slug": "franklin-templeton-inc",
+   "top": "Franklin Templeton, Inc.",
+   "top_entity_id": "de_fmfateqhkv"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2024-01-02] 2 candidate families, one substantial (ticker BEN in the family); 1 same-named single filings treated as duplicates (de_mtk52y40ef): legal name 'PUTNAM INVESTMENT MANAGEMENT, LLC' of [de_bgtqgf0ayp]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_fmfateqhkv",
+    "name": "Franklin Templeton, Inc."
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "Putnam Investment Management, LLC",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "sec_enforcement:IA-2192",
+  "stratum": "B:one_substantial"
+ },
+ {
+  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2019-07-25",
@@ -25867,95 +25849,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "phmsa_enforcement:319980002",
-  "stratum": "B:one_substantial"
- },
- {
-  "case": {
-   "agency": "OSHA",
-   "amount_kind": "penalty",
-   "event_date": "2022-04-13",
-   "official_url": "https://www.osha.gov/ords/imis/establishment.inspection_detail?id=345895627",
-   "penalty_usd": 191430.0,
-   "resolved_date": "2022-10-31",
-   "source": "dol_osha",
-   "status": null,
-   "title": "DOLLAR TREE STORES, INC."
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_ccrz2g34rx",
-   "entity_kind": "company",
-   "hq_city": "Chesapeake",
-   "hq_state": "VA",
-   "identifiers": {
-    "cik": [
-     "0000935703"
-    ],
-    "lei": [
-     "549300PMSTQITB1WHR43"
-    ],
-    "ticker": [
-     "DLTR"
-    ]
-   },
-   "jurisdiction": "US-VA",
-   "legal_name": "DOLLAR TREE, INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "DOLLAR TREE INC",
-     "valid_from": "2008-02-01",
-     "valid_to": "2019-07-12"
-    },
-    {
-     "kind": "former",
-     "name": "DOLLAR TREE STORES INC",
-     "valid_from": "1996-12-09",
-     "valid_to": "2008-03-28"
-    },
-    {
-     "kind": "legal",
-     "name": "DOLLAR TREE STORES, INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "DOLLAR TREE, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "5331",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_ccrz2g34rx",
-   "size": 1,
-   "slug": "dollar-tree-inc",
-   "top": "DOLLAR TREE, INC.",
-   "top_entity_id": "de_ccrz2g34rx"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "2 candidate families, one substantial (ticker DLTR); 1 same-named single filings treated as duplicates (de_yf2fr5ttxm): legal name 'DOLLAR TREE STORES, INC.' of [de_ccrz2g34rx] (merged duplicate [de_eeakrn6wxp]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_ccrz2g34rx",
-    "name": "DOLLAR TREE, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "DOLLAR TREE STORES, INC.",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "dol_osha:345895627",
   "stratum": "B:one_substantial"
  }
 ]
