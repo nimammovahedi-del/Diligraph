@@ -686,10 +686,10 @@
     "de_9dpsx7e1nk | UNITED PARCEL SERVICE, INC. | gleif_lei | active | US-DE | Wilmington, DE | lei:D01LMJZU09ULLNCY6Z23 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:survivor of de_v2t328vq1v",
     "de_v2t328vq1v | UNITED PARCEL SERVICE INC | sec_edgar | merged->de_9dpsx7e1nk | US-DE | ATLANTA, GA | cik:0001090727,ticker:UPS | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:merged:name"
    ],
-   "parties": 467,
+   "parties": 468,
    "parties_by_best_grade": {
     "A": 7,
-    "B": 120,
+    "B": 121,
     "C": 340
    },
    "c_evidence_top": [
@@ -702,7 +702,7 @@
     {
      "grade": "B",
      "evidence": "curated name pin: United Parcel Service is the parcel delivery company UPS; the group pare",
-     "matches": 120
+     "matches": 121
     },
     {
      "grade": "A",
@@ -778,13 +778,13 @@
     "nlrb_cases": {
      "grades": {
       "A": 4,
-      "B": 37
+      "B": 38
      },
      "states": {
       "GA": 5,
+      "MA": 4,
       "PA": 4,
       "KY": 3,
-      "MA": 3,
       "TX": 3
      }
     },
@@ -810,7 +810,7 @@
     {
      "entity": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "grade": "B",
-     "matches": 120,
+     "matches": 121,
      "sources": "gleif_lei",
      "family_top": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "family_size": 19,
@@ -1313,9 +1313,9 @@
     "de_tvpzah41sj | WALMART INC. | dol_form5500 | merged->de_dn8j5yf25m | - | BENTONVILLE, AR | - | names:legal | family df_dn8j5yf25m top de_dn8j5yf25m size 9 | resolve:merged:ein",
     "de_xdhc5zxjyg | Walmart Inc. | sec_edgar | merged->de_dn8j5yf25m | US-DE | BENTONVILLE, AR | cik:0000104169,ticker:WMT | names:legal,former | family df_dn8j5yf25m top de_dn8j5yf25m size 9 | resolve:merged:name"
    ],
-   "parties": 270,
+   "parties": 271,
    "parties_by_best_grade": {
-    "B": 70,
+    "B": 71,
     "C": 200
    },
    "c_evidence_top": [
@@ -1328,7 +1328,7 @@
     {
      "grade": "B",
      "evidence": "one candidate family, established single-word name: no other family carries the key 'WALMA",
-     "matches": 70
+     "matches": 71
     }
    ],
    "parties_by_source": {
@@ -1346,7 +1346,7 @@
     },
     "court_cases": {
      "grades": {
-      "B": 8
+      "B": 9
      },
      "states": {}
     },
@@ -1453,7 +1453,7 @@
     {
      "entity": "de_dn8j5yf25m WALMART INC.",
      "grade": "B",
-     "matches": 70,
+     "matches": 71,
      "sources": "gleif_lei",
      "family_top": "de_dn8j5yf25m WALMART INC.",
      "family_size": 9,
@@ -2993,9 +2993,9 @@
     "de_etz0t4fmk0 | General Motors Co | sec_edgar | merged->de_78hbe7fx6x | - | DETROIT, MI | cik:0001467858,ticker:GM | names:legal | family df_78hbe7fx6x top de_78hbe7fx6x size 80 | resolve:merged:unique_name",
     "de_m5h7y60syv | GENERAL MOTORS LLC | dol_form5500 | active | - | DETROIT, MI | - | names:legal | family df_m5h7y60syv top de_m5h7y60syv size 1 | resolve:-"
    ],
-   "parties": 1515,
+   "parties": 1516,
    "parties_by_best_grade": {
-    "B": 1085,
+    "B": 1086,
     "C": 430
    },
    "c_evidence_top": [
@@ -3026,6 +3026,11 @@
      "grade": "B",
      "evidence": "3 candidate families, this one held the name at the case date; the other 2 share its state",
      "matches": 421
+    },
+    {
+     "grade": "B",
+     "evidence": "5 candidate families, one substantial (ticker GM); 1 same-named single filings treated as ",
+     "matches": 1
     }
    ],
    "parties_by_source": {
@@ -3104,10 +3109,11 @@
     },
     "nlrb_cases": {
      "grades": {
-      "B": 4
+      "B": 5
      },
      "states": {
-      "MI": 4
+      "MI": 4,
+      "KY": 1
      }
     },
     "sec_enforcement": {
@@ -3121,7 +3127,7 @@
     {
      "entity": "de_78hbe7fx6x GENERAL MOTORS COMPANY",
      "grade": "B",
-     "matches": 664,
+     "matches": 665,
      "sources": "gleif_lei",
      "family_top": "de_78hbe7fx6x GENERAL MOTORS COMPANY",
      "family_size": 80,
@@ -4500,8 +4506,81 @@
    ]
   },
   {
+   "key": "LUPIN PHARMACEUTICALS",
+   "hidden_rows": 109,
+   "as_written": "Lupin Pharmaceuticals Inc.",
+   "entities_total": 1,
+   "entities": [
+    "de_zf7qksg4x1 | LUPIN PHARMACEUTICALS, INC. | dol_form5500 | active | - | NAPLES, FL | - | names:legal | family df_zf7qksg4x1 top de_zf7qksg4x1 size 1 | resolve:-"
+   ],
+   "parties": 119,
+   "parties_by_best_grade": {
+    "A": 10,
+    "C": 109
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "one candidate family, but register entity HQ in FL, party's own address in MD: legal name ",
+     "matches": 107
+    },
+    {
+     "evidence": "one candidate family, name not distinctive (significant: LUPIN): legal name 'LUPIN PHARMAC",
+     "matches": 2
+    }
+   ],
+   "ab_evidence_top": [
+    {
+     "grade": "A",
+     "evidence": "one candidate family, corroborated: legal name 'LUPIN PHARMACEUTICALS, INC.' of [de_zf7qks",
+     "matches": 10
+    }
+   ],
+   "parties_by_source": {
+    "openfda_enforcement": {
+     "grades": {
+      "A": 10,
+      "C": 107
+     },
+     "states": {
+      "MD": 107,
+      "FL": 10
+     }
+    },
+    "state_ag_press": {
+     "grades": {
+      "C": 2
+     },
+     "states": {}
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_zf7qksg4x1 LUPIN PHARMACEUTICALS, INC.",
+     "grade": "C",
+     "matches": 109,
+     "sources": "dol_form5500",
+     "family_top": "de_zf7qksg4x1 LUPIN PHARMACEUTICALS, INC.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "one candidate family, but register entity HQ in FL, party's own address in MD"
+    },
+    {
+     "entity": "de_zf7qksg4x1 LUPIN PHARMACEUTICALS, INC.",
+     "grade": "A",
+     "matches": 10,
+     "sources": "dol_form5500",
+     "family_top": "de_zf7qksg4x1 LUPIN PHARMACEUTICALS, INC.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "one candidate family, corroborated"
+    }
+   ]
+  },
+  {
    "key": "MARATHON OIL",
-   "hidden_rows": 108,
+   "hidden_rows": 109,
    "as_written": "Marathon Oil Corp.",
    "entities_total": 5,
    "entities": [
@@ -4511,22 +4590,22 @@
     "de_qwmk4rggk0 | MARATHON OIL CORP | sec_edgar | merged->de_k4jadn2b7g | US-DE | HOUSTON, TX | cik:0000101778 | names:legal | family df_k4jadn2b7g top de_k4jadn2b7g size 2 | resolve:merged:name",
     "de_z1x3t3hhnr | Marathon Oil Company | gleif_lei | active | US-OH | Houston, TX | lei:NOV753JOSQG5LMY3ET80 | names:legal | family df_z1x3t3hhnr top de_z1x3t3hhnr size 1 | resolve:- | chain: - ; ignored stale: direct_parent: Marathon Oil Company [de_z1x3t3hhnr] -> Marathon Oil Corporation [de_k4jadn2b7g] 1990-12-31..open conf 0.3 gleif_rr ; ultimate_parent: Marathon Oil Company [de_z1x3t3hhnr] -> Marathon Oil Corporation [de_k4jadn2b7g] 1990-12-31..open conf 0.3 gleif_rr"
    ],
-   "parties": 108,
+   "parties": 109,
    "parties_by_best_grade": {
-    "C": 108
+    "C": 109
    },
    "c_evidence_top": [
     {
      "evidence": "3 candidate families: legal name 'MARATHON OIL CORP' of [de_k4jadn2b7g] (merged duplicate ",
-     "matches": 105
+     "matches": 106
     },
     {
      "evidence": "3 candidate families: legal name 'MARATHON OIL CO/NEW' of [de_1y50khcsht]; no address or i",
-     "matches": 100
+     "matches": 101
     },
     {
      "evidence": "3 candidate families: legal name 'Marathon Oil Company' of [de_z1x3t3hhnr]; no address or ",
-     "matches": 100
+     "matches": 101
     },
     {
      "evidence": "3 candidate families: legal name 'MARATHON OIL CO/NEW' of [de_1y50khcsht]; facility 'MARAT",
@@ -4538,6 +4617,12 @@
     "bsee_incs": {
      "grades": {
       "C": 32
+     },
+     "states": {}
+    },
+    "court_cases": {
+     "grades": {
+      "C": 1
      },
      "states": {}
     },
@@ -4581,7 +4666,7 @@
     {
      "entity": "de_1y50khcsht MARATHON OIL CO/NEW",
      "grade": "C",
-     "matches": 108,
+     "matches": 109,
      "sources": "sec_edgar",
      "family_top": "de_1y50khcsht MARATHON OIL CO/NEW",
      "family_size": 1,
@@ -4592,7 +4677,7 @@
     {
      "entity": "de_k4jadn2b7g Marathon Oil Corporation",
      "grade": "C",
-     "matches": 108,
+     "matches": 109,
      "sources": "gleif_lei",
      "family_top": "de_k4jadn2b7g Marathon Oil Corporation",
      "family_size": 2,
@@ -4603,7 +4688,7 @@
     {
      "entity": "de_z1x3t3hhnr Marathon Oil Company",
      "grade": "C",
-     "matches": 108,
+     "matches": 109,
      "sources": "gleif_lei",
      "family_top": "de_z1x3t3hhnr Marathon Oil Company",
      "family_size": 1,
@@ -4717,69 +4802,6 @@
      "is_top": false,
      "depth": 1,
      "rule": "[event predates recorded ownership"
-    }
-   ]
-  },
-  {
-   "key": "LUPIN PHARMACEUTICALS",
-   "hidden_rows": 107,
-   "as_written": "Lupin Pharmaceuticals Inc.",
-   "entities_total": 1,
-   "entities": [
-    "de_zf7qksg4x1 | LUPIN PHARMACEUTICALS, INC. | dol_form5500 | active | - | NAPLES, FL | - | names:legal | family df_zf7qksg4x1 top de_zf7qksg4x1 size 1 | resolve:-"
-   ],
-   "parties": 117,
-   "parties_by_best_grade": {
-    "A": 10,
-    "C": 107
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, but register entity HQ in FL, party's own address in MD: legal name ",
-     "matches": 107
-    }
-   ],
-   "ab_evidence_top": [
-    {
-     "grade": "A",
-     "evidence": "one candidate family, corroborated: legal name 'LUPIN PHARMACEUTICALS, INC.' of [de_zf7qks",
-     "matches": 10
-    }
-   ],
-   "parties_by_source": {
-    "openfda_enforcement": {
-     "grades": {
-      "A": 10,
-      "C": 107
-     },
-     "states": {
-      "MD": 107,
-      "FL": 10
-     }
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_zf7qksg4x1 LUPIN PHARMACEUTICALS, INC.",
-     "grade": "C",
-     "matches": 107,
-     "sources": "dol_form5500",
-     "family_top": "de_zf7qksg4x1 LUPIN PHARMACEUTICALS, INC.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "one candidate family, but register entity HQ in FL, party's own address in MD"
-    },
-    {
-     "entity": "de_zf7qksg4x1 LUPIN PHARMACEUTICALS, INC.",
-     "grade": "A",
-     "matches": 10,
-     "sources": "dol_form5500",
-     "family_top": "de_zf7qksg4x1 LUPIN PHARMACEUTICALS, INC.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "one candidate family, corroborated"
     }
    ]
   },
@@ -13100,10 +13122,10 @@
     "de_gk0725wjvc | TYSON FOODS, INC. | gleif_lei | active | US-DE | Springdale, AR | lei:WD6L6041MNRW1JE49D58 | names:legal | family df_gk0725wjvc top de_gk0725wjvc size 6 | resolve:survivor of de_cfqjgypybd",
     "de_hzn95ewa1n | TYSON FOODS, INC. | dol_form5500 | active | - | SPRINGDALE, AR | - | names:legal | no family row (standalone) | resolve:refused:ein_on_several_sec"
    ],
-   "parties": 122,
+   "parties": 123,
    "parties_by_best_grade": {
     "A": 4,
-    "B": 60,
+    "B": 61,
     "C": 58
    },
    "c_evidence_top": [
@@ -13120,7 +13142,7 @@
     {
      "grade": "B",
      "evidence": "one candidate family, established name: no other family carries the key 'TYSON FOODS', and",
-     "matches": 47
+     "matches": 48
     },
     {
      "grade": "B",
@@ -13135,6 +13157,12 @@
    ],
    "parties_by_source": {
     "cftc_enforcement": {
+     "grades": {
+      "B": 1
+     },
+     "states": {}
+    },
+    "court_cases": {
      "grades": {
       "B": 1
      },
@@ -13243,7 +13271,7 @@
     {
      "entity": "de_gk0725wjvc TYSON FOODS, INC.",
      "grade": "B",
-     "matches": 60,
+     "matches": 61,
      "sources": "gleif_lei",
      "family_top": "de_gk0725wjvc TYSON FOODS, INC.",
      "family_size": 6,
