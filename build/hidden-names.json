@@ -686,10 +686,10 @@
     "de_9dpsx7e1nk | UNITED PARCEL SERVICE, INC. | gleif_lei | active | US-DE | Wilmington, DE | lei:D01LMJZU09ULLNCY6Z23 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:survivor of de_v2t328vq1v",
     "de_v2t328vq1v | UNITED PARCEL SERVICE INC | sec_edgar | merged->de_9dpsx7e1nk | US-DE | ATLANTA, GA | cik:0001090727,ticker:UPS | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:merged:name"
    ],
-   "parties": 469,
+   "parties": 470,
    "parties_by_best_grade": {
     "A": 7,
-    "B": 122,
+    "B": 123,
     "C": 340
    },
    "c_evidence_top": [
@@ -702,7 +702,7 @@
     {
      "grade": "B",
      "evidence": "curated name pin: United Parcel Service is the parcel delivery company UPS; the group pare",
-     "matches": 122
+     "matches": 123
     },
     {
      "grade": "A",
@@ -778,7 +778,7 @@
     "nlrb_cases": {
      "grades": {
       "A": 4,
-      "B": 39
+      "B": 40
      },
      "states": {
       "GA": 5,
@@ -810,7 +810,7 @@
     {
      "entity": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "grade": "B",
-     "matches": 122,
+     "matches": 123,
      "sources": "gleif_lei",
      "family_top": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "family_size": 19,
@@ -2596,9 +2596,9 @@
     "de_m0hfd0tjvr | SAFEWAY INC | fmcsa_census | active | - | BOISE, ID | - | names:legal | no family row (standalone) | resolve:-",
     "de_q5d355tdhp | SAFEWAY INC. | dol_form5500 | merged->de_385y2p8jtb | - | PLEASANTON, CA | - | names:legal | family df_385y2p8jtb top de_385y2p8jtb size 1 | resolve:merged:ein"
    ],
-   "parties": 172,
+   "parties": 173,
    "parties_by_best_grade": {
-    "B": 26,
+    "B": 27,
     "C": 146
    },
    "c_evidence_top": [
@@ -2611,7 +2611,7 @@
     {
      "grade": "B",
      "evidence": "curated name pin: Safeway, Inc. is the supermarket company of Pleasanton, California. ('SA",
-     "matches": 26
+     "matches": 27
     }
    ],
    "parties_by_source": {
@@ -2664,10 +2664,10 @@
     },
     "nlrb_cases": {
      "grades": {
-      "B": 1
+      "B": 2
      },
      "states": {
-      "CO": 1
+      "CO": 2
      }
     },
     "openfda_enforcement": {
@@ -2694,7 +2694,7 @@
     {
      "entity": "de_385y2p8jtb Safeway Inc.",
      "grade": "B",
-     "matches": 26,
+     "matches": 27,
      "sources": "gleif_lei",
      "family_top": "de_385y2p8jtb Safeway Inc.",
      "family_size": 1,
@@ -5846,6 +5846,143 @@
    ]
   },
   {
+   "key": "KERRY",
+   "hidden_rows": 96,
+   "as_written": "Kerry, Inc.",
+   "entities_total": 3,
+   "entities": [
+    "de_57rw0wxqyq | KERRY INC. | dol_form5500 | active | - | BELOIT, WI | - | names:legal | family df_57rw0wxqyq top de_57rw0wxqyq size 1 | resolve:-",
+    "de_fnjnr5xjxz | KERRY INC. | gleif_lei | active | US-DE | BELOIT, WI | lei:254900WC09LFTFJ6YC87 | names:legal | family df_0g0npj85zt top de_0g0npj85zt size 9 | resolve:- | chain: ultimate_parent: KERRY INC. [de_fnjnr5xjxz] -> KERRY GROUP PUBLIC LIMITED COMPANY [de_0g0npj85zt] 1983-10-05..open conf 0.95 gleif_rr",
+    "de_t5wr4xckmf | THE KERRY COMPANY, INC. | dol_form5500 | active | - | ALLISON PARK, PA | - | names:legal | family df_t5wr4xckmf top de_t5wr4xckmf size 1 | resolve:-"
+   ],
+   "parties": 96,
+   "parties_by_best_grade": {
+    "C": 96
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'THE KERRY COMPANY, INC.' of [de_t5wr4xckmf]; no address ",
+     "matches": 85
+    },
+    {
+     "evidence": "2 candidate families: legal name 'KERRY INC.' of [de_fnjnr5xjxz]; party's own address Belo",
+     "matches": 68
+    },
+    {
+     "evidence": "2 candidate families: legal name 'KERRY INC.' of [de_fnjnr5xjxz]; no address or identifier",
+     "matches": 15
+    },
+    {
+     "evidence": "3 candidate families: legal name 'KERRY INC.' of [de_57rw0wxqyq]; no address or identifier",
+     "matches": 11
+    }
+   ],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "court_cases": {
+     "grades": {
+      "C": 1
+     },
+     "states": {}
+    },
+    "doj_corporate_crime": {
+     "grades": {
+      "C": 2
+     },
+     "states": {}
+    },
+    "doj_press": {
+     "grades": {
+      "C": 1
+     },
+     "states": {}
+    },
+    "dol_osha": {
+     "grades": {
+      "C": 3
+     },
+     "states": {
+      "GA": 2,
+      "MO": 1
+     }
+    },
+    "epa_echo_cases": {
+     "grades": {
+      "C": 5
+     },
+     "states": {
+      "WI": 3,
+      "GA": 1,
+      "IL": 1
+     }
+    },
+    "fastdol_cross_agency": {
+     "grades": {
+      "C": 12
+     },
+     "states": {
+      "WI": 6,
+      "IL": 3,
+      "MO": 2,
+      "CA": 1
+     }
+    },
+    "fda_warning_letters": {
+     "grades": {
+      "C": 2
+     },
+     "states": {
+      "WI": 1
+     }
+    },
+    "openfda_enforcement": {
+     "grades": {
+      "C": 70
+     },
+     "states": {
+      "WI": 68,
+      "GA": 1,
+      "IL": 1
+     }
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_fnjnr5xjxz KERRY INC.",
+     "grade": "C",
+     "matches": 96,
+     "sources": "gleif_lei",
+     "family_top": "de_0g0npj85zt KERRY GROUP PUBLIC LIMITED COMPANY",
+     "family_size": 9,
+     "is_top": false,
+     "depth": 1,
+     "rule": "2 candidate families"
+    },
+    {
+     "entity": "de_t5wr4xckmf THE KERRY COMPANY, INC.",
+     "grade": "C",
+     "matches": 96,
+     "sources": "dol_form5500",
+     "family_top": "de_t5wr4xckmf THE KERRY COMPANY, INC.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "2 candidate families"
+    },
+    {
+     "entity": "de_57rw0wxqyq KERRY INC.",
+     "grade": "C",
+     "matches": 11,
+     "sources": "dol_form5500",
+     "family_top": "de_57rw0wxqyq KERRY INC.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "3 candidate families"
+    }
+   ]
+  },
+  {
    "key": "SECURITAS SECURITY SERVICES US",
    "hidden_rows": 96,
    "as_written": "Securitas Security Services, USA",
@@ -6026,137 +6163,6 @@
    ]
   },
   {
-   "key": "KERRY",
-   "hidden_rows": 95,
-   "as_written": "Kerry, Inc.",
-   "entities_total": 3,
-   "entities": [
-    "de_57rw0wxqyq | KERRY INC. | dol_form5500 | active | - | BELOIT, WI | - | names:legal | family df_57rw0wxqyq top de_57rw0wxqyq size 1 | resolve:-",
-    "de_fnjnr5xjxz | KERRY INC. | gleif_lei | active | US-DE | BELOIT, WI | lei:254900WC09LFTFJ6YC87 | names:legal | family df_0g0npj85zt top de_0g0npj85zt size 9 | resolve:- | chain: ultimate_parent: KERRY INC. [de_fnjnr5xjxz] -> KERRY GROUP PUBLIC LIMITED COMPANY [de_0g0npj85zt] 1983-10-05..open conf 0.95 gleif_rr",
-    "de_t5wr4xckmf | THE KERRY COMPANY, INC. | dol_form5500 | active | - | ALLISON PARK, PA | - | names:legal | family df_t5wr4xckmf top de_t5wr4xckmf size 1 | resolve:-"
-   ],
-   "parties": 95,
-   "parties_by_best_grade": {
-    "C": 95
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'THE KERRY COMPANY, INC.' of [de_t5wr4xckmf]; no address ",
-     "matches": 84
-    },
-    {
-     "evidence": "2 candidate families: legal name 'KERRY INC.' of [de_fnjnr5xjxz]; party's own address Belo",
-     "matches": 68
-    },
-    {
-     "evidence": "2 candidate families: legal name 'KERRY INC.' of [de_fnjnr5xjxz]; no address or identifier",
-     "matches": 14
-    },
-    {
-     "evidence": "3 candidate families: legal name 'KERRY INC.' of [de_57rw0wxqyq]; no address or identifier",
-     "matches": 11
-    }
-   ],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "doj_corporate_crime": {
-     "grades": {
-      "C": 2
-     },
-     "states": {}
-    },
-    "doj_press": {
-     "grades": {
-      "C": 1
-     },
-     "states": {}
-    },
-    "dol_osha": {
-     "grades": {
-      "C": 3
-     },
-     "states": {
-      "GA": 2,
-      "MO": 1
-     }
-    },
-    "epa_echo_cases": {
-     "grades": {
-      "C": 5
-     },
-     "states": {
-      "WI": 3,
-      "GA": 1,
-      "IL": 1
-     }
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "C": 12
-     },
-     "states": {
-      "WI": 6,
-      "IL": 3,
-      "MO": 2,
-      "CA": 1
-     }
-    },
-    "fda_warning_letters": {
-     "grades": {
-      "C": 2
-     },
-     "states": {
-      "WI": 1
-     }
-    },
-    "openfda_enforcement": {
-     "grades": {
-      "C": 70
-     },
-     "states": {
-      "WI": 68,
-      "GA": 1,
-      "IL": 1
-     }
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_fnjnr5xjxz KERRY INC.",
-     "grade": "C",
-     "matches": 95,
-     "sources": "gleif_lei",
-     "family_top": "de_0g0npj85zt KERRY GROUP PUBLIC LIMITED COMPANY",
-     "family_size": 9,
-     "is_top": false,
-     "depth": 1,
-     "rule": "2 candidate families"
-    },
-    {
-     "entity": "de_t5wr4xckmf THE KERRY COMPANY, INC.",
-     "grade": "C",
-     "matches": 95,
-     "sources": "dol_form5500",
-     "family_top": "de_t5wr4xckmf THE KERRY COMPANY, INC.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "2 candidate families"
-    },
-    {
-     "entity": "de_57rw0wxqyq KERRY INC.",
-     "grade": "C",
-     "matches": 11,
-     "sources": "dol_form5500",
-     "family_top": "de_57rw0wxqyq KERRY INC.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "3 candidate families"
-    }
-   ]
-  },
-  {
    "key": "WATTS REGULATOR",
    "hidden_rows": 95,
    "as_written": "Watts Regulator Company",
@@ -6263,9 +6269,9 @@
     "de_ss617kybf9 | JOHNSON CONTROLS INC | sec_edgar | merged->de_z8h33s560q | US-WI | MILWAUKEE, WI | cik:0000053669 | names:legal | family df_a2k1jfrqcw top de_a2k1jfrqcw size 3 | resolve:merged:name | chain: ultimate_parent: JOHNSON CONTROLS, INC. [de_z8h33s560q] -> JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026 [de_a2k1jfrqcw] 2012-06-27..open conf 0.95 gleif_rr",
     "de_z8h33s560q | JOHNSON CONTROLS, INC. | gleif_lei | active | US-WI | MILWAUKEE, WI | lei:3LB2NG8VUULSCV2NO430 | names:legal | family df_a2k1jfrqcw top de_a2k1jfrqcw size 3 | resolve:survivor of de_5b9hx51ajc,de_ss617kybf9 | chain: ultimate_parent: JOHNSON CONTROLS, INC. [de_z8h33s560q] -> JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026 [de_a2k1jfrqcw] 2012-06-27..open conf 0.95 gleif_rr"
    ],
-   "parties": 155,
+   "parties": 156,
    "parties_by_best_grade": {
-    "B": 61,
+    "B": 62,
     "C": 94
    },
    "c_evidence_top": [
@@ -6283,10 +6289,16 @@
     {
      "grade": "B",
      "evidence": "curated name pin: Johnson Controls, Inc. is the building technology company of Milwaukee, ",
-     "matches": 19
+     "matches": 20
     }
    ],
    "parties_by_source": {
+    "court_cases": {
+     "grades": {
+      "B": 1
+     },
+     "states": {}
+    },
     "doj_press": {
      "grades": {
       "B": 1
@@ -6383,7 +6395,7 @@
     {
      "entity": "de_z8h33s560q JOHNSON CONTROLS, INC.",
      "grade": "B",
-     "matches": 61,
+     "matches": 62,
      "sources": "gleif_lei",
      "family_top": "de_a2k1jfrqcw JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COM\u2026",
      "family_size": 3,
@@ -7715,14 +7727,14 @@
    "entities": [
     "de_wmt0hk9vnf | DAIMLER CHRYSLER CORP | sec_edgar | active | US-DE | AUBURN HILLS, MI | cik:0000791269 | names:former | family df_wmt0hk9vnf top de_wmt0hk9vnf size 1 | resolve:-"
    ],
-   "parties": 1221,
+   "parties": 1226,
    "parties_by_best_grade": {
-    "C": 1221
+    "C": 1226
    },
    "c_evidence_top": [
     {
      "evidence": "one candidate family, former name, but the name is not distinctive: former name 'CHRYSLER ",
-     "matches": 1005
+     "matches": 1010
     },
     {
      "evidence": "one candidate family, former name not in use at the case date (or undated): former name 'C",
@@ -7778,7 +7790,7 @@
     },
     "nhtsa_recalls": {
      "grades": {
-      "C": 696
+      "C": 701
      },
      "states": {}
     }
@@ -7787,7 +7799,7 @@
     {
      "entity": "de_wmt0hk9vnf DAIMLER CHRYSLER CORP",
      "grade": "C",
-     "matches": 1221,
+     "matches": 1226,
      "sources": "sec_edgar",
      "family_top": "de_wmt0hk9vnf DAIMLER CHRYSLER CORP",
      "family_size": 1,
@@ -11185,6 +11197,110 @@
    ]
   },
   {
+   "key": "WR GRACE",
+   "hidden_rows": 66,
+   "as_written": "WR Grace Co.",
+   "entities_total": 5,
+   "entities": [
+    "de_771hzj5h5x | W.R. GRACE & CO. | dol_form5500 | active | - | COLUMBIA, MD | - | names:legal | family df_771hzj5h5x top de_771hzj5h5x size 1 | resolve:refused:ein_name_differs (gleif de_h5rdfhffnf)",
+    "de_gypge3ht3r | SEALED AIR CORP/DE | sec_edgar | merged->de_xqen6m5k68 | US-DE | CHARLOTTE, NC | cik:0001012100 | names:former | family df_xqen6m5k68 top de_xqen6m5k68 size 6 | resolve:merged:name",
+    "de_ksg30dj9fs | W.R. GRACE & CO. | dol_form5500 | active | - | COLUMBIA, MD | - | names:legal | family df_ksg30dj9fs top de_ksg30dj9fs size 1 | resolve:refused:ein_name_differs (gleif de_bbvykw28fq)",
+    "de_mbh31d0032 | GCP APPLIED TECHNOLOGIES FRANCE SAS | gleif_lei | inactive | FR | COLUMBIA, MD | lei:5493001QGN5K841DVW80 | names:former | family df_mbh31d0032 top de_mbh31d0032 size 1 | resolve:-",
+    "de_whpxhqnncr | W.R. GRACE (THAILAND) LIMITED | gleif_lei | active | TH | COLUMBIA, MD | lei:549300T3D4ISK8SW2P08 | names:legal | family df_whpxhqnncr top de_whpxhqnncr size 1 | resolve:-"
+   ],
+   "parties": 66,
+   "parties_by_best_grade": {
+    "C": 53,
+    "none": 13
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "5 candidate families: former name 'WR GRACE & CO/DE' (used 1996-11-19 to 1998-03-30; case ",
+     "matches": 53
+    },
+    {
+     "evidence": "5 candidate families: legal name 'W.R. GRACE & CO.' of [de_771hzj5h5x]; no address or iden",
+     "matches": 53
+    },
+    {
+     "evidence": "5 candidate families: legal name 'W.R. GRACE & CO.' of [de_ksg30dj9fs]; no address or iden",
+     "matches": 53
+    },
+    {
+     "evidence": "5 candidate families: legal name 'W.R. GRACE (THAILAND) LIMITED' of [de_whpxhqnncr]; no ad",
+     "matches": 53
+    }
+   ],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "epa_echo_cases": {
+     "grades": {
+      "C": 52,
+      "none": 13
+     },
+     "states": {
+      "NY": 10,
+      "MT": 9,
+      "MA": 8,
+      "SC": 6,
+      "FL": 5
+     }
+    },
+    "sec_enforcement": {
+     "grades": {
+      "C": 1
+     },
+     "states": {}
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_771hzj5h5x W.R. GRACE & CO.",
+     "grade": "C",
+     "matches": 53,
+     "sources": "dol_form5500",
+     "family_top": "de_771hzj5h5x W.R. GRACE & CO.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "5 candidate families"
+    },
+    {
+     "entity": "de_ksg30dj9fs W.R. GRACE & CO.",
+     "grade": "C",
+     "matches": 53,
+     "sources": "dol_form5500",
+     "family_top": "de_ksg30dj9fs W.R. GRACE & CO.",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "5 candidate families"
+    },
+    {
+     "entity": "de_mbh31d0032 GCP APPLIED TECHNOLOGIES FRANCE SAS",
+     "grade": "C",
+     "matches": 53,
+     "sources": "gleif_lei",
+     "family_top": "de_mbh31d0032 GCP APPLIED TECHNOLOGIES FRANCE SAS",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "5 candidate families"
+    },
+    {
+     "entity": "de_whpxhqnncr W.R. GRACE (THAILAND) LIMITED",
+     "grade": "C",
+     "matches": 53,
+     "sources": "gleif_lei",
+     "family_top": "de_whpxhqnncr W.R. GRACE (THAILAND) LIMITED",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "5 candidate families"
+    }
+   ]
+  },
+  {
    "key": "ALLIED UNIVERSAL SECURITY SERVICES",
    "hidden_rows": 65,
    "as_written": "Allied Universal Security Services",
@@ -11365,104 +11481,6 @@
     }
    },
    "matched_entities": []
-  },
-  {
-   "key": "WR GRACE",
-   "hidden_rows": 65,
-   "as_written": "WR Grace Co.",
-   "entities_total": 5,
-   "entities": [
-    "de_771hzj5h5x | W.R. GRACE & CO. | dol_form5500 | active | - | COLUMBIA, MD | - | names:legal | family df_771hzj5h5x top de_771hzj5h5x size 1 | resolve:refused:ein_name_differs (gleif de_h5rdfhffnf)",
-    "de_gypge3ht3r | SEALED AIR CORP/DE | sec_edgar | merged->de_xqen6m5k68 | US-DE | CHARLOTTE, NC | cik:0001012100 | names:former | family df_xqen6m5k68 top de_xqen6m5k68 size 6 | resolve:merged:name",
-    "de_ksg30dj9fs | W.R. GRACE & CO. | dol_form5500 | active | - | COLUMBIA, MD | - | names:legal | family df_ksg30dj9fs top de_ksg30dj9fs size 1 | resolve:refused:ein_name_differs (gleif de_bbvykw28fq)",
-    "de_mbh31d0032 | GCP APPLIED TECHNOLOGIES FRANCE SAS | gleif_lei | inactive | FR | COLUMBIA, MD | lei:5493001QGN5K841DVW80 | names:former | family df_mbh31d0032 top de_mbh31d0032 size 1 | resolve:-",
-    "de_whpxhqnncr | W.R. GRACE (THAILAND) LIMITED | gleif_lei | active | TH | COLUMBIA, MD | lei:549300T3D4ISK8SW2P08 | names:legal | family df_whpxhqnncr top de_whpxhqnncr size 1 | resolve:-"
-   ],
-   "parties": 65,
-   "parties_by_best_grade": {
-    "C": 52,
-    "none": 13
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "5 candidate families: former name 'WR GRACE & CO/DE' (used 1996-11-19 to 1998-03-30; case ",
-     "matches": 52
-    },
-    {
-     "evidence": "5 candidate families: legal name 'W.R. GRACE & CO.' of [de_771hzj5h5x]; no address or iden",
-     "matches": 52
-    },
-    {
-     "evidence": "5 candidate families: legal name 'W.R. GRACE & CO.' of [de_ksg30dj9fs]; no address or iden",
-     "matches": 52
-    },
-    {
-     "evidence": "5 candidate families: legal name 'W.R. GRACE (THAILAND) LIMITED' of [de_whpxhqnncr]; no ad",
-     "matches": 52
-    }
-   ],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "epa_echo_cases": {
-     "grades": {
-      "C": 52,
-      "none": 13
-     },
-     "states": {
-      "NY": 10,
-      "MT": 9,
-      "MA": 8,
-      "SC": 6,
-      "FL": 5
-     }
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_771hzj5h5x W.R. GRACE & CO.",
-     "grade": "C",
-     "matches": 52,
-     "sources": "dol_form5500",
-     "family_top": "de_771hzj5h5x W.R. GRACE & CO.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "5 candidate families"
-    },
-    {
-     "entity": "de_ksg30dj9fs W.R. GRACE & CO.",
-     "grade": "C",
-     "matches": 52,
-     "sources": "dol_form5500",
-     "family_top": "de_ksg30dj9fs W.R. GRACE & CO.",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "5 candidate families"
-    },
-    {
-     "entity": "de_mbh31d0032 GCP APPLIED TECHNOLOGIES FRANCE SAS",
-     "grade": "C",
-     "matches": 52,
-     "sources": "gleif_lei",
-     "family_top": "de_mbh31d0032 GCP APPLIED TECHNOLOGIES FRANCE SAS",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "5 candidate families"
-    },
-    {
-     "entity": "de_whpxhqnncr W.R. GRACE (THAILAND) LIMITED",
-     "grade": "C",
-     "matches": 52,
-     "sources": "gleif_lei",
-     "family_top": "de_whpxhqnncr W.R. GRACE (THAILAND) LIMITED",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "5 candidate families"
-    }
-   ]
   },
   {
    "key": "MICROBIOLOGICS",

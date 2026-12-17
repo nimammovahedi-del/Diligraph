@@ -12054,7 +12054,7 @@
   "facilities_total": 0,
   "family": {
    "family_id": "df_pbj3rxndea",
-   "size": 9,
+   "size": 8,
    "slug": "chs-inc",
    "top": "CHS Inc.",
    "top_entity_id": "de_pbj3rxndea"
@@ -12616,7 +12616,7 @@
    "entity_id": "de_z6804qvp5n",
    "entity_kind": "company",
    "hq_city": "Waukesha",
-   "hq_state": null,
+   "hq_state": "WI",
    "identifiers": {
     "lei": [
      "549300JQWLGGW8KC1X38"
@@ -17321,6 +17321,83 @@
  },
  {
   "case": {
+   "agency": "DOJ",
+   "amount_kind": null,
+   "event_date": "2024-03-19",
+   "official_url": "https://www.federalregister.gov/documents/2024/03/19/2024-05746/notice-lodging-of-proposed-consent-decree-under-the-comprehensive-environmental-response",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "fedreg_consent_decrees",
+   "status": null,
+   "title": "Notice Lodging of Proposed Consent Decree Under the Comprehensive Environmental Response, Compensation and Liability Act"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_kx243fna2q",
+   "entity_kind": "company",
+   "hq_city": "SAINT LOUIS",
+   "hq_state": "MO",
+   "identifiers": {
+    "cik": [
+     "0001002910"
+    ],
+    "lei": [
+     "XRZQ5S7HYJFPHJ78L959"
+    ],
+    "ticker": [
+     "AEE"
+    ]
+   },
+   "jurisdiction": "US-MO",
+   "legal_name": "AMEREN CORPORATION",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "AMEREN CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "AMEREN CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 2,
+   "sic": "4931",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_kx243fna2q",
+   "size": 3,
+   "slug": "ameren-corporation",
+   "top": "AMEREN CORPORATION",
+   "top_entity_id": "de_kx243fna2q"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, established single-word name: no other family carries the key 'AMEREN', and ticker AEE: legal name 'AMEREN CORP' of [de_kx243fna2q] (merged duplicate [de_xhfg1rrq3y]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_kx243fna2q",
+    "name": "AMEREN CORPORATION"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "Ameren Corporation",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "fedreg_consent_decrees:2024-05746",
+  "stratum": "B:established_single"
+ },
+ {
+  "case": {
    "agency": "FDA",
    "amount_kind": null,
    "event_date": "2024-11-18",
@@ -17794,113 +17871,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "nlrb_cases:19-CA-398058",
-  "stratum": "B:established_single"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": "penalty",
-   "case_number": "04-2025-6001",
-   "enforcement_types": [
-    "TSCA 16 Action For Penalty"
-   ],
-   "event_date": "2024-12-11",
-   "law_sections": [
-    "TSCA 8B: Failure To Comply With Invention Update Rule",
-    "TSCA 8: Reporting & Retention of Information"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=04-2025-6001",
-   "penalty_usd": 212480.0,
-   "programs": [
-    "Existing Chemicals"
-   ],
-   "resolved_date": "2024-12-11",
-   "source": "epa_echo_cases",
-   "status": "Final Order Issued",
-   "statutes": [
-    "TSCA"
-   ],
-   "title": "ALBEMARLE CORPORATION",
-   "violation_types": [
-    "Section 8 (B) Inventory Update"
-   ]
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_4fnq21jh9j",
-   "entity_kind": "company",
-   "hq_city": "Charlotte",
-   "hq_state": "NC",
-   "identifiers": {
-    "cik": [
-     "0000915913"
-    ],
-    "lei": [
-     "HDBLS2Q6GV1LSKQPBS54"
-    ],
-    "ticker": [
-     "ALB",
-     "ALB-PA"
-    ]
-   },
-   "jurisdiction": "US-VA",
-   "legal_name": "Albemarle Corporation",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "ALBEMARLE CORP",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "ALBEMARLE CORPORATION",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "Albemarle Corporation",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 3,
-   "sic": "2821",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "CHARLOTTE",
-    "name": "ALBERMARLE CORPORATION",
-    "state": "NC"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_4fnq21jh9j",
-   "size": 10,
-   "slug": "albemarle-corporation",
-   "top": "Albemarle Corporation",
-   "top_entity_id": "de_4fnq21jh9j"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, established single-word name: no other family carries the key 'ALBEMARLE', and ticker ALB: legal name 'ALBEMARLE CORP' of [de_4fnq21jh9j] (merged duplicate [de_6x4sphk101]); facility 'ALBERMARLE CORPORATION' at CHARLOTTE, NC 28290 = HQ of ALBEMARLE CORPORATION [de_112arrmxv7] CHARLOTTE, NC 28209",
-   "grade": "B",
-   "method": "name_address",
-   "owner_at_event": {
-    "entity_id": "de_4fnq21jh9j",
-    "name": "Albemarle Corporation"
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "ALBEMARLE CORPORATION",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:3604197639",
   "stratum": "B:established_single"
  },
  {
@@ -19421,6 +19391,126 @@
   "party_role": "defendant",
   "party_seq": 240,
   "record_id": "epa_echo_cases:21490",
+  "stratum": "B:former_name"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": null,
+   "case_number": "05-1995-0272",
+   "enforcement_types": [
+    "CAA 113A Admin Compliance Order (Non-Penalty)"
+   ],
+   "event_date": "1994-03-02",
+   "law_sections": [
+    "CAA 111: New Source Performance Standards"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=05-1995-0272",
+   "penalty_usd": null,
+   "programs": [
+    "New Source Performance Standards"
+   ],
+   "resolved_date": "1994-03-02",
+   "source": "epa_echo_cases",
+   "status": "Closed",
+   "statutes": [
+    "CAA"
+   ],
+   "title": "CENTRAL ILLINOIS PUBLIC SERVICE COMPANY",
+   "violation_types": [
+    "New Source Performance Standard"
+   ]
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_y62hyvymvm",
+   "entity_kind": "company",
+   "hq_city": "COLLINSVILLE",
+   "hq_state": "IL",
+   "identifiers": {
+    "cik": [
+     "0000018654"
+    ],
+    "lei": [
+     "RC71E2BZ6UOMFPDJSE79"
+    ],
+    "ticker": [
+     "AILIH",
+     "AILIM",
+     "AILIN",
+     "AILIO",
+     "AILIP",
+     "AILLI",
+     "AILLM",
+     "AILLN",
+     "AILLO",
+     "AILLP"
+    ]
+   },
+   "jurisdiction": "US-IL",
+   "legal_name": "AMEREN ILLINOIS COMPANY",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "CENTRAL ILLINOIS PUBLIC SERVICE CO",
+     "valid_from": "1994-02-28",
+     "valid_to": "2010-09-13"
+    },
+    {
+     "kind": "former",
+     "name": "CENTRAL ILLINOIS PUBLIC SERVICE COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "AMEREN ILLINOIS COMPANY",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "Ameren Illinois Co",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 4,
+   "sic": "4931",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "WAUCONDA",
+    "name": "WAUCONDA SAND & GRAVEL",
+    "state": "IL"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_kx243fna2q",
+   "size": 3,
+   "slug": "ameren-corporation",
+   "top": "AMEREN CORPORATION",
+   "top_entity_id": "de_kx243fna2q"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2012-11-23] one candidate family, matched through a former name in use or retired by the case date: former name 'CENTRAL ILLINOIS PUBLIC SERVICE CO' (used 1994-02-28 to 2010-09-13; case dated 1994-03-02) of [de_y62hyvymvm] (merged duplicate [de_994hn56zrr]); no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_kx243fna2q",
+    "name": "AMEREN CORPORATION"
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "CENTRAL ILLINOIS PUBLIC SERVICE COMPANY",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:29269",
   "stratum": "B:former_name"
  },
  {
@@ -22176,114 +22266,6 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:600055289",
-  "stratum": "B:former_name"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "04-2003-1776",
-   "enforcement_types": [
-    "CAA 113A Admin Compliance Order (Non-Penalty)"
-   ],
-   "event_date": "2003-06-23",
-   "law_sections": [
-    "CAA 114: Record keeping, Inspection, Information Request"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=04-2003-1776",
-   "penalty_usd": null,
-   "programs": [
-    "Information Requests, Monitoring, & Recordkeeping"
-   ],
-   "resolved_date": "2003-06-23",
-   "source": "epa_echo_cases",
-   "status": "Closed",
-   "statutes": [
-    "CAA"
-   ],
-   "title": "ALABAMA GAS CORPORATION (COMPLIANCE ORDER)",
-   "violation_types": [
-    "Violations Of Reporting Requirements"
-   ]
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_y770yzerb6",
-   "entity_kind": "company",
-   "hq_city": "WETUMPKA",
-   "hq_state": "AL",
-   "identifiers": {
-    "cik": [
-     "0000003146"
-    ],
-    "lei": [
-     "549300VXTKJFFMHQM294"
-    ]
-   },
-   "jurisdiction": "US-AL",
-   "legal_name": "Spire Alabama Inc.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "ALABAMA GAS CORP",
-     "valid_from": "1994-01-05",
-     "valid_to": "2017-08-02"
-    },
-    {
-     "kind": "legal",
-     "name": "SPIRE ALABAMA INC",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "SPIRE ALABAMA INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "Spire Alabama Inc.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "4924",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "PINSON",
-    "name": "ALABAMA GAS CORPORATION PINSON LIQUEFIED NATURAL GAS PLAN",
-    "state": "AL"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_fv8te0694t",
-   "size": 10,
-   "slug": "spire-inc",
-   "top": "Spire Inc.",
-   "top_entity_id": "de_fv8te0694t"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, matched through a former name in use or retired by the case date: former name 'ALABAMA GAS CORP' (used 1994-01-05 to 2017-08-02; case dated 2003-06-23) of [de_y770yzerb6] (merged duplicate [de_tq1btqztwz]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_fv8te0694t",
-    "name": "Spire Inc."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "ALABAMA GAS CORPORATION",
-  "party_role": "defendant",
-  "party_seq": 0,
-  "record_id": "epa_echo_cases:97990",
   "stratum": "B:former_name"
  },
  {
