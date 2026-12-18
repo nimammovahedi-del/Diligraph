@@ -194,6 +194,71 @@
   "case": {
    "agency": "FDA",
    "amount_kind": null,
+   "event_date": "2017-08-07",
+   "official_url": "https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-0450-2018%22",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "openfda_enforcement",
+   "status": "Terminated",
+   "title": "Class II recall Z-0450-2018: Affixus Hip Fracture Nail, RH 125 DEG 11MM X 440MM"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_rb8ras3jmx",
+   "entity_kind": "company",
+   "hq_city": "Warsaw",
+   "hq_state": "IN",
+   "identifiers": {
+    "lei": [
+     "8945006RQIKJKSW0AF49"
+    ]
+   },
+   "jurisdiction": "BE",
+   "legal_name": "zimmer biomet",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "zimmer biomet",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 1,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_zwb7hmq28a",
+   "size": 5,
+   "slug": "zimmer-biomet-holdings-inc",
+   "top": "ZIMMER BIOMET HOLDINGS, INC.",
+   "top_entity_id": "de_zwb7hmq28a"
+  },
+  "match": {
+   "confidence": 0.9,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2025-10-29] one candidate family, corroborated: legal name 'zimmer biomet' of [de_rb8ras3jmx]; party's own address Warsaw, IN 46582-6989 = HQ of ZIMMER BIOMET HOLDINGS, INC. [de_1b92gdef95] WARSAW, IN 465826989",
+   "grade": "A",
+   "method": "name_address",
+   "owner_at_event": {
+    "entity_id": "de_zwb7hmq28a",
+    "name": "ZIMMER BIOMET HOLDINGS, INC."
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "Zimmer Biomet, Inc.",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "openfda_enforcement:Z-0450-2018",
+  "stratum": "A"
+ },
+ {
+  "case": {
+   "agency": "FDA",
+   "amount_kind": null,
    "event_date": "2015-12-22",
    "official_url": "https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-1331-2016%22",
    "penalty_usd": null,
@@ -362,7 +427,7 @@
   "facilities_total": 0,
   "family": {
    "family_id": "df_4mw1be45pr",
-   "size": 170,
+   "size": 171,
    "slug": "johnson-and-johnson",
    "top": "Johnson & Johnson",
    "top_entity_id": "de_4mw1be45pr"
@@ -657,6 +722,71 @@
   "party_role": "defendant",
   "party_seq": 0,
   "record_id": "epa_echo_cases:3603446001",
+  "stratum": "A"
+ },
+ {
+  "case": {
+   "agency": "FDA",
+   "amount_kind": null,
+   "event_date": "2018-10-22",
+   "official_url": "https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-0534-2019%22",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "openfda_enforcement",
+   "status": "Terminated",
+   "title": "Class II recall Z-0534-2019: Zimmer ZMSÂ¿ Intramedullary Fixation Smooth Guide Wire, 3.0 mm Diameter, 100 cm Length Item Number: 47-2237-037-00 Product Usage: A single ..."
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_rb8ras3jmx",
+   "entity_kind": "company",
+   "hq_city": "Warsaw",
+   "hq_state": "IN",
+   "identifiers": {
+    "lei": [
+     "8945006RQIKJKSW0AF49"
+    ]
+   },
+   "jurisdiction": "BE",
+   "legal_name": "zimmer biomet",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "zimmer biomet",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 1,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_zwb7hmq28a",
+   "size": 5,
+   "slug": "zimmer-biomet-holdings-inc",
+   "top": "ZIMMER BIOMET HOLDINGS, INC.",
+   "top_entity_id": "de_zwb7hmq28a"
+  },
+  "match": {
+   "confidence": 0.9,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2025-10-29] one candidate family, corroborated: legal name 'zimmer biomet' of [de_rb8ras3jmx]; party's own address Warsaw, IN 46580-2304 = HQ of ZIMMER BIOMET HOLDINGS, INC. [de_1b92gdef95] WARSAW, IN 465826989",
+   "grade": "A",
+   "method": "name_address",
+   "owner_at_event": {
+    "entity_id": "de_zwb7hmq28a",
+    "name": "ZIMMER BIOMET HOLDINGS, INC."
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "Zimmer Biomet, Inc.",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "openfda_enforcement:Z-0534-2019",
   "stratum": "A"
  },
  {
@@ -1199,71 +1329,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "openfda_enforcement:F-1514-2020",
-  "stratum": "A"
- },
- {
-  "case": {
-   "agency": "FDA",
-   "amount_kind": null,
-   "event_date": "2019-02-14",
-   "official_url": "https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-1244-2019%22",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "openfda_enforcement",
-   "status": "Terminated",
-   "title": "Class II recall Z-1244-2019: SOMATOM Confidence, Model Number 10590100 Product Usage: Computed tomography systems intended to generate and process cross-sectional ..."
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_8hv125zpjw",
-   "entity_kind": "company",
-   "hq_city": "Malvern",
-   "hq_state": "PA",
-   "identifiers": {
-    "lei": [
-     "549300IVVSJMM2J81G56"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "SIEMENS MEDICAL SOLUTIONS USA, INC.",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "SIEMENS MEDICAL SOLUTIONS USA, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 1,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_crnwe9f70c",
-   "size": 505,
-   "slug": "siemens-aktiengesellschaft",
-   "top": "Siemens Aktiengesellschaft",
-   "top_entity_id": "de_crnwe9f70c"
-  },
-  "match": {
-   "confidence": 0.9,
-   "decided_by": "rule:v12",
-   "evidence": "[event predates recorded ownership: chain to top since 2021-12-22] one candidate family, corroborated: legal name 'SIEMENS MEDICAL SOLUTIONS USA, INC.' of [de_8hv125zpjw]; party's own address Malvern, PA 19355-1418 = HQ of SIEMENS MEDICAL SOLUTIONS USA, INC. [de_8hv125zpjw] Malvern, PA 19355",
-   "grade": "A",
-   "method": "name_address",
-   "owner_at_event": {
-    "entity_id": "de_crnwe9f70c",
-    "name": "Siemens Aktiengesellschaft"
-   },
-   "predates_recorded_ownership": true
-  },
-  "party_name": "Siemens Medical Solutions USA, Inc",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "openfda_enforcement:Z-1244-2019",
   "stratum": "A"
  },
  {
@@ -2876,127 +2941,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "openfda_enforcement:Z-0365-2026",
-  "stratum": "A"
- },
- {
-  "case": {
-   "agency": "EPA",
-   "amount_kind": null,
-   "case_number": "03-1994-0046",
-   "enforcement_types": [
-    "Pre-Referral Negotiation"
-   ],
-   "event_date": "1996-07-30",
-   "law_sections": [
-    "CERCLA 106A: Imminent & Substantial Endangerment Order",
-    "CERCLA 122G: Administrative De Minimis Settlement",
-    "CERCLA 107A: Cost Recovery"
-   ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=03-1994-0046",
-   "penalty_usd": null,
-   "programs": [
-    "CERCLA-Other",
-    "Cost Recovery/Financial",
-    "Response Action by PRP"
-   ],
-   "resolved_date": "1998-12-30",
-   "source": "epa_echo_cases",
-   "status": "Settlement Present",
-   "statutes": [
-    "CERCLA"
-   ],
-   "title": "AIR PRODUCTS"
-  },
-  "co_defendants": [
-   "BOISE CASCADE CORP",
-   "DAY-TIMERS INC F/K/A DORNEY PRINTING",
-   "FULLER CO",
-   "GAF CORP",
-   "GENERAL ELECTRIC CO",
-   "GENERAL MACHINE CORP",
-   "HOUGHTON INTERNATIONAL F/K/A E.F. HOUGHT",
-   "INGERSOLL-RAND CO"
-  ],
-  "co_defendants_total": 55,
-  "entity": {
-   "entity_id": "de_cpgx3m3cyy",
-   "entity_kind": "company",
-   "hq_city": "ALLENTOWN",
-   "hq_state": "PA",
-   "identifiers": {
-    "cik": [
-     "0000002969"
-    ],
-    "lei": [
-     "7QEON6Y1RL5XR3R1W237"
-    ],
-    "ticker": [
-     "APD"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "AIR PRODUCTS AND CHEMICALS, INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "AIR PRODUCTS & CHEMICALS INC /DE/",
-     "valid_from": "1994-03-15",
-     "valid_to": "2022-04-07"
-    },
-    {
-     "kind": "legal",
-     "name": "AIR PRODUCTS AND CHEMICALS, INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "Air Products & Chemicals, Inc.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "trading",
-     "name": "Air Products",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "2810",
-   "status": "active"
-  },
-  "facilities": [
-   {
-    "city": "ALLENTOWN",
-    "name": "NOVAK LANDFILL",
-    "state": "PA"
-   }
-  ],
-  "facilities_total": 1,
-  "family": {
-   "family_id": "df_cpgx3m3cyy",
-   "size": 67,
-   "slug": "air-products-and-chemicals-inc",
-   "top": "AIR PRODUCTS AND CHEMICALS, INC.",
-   "top_entity_id": "de_cpgx3m3cyy"
-  },
-  "match": {
-   "confidence": 0.9,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, corroborated: legal name 'AIR PRODUCTS AND CHEMICALS, INC.' of [de_cpgx3m3cyy]; facility 'NOVAK LANDFILL' at ALLENTOWN, PA 18105 = HQ of AIR PRODUCTS (SINGAPORE) ENERGY PTE. LTD. [de_0rgdpjdv8e] Allentown, PA 18106",
-   "grade": "A",
-   "method": "name_address",
-   "owner_at_event": {
-    "entity_id": "de_cpgx3m3cyy",
-    "name": "AIR PRODUCTS AND CHEMICALS, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "AIR PRODUCTS AND CHEMICALS INC",
-  "party_role": "defendant",
-  "party_seq": 26,
-  "record_id": "epa_echo_cases:16558",
   "stratum": "A"
  },
  {
@@ -8690,6 +8634,71 @@
  },
  {
   "case": {
+   "agency": "FDA",
+   "amount_kind": null,
+   "event_date": "2016-05-02",
+   "official_url": "https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-2041-2016%22",
+   "penalty_usd": null,
+   "resolved_date": null,
+   "source": "openfda_enforcement",
+   "status": "Terminated",
+   "title": "Class II recall Z-2041-2016: Siemens Healthcare ADVIA Centaur Tnl-Ultra Assay . In-Vitro Diagnostic for quantitative determination of cardiac troponin For in vitro ..."
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_46ybxacvgf",
+   "entity_kind": "company",
+   "hq_city": "Tarrytown",
+   "hq_state": "NY",
+   "identifiers": {
+    "lei": [
+     "549300CGX74JSH7OWU22"
+    ]
+   },
+   "jurisdiction": "US-CA",
+   "legal_name": "SIEMENS HEALTHCARE DIAGNOSTICS INC.",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "SIEMENS HEALTHCARE DIAGNOSTICS INC.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 1,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_crnwe9f70c",
+   "size": 505,
+   "slug": "siemens-aktiengesellschaft",
+   "top": "Siemens Aktiengesellschaft",
+   "top_entity_id": "de_crnwe9f70c"
+  },
+  "match": {
+   "confidence": 0.8,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2021-12-14] one candidate family, distinctive name (SIEMENS HEALTHCARE DIAGNOSTICS): legal name 'SIEMENS HEALTHCARE DIAGNOSTICS INC.' of [de_46ybxacvgf]; no address or identifier corroboration",
+   "grade": "B",
+   "method": "name_only",
+   "owner_at_event": {
+    "entity_id": "de_crnwe9f70c",
+    "name": "Siemens Aktiengesellschaft"
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "Siemens Healthcare Diagnostics, Inc",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "openfda_enforcement:Z-2041-2016",
+  "stratum": "B:distinctive_name"
+ },
+ {
+  "case": {
    "agency": "SEC",
    "amount_kind": null,
    "event_date": "2022-01-03",
@@ -10265,67 +10274,6 @@
   "party_role": "manufacturer",
   "party_seq": 0,
   "record_id": "nhtsa_recalls:15V056000",
-  "stratum": "B:distinctive_name"
- },
- {
-  "case": {
-   "agency": "NHTSA",
-   "amount_kind": null,
-   "event_date": "1999-09-10",
-   "official_url": "https://static.nhtsa.gov/odi/ffdd/inv/FLAT_INV.zip",
-   "penalty_usd": null,
-   "resolved_date": "1999-11-01",
-   "source": "nhtsa_investigations",
-   "status": null,
-   "title": "Preliminary evaluation PE99057: Harley-Davidson Motor Company, MOTORCYCLE HANDLEBAR FRACTURING"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_bw3qv0g571",
-   "entity_kind": "company",
-   "hq_city": "MILWAUKEE",
-   "hq_state": "WI",
-   "identifiers": {},
-   "jurisdiction": null,
-   "legal_name": "HARLEY-DAVIDSON MOTOR COMPANY, INC.",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "HARLEY-DAVIDSON MOTOR COMPANY, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 1,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_bw3qv0g571",
-   "size": 1,
-   "slug": "harley-davidson-motor-company-inc",
-   "top": "HARLEY-DAVIDSON MOTOR COMPANY, INC.",
-   "top_entity_id": "de_bw3qv0g571"
-  },
-  "match": {
-   "confidence": 0.8,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, distinctive name (HARLEY DAVIDSON): legal name 'HARLEY-DAVIDSON MOTOR COMPANY, INC.' of [de_bw3qv0g571]; no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_bw3qv0g571",
-    "name": "HARLEY-DAVIDSON MOTOR COMPANY, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Harley-Davidson Motor Company",
-  "party_role": "manufacturer",
-  "party_seq": 0,
-  "record_id": "nhtsa_investigations:PE99057",
   "stratum": "B:distinctive_name"
  },
  {
@@ -14265,107 +14213,117 @@
   "case": {
    "agency": "EPA",
    "amount_kind": null,
-   "case_number": "04-1993-0008",
+   "case_number": "04-2002-9064",
    "enforcement_types": [
     "Civil Judicial Action"
    ],
-   "event_date": "1992-12-22",
+   "event_date": "2002-05-03",
    "law_sections": [
     "CERCLA 107A: Cost Recovery"
    ],
-   "official_url": "https://echo.epa.gov/enforcement-case-report?id=04-1993-0008",
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=04-2002-9064",
    "penalty_usd": null,
    "programs": [
     "Cost Recovery/Financial"
    ],
-   "resolved_date": "1998-03-25",
+   "resolved_date": "2004-12-06",
    "source": "epa_echo_cases",
-   "status": "Closed",
+   "status": "Concluded",
    "statutes": [
     "CERCLA"
    ],
-   "title": "SONORA / CARLIE MIDDLETON SITE"
+   "title": "MARZONE, INC./CHEVRON CHEMICAL CO."
   },
   "co_defendants": [
-   "A&E METALS",
-   "ACE SALVAGE COMPANY",
-   "AT&T CORPORATION",
-   "BICC CABLES CORPORATION",
-   "BIG SANDY RURAL ELECTRIC COOPERATIVE",
-   "BLUE GRASS RURAL ELECTRIC COOPERATIVE",
-   "CSX TRANSPORATION, INC.",
-   "CUMBERLAND VALLEY ELECTRIC, INC."
+   "BOISE CASCADE CORP.",
+   "CHEVRON CHEMICAL CO.",
+   "CHEVRON ENVIRONMENTAL MANAGEMENT CO.",
+   "CHEVRON U.S.A., INC.",
+   "EL PASO CORPORATION",
+   "EL PASO TENNESSEE PIPELINE COMPANY",
+   "EPEC POLYMERS, INC.",
+   "ESTECH, INC."
   ],
-  "co_defendants_total": 51,
+  "co_defendants_total": 21,
   "entity": {
-   "entity_id": "de_a8k4zkc1rs",
+   "entity_id": "de_cpgx3m3cyy",
    "entity_kind": "company",
-   "hq_city": "LOUISVILLE",
-   "hq_state": "KY",
+   "hq_city": "ALLENTOWN",
+   "hq_state": "PA",
    "identifiers": {
     "cik": [
-     "0000060549"
+     "0000002969"
     ],
     "lei": [
-     "KO3GRIB3RPH1XDX50U72"
+     "7QEON6Y1RL5XR3R1W237"
+    ],
+    "ticker": [
+     "APD"
     ]
    },
-   "jurisdiction": "US-KY",
-   "legal_name": "LOUISVILLE GAS AND ELECTRIC COMPANY",
+   "jurisdiction": "US-DE",
+   "legal_name": "AIR PRODUCTS AND CHEMICALS, INC.",
    "other_names": [
     {
+     "kind": "former",
+     "name": "AIR PRODUCTS & CHEMICALS INC /DE/",
+     "valid_from": "1994-03-15",
+     "valid_to": "2022-04-07"
+    },
+    {
      "kind": "legal",
-     "name": "LOUISVILLE GAS & ELECTRIC CO /KY/",
+     "name": "AIR PRODUCTS AND CHEMICALS, INC.",
      "valid_from": null,
      "valid_to": null
     },
     {
      "kind": "legal",
-     "name": "LOUISVILLE GAS AND ELECTRIC COMPANY",
+     "name": "Air Products & Chemicals, Inc.",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "trading",
+     "name": "Air Products",
      "valid_from": null,
      "valid_to": null
     }
    ],
-   "other_names_total": 2,
-   "sic": "4931",
+   "other_names_total": 4,
+   "sic": "2810",
    "status": "active"
   },
   "facilities": [
    {
-    "city": "SONORA",
-    "name": "SONORA SITE",
-    "state": "KY"
-   },
-   {
-    "city": "NOLIN",
-    "name": "MIDDLETON, CARLIE METAL YARD",
-    "state": "KY"
+    "city": "TIFTON",
+    "name": "MARZONE, INC./CHEVRON CHEMICAL COMPANY SUPERFUND SITE",
+    "state": "GA"
    }
   ],
-  "facilities_total": 2,
+  "facilities_total": 1,
   "family": {
-   "family_id": "df_brgpa1rsyg",
-   "size": 6,
-   "slug": "ppl-corporation",
-   "top": "PPL CORPORATION",
-   "top_entity_id": "de_brgpa1rsyg"
+   "family_id": "df_cpgx3m3cyy",
+   "size": 67,
+   "slug": "air-products-and-chemicals-inc",
+   "top": "AIR PRODUCTS AND CHEMICALS, INC.",
+   "top_entity_id": "de_cpgx3m3cyy"
   },
   "match": {
    "confidence": 0.75,
    "decided_by": "rule:v12",
-   "evidence": "one candidate family, established name: no other family carries the key 'LOUISVILLE GAS AND ELECTRIC', and ticker PPL in the family; carried by a member in the state of a site or address in the record (KY): legal name 'LOUISVILLE GAS & ELECTRIC CO /KY/' of [de_a8k4zkc1rs] (merged duplicate [de_twm1rwmm55]); no address or identifier corroboration; 1 same-named register entry at the same HQ treated…",
+   "evidence": "one candidate family, established name: no other family carries the key 'AIR PRODUCTS AND CHEMICALS', and ticker APD; carried by the family's top entity: legal name 'AIR PRODUCTS AND CHEMICALS, INC.' of [de_cpgx3m3cyy]; no address or identifier corroboration",
    "grade": "B",
    "method": "name_only",
    "owner_at_event": {
-    "entity_id": "de_brgpa1rsyg",
-    "name": "PPL CORPORATION"
+    "entity_id": "de_cpgx3m3cyy",
+    "name": "AIR PRODUCTS AND CHEMICALS, INC."
    },
    "predates_recorded_ownership": false
   },
-  "party_name": "LOUISVILLE GAS AND ELECTRIC CO.",
+  "party_name": "AIR PRODUCTS & CHEMICALS, INC.",
   "party_role": "defendant",
-  "party_seq": 32,
-  "record_id": "epa_echo_cases:20779",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:86544",
   "stratum": "B:established_name"
  },
  {
@@ -14631,7 +14589,7 @@
      "kind": "former",
      "name": "PFIZER INC",
      "valid_from": "1994-03-18",
-     "valid_to": "2026-12-15"
+     "valid_to": "2026-12-17"
     },
     {
      "kind": "legal",
@@ -14891,7 +14849,7 @@
      "kind": "former",
      "name": "PFIZER INC",
      "valid_from": "1994-03-18",
-     "valid_to": "2026-12-15"
+     "valid_to": "2026-12-17"
     },
     {
      "kind": "legal",
@@ -15215,7 +15173,7 @@
   "facilities_total": 0,
   "family": {
    "family_id": "df_4mw1be45pr",
-   "size": 170,
+   "size": 171,
    "slug": "johnson-and-johnson",
    "top": "Johnson & Johnson",
    "top_entity_id": "de_4mw1be45pr"
@@ -15411,71 +15369,6 @@
   "party_role": "defendant",
   "party_seq": 3,
   "record_id": "epa_echo_cases:17808",
-  "stratum": "B:established_single"
- },
- {
-  "case": {
-   "agency": "FDA",
-   "amount_kind": null,
-   "event_date": "2025-02-27",
-   "official_url": "https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-1433-2025%22",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "openfda_enforcement",
-   "status": "Ongoing",
-   "title": "Class II recall Z-1433-2025: NexGen LPS Flex, Knee joint patellofemorotibial polymer/metal/polymer semi-constrained cemented prosthesis, Model Number 00-5962-042-10"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_wr3pk523pm",
-   "entity_kind": "company",
-   "hq_city": "WILMINGTON",
-   "hq_state": "DE",
-   "identifiers": {
-    "lei": [
-     "7XA5ENNLHE17WTWL1P78"
-    ]
-   },
-   "jurisdiction": "US-DE",
-   "legal_name": "ZIMMER, INC.",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "ZIMMER, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 1,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_zwb7hmq28a",
-   "size": 5,
-   "slug": "zimmer-biomet-holdings-inc",
-   "top": "ZIMMER BIOMET HOLDINGS, INC.",
-   "top_entity_id": "de_zwb7hmq28a"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v12",
-   "evidence": "one candidate family, established single-word name: no other family carries the key 'ZIMMER', and ticker ZBH in the family: legal name 'ZIMMER, INC.' of [de_wr3pk523pm]; party's own address Warsaw, IN 46580-2304 = HQ of ZIMMER BIOMET HOLDINGS, INC. [de_1b92gdef95] WARSAW, IN 465826989",
-   "grade": "B",
-   "method": "name_address",
-   "owner_at_event": {
-    "entity_id": "de_zwb7hmq28a",
-    "name": "ZIMMER BIOMET HOLDINGS, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "Zimmer, Inc.",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "openfda_enforcement:Z-1433-2025",
   "stratum": "B:established_single"
  },
  {
@@ -16349,7 +16242,7 @@
   "facilities_total": 0,
   "family": {
    "family_id": "df_4mw1be45pr",
-   "size": 170,
+   "size": 171,
    "slug": "johnson-and-johnson",
    "top": "Johnson & Johnson",
    "top_entity_id": "de_4mw1be45pr"
@@ -16475,71 +16368,6 @@
   "party_role": "defendant",
   "party_seq": 1,
   "record_id": "epa_echo_cases:3000014326",
-  "stratum": "B:established_single"
- },
- {
-  "case": {
-   "agency": "FDA",
-   "amount_kind": null,
-   "event_date": "2019-04-08",
-   "official_url": "https://api.fda.gov/device/enforcement.json?search=recall_number:%22Z-1446-2019%22",
-   "penalty_usd": null,
-   "resolved_date": null,
-   "source": "openfda_enforcement",
-   "status": "Terminated",
-   "title": "Class II recall Z-1446-2019: Drill, cannulated, 3.5x90mm, round shaft, Item Number 502015635"
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_t5vjgt93v4",
-   "entity_kind": "company",
-   "hq_city": "ZUG",
-   "hq_state": "CH-ZG",
-   "identifiers": {
-    "lei": [
-     "SCXO0QYKPUQ9JCY48411"
-    ]
-   },
-   "jurisdiction": "CH",
-   "legal_name": "ZIMMER GMBH",
-   "other_names": [
-    {
-     "kind": "legal",
-     "name": "ZIMMER GMBH",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 1,
-   "sic": null,
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_zwb7hmq28a",
-   "size": 5,
-   "slug": "zimmer-biomet-holdings-inc",
-   "top": "ZIMMER BIOMET HOLDINGS, INC.",
-   "top_entity_id": "de_zwb7hmq28a"
-  },
-  "match": {
-   "confidence": 0.75,
-   "decided_by": "rule:v12",
-   "evidence": "[event predates recorded ownership: chain to top since 2024-05-21] one candidate family, established single-word name: no other family carries the key 'ZIMMER', and ticker ZBH in the family: legal name 'ZIMMER GMBH' of [de_t5vjgt93v4]; no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_zwb7hmq28a",
-    "name": "ZIMMER BIOMET HOLDINGS, INC."
-   },
-   "predates_recorded_ownership": true
-  },
-  "party_name": "Zimmer GmbH",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "openfda_enforcement:Z-1446-2019",
   "stratum": "B:established_single"
  },
  {
@@ -17871,6 +17699,215 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "nlrb_cases:19-CA-398058",
+  "stratum": "B:established_single"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": "penalty",
+   "case_number": "04-2025-6001",
+   "enforcement_types": [
+    "TSCA 16 Action For Penalty"
+   ],
+   "event_date": "2024-12-11",
+   "law_sections": [
+    "TSCA 8B: Failure To Comply With Invention Update Rule",
+    "TSCA 8: Reporting & Retention of Information"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=04-2025-6001",
+   "penalty_usd": 212480.0,
+   "programs": [
+    "Existing Chemicals"
+   ],
+   "resolved_date": "2024-12-11",
+   "source": "epa_echo_cases",
+   "status": "Final Order Issued",
+   "statutes": [
+    "TSCA"
+   ],
+   "title": "ALBEMARLE CORPORATION",
+   "violation_types": [
+    "Section 8 (B) Inventory Update"
+   ]
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_4fnq21jh9j",
+   "entity_kind": "company",
+   "hq_city": "Charlotte",
+   "hq_state": "NC",
+   "identifiers": {
+    "cik": [
+     "0000915913"
+    ],
+    "lei": [
+     "HDBLS2Q6GV1LSKQPBS54"
+    ],
+    "ticker": [
+     "ALB",
+     "ALB-PA"
+    ]
+   },
+   "jurisdiction": "US-VA",
+   "legal_name": "Albemarle Corporation",
+   "other_names": [
+    {
+     "kind": "legal",
+     "name": "ALBEMARLE CORP",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "ALBEMARLE CORPORATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "Albemarle Corporation",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": "2821",
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "CHARLOTTE",
+    "name": "ALBERMARLE CORPORATION",
+    "state": "NC"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_4fnq21jh9j",
+   "size": 10,
+   "slug": "albemarle-corporation",
+   "top": "Albemarle Corporation",
+   "top_entity_id": "de_4fnq21jh9j"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v12",
+   "evidence": "one candidate family, established single-word name: no other family carries the key 'ALBEMARLE', and ticker ALB: legal name 'ALBEMARLE CORP' of [de_4fnq21jh9j] (merged duplicate [de_6x4sphk101]); facility 'ALBERMARLE CORPORATION' at CHARLOTTE, NC 28290 = HQ of ALBEMARLE CORPORATION [de_112arrmxv7] CHARLOTTE, NC 28209",
+   "grade": "B",
+   "method": "name_address",
+   "owner_at_event": {
+    "entity_id": "de_4fnq21jh9j",
+    "name": "Albemarle Corporation"
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "ALBEMARLE CORPORATION",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:3604197639",
+  "stratum": "B:established_single"
+ },
+ {
+  "case": {
+   "agency": "EPA",
+   "amount_kind": null,
+   "case_number": "05-2009-0060",
+   "enforcement_types": [
+    "FIFRA 13A AO For Stop Sale,Use,Or Removal"
+   ],
+   "event_date": "2009-05-19",
+   "law_sections": [
+    "FIFRA 12A1B: Claim Difference"
+   ],
+   "official_url": "https://echo.epa.gov/enforcement-case-report?id=05-2009-0060",
+   "penalty_usd": null,
+   "programs": [
+    "Label, Composition & Other Registration Issues (Not Antimicrobial)"
+   ],
+   "resolved_date": "2009-05-19",
+   "source": "epa_echo_cases",
+   "status": "Final Order Issued",
+   "statutes": [
+    "FIFRA"
+   ],
+   "title": "The Scotts Company d/b/a The Ortho Group",
+   "violation_types": [
+    "Labeling information"
+   ]
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_c7r145f6ec",
+   "entity_kind": "company",
+   "hq_city": "COLUMBUS",
+   "hq_state": "OH",
+   "identifiers": {
+    "cik": [
+     "0001479879"
+    ],
+    "lei": [
+     "549300OP9KSO5GFHEB82"
+    ]
+   },
+   "jurisdiction": "US-OH",
+   "legal_name": "THE SCOTTS COMPANY LLC",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "O.M. Scott and Sons Company",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "Scotts Co LLC",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "THE SCOTTS COMPANY LLC",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 3,
+   "sic": null,
+   "status": "active"
+  },
+  "facilities": [
+   {
+    "city": "MARYSVILLE",
+    "name": "THE ORTHO BUSINESS GROUP D/B/A THE SCOTTS COMPANY",
+    "state": "OH"
+   }
+  ],
+  "facilities_total": 1,
+  "family": {
+   "family_id": "df_4mm89jt5sk",
+   "size": 2,
+   "slug": "the-scotts-miracle-gro-company",
+   "top": "THE SCOTTS MIRACLE-GRO COMPANY",
+   "top_entity_id": "de_4mm89jt5sk"
+  },
+  "match": {
+   "confidence": 0.75,
+   "decided_by": "rule:v12",
+   "evidence": "[event predates recorded ownership: chain to top since 2023-07-10] one candidate family, established single-word name: no other family carries the key 'SCOTTS', and ticker SMG: legal name 'Scotts Co LLC' of [de_c7r145f6ec] (merged duplicate [de_99tpxsr273]); facility 'THE ORTHO BUSINESS GROUP D/B/A THE SCOTTS COMPANY' at MARYSVILLE, OH 43041 = HQ of SCOTTS MIRACLE-GRO CO [de_77twv3gred] MARYSVILL…",
+   "grade": "B",
+   "method": "name_address",
+   "owner_at_event": {
+    "entity_id": "de_4mm89jt5sk",
+    "name": "THE SCOTTS MIRACLE-GRO COMPANY"
+   },
+   "predates_recorded_ownership": true
+  },
+  "party_name": "The Scotts Company d/b/a The Ortho Group",
+  "party_role": "defendant",
+  "party_seq": 0,
+  "record_id": "epa_echo_cases:1400045557",
   "stratum": "B:established_single"
  },
  {
@@ -22373,7 +22410,7 @@
    "resolved_date": null,
    "source": "nhtsa_recalls",
    "status": null,
-   "title": "Tesla, Inc. recall 21V00D000: ELECTRICAL SYSTEM:WIRING: REAR COMPARTMENT/TRUNK"
+   "title": "Tesla, Inc. recall 21V00D000: BACK OVER PREVENTION: SENSING SYSTEM: CAMERA"
   },
   "co_defendants": [],
   "co_defendants_total": 0,
@@ -22902,7 +22939,7 @@
    "resolved_date": null,
    "source": "nhtsa_recalls",
    "status": null,
-   "title": "General Motors LLC recall 20V254000: STEERING"
+   "title": "General Motors LLC recall 20V254000: STEERING:ELECTRIC POWER ASSIST SYSTEM"
   },
   "co_defendants": [],
   "co_defendants_total": 0,
