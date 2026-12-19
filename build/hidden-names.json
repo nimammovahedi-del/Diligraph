@@ -1907,7 +1907,7 @@
   },
   {
    "key": "AT AND T",
-   "hidden_rows": 163,
+   "hidden_rows": 164,
    "as_written": "AT&T, Inc.",
    "entities_total": 9,
    "entities": [
@@ -1920,10 +1920,10 @@
     "de_pc7a1nhh0w | CINGULAR WIRELESS LLC | fmcsa_census | active | - | SAINT LOUIS, MO | - | names:trading | family df_pc7a1nhh0w top de_pc7a1nhh0w size 1 | resolve:-",
     "de_r9dg8te765 | AT&T CORPORATION | fmcsa_census | active | - | SAINT LOUIS, MO | - | names:legal | no family row (standalone) | resolve:-"
    ],
-   "parties": 163,
+   "parties": 164,
    "parties_by_best_grade": {
     "C": 8,
-    "none": 155
+    "none": 156
    },
    "c_evidence_top": [
     {
@@ -1945,6 +1945,12 @@
    ],
    "ab_evidence_top": [],
    "parties_by_source": {
+    "court_cases": {
+     "grades": {
+      "none": 1
+     },
+     "states": {}
+    },
     "doj_press": {
      "grades": {
       "none": 1
@@ -2441,7 +2447,7 @@
   },
   {
    "key": "HEALTHCARE SERVICES GROUP",
-   "hidden_rows": 150,
+   "hidden_rows": 152,
    "as_written": "Healthcare Services Group, Inc.",
    "entities_total": 4,
    "entities": [
@@ -2450,19 +2456,19 @@
     "de_j8547yzq6f | HEALTHCARE SERVICES GROUP, INC. | dol_form5500 | merged->de_22hkmfph8c | - | BENSALEM, PA | - | names:legal | family df_22hkmfph8c top de_22hkmfph8c size 1 | resolve:merged:ein",
     "de_nedy0z3awm | HOSPITAL SERVICES GROUP, INC. | dol_form5500 | active | - | JEFFERSON CITY, MO | - | names:trading | family df_nedy0z3awm top de_nedy0z3awm size 1 | resolve:-"
    ],
-   "parties": 152,
+   "parties": 154,
    "parties_by_best_grade": {
     "A": 2,
-    "C": 150
+    "C": 152
    },
    "c_evidence_top": [
     {
      "evidence": "2 candidate families: legal name 'HEALTHCARE SERVICES GROUP INC' of [de_22hkmfph8c] (merge",
-     "matches": 150
+     "matches": 152
     },
     {
      "evidence": "2 candidate families: trading name 'HEALTHCARE SERVICES GROUP' of [de_nedy0z3awm]; no addr",
-     "matches": 150
+     "matches": 152
     }
    ],
    "ab_evidence_top": [
@@ -2514,7 +2520,7 @@
     },
     "sec_enforcement": {
      "grades": {
-      "C": 1
+      "C": 3
      },
      "states": {}
     }
@@ -2523,7 +2529,7 @@
     {
      "entity": "de_22hkmfph8c Healthcare Services Group, Inc.",
      "grade": "C",
-     "matches": 150,
+     "matches": 152,
      "sources": "gleif_lei",
      "family_top": "de_22hkmfph8c Healthcare Services Group, Inc.",
      "family_size": 1,
@@ -2534,7 +2540,7 @@
     {
      "entity": "de_nedy0z3awm HOSPITAL SERVICES GROUP, INC.",
      "grade": "C",
-     "matches": 150,
+     "matches": 152,
      "sources": "dol_form5500",
      "family_top": "de_nedy0z3awm HOSPITAL SERVICES GROUP, INC.",
      "family_size": 1,
@@ -2993,9 +2999,9 @@
     "de_etz0t4fmk0 | General Motors Co | sec_edgar | merged->de_78hbe7fx6x | - | DETROIT, MI | cik:0001467858,ticker:GM | names:legal | family df_78hbe7fx6x top de_78hbe7fx6x size 80 | resolve:merged:unique_name",
     "de_m5h7y60syv | GENERAL MOTORS LLC | dol_form5500 | active | - | DETROIT, MI | - | names:legal | family df_m5h7y60syv top de_m5h7y60syv size 1 | resolve:-"
    ],
-   "parties": 1516,
+   "parties": 1517,
    "parties_by_best_grade": {
-    "B": 1086,
+    "B": 1087,
     "C": 430
    },
    "c_evidence_top": [
@@ -3030,7 +3036,7 @@
     {
      "grade": "B",
      "evidence": "5 candidate families, one substantial (ticker GM); 1 same-named single filings treated as ",
-     "matches": 1
+     "matches": 2
     }
    ],
    "parties_by_source": {
@@ -3109,11 +3115,12 @@
     },
     "nlrb_cases": {
      "grades": {
-      "B": 5
+      "B": 6
      },
      "states": {
       "MI": 4,
-      "KY": 1
+      "KY": 1,
+      "MO": 1
      }
     },
     "sec_enforcement": {
@@ -3127,7 +3134,7 @@
     {
      "entity": "de_78hbe7fx6x GENERAL MOTORS COMPANY",
      "grade": "B",
-     "matches": 665,
+     "matches": 666,
      "sources": "gleif_lei",
      "family_top": "de_78hbe7fx6x GENERAL MOTORS COMPANY",
      "family_size": 80,
@@ -4375,6 +4382,143 @@
    "matched_entities": []
   },
   {
+   "key": "ALBERTSONS",
+   "hidden_rows": 110,
+   "as_written": "Albertsons Llc",
+   "entities_total": 7,
+   "entities": [
+    "de_1711gd4hk7 | ALBERTSONS INC /DE/ | sec_edgar | active | US-DE | BOISE, ID | cik:0000003333 | names:legal | family df_1711gd4hk7 top de_1711gd4hk7 size 1 | resolve:survivor of de_3krsw5a1cz",
+    "de_3krsw5a1cz | ALBERTSONS LLC | dol_form5500 | merged->de_1711gd4hk7 | - | BOISE, ID | - | names:legal | family df_1711gd4hk7 top de_1711gd4hk7 size 1 | resolve:merged:ein",
+    "de_k1nwgjky4j | Albertsons Companies, Inc. | sec_edgar | merged->de_k9ym6pkprp | US-DE | BOISE, ID | cik:0001646972,ticker:ACI | names:trading | family df_k9ym6pkprp top de_k9ym6pkprp size 2 | resolve:merged:name",
+    "de_m1rk2p3ze7 | ALBERTSON'S LLC | sec_edgar | merged->de_tp218kms9m | US-DE | BOISE, ID | cik:0001705026 | names:legal | family df_tp218kms9m top de_tp218kms9m size 1 | resolve:merged:name",
+    "de_ngtg22ydb3 | ALBERTSONS INC | sec_edgar | active | - | -, - | cik:0001284719 | names:legal | family df_ngtg22ydb3 top de_ngtg22ydb3 size 1 | resolve:refused:key_on_several_sec (gleif de_tp218kms9m)",
+    "de_tp218kms9m | Albertson's LLC | gleif_lei | active | US-DE | Boise, ID | lei:549300MBYHQDK18CKL60 | names:legal | family df_tp218kms9m top de_tp218kms9m size 1 | resolve:survivor of de_m1rk2p3ze7",
+    "de_xkd9eb8tf5 | ALBERTSON'S LLC | fmcsa_census | active | - | BOISE, ID | - | names:legal | family df_xkd9eb8tf5 top de_xkd9eb8tf5 size 1 | resolve:-"
+   ],
+   "parties": 110,
+   "parties_by_best_grade": {
+    "C": 110
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "4 candidate families: legal name 'ALBERTSON'S LLC' of [de_tp218kms9m] (merged duplicate [d",
+     "matches": 57
+    },
+    {
+     "evidence": "4 candidate families: legal name 'ALBERTSON'S LLC' of [de_xkd9eb8tf5]; no address or ident",
+     "matches": 57
+    },
+    {
+     "evidence": "4 candidate families: legal name 'ALBERTSONS INC /DE/' of [de_1711gd4hk7]; no address or i",
+     "matches": 57
+    },
+    {
+     "evidence": "4 candidate families: legal name 'ALBERTSONS INC' of [de_ngtg22ydb3]; no address or identi",
+     "matches": 57
+    }
+   ],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "dol_osha": {
+     "grades": {
+      "C": 1
+     },
+     "states": {
+      "NV": 1
+     }
+    },
+    "eeoc_press": {
+     "grades": {
+      "C": 1
+     },
+     "states": {}
+    },
+    "epa_echo_cases": {
+     "grades": {
+      "C": 6
+     },
+     "states": {
+      "ID": 3,
+      "TX": 2,
+      "NV": 1
+     }
+    },
+    "fastdol_cross_agency": {
+     "grades": {
+      "C": 56
+     },
+     "states": {
+      "CA": 24,
+      "OR": 10,
+      "NV": 5,
+      "MT": 4,
+      "CO": 3
+     }
+    },
+    "openfda_enforcement": {
+     "grades": {
+      "C": 45
+     },
+     "states": {
+      "ID": 43,
+      "CA": 2
+     }
+    },
+    "state_ag_press": {
+     "grades": {
+      "C": 1
+     },
+     "states": {}
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_1711gd4hk7 ALBERTSONS INC /DE/",
+     "grade": "C",
+     "matches": 110,
+     "sources": "sec_edgar",
+     "family_top": "de_1711gd4hk7 ALBERTSONS INC /DE/",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "3 candidate families"
+    },
+    {
+     "entity": "de_ngtg22ydb3 ALBERTSONS INC",
+     "grade": "C",
+     "matches": 110,
+     "sources": "sec_edgar",
+     "family_top": "de_ngtg22ydb3 ALBERTSONS INC",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "3 candidate families"
+    },
+    {
+     "entity": "de_tp218kms9m Albertson's LLC",
+     "grade": "C",
+     "matches": 110,
+     "sources": "gleif_lei",
+     "family_top": "de_tp218kms9m Albertson's LLC",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "3 candidate families"
+    },
+    {
+     "entity": "de_xkd9eb8tf5 ALBERTSON'S LLC",
+     "grade": "C",
+     "matches": 57,
+     "sources": "fmcsa_census",
+     "family_top": "de_xkd9eb8tf5 ALBERTSON'S LLC",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "4 candidate families"
+    }
+   ]
+  },
+  {
    "key": "LUPIN PHARMACEUTICALS",
    "hidden_rows": 110,
    "as_written": "Lupin Pharmaceuticals Inc.",
@@ -4444,137 +4588,6 @@
      "is_top": true,
      "depth": 0,
      "rule": "one candidate family, corroborated"
-    }
-   ]
-  },
-  {
-   "key": "ALBERTSONS",
-   "hidden_rows": 109,
-   "as_written": "Albertsons Llc",
-   "entities_total": 7,
-   "entities": [
-    "de_1711gd4hk7 | ALBERTSONS INC /DE/ | sec_edgar | active | US-DE | BOISE, ID | cik:0000003333 | names:legal | family df_1711gd4hk7 top de_1711gd4hk7 size 1 | resolve:survivor of de_3krsw5a1cz",
-    "de_3krsw5a1cz | ALBERTSONS LLC | dol_form5500 | merged->de_1711gd4hk7 | - | BOISE, ID | - | names:legal | family df_1711gd4hk7 top de_1711gd4hk7 size 1 | resolve:merged:ein",
-    "de_k1nwgjky4j | Albertsons Companies, Inc. | sec_edgar | merged->de_k9ym6pkprp | US-DE | BOISE, ID | cik:0001646972,ticker:ACI | names:trading | family df_k9ym6pkprp top de_k9ym6pkprp size 2 | resolve:merged:name",
-    "de_m1rk2p3ze7 | ALBERTSON'S LLC | sec_edgar | merged->de_tp218kms9m | US-DE | BOISE, ID | cik:0001705026 | names:legal | family df_tp218kms9m top de_tp218kms9m size 1 | resolve:merged:name",
-    "de_ngtg22ydb3 | ALBERTSONS INC | sec_edgar | active | - | -, - | cik:0001284719 | names:legal | family df_ngtg22ydb3 top de_ngtg22ydb3 size 1 | resolve:refused:key_on_several_sec (gleif de_tp218kms9m)",
-    "de_tp218kms9m | Albertson's LLC | gleif_lei | active | US-DE | Boise, ID | lei:549300MBYHQDK18CKL60 | names:legal | family df_tp218kms9m top de_tp218kms9m size 1 | resolve:survivor of de_m1rk2p3ze7",
-    "de_xkd9eb8tf5 | ALBERTSON'S LLC | fmcsa_census | active | - | BOISE, ID | - | names:legal | family df_xkd9eb8tf5 top de_xkd9eb8tf5 size 1 | resolve:-"
-   ],
-   "parties": 109,
-   "parties_by_best_grade": {
-    "C": 109
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "4 candidate families: legal name 'ALBERTSON'S LLC' of [de_tp218kms9m] (merged duplicate [d",
-     "matches": 57
-    },
-    {
-     "evidence": "4 candidate families: legal name 'ALBERTSON'S LLC' of [de_xkd9eb8tf5]; no address or ident",
-     "matches": 57
-    },
-    {
-     "evidence": "4 candidate families: legal name 'ALBERTSONS INC /DE/' of [de_1711gd4hk7]; no address or i",
-     "matches": 57
-    },
-    {
-     "evidence": "4 candidate families: legal name 'ALBERTSONS INC' of [de_ngtg22ydb3]; no address or identi",
-     "matches": 57
-    }
-   ],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "dol_osha": {
-     "grades": {
-      "C": 1
-     },
-     "states": {
-      "NV": 1
-     }
-    },
-    "eeoc_press": {
-     "grades": {
-      "C": 1
-     },
-     "states": {}
-    },
-    "epa_echo_cases": {
-     "grades": {
-      "C": 6
-     },
-     "states": {
-      "ID": 3,
-      "TX": 2,
-      "NV": 1
-     }
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "C": 56
-     },
-     "states": {
-      "CA": 24,
-      "OR": 10,
-      "NV": 5,
-      "MT": 4,
-      "CO": 3
-     }
-    },
-    "openfda_enforcement": {
-     "grades": {
-      "C": 45
-     },
-     "states": {
-      "ID": 43,
-      "CA": 2
-     }
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_1711gd4hk7 ALBERTSONS INC /DE/",
-     "grade": "C",
-     "matches": 109,
-     "sources": "sec_edgar",
-     "family_top": "de_1711gd4hk7 ALBERTSONS INC /DE/",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "3 candidate families"
-    },
-    {
-     "entity": "de_ngtg22ydb3 ALBERTSONS INC",
-     "grade": "C",
-     "matches": 109,
-     "sources": "sec_edgar",
-     "family_top": "de_ngtg22ydb3 ALBERTSONS INC",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "3 candidate families"
-    },
-    {
-     "entity": "de_tp218kms9m Albertson's LLC",
-     "grade": "C",
-     "matches": 109,
-     "sources": "gleif_lei",
-     "family_top": "de_tp218kms9m Albertson's LLC",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "3 candidate families"
-    },
-    {
-     "entity": "de_xkd9eb8tf5 ALBERTSON'S LLC",
-     "grade": "C",
-     "matches": 57,
-     "sources": "fmcsa_census",
-     "family_top": "de_xkd9eb8tf5 ALBERTSON'S LLC",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "4 candidate families"
     }
    ]
   },
@@ -7246,6 +7259,117 @@
    ]
   },
   {
+   "key": "FIRST STUDENT",
+   "hidden_rows": 89,
+   "as_written": "First Student, Inc.",
+   "entities_total": 1,
+   "entities": [
+    "de_m929h281b7 | FIRST STUDENT INC | fmcsa_census | active | - | CINCINNATI, OH | - | names:legal | family df_m929h281b7 top de_m929h281b7 size 1 | resolve:-"
+   ],
+   "parties": 90,
+   "parties_by_best_grade": {
+    "A": 1,
+    "C": 89
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "one candidate family, name not distinctive (significant: STUDENT): legal name 'FIRST STUDE",
+     "matches": 10
+    },
+    {
+     "evidence": "one candidate family, but register entity HQ in OH, party's own address in AK: legal name ",
+     "matches": 8
+    },
+    {
+     "evidence": "one candidate family, but register entity HQ in OH, party's own address in CA: legal name ",
+     "matches": 8
+    },
+    {
+     "evidence": "one candidate family, but register entity HQ in OH, party's own address in NY: legal name ",
+     "matches": 8
+    }
+   ],
+   "ab_evidence_top": [
+    {
+     "grade": "A",
+     "evidence": "one candidate family, corroborated: legal name 'FIRST STUDENT INC' of [de_m929h281b7]; par",
+     "matches": 1
+    }
+   ],
+   "parties_by_source": {
+    "dol_osha": {
+     "grades": {
+      "C": 2
+     },
+     "states": {
+      "AK": 1,
+      "MA": 1
+     }
+    },
+    "epa_echo_cases": {
+     "grades": {
+      "C": 9
+     },
+     "states": {
+      "CT": 4,
+      "MA": 2,
+      "OR": 2,
+      "RI": 2,
+      "ME": 1
+     }
+    },
+    "fastdol_cross_agency": {
+     "grades": {
+      "A": 1,
+      "C": 73
+     },
+     "states": {
+      "NY": 8,
+      "AK": 7,
+      "CA": 7,
+      "MN": 5,
+      "NJ": 5
+     }
+    },
+    "nlrb_cases": {
+     "grades": {
+      "C": 5
+     },
+     "states": {
+      "CA": 1,
+      "IA": 1,
+      "MA": 1,
+      "RI": 1,
+      "SC": 1
+     }
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_m929h281b7 FIRST STUDENT INC",
+     "grade": "C",
+     "matches": 89,
+     "sources": "fmcsa_census",
+     "family_top": "de_m929h281b7 FIRST STUDENT INC",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "one candidate family, but register entity HQ in OH, party's own address in AK"
+    },
+    {
+     "entity": "de_m929h281b7 FIRST STUDENT INC",
+     "grade": "A",
+     "matches": 1,
+     "sources": "fmcsa_census",
+     "family_top": "de_m929h281b7 FIRST STUDENT INC",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "one candidate family, corroborated"
+    }
+   ]
+  },
+  {
    "key": "MEDAUS",
    "hidden_rows": 89,
    "as_written": "Medaus, Inc.",
@@ -7362,116 +7486,6 @@
      "is_top": true,
      "depth": 0,
      "rule": "one candidate family, distinctive name (DANS EXCAVATING)"
-    }
-   ]
-  },
-  {
-   "key": "FIRST STUDENT",
-   "hidden_rows": 88,
-   "as_written": "First Student, Inc.",
-   "entities_total": 1,
-   "entities": [
-    "de_m929h281b7 | FIRST STUDENT INC | fmcsa_census | active | - | CINCINNATI, OH | - | names:legal | family df_m929h281b7 top de_m929h281b7 size 1 | resolve:-"
-   ],
-   "parties": 89,
-   "parties_by_best_grade": {
-    "A": 1,
-    "C": 88
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "one candidate family, name not distinctive (significant: STUDENT): legal name 'FIRST STUDE",
-     "matches": 10
-    },
-    {
-     "evidence": "one candidate family, but register entity HQ in OH, party's own address in AK: legal name ",
-     "matches": 8
-    },
-    {
-     "evidence": "one candidate family, but register entity HQ in OH, party's own address in CA: legal name ",
-     "matches": 8
-    },
-    {
-     "evidence": "one candidate family, but register entity HQ in OH, party's own address in NY: legal name ",
-     "matches": 8
-    }
-   ],
-   "ab_evidence_top": [
-    {
-     "grade": "A",
-     "evidence": "one candidate family, corroborated: legal name 'FIRST STUDENT INC' of [de_m929h281b7]; par",
-     "matches": 1
-    }
-   ],
-   "parties_by_source": {
-    "dol_osha": {
-     "grades": {
-      "C": 2
-     },
-     "states": {
-      "AK": 1,
-      "MA": 1
-     }
-    },
-    "epa_echo_cases": {
-     "grades": {
-      "C": 9
-     },
-     "states": {
-      "CT": 4,
-      "MA": 2,
-      "OR": 2,
-      "RI": 2,
-      "ME": 1
-     }
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "A": 1,
-      "C": 73
-     },
-     "states": {
-      "NY": 8,
-      "AK": 7,
-      "CA": 7,
-      "MN": 5,
-      "NJ": 5
-     }
-    },
-    "nlrb_cases": {
-     "grades": {
-      "C": 4
-     },
-     "states": {
-      "CA": 1,
-      "IA": 1,
-      "MA": 1,
-      "RI": 1
-     }
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_m929h281b7 FIRST STUDENT INC",
-     "grade": "C",
-     "matches": 88,
-     "sources": "fmcsa_census",
-     "family_top": "de_m929h281b7 FIRST STUDENT INC",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "one candidate family, but register entity HQ in OH, party's own address in AK"
-    },
-    {
-     "entity": "de_m929h281b7 FIRST STUDENT INC",
-     "grade": "A",
-     "matches": 1,
-     "sources": "fmcsa_census",
-     "family_top": "de_m929h281b7 FIRST STUDENT INC",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "one candidate family, corroborated"
     }
    ]
   },

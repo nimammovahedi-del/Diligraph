@@ -1,8 +1,8 @@
 {
- "started_at": "2026-12-18T15:45:38Z",
+ "started_at": "2026-12-19T14:58:56Z",
  "collectors": {
   "echo": {
-   "fetch_seconds": 3.9,
+   "fetch_seconds": 8.7,
    "files": {
     "cases": 81923719
    },
@@ -58,140 +58,140 @@
     "conclusion_ids_on_several_cases": 0,
     "conclusion_ids_on_several_cases_examples": []
    },
-   "load_seconds": 50.7,
+   "load_seconds": 48.4,
    "peak_rss_mb": 527
   },
   "gleif": {
-   "fetch_seconds": 23.6,
+   "fetch_seconds": 22.0,
    "files": {
-    "lei2": 517011563,
-    "rr": 24664170
+    "lei2": 517286884,
+    "rr": 24667069
    },
    "stats": {
     "scope": "us_related",
-    "lei2_rows_read": 3532720,
-    "lei2_member": "20261218-0800-gleif-goldencopy-lei2-golden-copy.csv",
-    "lei_us_direct": 391815,
-    "lei_kept_by_relationship": 39536,
-    "merged_into_set": 3384,
-    "rr_rows_read": 495815,
-    "entities": 431351,
-    "identifiers": 431351,
-    "names": 495114,
+    "lei2_rows_read": 3534218,
+    "lei2_member": "20261219-0800-gleif-goldencopy-lei2-golden-copy.csv",
+    "lei_us_direct": 391924,
+    "lei_kept_by_relationship": 39535,
+    "merged_into_set": 3392,
+    "rr_rows_read": 495841,
+    "entities": 431459,
+    "identifiers": 431459,
+    "names": 495243,
     "names_by_kind": {
-     "former": 55972,
-     "legal": 432979,
-     "trading": 6163
+     "former": 55989,
+     "legal": 433087,
+     "trading": 6167
     },
     "links": {
-     "branch_of": 722,
-     "direct_parent": 49867,
-     "successor_of": 3387,
-     "ultimate_parent": 56271
+     "branch_of": 724,
+     "direct_parent": 49866,
+     "successor_of": 3395,
+     "ultimate_parent": 56265
     },
     "skipped": {
      "lei_annulled": 1809,
-     "lei_out_of_scope": 3099560,
-     "name_empty_key": 7279,
-     "rr_end_not_loaded": 157591,
+     "lei_out_of_scope": 3100950,
+     "name_empty_key": 7280,
+     "rr_end_not_loaded": 157607,
      "rr_self_link": 9,
      "rr_type_not_mapped:IS_FEEDER_TO": 1421,
-     "rr_type_not_mapped:IS_FUND-MANAGED_BY": 154272,
-     "rr_type_not_mapped:IS_SUBFUND_OF": 75662,
+     "rr_type_not_mapped:IS_FUND-MANAGED_BY": 154285,
+     "rr_type_not_mapped:IS_SUBFUND_OF": 75664,
      "successor_not_loaded": 81
     },
     "fallbacks": {
      "inactive_link_end_from_last_update": 55,
-     "rr_lapsed_open": 3612,
-     "rr_lapsed_stale_open": 29049
+     "rr_lapsed_open": 3613,
+     "rr_lapsed_stale_open": 29031
     }
    },
-   "load_seconds": 84.1,
+   "load_seconds": 85.0,
    "peak_rss_mb": 527
   },
   "edgar": {
-   "fetch_seconds": 22.5,
+   "fetch_seconds": 10.5,
    "files": {
-    "submissions": 1586522646
+    "submissions": 1586836656
    },
    "stats": {
     "capture_id": 2,
     "members": {
-     "filer": 997657,
-     "overflow_skipped": 5584,
+     "filer": 997907,
+     "overflow_skipped": 5585,
      "unexpected_skipped": 1
     },
-    "filers_read": 997657,
-    "entities": 655108,
-    "identifiers": 1036796,
-    "names": 719723,
+    "filers_read": 997907,
+    "entities": 655299,
+    "identifiers": 1037114,
+    "names": 719924,
     "entity_types_all": {
      "investment": 3961,
      "operating": 45737,
-     "other": 947959
+     "other": 948209
     },
     "entity_types_kept": {
      "investment": 3961,
      "operating": 45737,
-     "other": 605410
+     "other": 605601
     },
     "kept_by_rule": {
-     "ein": 43933,
+     "ein": 43925,
      "entity_type_investment": 3961,
      "entity_type_operating": 45737,
-     "issuer_form": 466676,
+     "issuer_form": 466855,
      "issuer_insider_flag": 218,
-     "lei": 288,
-     "org_name": 78205,
+     "lei": 292,
+     "org_name": 78210,
      "sic": 8293,
-     "state_of_incorporation": 7422,
+     "state_of_incorporation": 7433,
      "ticker": 375
     },
     "kept_evidence": {
-     "category": 15209,
-     "ein": 370451,
+     "category": 15210,
+     "ein": 370561,
      "entity_type_investment": 3961,
      "entity_type_operating": 45737,
-     "issuer_form": 516151,
-     "issuer_insider_flag": 23097,
-     "lei": 830,
-     "org_name": 573926,
-     "sic": 74306,
-     "state_of_incorporation": 573333,
+     "issuer_form": 516330,
+     "issuer_insider_flag": 23099,
+     "lei": 836,
+     "org_name": 574084,
+     "sic": 74313,
+     "state_of_incorporation": 573524,
      "ticker": 8029
     },
     "kept_type_only": 8,
     "identifiers_by_scheme": {
-     "cik": 655108,
-     "ein": 370451,
-     "lei": 830,
-     "ticker": 10407
+     "cik": 655299,
+     "ein": 370561,
+     "lei": 836,
+     "ticker": 10418
     },
     "names_by_kind": {
-     "former": 64623,
-     "legal": 655100
+     "former": 64633,
+     "legal": 655291
     },
     "counts": {
      "annual_report_in_recent": 43054,
-     "mailing_differs_from_business": 67255,
+     "mailing_differs_from_business": 67268,
      "no_recent_filings": 1006,
-     "with_ein": 370451,
-     "with_fiscal_year_end": 527466,
-     "with_former_names": 51522,
-     "with_lei": 830,
-     "with_sic": 74306,
+     "with_ein": 370561,
+     "with_fiscal_year_end": 527658,
+     "with_former_names": 51529,
+     "with_lei": 836,
+     "with_sic": 74313,
      "with_ticker": 8029,
-     "with_us_jurisdiction": 513733
+     "with_us_jurisdiction": 513900
     },
     "categories_kept": {
-     "Accelerated filer": 1748,
+     "Accelerated filer": 1747,
      "Emerging growth company": 4035,
      "Large Accelerated": 619,
      "Large accelerated filer": 3426,
-     "Non-accelerated filer": 5695,
+     "Non-accelerated filer": 5684,
      "Smaller Reporting Accelerated": 1,
      "Smaller reporting accelerated filer": 5,
-     "Smaller reporting company": 6075,
+     "Smaller reporting company": 6068,
      "Well Known Seasoned Issuer": 108
     },
     "latest_filing_year": {
@@ -210,7 +210,7 @@
      "2005": 15852,
      "2006": 15848,
      "2007": 18389,
-     "2008": 17249,
+     "2008": 17248,
      "2009": 14636,
      "2010": 14771,
      "2011": 17023,
@@ -219,16 +219,16 @@
      "2014": 18754,
      "2015": 20990,
      "2016": 20390,
-     "2017": 22826,
+     "2017": 22825,
      "2018": 23164,
-     "2019": 25313,
+     "2019": 25312,
      "2020": 24378,
      "2021": 37004,
-     "2022": 38739,
-     "2023": 31863,
-     "2024": 33897,
-     "2025": 44275,
-     "2026": 94866
+     "2022": 38738,
+     "2023": 31861,
+     "2024": 33893,
+     "2025": 44131,
+     "2026": 95211
     },
     "annual_report_forms": {
      "10-K": 39810,
@@ -272,14 +272,14 @@
      "C0": 51,
      "C1": 44,
      "C3": 770,
-     "C4": 36,
+     "C4": 38,
      "C5": 128,
      "C6": 1,
      "C8": 47,
      "C9": 71,
      "D0": 1009,
      "D1": 9,
-     "D5": 246,
+     "D5": 247,
      "D6": 4,
      "D8": 2369,
      "D9": 1,
@@ -287,7 +287,7 @@
      "E1": 2,
      "E6": 6,
      "E7": 1,
-     "E9": 27229,
+     "E9": 27242,
      "F0": 1,
      "F3": 44,
      "F4": 221,
@@ -324,7 +324,7 @@
      "K5": 19,
      "K6": 13,
      "K7": 243,
-     "K8": 16,
+     "K8": 17,
      "L2": 1321,
      "L3": 435,
      "L6": 88,
@@ -336,7 +336,7 @@
      "M6": 1,
      "N0": 148,
      "N2": 14,
-     "N4": 4636,
+     "N4": 4640,
      "N5": 15,
      "N6": 1,
      "N8": 32,
@@ -369,7 +369,7 @@
      "T3": 57,
      "T6": 1,
      "U0": 473,
-     "U3": 114,
+     "U3": 115,
      "U7": 11,
      "U9": 12,
      "V1": 2,
@@ -382,7 +382,7 @@
      "W7": 7,
      "W8": 18,
      "W9": 2,
-     "X0": 3099,
+     "X0": 3101,
      "X1": 262,
      "X3": 10,
      "X5": 3,
@@ -399,35 +399,35 @@
      "Z4": 773
     },
     "changes": {
-     "entities_written": 655108,
+     "entities_written": 655299,
      "identifiers_removed": 0,
-     "identifiers_written": 1036796,
+     "identifiers_written": 1037114,
      "names_removed": 0,
-     "names_written": 719723
+     "names_written": 719924
     },
     "skipped": {
-     "ein_all_zeros": 230924,
+     "ein_all_zeros": 230989,
      "ein_malformed": 455,
      "lei_malformed": 103,
      "name_empty_key": 1,
      "no_name": 1,
-     "no_org_evidence": 20320,
-     "person_insider_owner": 287708,
-     "weak_org_evidence_owner_forms_only": 34520
+     "no_org_evidence": 20321,
+     "person_insider_owner": 287750,
+     "weak_org_evidence_owner_forms_only": 34536
     },
     "fallbacks": {
      "former_names_merged": 2892,
-     "hq_state_non_us_code": 49492,
+     "hq_state_non_us_code": 49493,
      "legal_name_empty_key": 8,
-     "no_business_address": 7332
+     "no_business_address": 7331
     },
     "entities_not_in_this_file": 0
    },
-   "load_seconds": 219.9,
+   "load_seconds": 223.2,
    "peak_rss_mb": 527
   },
   "form5500": {
-   "fetch_seconds": 2.6,
+   "fetch_seconds": 1.5,
    "files": {
     "form5500": 29398988,
     "short_form": 131238115
@@ -499,7 +499,7 @@
     "sponsor_eins": 821629,
     "entities_not_in_this_file": 0
    },
-   "load_seconds": 73.0,
+   "load_seconds": 75.8,
    "last_good": {
     "saved": false,
     "bytes": 160637103,
@@ -508,7 +508,7 @@
    "peak_rss_mb": 527
   },
   "irs_eo": {
-   "fetch_seconds": 4.5,
+   "fetch_seconds": 5.9,
    "files": {
     "eo1": 49306430,
     "eo2": 127588127,
@@ -596,7 +596,7 @@
     },
     "entities_not_in_this_file": 0
    },
-   "load_seconds": 24.8,
+   "load_seconds": 24.2,
    "last_good": {
     "saved": false,
     "bytes": 345298496,
@@ -605,7 +605,7 @@
    "peak_rss_mb": 527
   },
   "fdic": {
-   "fetch_seconds": 6.0,
+   "fetch_seconds": 4.9,
    "files": {
     "page_0000": 3586051,
     "page_0001": 3515663,
@@ -655,7 +655,7 @@
     "holding_companies": 8738,
     "banks": 27839
    },
-   "load_seconds": 7.8,
+   "load_seconds": 7.2,
    "last_good": {
     "saved": true,
     "bytes": 9760985
@@ -742,26 +742,26 @@
    "peak_rss_mb": 527
   },
   "fmcsa_census": {
-   "fetch_seconds": 13.4,
+   "fetch_seconds": 18.9,
    "files": {
-    "page_0000": 2598853,
-    "page_0001": 2415240,
-    "page_0002": 2240422,
-    "page_0003": 2231055,
-    "page_0004": 2220200,
-    "page_0005": 965705,
+    "page_0000": 2598698,
+    "page_0001": 2415757,
+    "page_0002": 2240348,
+    "page_0003": 2231000,
+    "page_0004": 2219167,
+    "page_0005": 1001550,
     "meta": 93
    },
    "stats": {
-    "rows_read": 54283,
-    "entities": 50840,
+    "rows_read": 54444,
+    "entities": 50995,
     "skipped": {
      "dba_not_an_organisation": 265,
      "estate_or_trustee": 6,
      "first_name_without_legal_form": 53,
      "name_empty_key": 2,
-     "no_organisation_word": 2322,
-     "person_business_type": 821,
+     "no_organisation_word": 2323,
+     "person_business_type": 826,
      "person_initial": 1,
      "personal_marker": 224,
      "professional_designation": 14
@@ -773,28 +773,28 @@
      ]
     },
     "counts": {
-     "no_us_hq_state": 1637,
-     "with_dba": 10171
+     "no_us_hq_state": 1638,
+     "with_dba": 10180
     },
     "identifiers_by_scheme": {
-     "usdot": 50840
+     "usdot": 50995
     },
     "names_by_kind": {
-     "legal": 50840,
-     "trading": 10171
+     "legal": 50995,
+     "trading": 10180
     },
     "changes": {
-     "entities_written": 50840,
+     "entities_written": 50995,
      "identifiers_removed": 0,
-     "identifiers_written": 50840,
+     "identifiers_written": 50995,
      "names_removed": 0,
-     "names_written": 61011
+     "names_written": 61175
     },
     "kept_by_power_units": {
-     "100-999": 7075,
-     "1000+": 1462,
-     "20-49": 31856,
-     "50-99": 10447
+     "100-999": 7136,
+     "1000+": 1466,
+     "20-49": 31879,
+     "50-99": 10514
     },
     "complete": true,
     "capture_ids": {
@@ -807,15 +807,15 @@
     },
     "entities_not_in_this_file": 0
    },
-   "load_seconds": 8.8,
+   "load_seconds": 9.0,
    "last_good": {
     "saved": true,
-    "bytes": 12671884
+    "bytes": 12706929
    },
    "peak_rss_mb": 527
   },
   "wikidata_brands": {
-   "fetch_seconds": 38.5,
+   "fetch_seconds": 35.6,
    "files": {
     "cik_0000000000": 137901,
     "cik_0000100000": 12743,
@@ -837,7 +837,7 @@
     "cik_0001700000": 46330,
     "cik_0001800000": 31625,
     "cik_0001900000": 7963,
-    "cik_0002000000": 2462,
+    "cik_0002000000": 2906,
     "cik_0002100000": 1535,
     "cik_0002200000": 107,
     "cik_0002300000": 107,
@@ -845,10 +845,10 @@
     "cik_0002500000": 107
    },
    "stats": {
-    "rows_read": 6568,
-    "entities": 614,
+    "rows_read": 6572,
+    "entities": 615,
     "skipped": {
-     "already_a_name": 4373,
+     "already_a_name": 4375,
      "ends_in_legal_form": 443,
      "generic_single_word": 8,
      "non_latin": 1,
@@ -860,7 +860,7 @@
      "personal_marker": 3,
      "qualifier_in_parentheses": 45,
      "shared_by_several_ciks": 76,
-     "ticker_symbol": 312,
+     "ticker_symbol": 313,
      "too_short": 44,
      "unrelated_to_own_names": 300,
      "web_address": 68
@@ -912,17 +912,17 @@
     },
     "counts": {
      "cik_not_in_edgar": 29,
-     "items_on_an_sec_entity": 2889
+     "items_on_an_sec_entity": 2890
     },
     "identifiers_by_scheme": {},
     "names_by_kind": {
-     "trading": 813
+     "trading": 814
     },
     "changes": {
      "names_removed": 0,
-     "names_written": 813
+     "names_written": 814
     },
-    "items": 2828,
+    "items": 2829,
     "capture_ids": {
      "cik_0000000000": 20,
      "cik_0000100000": 21,
@@ -952,15 +952,15 @@
      "cik_0002500000": 24
     }
    },
-   "load_seconds": 0.9,
+   "load_seconds": 1.0,
    "last_good": {
     "saved": true,
-    "bytes": 1211722
+    "bytes": 1212166
    },
    "peak_rss_mb": 527
   },
   "leie": {
-   "fetch_seconds": 0.8,
+   "fetch_seconds": 0.4,
    "files": {
     "leie": 15666672
    },
@@ -1141,14 +1141,14 @@
     "amount_basis": "none (no total column)",
     "capture_id": 41
    },
-   "load_seconds": 8.1,
+   "load_seconds": 8.3,
    "peak_rss_mb": 527
   },
   "aftermath": {
-   "fetch_seconds": 1.2,
+   "fetch_seconds": 0.8,
    "files": {
     "manifest": 244,
-    "obligations": 1107169
+    "obligations": 1107139
    },
    "stats": {
     "records_inserted": 613,
@@ -1158,9 +1158,9 @@
     "records_restored": 0,
     "matches_cleared": 0,
     "schema_version": "1",
-    "generated_at": "2026-12-18T15:52:34Z",
+    "generated_at": "2026-12-19T15:05:15Z",
     "manifest_count": 13062,
-    "sha256": "3f49aa9120cd5881b89ebdef9e4082209cda2c532baeb5f61f6bc1eafe30343d",
+    "sha256": "158a2df37e3cea6da312b116db41125e46c5fe84d3ed8e6cde7dcf51bb179e2f",
     "sha256_ok": true,
     "lines_read": 13062,
     "obligations_read": 13062,
@@ -1212,12 +1212,12 @@
    "load_seconds": 0.4,
    "last_good": {
     "saved": true,
-    "bytes": 1107560
+    "bytes": 1107530
    },
    "peak_rss_mb": 527
   },
   "msha_assessed": {
-   "fetch_seconds": 2.7,
+   "fetch_seconds": 1.4,
    "files": {
     "mines": 7329984,
     "assessed": 110213167
@@ -1269,7 +1269,7 @@
     "assessed_header_columns": 58,
     "capture_id": 43
    },
-   "load_seconds": 40.4,
+   "load_seconds": 41.8,
    "last_good": {
     "saved": false,
     "bytes": 117543151,
@@ -1278,9 +1278,9 @@
    "peak_rss_mb": 527
   },
   "fda_warning_letters": {
-   "fetch_seconds": 0.2,
+   "fetch_seconds": 0.6,
    "files": {
-    "letters": 3278544
+    "letters": 3278625
    },
    "stats": {
     "records_inserted": 2200,
@@ -1315,12 +1315,12 @@
    "load_seconds": 0.3,
    "last_good": {
     "saved": true,
-    "bytes": 3278652
+    "bytes": 3278732
    },
    "peak_rss_mb": 527
   },
   "cpsc_recalls": {
-   "fetch_seconds": 15.2,
+   "fetch_seconds": 16.8,
    "files": {
     "recalls_2000": 463388,
     "recalls_2001": 584749,
@@ -1385,7 +1385,7 @@
     "duplicate_firm_roles": 359,
     "recalls_without_party": 1070
    },
-   "load_seconds": 1.5,
+   "load_seconds": 1.4,
    "last_good": {
     "saved": true,
     "bytes": 22875940
@@ -1393,7 +1393,7 @@
    "peak_rss_mb": 527
   },
   "ofac_enforcement": {
-   "fetch_seconds": 222.2,
+   "fetch_seconds": 8.3,
    "files": {
     "index": 63303,
     "year_2003": 123588,
@@ -1420,6 +1420,35 @@
     "year_2024": 46150,
     "year_2025": 46848
    },
+   "records_loaded_new": 8,
+   "records_loaded_kept": 345,
+   "stats_new": {
+    "records_inserted": 8,
+    "records_updated": 0,
+    "records_unchanged": 0,
+    "records_withdrawn": 0,
+    "records_restored": 0,
+    "matches_cleared": 0,
+    "pages": 1,
+    "pages_unparsed": [],
+    "rows_read": 11,
+    "records_loaded": 8,
+    "rows_skipped": {},
+    "records_skipped": {
+     "no_organisation_named": 2
+    },
+    "total_rows": 1,
+    "duplicate_ids": 0,
+    "parties_stored": 8,
+    "persons_skipped": {
+     "an_individual": 2
+    },
+    "rows_unsure_no_party": 0,
+    "amount_not_a_figure": {},
+    "with_amount": 8
+   },
+   "from_cache": "kept_larger",
+   "cache_age_hours": 23.2,
    "stats": {
     "records_inserted": 345,
     "records_updated": 0,
@@ -1458,14 +1487,10 @@
     "withdrawal_skipped": "pages not parsed ['ofac_2003.html', 'ofac_2004.html', 'ofac_2005.html']; nothing withdrawn"
    },
    "load_seconds": 0.2,
-   "last_good": {
-    "saved": true,
-    "bytes": 1431871
-   },
    "peak_rss_mb": 527
   },
   "dol_osha": {
-   "fetch_seconds": 7.2,
+   "fetch_seconds": 4.9,
    "files": {
     "manifest": 975,
     "store_violations": 3378382,
@@ -1521,7 +1546,7 @@
      "inspection_batches": {
       "calls": 0
      },
-     "seconds": 7.0
+     "seconds": 4.7
     },
     "inspections_with_penalty": 18234
    },
@@ -1529,7 +1554,7 @@
    "peak_rss_mb": 527
   },
   "dol_whd": {
-   "fetch_seconds": 189.4,
+   "fetch_seconds": 187.1,
    "files": {
     "manifest": 1087,
     "store_cases": 9429080
@@ -1603,20 +1628,20 @@
       "no_case_id": 0,
       "persons": 400
      },
-     "seconds": 189.3
+     "seconds": 187.0
     }
    },
-   "load_seconds": 2.0,
+   "load_seconds": 1.9,
    "peak_rss_mb": 527
   },
   "sam_exclusions": {
-   "fetch_seconds": 1.2,
+   "fetch_seconds": 1.0,
    "files": {
-    "extract": 11936360,
+    "extract": 11938190,
     "manifest": 273
    },
    "stats": {
-    "records_inserted": 7420,
+    "records_inserted": 7432,
     "records_updated": 0,
     "records_unchanged": 0,
     "records_withdrawn": 0,
@@ -1657,15 +1682,15 @@
      "Creation_Date"
     ],
     "columns_missing": [],
-    "rows_read": 169807,
-    "rows_loaded": 7420,
+    "rows_read": 169834,
+    "rows_loaded": 7432,
     "classification_counts": {
-     "Individual": 134518,
-     "Special Entity Designation": 25588,
-     "Firm": 8379,
+     "Individual": 134532,
+     "Special Entity Designation": 25589,
+     "Firm": 8391,
      "Vessel": 1322
     },
-    "non_firm_rows_skipped": 161428,
+    "non_firm_rows_skipped": 161443,
     "rows_skipped": {
      "duplicate_key": 78
     },
@@ -1679,38 +1704,38 @@
     },
     "bad_dates": 202,
     "rows_without_sam_number": 0,
-    "parties_stored": 7420,
+    "parties_stored": 7432,
     "status_counts": {
-     "Active": 7420
+     "Active": 7432
     },
-    "extract_member": "SAM_Exclusions_Public_Extract_V2_26352.CSV",
-    "capture_id": 99
+    "extract_member": "SAM_Exclusions_Public_Extract_V2_26353.CSV",
+    "capture_id": 100
    },
-   "load_seconds": 1.7,
+   "load_seconds": 1.6,
    "peak_rss_mb": 527
   },
   "doj_press": {
-   "fetch_seconds": 125.0,
+   "fetch_seconds": 115.2,
    "files": {
-    "page_0000": 28212,
-    "page_0001": 27401,
-    "page_0002": 28264,
-    "page_0003": 26617,
-    "page_0004": 27494,
-    "page_0005": 26921,
-    "page_0006": 26934,
-    "page_0007": 28926,
-    "page_0008": 26772,
-    "page_0009": 28627,
+    "page_0000": 27824,
+    "page_0001": 28170,
+    "page_0002": 28531,
+    "page_0003": 26184,
+    "page_0004": 27035,
+    "page_0005": 26673,
+    "page_0006": 26243,
+    "page_0007": 27635,
+    "page_0008": 29148,
+    "page_0009": 27803,
     "page_0010": 28696,
     "page_0011": 29600,
-    "page_0012": 28549,
-    "page_0013": 28827,
+    "page_0012": 28449,
+    "page_0013": 28704,
     "page_0014": 29853,
     "page_0015": 28274,
     "page_0016": 30967,
     "page_0017": 28597,
-    "page_0018": 28168,
+    "page_0018": 28170,
     "page_0019": 29358,
     "page_0020": 29396,
     "page_0021": 25673,
@@ -1718,7 +1743,7 @@
     "page_0023": 24260,
     "page_0024": 27631,
     "page_0025": 5428,
-    "page_0026": 24954,
+    "page_0026": 24953,
     "page_0027": 24247,
     "page_0028": 7011,
     "page_0029": 27449,
@@ -1727,21 +1752,21 @@
     "page_0032": 27628,
     "page_0033": 27417,
     "page_0034": 28607,
-    "page_0035": 28017,
-    "page_0036": 28026,
+    "page_0035": 27969,
+    "page_0036": 28011,
     "page_0037": 27022,
     "page_0038": 27463,
-    "page_0039": 28553,
+    "page_0039": 28554,
     "page_0040": 27945,
     "page_0041": 27889,
     "page_0042": 27648,
     "page_0043": 26169,
     "page_0044": 26171,
-    "page_9999": 5574554,
+    "page_9999": 5575017,
     "fetch_log": 12230
    },
    "stats": {
-    "records_inserted": 4467,
+    "records_inserted": 4468,
     "records_updated": 0,
     "records_unchanged": 0,
     "records_withdrawn": 0,
@@ -1749,37 +1774,37 @@
     "matches_cleared": 0,
     "pages_read": 46,
     "pages_bad": 0,
-    "releases_read": 12488,
-    "records_loaded": 4467,
-    "releases_without_org": 6977,
-    "duplicates": 731,
+    "releases_read": 12489,
+    "records_loaded": 4468,
+    "releases_without_org": 6974,
+    "duplicates": 734,
     "skipped": {},
-    "parties_stored": 4589,
+    "parties_stored": 4590,
     "parties_by_role": {
-     "defendant": 2289,
-     "mentioned": 2300
+     "mentioned": 2301,
+     "defendant": 2289
     },
     "persons_skipped": 19,
     "government_skipped": 12,
     "candidates_rejected": {
-     "too_short_for_word_ending": 295,
-     "no_distinctive_word": 443,
+     "too_short_for_word_ending": 290,
+     "no_distinctive_word": 442,
      "government": 12,
      "person_like": 19
     },
     "bad_dates": 0,
     "listed_company_subjects": 212,
-    "with_amount": 1384,
+    "with_amount": 1385,
     "same_matter_duplicates": 313,
-    "known_company_keys": 13394,
+    "known_company_keys": 13395,
     "date_range": [
      "2009-01-06",
      "2026-12-18"
     ],
-    "api_count": "277981",
+    "api_count": "278045",
     "fetch_log": {
      "stop_reason": "done",
-     "seconds": 125.0,
+     "seconds": 115.2,
      "max_pages": 330,
      "pages_fetched": 45,
      "queries": {
@@ -1861,8 +1886,8 @@
       }
      },
      "kept": {
-      "before": 10349,
-      "after": 10357
+      "before": 10357,
+      "after": 10358
      },
      "cursors": {
       "Inc.": "done",
@@ -1890,273 +1915,297 @@
    "peak_rss_mb": 527
   },
   "sec_enforcement": {
-   "fetch_seconds": 846.1,
+   "fetch_seconds": 555.9,
    "files": {
-    "litigation_release_0000": 232644,
-    "litigation_release_0001": 230869,
-    "litigation_release_0002": 234621,
-    "litigation_release_0003": 232772,
-    "litigation_release_0004": 228972,
-    "litigation_release_0005": 219135,
-    "litigation_release_0006": 218183,
-    "litigation_release_0007": 209090,
-    "litigation_release_0008": 225018,
-    "litigation_release_0009": 220140,
-    "litigation_release_0010": 214625,
-    "litigation_release_0011": 216993,
-    "litigation_release_0012": 216750,
-    "litigation_release_0013": 217451,
-    "litigation_release_0014": 216632,
-    "litigation_release_0015": 216362,
-    "litigation_release_0016": 216442,
-    "litigation_release_0017": 214034,
-    "litigation_release_0018": 214958,
-    "litigation_release_0019": 210665,
-    "litigation_release_0020": 209208,
-    "litigation_release_0021": 211001,
-    "litigation_release_0022": 207401,
-    "litigation_release_0023": 200333,
-    "litigation_release_0024": 211568,
-    "litigation_release_0025": 204826,
-    "litigation_release_0026": 202364,
-    "litigation_release_0027": 205699,
-    "litigation_release_0028": 201072,
-    "litigation_release_0029": 198932,
-    "litigation_release_0030": 200117,
-    "litigation_release_0031": 197971,
-    "litigation_release_0032": 191989,
-    "litigation_release_0033": 192986,
-    "litigation_release_0034": 196544,
-    "litigation_release_0035": 194782,
-    "litigation_release_0036": 191755,
-    "litigation_release_0037": 193050,
-    "litigation_release_0038": 192912,
-    "litigation_release_0039": 201843,
-    "litigation_release_0040": 196378,
-    "litigation_release_0041": 196844,
-    "litigation_release_0042": 207697,
-    "litigation_release_0043": 197301,
-    "litigation_release_0044": 193175,
-    "litigation_release_0045": 199074,
-    "litigation_release_0046": 195243,
-    "litigation_release_0047": 198976,
-    "litigation_release_0048": 199471,
-    "litigation_release_0049": 202279,
-    "litigation_release_0050": 199589,
-    "litigation_release_0051": 196127,
-    "litigation_release_0052": 201829,
-    "litigation_release_0053": 202998,
-    "litigation_release_0054": 198174,
-    "litigation_release_0055": 208675,
-    "litigation_release_0056": 205370,
-    "litigation_release_0057": 203160,
-    "litigation_release_0058": 201607,
-    "litigation_release_0059": 203436,
-    "litigation_release_0060": 200735,
-    "litigation_release_0061": 201561,
-    "litigation_release_0062": 204469,
-    "litigation_release_0063": 202750,
-    "litigation_release_0064": 209259,
-    "litigation_release_0065": 204471,
-    "litigation_release_0066": 201640,
-    "litigation_release_0067": 200722,
-    "litigation_release_0068": 199429,
-    "litigation_release_0069": 204968,
-    "litigation_release_0070": 197653,
-    "litigation_release_0071": 192802,
-    "litigation_release_0072": 190072,
-    "litigation_release_0073": 195167,
-    "litigation_release_0074": 196788,
-    "litigation_release_0075": 199916,
-    "litigation_release_0076": 184775,
-    "litigation_release_0077": 178627,
-    "litigation_release_0078": 177982,
-    "litigation_release_0079": 178007,
-    "litigation_release_0080": 179338,
-    "litigation_release_0081": 177471,
-    "litigation_release_0082": 178476,
-    "litigation_release_0083": 177885,
-    "litigation_release_0084": 176694,
-    "litigation_release_0085": 176760,
-    "litigation_release_0086": 176927,
-    "litigation_release_0087": 176923,
-    "litigation_release_0088": 178026,
-    "litigation_release_0089": 176782,
-    "litigation_release_0090": 177693,
-    "litigation_release_0091": 178477,
-    "litigation_release_0092": 178227,
-    "litigation_release_0093": 179169,
-    "litigation_release_0094": 179356,
-    "litigation_release_0095": 179102,
-    "litigation_release_0096": 178489,
-    "litigation_release_0097": 177165,
-    "litigation_release_0098": 178061,
-    "litigation_release_0099": 178338,
-    "litigation_release_0100": 177053,
-    "litigation_release_0101": 179688,
-    "litigation_release_0102": 178956,
-    "litigation_release_0103": 178147,
-    "litigation_release_0104": 178613,
-    "litigation_release_0105": 177690,
-    "litigation_release_0106": 180323,
-    "litigation_release_0107": 179288,
-    "litigation_release_0108": 179182,
-    "litigation_release_0109": 178404,
-    "litigation_release_0110": 178244,
-    "litigation_release_0111": 179586,
-    "litigation_release_0112": 179630,
-    "administrative_proceeding_0000": 219313,
-    "administrative_proceeding_0001": 207966,
-    "administrative_proceeding_0002": 218145,
-    "administrative_proceeding_0003": 212486,
-    "administrative_proceeding_0004": 210495,
-    "administrative_proceeding_0005": 213148,
-    "administrative_proceeding_0006": 212745,
-    "administrative_proceeding_0007": 216499,
-    "administrative_proceeding_0008": 211851,
-    "administrative_proceeding_0009": 215956,
-    "administrative_proceeding_0010": 210038,
-    "administrative_proceeding_0011": 213347,
-    "administrative_proceeding_0012": 212708,
-    "administrative_proceeding_0013": 210637,
-    "administrative_proceeding_0014": 211881,
-    "administrative_proceeding_0015": 211314,
-    "administrative_proceeding_0016": 208185,
-    "administrative_proceeding_0017": 215652,
-    "administrative_proceeding_0018": 209592,
-    "administrative_proceeding_0019": 204670,
-    "administrative_proceeding_0020": 204586,
-    "administrative_proceeding_0021": 206112,
-    "administrative_proceeding_0022": 205701,
-    "administrative_proceeding_0023": 207534,
-    "administrative_proceeding_0024": 211925,
-    "administrative_proceeding_0025": 218891,
-    "administrative_proceeding_0026": 213625,
-    "administrative_proceeding_0027": 212242,
-    "administrative_proceeding_0028": 212121,
-    "administrative_proceeding_0029": 207855,
-    "administrative_proceeding_0030": 210580,
-    "administrative_proceeding_0031": 213750,
-    "administrative_proceeding_0032": 203518,
-    "administrative_proceeding_0033": 207937,
-    "administrative_proceeding_0034": 210543,
-    "administrative_proceeding_0035": 212978,
-    "administrative_proceeding_0036": 211829,
-    "administrative_proceeding_0037": 210523,
-    "administrative_proceeding_0038": 208995,
-    "administrative_proceeding_0039": 209702,
-    "administrative_proceeding_0040": 207557,
-    "administrative_proceeding_0041": 208336,
-    "administrative_proceeding_0042": 213701,
-    "administrative_proceeding_0043": 210917,
-    "administrative_proceeding_0044": 212409,
-    "administrative_proceeding_0045": 210749,
-    "administrative_proceeding_0046": 209291,
-    "administrative_proceeding_0047": 208846,
-    "administrative_proceeding_0048": 204481,
-    "administrative_proceeding_0049": 208742,
-    "administrative_proceeding_0050": 212224,
-    "administrative_proceeding_0051": 209362,
-    "administrative_proceeding_0052": 208187,
-    "administrative_proceeding_0053": 207103,
-    "administrative_proceeding_0054": 210947,
-    "administrative_proceeding_0055": 209603,
-    "administrative_proceeding_0056": 208144,
-    "administrative_proceeding_0057": 210327,
-    "administrative_proceeding_0058": 209785,
-    "administrative_proceeding_0059": 211598,
-    "administrative_proceeding_0060": 210183,
-    "administrative_proceeding_0061": 210596,
-    "administrative_proceeding_0062": 210666,
-    "administrative_proceeding_0063": 213128,
-    "administrative_proceeding_0064": 209091,
-    "administrative_proceeding_0065": 210323,
-    "administrative_proceeding_0066": 208128,
-    "administrative_proceeding_0067": 217340,
-    "administrative_proceeding_0068": 204924,
-    "administrative_proceeding_0069": 210583,
-    "administrative_proceeding_0070": 210056,
-    "administrative_proceeding_0071": 211332,
-    "administrative_proceeding_0072": 214251,
-    "administrative_proceeding_0073": 216979,
-    "administrative_proceeding_0074": 210131,
-    "administrative_proceeding_0075": 206368,
-    "administrative_proceeding_0076": 205943,
-    "administrative_proceeding_0077": 213205,
-    "administrative_proceeding_0078": 207435,
-    "administrative_proceeding_0079": 208359,
-    "administrative_proceeding_0080": 206266,
-    "administrative_proceeding_0081": 208531,
-    "administrative_proceeding_0082": 207735,
-    "administrative_proceeding_0083": 206274,
-    "administrative_proceeding_0084": 207941,
-    "administrative_proceeding_0085": 207825,
-    "administrative_proceeding_0086": 207430,
-    "administrative_proceeding_0087": 206459,
-    "administrative_proceeding_0088": 211250,
-    "administrative_proceeding_0089": 210205,
-    "administrative_proceeding_0090": 207616,
-    "administrative_proceeding_0091": 208804,
-    "administrative_proceeding_0092": 206205,
-    "administrative_proceeding_0093": 204697,
-    "administrative_proceeding_0094": 206471,
-    "administrative_proceeding_0095": 205614,
-    "fetch_log": 28732
+    "litigation_release_0000": 232044,
+    "litigation_release_0001": 230223,
+    "litigation_release_0002": 235369,
+    "litigation_release_0003": 231644,
+    "litigation_release_0004": 230377,
+    "litigation_release_0005": 218806,
+    "litigation_release_0006": 219100,
+    "litigation_release_0007": 208106,
+    "litigation_release_0008": 225042,
+    "litigation_release_0009": 220613,
+    "litigation_release_0010": 214137,
+    "litigation_release_0011": 216927,
+    "litigation_release_0012": 217243,
+    "litigation_release_0013": 217337,
+    "litigation_release_0014": 216238,
+    "litigation_release_0015": 216647,
+    "litigation_release_0016": 216150,
+    "litigation_release_0017": 213958,
+    "litigation_release_0018": 215042,
+    "litigation_release_0019": 210393,
+    "litigation_release_0020": 209335,
+    "litigation_release_0021": 211050,
+    "litigation_release_0022": 207836,
+    "litigation_release_0023": 200287,
+    "litigation_release_0024": 211221,
+    "litigation_release_0025": 204732,
+    "litigation_release_0026": 202352,
+    "litigation_release_0027": 205667,
+    "litigation_release_0028": 201539,
+    "litigation_release_0029": 198903,
+    "litigation_release_0030": 200125,
+    "litigation_release_0031": 197962,
+    "litigation_release_0032": 192217,
+    "litigation_release_0033": 192692,
+    "litigation_release_0034": 196526,
+    "litigation_release_0035": 195268,
+    "litigation_release_0036": 191717,
+    "litigation_release_0037": 192545,
+    "litigation_release_0038": 192388,
+    "litigation_release_0039": 201859,
+    "litigation_release_0040": 197378,
+    "litigation_release_0041": 196289,
+    "litigation_release_0042": 207662,
+    "litigation_release_0043": 197798,
+    "litigation_release_0044": 192362,
+    "litigation_release_0045": 199889,
+    "litigation_release_0046": 195179,
+    "litigation_release_0047": 198980,
+    "litigation_release_0048": 198417,
+    "litigation_release_0049": 202798,
+    "litigation_release_0050": 199633,
+    "litigation_release_0051": 195517,
+    "litigation_release_0052": 202423,
+    "litigation_release_0053": 202955,
+    "litigation_release_0054": 198091,
+    "litigation_release_0055": 209227,
+    "litigation_release_0056": 204638,
+    "litigation_release_0057": 203287,
+    "litigation_release_0058": 201226,
+    "litigation_release_0059": 203490,
+    "litigation_release_0060": 201119,
+    "litigation_release_0061": 201957,
+    "litigation_release_0062": 204060,
+    "litigation_release_0063": 202211,
+    "litigation_release_0064": 209687,
+    "litigation_release_0065": 204948,
+    "litigation_release_0066": 201115,
+    "litigation_release_0067": 201186,
+    "litigation_release_0068": 199013,
+    "litigation_release_0069": 204917,
+    "litigation_release_0070": 198126,
+    "litigation_release_0071": 192311,
+    "litigation_release_0072": 190485,
+    "litigation_release_0073": 193763,
+    "litigation_release_0074": 197301,
+    "litigation_release_0075": 200273,
+    "litigation_release_0076": 185337,
+    "litigation_release_0077": 178587,
+    "litigation_release_0078": 177938,
+    "litigation_release_0079": 177822,
+    "litigation_release_0080": 179457,
+    "litigation_release_0081": 177495,
+    "litigation_release_0082": 178311,
+    "litigation_release_0083": 177832,
+    "litigation_release_0084": 176891,
+    "litigation_release_0085": 176782,
+    "litigation_release_0086": 176877,
+    "litigation_release_0087": 176728,
+    "litigation_release_0088": 178205,
+    "litigation_release_0089": 176490,
+    "litigation_release_0090": 177973,
+    "litigation_release_0091": 178316,
+    "litigation_release_0092": 178314,
+    "litigation_release_0093": 178885,
+    "litigation_release_0094": 179468,
+    "litigation_release_0095": 179263,
+    "litigation_release_0096": 178492,
+    "litigation_release_0097": 177120,
+    "litigation_release_0098": 178094,
+    "litigation_release_0099": 178262,
+    "litigation_release_0100": 177111,
+    "litigation_release_0101": 179559,
+    "litigation_release_0102": 179022,
+    "litigation_release_0103": 178104,
+    "litigation_release_0104": 178413,
+    "litigation_release_0105": 178055,
+    "litigation_release_0106": 180253,
+    "litigation_release_0107": 179422,
+    "litigation_release_0108": 179173,
+    "litigation_release_0109": 178067,
+    "litigation_release_0110": 178414,
+    "litigation_release_0111": 179501,
+    "litigation_release_0112": 179736,
+    "litigation_release_0113": 177806,
+    "litigation_release_0114": 177098,
+    "litigation_release_0115": 177723,
+    "litigation_release_0116": 178309,
+    "litigation_release_0117": 176236,
+    "litigation_release_0118": 177578,
+    "litigation_release_0119": 176373,
+    "litigation_release_0120": 126209,
+    "administrative_proceeding_0000": 219299,
+    "administrative_proceeding_0001": 207952,
+    "administrative_proceeding_0002": 218131,
+    "administrative_proceeding_0003": 212472,
+    "administrative_proceeding_0004": 210481,
+    "administrative_proceeding_0005": 213134,
+    "administrative_proceeding_0006": 212731,
+    "administrative_proceeding_0007": 216485,
+    "administrative_proceeding_0008": 211837,
+    "administrative_proceeding_0009": 215942,
+    "administrative_proceeding_0010": 210024,
+    "administrative_proceeding_0011": 213333,
+    "administrative_proceeding_0012": 212694,
+    "administrative_proceeding_0013": 210623,
+    "administrative_proceeding_0014": 211867,
+    "administrative_proceeding_0015": 211300,
+    "administrative_proceeding_0016": 208171,
+    "administrative_proceeding_0017": 215638,
+    "administrative_proceeding_0018": 209578,
+    "administrative_proceeding_0019": 204656,
+    "administrative_proceeding_0020": 204572,
+    "administrative_proceeding_0021": 206098,
+    "administrative_proceeding_0022": 205687,
+    "administrative_proceeding_0023": 207520,
+    "administrative_proceeding_0024": 211911,
+    "administrative_proceeding_0025": 218877,
+    "administrative_proceeding_0026": 213611,
+    "administrative_proceeding_0027": 212228,
+    "administrative_proceeding_0028": 212107,
+    "administrative_proceeding_0029": 207841,
+    "administrative_proceeding_0030": 210566,
+    "administrative_proceeding_0031": 213736,
+    "administrative_proceeding_0032": 203504,
+    "administrative_proceeding_0033": 207923,
+    "administrative_proceeding_0034": 210529,
+    "administrative_proceeding_0035": 212964,
+    "administrative_proceeding_0036": 211815,
+    "administrative_proceeding_0037": 210509,
+    "administrative_proceeding_0038": 208981,
+    "administrative_proceeding_0039": 209688,
+    "administrative_proceeding_0040": 207543,
+    "administrative_proceeding_0041": 208322,
+    "administrative_proceeding_0042": 213687,
+    "administrative_proceeding_0043": 210903,
+    "administrative_proceeding_0044": 212395,
+    "administrative_proceeding_0045": 210735,
+    "administrative_proceeding_0046": 209277,
+    "administrative_proceeding_0047": 208832,
+    "administrative_proceeding_0048": 204467,
+    "administrative_proceeding_0049": 208728,
+    "administrative_proceeding_0050": 212210,
+    "administrative_proceeding_0051": 209348,
+    "administrative_proceeding_0052": 208173,
+    "administrative_proceeding_0053": 207089,
+    "administrative_proceeding_0054": 210933,
+    "administrative_proceeding_0055": 209589,
+    "administrative_proceeding_0056": 208130,
+    "administrative_proceeding_0057": 210313,
+    "administrative_proceeding_0058": 209771,
+    "administrative_proceeding_0059": 211584,
+    "administrative_proceeding_0060": 210169,
+    "administrative_proceeding_0061": 210582,
+    "administrative_proceeding_0062": 210652,
+    "administrative_proceeding_0063": 213114,
+    "administrative_proceeding_0064": 209077,
+    "administrative_proceeding_0065": 210309,
+    "administrative_proceeding_0066": 208114,
+    "administrative_proceeding_0067": 217326,
+    "administrative_proceeding_0068": 204910,
+    "administrative_proceeding_0069": 210569,
+    "administrative_proceeding_0070": 210042,
+    "administrative_proceeding_0071": 211318,
+    "administrative_proceeding_0072": 214237,
+    "administrative_proceeding_0073": 216965,
+    "administrative_proceeding_0074": 210117,
+    "administrative_proceeding_0075": 206354,
+    "administrative_proceeding_0076": 205929,
+    "administrative_proceeding_0077": 213191,
+    "administrative_proceeding_0078": 207421,
+    "administrative_proceeding_0079": 208345,
+    "administrative_proceeding_0080": 206252,
+    "administrative_proceeding_0081": 208517,
+    "administrative_proceeding_0082": 207721,
+    "administrative_proceeding_0083": 206260,
+    "administrative_proceeding_0084": 207927,
+    "administrative_proceeding_0085": 207811,
+    "administrative_proceeding_0086": 207416,
+    "administrative_proceeding_0087": 206445,
+    "administrative_proceeding_0088": 211236,
+    "administrative_proceeding_0089": 210191,
+    "administrative_proceeding_0090": 207602,
+    "administrative_proceeding_0091": 208790,
+    "administrative_proceeding_0092": 206191,
+    "administrative_proceeding_0093": 204683,
+    "administrative_proceeding_0094": 206457,
+    "administrative_proceeding_0095": 205600,
+    "administrative_proceeding_0096": 204356,
+    "administrative_proceeding_0097": 206745,
+    "administrative_proceeding_0098": 204579,
+    "administrative_proceeding_0099": 205405,
+    "administrative_proceeding_0100": 206869,
+    "administrative_proceeding_0101": 205340,
+    "administrative_proceeding_0102": 206867,
+    "administrative_proceeding_0103": 205315,
+    "administrative_proceeding_0104": 206862,
+    "administrative_proceeding_0105": 207178,
+    "administrative_proceeding_0106": 209737,
+    "administrative_proceeding_0107": 205228,
+    "administrative_proceeding_0108": 206365,
+    "administrative_proceeding_0109": 205990,
+    "administrative_proceeding_0110": 211009,
+    "administrative_proceeding_0111": 208487,
+    "fetch_log": 32073
    },
    "stats": {
-    "records_inserted": 10863,
+    "records_inserted": 12086,
     "records_updated": 0,
     "records_unchanged": 0,
     "records_withdrawn": 0,
     "records_restored": 0,
     "matches_cleared": 0,
-    "pages_read": 209,
-    "rows_read": 20900,
-    "records_loaded": 10863,
-    "rows_without_org": 10036,
+    "pages_read": 233,
+    "rows_read": 23252,
+    "records_loaded": 12086,
+    "rows_without_org": 11165,
     "duplicates": 1,
     "rows_skipped": {},
-    "parties_stored": 16450,
+    "parties_stored": 19420,
     "parties_by_role": {
-     "respondent": 8849,
-     "defendant": 7190,
-     "relief_defendant": 411
+     "respondent": 11386,
+     "defendant": 7621,
+     "relief_defendant": 413
     },
-    "persons_skipped": 25380,
-    "government_skipped": 99,
+    "persons_skipped": 28020,
+    "government_skipped": 106,
     "names_rejected": {
-     "no_organisation_word": 25151,
-     "person_like": 74,
-     "government": 99,
-     "estate_or_trustee": 46,
+     "no_organisation_word": 27788,
+     "person_like": 76,
+     "government": 106,
+     "estate_or_trustee": 47,
      "personal_capacity": 106,
      "empty_name": 3
     },
     "bad_dates": 0,
     "official_url_fallbacks": 0,
     "by_type": {
-     "administrative_proceeding": 6019,
-     "litigation_release": 4844
+     "administrative_proceeding": 6976,
+     "litigation_release": 5110
     },
     "date_range": {
      "administrative_proceeding": [
-      "2013-09-24",
+      "2011-08-31",
       "2026-12-18"
      ],
      "litigation_release": [
-      "1997-07-02",
-      "2026-12-17"
+      "1995-09-20",
+      "2026-12-18"
      ]
     },
     "fetch_log": {
-     "seconds": 846.1,
+     "seconds": 555.9,
      "lists": {
       "litigation_release": {
-       "pages": 113,
-       "stop_reason": "time_budget"
+       "pages": 121,
+       "stop_reason": "last_page"
       },
       "administrative_proceeding": {
-       "pages": 96,
+       "pages": 112,
        "stop_reason": "time_budget"
       }
      }
@@ -2165,12 +2214,12 @@
    "load_seconds": 3.0,
    "last_good": {
     "saved": true,
-    "bytes": 42441422
+    "bytes": 47118280
    },
    "peak_rss_mb": 527
   },
   "frb_enforcement": {
-   "fetch_seconds": 0.2,
+   "fetch_seconds": 0.1,
    "files": {
     "frb": 459010
    },
@@ -2230,9 +2279,9 @@
     },
     "records_without_party": 1,
     "repeated_keys": 1,
-    "capture_id": 355
+    "capture_id": 380
    },
-   "load_seconds": 0.3,
+   "load_seconds": 0.2,
    "last_good": {
     "saved": true,
     "bytes": 459116
@@ -2240,7 +2289,7 @@
    "peak_rss_mb": 527
   },
   "cfpb_enforcement": {
-   "fetch_seconds": 180.5,
+   "fetch_seconds": 147.6,
    "files": {
     "manifest": 10521
    },
@@ -2288,17 +2337,17 @@
     "actions_on_several_statuses": 0,
     "et_al": 12,
     "summaries_dropped": 98,
-    "capture_id": 356
+    "capture_id": 381
    },
    "load_seconds": 0.3,
    "last_good": {
     "saved": true,
-    "bytes": 8804917
+    "bytes": 8828251
    },
    "peak_rss_mb": 527
   },
   "cms_nursing_penalties": {
-   "fetch_seconds": 1.1,
+   "fetch_seconds": 1.3,
    "files": {
     "index": 561009,
     "penalties_csv": 2518252,
@@ -2339,7 +2388,7 @@
    "peak_rss_mb": 527
   },
   "openfda_enforcement": {
-   "fetch_seconds": 5.0,
+   "fetch_seconds": 1.8,
    "files": {
     "drug_0001": 4099000,
     "device_0001": 96464181,
@@ -2382,7 +2431,7 @@
      "food": 20558
     }
    },
-   "load_seconds": 17.0,
+   "load_seconds": 16.5,
    "last_good": {
     "saved": false,
     "bytes": 107141632,
@@ -2391,18 +2440,18 @@
    "peak_rss_mb": 527
   },
   "hhs_oig_enforcement": {
-   "fetch_seconds": 38.2,
+   "fetch_seconds": 33.3,
    "files": {
     "cmp_page_001": 74502,
     "cmp_page_002": 77865,
     "cmp_page_003": 78286,
     "cmp_page_004": 77217,
-    "cmp_page_005": 77161,
+    "cmp_page_005": 77159,
     "cmp_page_006": 77468,
     "cmp_page_007": 77766,
     "cmp_page_008": 77914,
     "cmp_page_009": 78094,
-    "cmp_page_010": 77255,
+    "cmp_page_010": 77253,
     "cmp_page_011": 77263,
     "cmp_page_012": 77516,
     "cmp_page_013": 76959,
@@ -2412,7 +2461,7 @@
     "cmp_page_017": 77430,
     "cmp_page_018": 75921,
     "cmp_page_019": 74099,
-    "cmp_page_020": 74060,
+    "cmp_page_020": 74058,
     "cmp_page_021": 73663,
     "cmp_page_022": 73679,
     "cmp_page_023": 73911,
@@ -2420,9 +2469,9 @@
     "cmp_page_025": 73772,
     "cmp_page_026": 74333,
     "cmp_page_027": 74555,
-    "cmp_page_028": 73711,
+    "cmp_page_028": 73709,
     "cmp_page_029": 73761,
-    "cmp_page_030": 74150,
+    "cmp_page_030": 74148,
     "cmp_page_031": 74330,
     "cmp_page_032": 74122,
     "cmp_page_033": 73924,
@@ -2430,14 +2479,14 @@
     "cmp_page_035": 74419,
     "cmp_page_036": 73913,
     "cmp_page_037": 73535,
-    "cmp_page_038": 73497,
+    "cmp_page_038": 73495,
     "cmp_page_039": 73501,
     "cmp_page_040": 74816,
     "cmp_page_041": 75794,
-    "cmp_page_042": 76841,
+    "cmp_page_042": 76839,
     "cmp_page_043": 77692,
-    "cmp_page_044": 78825,
-    "cmp_page_045": 63864,
+    "cmp_page_044": 78823,
+    "cmp_page_045": 63862,
     "cia_page_001": 96317,
     "cia_page_002": 96136,
     "cia_page_003": 96196,
@@ -2451,32 +2500,32 @@
     "cia_page_011": 96599,
     "cia_page_012": 95976,
     "cia_page_013": 95694,
-    "cia_page_014": 95893,
-    "cia_page_015": 95510,
-    "cia_page_016": 95422,
-    "cia_page_017": 86124
+    "cia_page_014": 95878,
+    "cia_page_015": 95599,
+    "cia_page_016": 95371,
+    "cia_page_017": 84921
    },
    "stats": {
-    "records_inserted": 1220,
+    "records_inserted": 1219,
     "records_updated": 0,
     "records_unchanged": 0,
     "records_withdrawn": 0,
     "records_restored": 0,
     "matches_cleared": 0,
     "files": 62,
-    "cards_read": 1220,
-    "records_loaded": 1220,
+    "cards_read": 1219,
+    "records_loaded": 1219,
     "records_skipped": {},
     "duplicate_ids": 0,
     "bad_dates": 0,
-    "parties_stored": 1014,
+    "parties_stored": 1013,
     "persons_skipped": {
      "personal_marker": 187,
      "no_organisation_word": 579,
      "first_name_without_legal_form": 3
     },
     "record_types": {
-     "corporate_integrity_agreement": 332,
+     "corporate_integrity_agreement": 331,
      "exclusion": 328,
      "civil_monetary_penalty": 560
     },
@@ -2486,49 +2535,49 @@
    "load_seconds": 0.2,
    "last_good": {
     "saved": true,
-    "bytes": 5016299
+    "bytes": 5015101
    },
    "peak_rss_mb": 527
   },
   "nhtsa_recalls": {
-   "fetch_seconds": 0.4,
+   "fetch_seconds": 0.5,
    "files": {
-    "flat": 15134038
+    "flat": 15169591
    },
    "stats": {
-    "records_inserted": 15513,
+    "records_inserted": 15515,
     "records_updated": 0,
     "records_unchanged": 0,
     "records_withdrawn": 0,
     "records_restored": 0,
     "matches_cleared": 0,
-    "rows_read": 249927,
+    "rows_read": 249932,
     "bad_rows": 0,
     "rows_without_campaign": 0,
-    "campaigns": 15513,
-    "records_loaded": 15513,
+    "campaigns": 15515,
+    "records_loaded": 15515,
     "bad_dates": 0,
-    "parties_stored": 18295,
+    "parties_stored": 18297,
     "persons_skipped": {
      "person_like": 69,
      "personal_marker": 2
     },
     "recall_types": {
-     "V": 13845,
+     "V": 13847,
      "E": 1393,
      "T": 204,
      "C": 71
     }
    },
-   "load_seconds": 3.8,
+   "load_seconds": 3.9,
    "last_good": {
     "saved": true,
-    "bytes": 15134160
+    "bytes": 15169712
    },
    "peak_rss_mb": 527
   },
   "fedreg_consent_decrees": {
-   "fetch_seconds": 37.6,
+   "fetch_seconds": 37.0,
    "files": {
     "y2026_p001": 110226,
     "y2025_p001": 79211,
@@ -2637,9 +2686,9 @@
      "complete": true,
      "stop_reason": "done",
      "requests": 73,
-     "seconds": 37.6
+     "seconds": 37.0
     },
-    "capture_id": 424
+    "capture_id": 449
    },
    "load_seconds": 0.4,
    "last_good": {
@@ -2649,7 +2698,7 @@
    "peak_rss_mb": 527
   },
   "cftc_enforcement": {
-   "fetch_seconds": 3.0,
+   "fetch_seconds": 2.1,
    "files": {
     "page_0000": 52708,
     "page_0001": 51120,
@@ -2945,134 +2994,142 @@
      "last_page": 261,
      "stop_reason": "done",
      "store": true,
-     "seconds": 3.0
+     "seconds": 2.1
     },
-    "capture_id": 425
+    "capture_id": 450
    },
    "load_seconds": 0.4,
    "peak_rss_mb": 527
   },
   "nlrb_cases": {
-   "fetch_seconds": 244.8,
+   "fetch_seconds": 240.3,
    "files": {
-    "page_0000": 275222,
-    "page_0001": 276111,
-    "page_0002": 275501,
-    "page_0003": 275599,
-    "page_0004": 276897,
-    "page_0005": 275554,
-    "page_0006": 275713,
-    "page_0007": 276487,
-    "page_0008": 276362,
-    "page_0009": 277281,
-    "page_0010": 275640,
-    "page_0011": 275521,
-    "page_0012": 275874,
-    "page_0013": 275578,
-    "page_0014": 275460,
-    "page_0015": 276592,
-    "page_0016": 276350,
-    "page_0017": 277127,
-    "page_0018": 275404,
-    "page_0019": 276782,
-    "page_0020": 277248,
-    "page_0021": 276408,
-    "page_0022": 275719,
-    "page_0023": 275479,
-    "page_0024": 275638,
-    "page_0025": 278050,
-    "page_0026": 275506,
-    "page_0027": 275761,
-    "page_0028": 275487,
-    "page_0029": 276880,
-    "page_0030": 275312,
-    "page_0031": 276502,
-    "page_0032": 275527,
-    "page_0033": 278027,
-    "page_0034": 278506,
-    "page_0035": 275619,
-    "page_0036": 275498,
-    "page_0037": 275612,
-    "page_0038": 275884,
-    "page_0039": 275513,
-    "page_0040": 275750,
-    "page_0041": 277349,
-    "page_0042": 275402,
-    "page_0043": 275345,
-    "page_0044": 276825,
-    "page_0045": 276118,
-    "page_0046": 276047,
-    "page_0047": 275537,
-    "page_0048": 275335,
-    "page_0049": 275902,
-    "page_0050": 277674,
-    "page_0051": 275730,
-    "page_0052": 275340,
-    "page_0053": 275778,
-    "kept": 1028975,
+    "page_0000": 275154,
+    "page_0001": 275161,
+    "page_0002": 275144,
+    "page_0003": 275754,
+    "page_0004": 276457,
+    "page_0005": 276924,
+    "page_0006": 276612,
+    "page_0007": 277424,
+    "page_0008": 275405,
+    "page_0009": 275985,
+    "page_0010": 276488,
+    "page_0011": 276272,
+    "page_0012": 276094,
+    "page_0013": 277459,
+    "page_0014": 275569,
+    "page_0015": 275951,
+    "page_0016": 275644,
+    "page_0017": 275467,
+    "page_0018": 275499,
+    "page_0019": 276016,
+    "page_0020": 276685,
+    "page_0021": 275778,
+    "page_0022": 276316,
+    "page_0023": 277208,
+    "page_0024": 276090,
+    "page_0025": 275592,
+    "page_0026": 275619,
+    "page_0027": 275398,
+    "page_0028": 278829,
+    "page_0029": 275486,
+    "page_0030": 275635,
+    "page_0031": 275449,
+    "page_0032": 276858,
+    "page_0033": 275965,
+    "page_0034": 275407,
+    "page_0035": 277353,
+    "page_0036": 275604,
+    "page_0037": 278082,
+    "page_0038": 276577,
+    "page_0039": 275648,
+    "page_0040": 275678,
+    "page_0041": 275661,
+    "page_0042": 275870,
+    "page_0043": 275731,
+    "page_0044": 275966,
+    "page_0045": 276910,
+    "page_0046": 275972,
+    "page_0047": 275327,
+    "page_0048": 276975,
+    "page_0049": 276403,
+    "page_0050": 276277,
+    "page_0051": 276287,
+    "page_0052": 275473,
+    "page_0053": 276149,
+    "page_0054": 275818,
+    "page_0055": 277105,
+    "page_0056": 275946,
+    "page_0057": 276257,
+    "page_0058": 276770,
+    "page_0059": 276356,
+    "page_0060": 276851,
+    "page_0061": 276694,
+    "kept": 1046826,
     "fetch_log": 149
    },
    "stats": {
-    "records_inserted": 1730,
+    "records_inserted": 1759,
     "records_updated": 0,
     "records_unchanged": 0,
     "records_withdrawn": 0,
     "records_restored": 0,
     "matches_cleared": 0,
-    "records_read": 4189,
-    "records_loaded": 1730,
+    "records_read": 4403,
+    "records_loaded": 1759,
     "records_skipped": {
-     "no_organisation_named": 1757,
-     "case_type_RC": 74,
+     "no_organisation_named": 1806,
+     "case_type_CB": 217,
      "case_type_CC": 1,
-     "case_type_CB": 168,
-     "case_type_RD": 11,
-     "duplicate": 438,
+     "case_type_RC": 101,
+     "duplicate": 497,
+     "case_type_RD": 12,
      "case_type_CE": 1,
-     "case_type_RM": 3,
      "case_type_UD": 1,
      "case_type_CG": 1,
      "case_type_UC": 2,
+     "case_type_RM": 3,
      "case_type_WH": 2
     },
-    "parties_stored": 1730,
-    "persons_skipped": 870,
-    "government_skipped": 887,
+    "parties_stored": 1759,
+    "persons_skipped": 908,
+    "government_skipped": 898,
     "names_rejected": {
-     "government": 887,
-     "no_organisation_word": 850,
-     "first_name_without_legal_form": 16,
+     "government": 898,
+     "no_organisation_word": 889,
+     "first_name_without_legal_form": 15,
      "personal_marker": 2,
      "website_name": 1,
      "estate_or_trustee": 1
     },
     "bad_dates": 0,
-    "pages_read": 54,
-    "kept_read": 3109,
+    "pages_read": 62,
+    "kept_read": 3163,
     "status_counts": {
-     "Open": 2064,
-     "Closed": 104
+     "Open": 2147,
+     "Closed": 109
     },
-    "list_total": 524134,
+    "list_total": 524217,
     "fetch": {
-     "pages": 54,
+     "pages": 62,
      "stop_reason": "time_budget",
      "store": true,
      "kept": {
-      "before": 3040,
-      "after": 3109
+      "before": 3109,
+      "after": 3163
      },
-     "seconds": 244.8
+     "seconds": 240.3
     },
-    "capture_id": 426
+    "capture_id": 451
    },
    "load_seconds": 0.3,
    "peak_rss_mb": 527
   },
   "nydfs_enforcement": {
-   "fetch_seconds": 0.3,
+   "fetch_seconds": 0.2,
    "files": {
-    "list": 66483
+    "list": 66885
    },
    "stats": {
     "records_inserted": 93,
@@ -3097,20 +3154,20 @@
     },
     "bad_dates": 0,
     "rows_on_list": 122,
-    "capture_id": 427
+    "capture_id": 452
    },
    "load_seconds": 0.0,
    "last_good": {
     "saved": true,
-    "bytes": 66608
+    "bytes": 67010
    },
    "peak_rss_mb": 527
   },
   "uk_fca_fines": {
-   "fetch_seconds": 14.2,
+   "fetch_seconds": 8.5,
    "files": {
     "fines_2026": 173453,
-    "fines_2025": 172650,
+    "fines_2025": 172649,
     "fines_2024": 175073,
     "fines_2023": 160280,
     "fines_2022": 169326,
@@ -3164,74 +3221,103 @@
      "2014": "read",
      "2013": "read"
     },
-    "capture_id": 428
+    "capture_id": 453
    },
    "load_seconds": 0.0,
    "last_good": {
     "saved": true,
-    "bytes": 2347370
+    "bytes": 2347369
    },
    "peak_rss_mb": 527
   },
   "court_cases": {
-   "fetch_seconds": 252.7,
+   "fetch_seconds": 517.0,
    "files": {
-    "page_0000": 41018,
-    "page_0001": 61581,
-    "page_0002": 87229,
+    "page_0000": 43179,
+    "page_0001": 61922,
+    "page_0002": 86696,
     "page_0003": 100101,
-    "page_0004": 68674,
-    "page_0005": 63863,
-    "page_0006": 53741,
-    "page_0007": 46705,
-    "page_0008": 92467,
-    "page_0009": 46449,
-    "page_0010": 80076,
-    "page_0011": 61470,
-    "page_0012": 53359,
-    "page_0013": 77248,
-    "page_0014": 38969,
-    "store": 2476744,
-    "fetch_log": 5214
+    "page_0004": 68093,
+    "page_0005": 64544,
+    "page_0006": 52007,
+    "page_0007": 56386,
+    "page_0008": 76408,
+    "page_0009": 26547,
+    "page_0010": 79078,
+    "page_0011": 60801,
+    "page_0012": 48933,
+    "page_0013": 85553,
+    "page_0014": 30445,
+    "page_0015": 73469,
+    "page_0016": 64007,
+    "page_0017": 48833,
+    "page_0018": 79929,
+    "page_0019": 9276,
+    "page_0020": 70064,
+    "page_0021": 68708,
+    "page_0022": 56175,
+    "page_0023": 81647,
+    "page_0024": 1012,
+    "page_0025": 83450,
+    "page_0026": 64079,
+    "page_0027": 54142,
+    "page_0028": 81860,
+    "page_0029": 76065,
+    "page_0030": 61882,
+    "page_0031": 57619,
+    "page_0032": 86197,
+    "page_0033": 80821,
+    "page_0034": 74289,
+    "page_0035": 56144,
+    "page_0036": 88669,
+    "page_0037": 77667,
+    "page_0038": 63802,
+    "page_0039": 63097,
+    "store": 2695594,
+    "fetch_log": 11937
    },
    "stats": {
-    "records_inserted": 3351,
+    "records_inserted": 3645,
     "records_updated": 0,
     "records_unchanged": 0,
     "records_withdrawn": 0,
     "records_restored": 0,
     "matches_cleared": 0,
-    "pages_read": 16,
+    "pages_read": 41,
     "pages_bad": 0,
-    "rows_read": 4102,
-    "rows_prepared": 3802,
-    "store_rows": 3802,
-    "duplicate_docket_ids": 206,
-    "duplicate_dockets_same_case": 451,
-    "records_loaded": 3351,
+    "rows_read": 4919,
+    "rows_prepared": 4151,
+    "store_rows": 4151,
+    "duplicate_docket_ids": 528,
+    "duplicate_dockets_same_case": 506,
+    "records_loaded": 3645,
     "records_by_type": {
-     "court_case_criminal": 251,
-     "court_case_civil": 3100
+     "court_case_civil": 3363,
+     "court_case_criminal": 282
     },
     "records_by_agency": {
-     "DOJ": 941,
-     "EEOC": 765,
+     "EEOC": 875,
+     "DOJ": 1058,
      "CFTC": 292,
-     "FTC": 956,
+     "FTC": 988,
      "CFPB": 122,
-     "SEC": 275
+     "SEC": 310
     },
-    "parties_stored": 3351,
-    "persons_skipped": 72,
-    "government_skipped": 0,
+    "parties_stored": 3645,
+    "persons_skipped": 187,
+    "government_skipped": 1,
     "skipped": {
-     "defendant_no_organisation_word": 72,
-     "criminal_closed_on_filing_day": 9,
-     "in_rem": 12,
-     "relator_or_miller_act": 1
+     "defendant_no_organisation_word": 186,
+     "criminal_closed_on_filing_day": 7,
+     "in_rem": 39,
+     "plaintiff_not_agency": 3,
+     "no_versus": 1,
+     "defendant_estate_or_trustee": 1,
+     "relator_or_miller_act": 2,
+     "defendant_government": 1
     },
     "date_range": [
-     "1987-06-30",
+     "1975-07-21",
      "2026-12-17"
     ],
     "api_counts": {
@@ -3241,43 +3327,68 @@
      "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Consumer+Financial+Protection+Bureau+v.%22+AND+docketNumber%3Acv": 149,
      "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Commodity+Futures+Trading+Commission+v.%22+AND+docketNumber%3Acv": 672,
      "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Equal+Employment+Opportunity+Commission+v.%22+AND+docketNumber%3Acv": 4448,
-     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%28%22United+States+v.%22+AND+%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29%29+AND+docketNumber%3Acv": 17279,
-     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=docketNumber%3Acr+AND+caseName%3A%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29&filed_before=11%2F30%2F2022": 13832,
-     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Securities+and+Exchange+Commission+v.%22+AND+docketNumber%3Acv&filed_before=09%2F28%2F2021": 4102,
-     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Federal+Trade+Commission+v.%22+AND+docketNumber%3Acv&filed_before=11%2F05%2F2004": 81,
-     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Equal+Employment+Opportunity+Commission+v.%22+AND+docketNumber%3Acv&filed_before=09%2F25%2F2019": 3637,
-     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%28%22United+States+v.%22+AND+%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29%29+AND+docketNumber%3Acv&filed_before=03%2F06%2F2024": 16615,
-     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=docketNumber%3Acr+AND+caseName%3A%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29&filed_before=11%2F18%2F2022": 13818,
-     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Securities+and+Exchange+Commission+v.%22+AND+docketNumber%3Acv&filed_before=09%2F18%2F2021": 4083,
-     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Federal+Trade+Commission+v.%22+AND+docketNumber%3Acv&filed_before=07%2F21%2F2004": 62
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%28%22United+States+v.%22+AND+%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29%29+AND+docketNumber%3Acv": 17277,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=docketNumber%3Acr+AND+caseName%3A%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29&filed_before=10%2F15%2F2022": 13800,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Securities+and+Exchange+Commission+v.%22+AND+docketNumber%3Acv&filed_before=08%2F26%2F2021": 4066,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Federal+Trade+Commission+v.%22+AND+docketNumber%3Acv&filed_before=10%2F02%2F2003": 43,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Equal+Employment+Opportunity+Commission+v.%22+AND+docketNumber%3Acv&filed_before=09%2F10%2F2019": 3618,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%28%22United+States+v.%22+AND+%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29%29+AND+docketNumber%3Acv&filed_before=02%2F02%2F2024": 16615,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=docketNumber%3Acr+AND+caseName%3A%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29&filed_before=09%2F21%2F2022": 13796,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Securities+and+Exchange+Commission+v.%22+AND+docketNumber%3Acv&filed_before=08%2F14%2F2021": 4048,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Federal+Trade+Commission+v.%22+AND+docketNumber%3Acv&filed_before=08%2F15%2F2002": 26,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Equal+Employment+Opportunity+Commission+v.%22+AND+docketNumber%3Acv&filed_before=08%2F08%2F2019": 3599,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%28%22United+States+v.%22+AND+%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29%29+AND+docketNumber%3Acv&filed_before=01%2F19%2F2024": 16500,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=docketNumber%3Acr+AND+caseName%3A%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29&filed_before=08%2F24%2F2022": 13776,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Securities+and+Exchange+Commission+v.%22+AND+docketNumber%3Acv&filed_before=07%2F28%2F2021": 4030,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Federal+Trade+Commission+v.%22+AND+docketNumber%3Acv&filed_before=12%2F18%2F1997": 7,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Equal+Employment+Opportunity+Commission+v.%22+AND+docketNumber%3Acv&filed_before=07%2F10%2F2019": 3580,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%28%22United+States+v.%22+AND+%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29%29+AND+docketNumber%3Acv&filed_before=12%2F13%2F2023": 16479,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=docketNumber%3Acr+AND+caseName%3A%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29&filed_before=08%2F04%2F2022": 13761,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Securities+and+Exchange+Commission+v.%22+AND+docketNumber%3Acv&filed_before=06%2F30%2F2021": 4012,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Federal+Trade+Commission+v.%22+AND+docketNumber%3Acv&filed_before=07%2F22%2F1975": 1,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Equal+Employment+Opportunity+Commission+v.%22+AND+docketNumber%3Acv&filed_before=06%2F05%2F2019": 3562,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%28%22United+States+v.%22+AND+%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29%29+AND+docketNumber%3Acv&filed_before=11%2F14%2F2023": 16464,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=docketNumber%3Acr+AND+caseName%3A%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29&filed_before=07%2F27%2F2022": 13750,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Securities+and+Exchange+Commission+v.%22+AND+docketNumber%3Acv&filed_before=06%2F03%2F2021": 3994,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Equal+Employment+Opportunity+Commission+v.%22+AND+docketNumber%3Acv&filed_before=03%2F29%2F2019": 3543,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%28%22United+States+v.%22+AND+%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29%29+AND+docketNumber%3Acv&filed_before=10%2F26%2F2023": 16437,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=docketNumber%3Acr+AND+caseName%3A%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29&filed_before=06%2F23%2F2022": 13737,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Securities+and+Exchange+Commission+v.%22+AND+docketNumber%3Acv&filed_before=04%2F15%2F2021": 3975,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Equal+Employment+Opportunity+Commission+v.%22+AND+docketNumber%3Acv&filed_before=11%2F16%2F2018": 3525,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%28%22United+States+v.%22+AND+%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29%29+AND+docketNumber%3Acv&filed_before=10%2F05%2F2023": 16408,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=docketNumber%3Acr+AND+caseName%3A%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29&filed_before=05%2F27%2F2022": 13722,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Securities+and+Exchange+Commission+v.%22+AND+docketNumber%3Acv&filed_before=03%2F12%2F2021": 3957,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%22Equal+Employment+Opportunity+Commission+v.%22+AND+docketNumber%3Acv&filed_before=09%2F29%2F2018": 3516,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=caseName%3A%28%22United+States+v.%22+AND+%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29%29+AND+docketNumber%3Acv&filed_before=09%2F22%2F2023": 16396,
+     "https://www.courtlistener.com/api/rest/v4/search/?type=r&order_by=dateFiled+desc&q=docketNumber%3Acr+AND+caseName%3A%28Inc+OR+Corp+OR+Corporation+OR+LLC+OR+Ltd+OR+Company+OR+LLP+OR+Bank%29&filed_before=05%2F18%2F2022": 13704
     },
     "fetch_log": {
-     "stop_reason": "HTTP 502",
-     "seconds": 252.6,
-     "requests": 16,
+     "stop_reason": "request_budget",
+     "seconds": 517.0,
+     "requests": 40,
      "max_requests": 40,
      "search_type": "r",
      "queries": {
       "criminal": {
        "head_pages": 1,
-       "date_pages": 2,
+       "date_pages": 8,
        "next_pages": 0,
-       "new_rows": 50,
+       "new_rows": 155,
        "stop": null
       },
       "sec": {
        "head_pages": 1,
-       "date_pages": 2,
+       "date_pages": 7,
        "next_pages": 0,
-       "new_rows": 48,
+       "new_rows": 147,
        "stop": null
       },
       "ftc": {
        "head_pages": 1,
-       "date_pages": 2,
+       "date_pages": 4,
        "next_pages": 0,
-       "new_rows": 35,
-       "stop": null
+       "new_rows": 43,
+       "stop": "no_older_rows"
       },
       "cfpb": {
        "head_pages": 1,
@@ -3295,35 +3406,36 @@
       },
       "eeoc": {
        "head_pages": 1,
-       "date_pages": 1,
+       "date_pages": 7,
        "next_pages": 0,
-       "new_rows": 16,
+       "new_rows": 122,
        "stop": null
       },
       "us_civil": {
        "head_pages": 1,
-       "date_pages": 1,
+       "date_pages": 7,
        "next_pages": 0,
-       "new_rows": 24,
+       "new_rows": 132,
        "stop": null
       }
      },
      "kept": {
-      "before": 3710,
-      "after": 3802
+      "before": 3802,
+      "after": 4151
      },
      "cursors": {
       "criminal": {
        "newest": "2026-12-17",
-       "oldest": "2022-10-14"
+       "oldest": "2022-05-10"
       },
       "sec": {
        "newest": "2026-12-15",
-       "oldest": "2021-08-25"
+       "oldest": "2021-02-04"
       },
       "ftc": {
        "newest": "2026-12-16",
-       "oldest": "2003-10-01"
+       "oldest": "1975-07-21",
+       "done": true
       },
       "cfpb": {
        "newest": "2025-01-17",
@@ -3337,16 +3449,16 @@
       },
       "eeoc": {
        "newest": "2026-12-11",
-       "oldest": "2019-09-09"
+       "oldest": "2018-09-27"
       },
       "us_civil": {
-       "newest": "2026-12-17",
-       "oldest": "2024-02-01"
+       "newest": "2026-12-18",
+       "oldest": "2023-09-05"
       }
      }
     }
    },
-   "load_seconds": 0.9,
+   "load_seconds": 1.0,
    "peak_rss_mb": 527
   },
   "ftc_cases": {
@@ -3358,57 +3470,57 @@
   "eeoc_press": {
    "fetch_seconds": 5.6,
    "files": {
-    "page_0000": 127355,
-    "page_0001": 127198,
-    "page_0002": 126489,
-    "store": 904597,
+    "page_0000": 127314,
+    "page_0001": 127085,
+    "page_0002": 126537,
+    "store": 905091,
     "fetch_log": 911
    },
    "stats": {
-    "records_inserted": 1786,
+    "records_inserted": 1787,
     "records_updated": 0,
     "records_unchanged": 0,
     "records_withdrawn": 0,
     "records_restored": 0,
     "matches_cleared": 0,
     "pages_read": 3,
-    "items_read": 1806,
-    "records_loaded": 1786,
+    "items_read": 1807,
+    "records_loaded": 1787,
     "duplicates": 52,
     "skipped": {
      "not_a_case": 7,
      "no_organisation": 13
     },
-    "parties_stored": 1841,
-    "persons_skipped": 53,
+    "parties_stored": 1842,
+    "persons_skipped": 54,
     "government_skipped": 4,
     "names_skipped": {
-     "no_organisation_word": 53,
+     "no_organisation_word": 54,
      "government": 4
     },
     "names_from": {
-     "dateline": 1276,
+     "dateline": 1277,
      "headline": 510
     },
-    "with_amount": 801,
+    "with_amount": 802,
     "bad_dates": 190,
-    "store_items": 1786,
-    "list_total": 7644,
+    "store_items": 1787,
+    "list_total": 7645,
     "date_range": [
      "1995-07-31",
-     "2026-12-14"
+     "2026-12-18"
     ],
     "fetch_log": {
      "stop_reason": "done",
      "seconds": 5.6,
      "page_size": 24,
      "page_size_param_used": true,
-     "total": 7644,
+     "total": 7645,
      "head_stop": "head_done",
      "backfill": "done earlier",
      "kept": {
       "before": 1786,
-      "after": 1786
+      "after": 1787
      },
      "next_offset": "done",
      "problem": null,
@@ -3445,7 +3557,7 @@
     },
     "bad_dates": 0,
     "rows_on_list": 120,
-    "capture_id": 449
+    "capture_id": 499
    },
    "load_seconds": 0.0,
    "last_good": {
@@ -3455,9 +3567,9 @@
    "peak_rss_mb": 527
   },
   "ofccp_conciliation": {
-   "fetch_seconds": 0.2,
+   "fetch_seconds": 0.3,
    "files": {
-    "list": 248649
+    "list": 247975
    },
    "stats": {
     "records_inserted": 870,
@@ -3483,19 +3595,19 @@
     "bad_dates": 0,
     "rows_on_list": 965,
     "listed_twice": 23,
-    "capture_id": 450
+    "capture_id": 500
    },
    "load_seconds": 0.1,
    "last_good": {
     "saved": true,
-    "bytes": 248779
+    "bytes": 248105
    },
    "peak_rss_mb": 527
   },
   "sec_fcpa_cases": {
-   "fetch_seconds": 0.5,
+   "fetch_seconds": 0.4,
    "files": {
-    "list": 147226
+    "list": 147212
    },
    "stats": {
     "records_inserted": 181,
@@ -3519,17 +3631,17 @@
     "bad_dates": 0,
     "items_on_list": 238,
     "kept_by_description": 52,
-    "capture_id": 451
+    "capture_id": 501
    },
    "load_seconds": 0.0,
    "last_good": {
     "saved": true,
-    "bytes": 147340
+    "bytes": 147326
    },
    "peak_rss_mb": 527
   },
   "doj_corporate_crime": {
-   "fetch_seconds": 107.0,
+   "fetch_seconds": 107.1,
    "files": {
     "state": 2890
    },
@@ -3564,13 +3676,13 @@
     "last_error": "HTTP 403 for https://www.justice.gov/corporate-crime/corporate-crime-case-database?page=3 (plain)",
     "pages_listed": 16,
     "withdrawal_skipped": "never withdrawn: pages are read over several builds",
-    "capture_id": 452
+    "capture_id": 502
    },
    "load_seconds": 0.0,
    "peak_rss_mb": 527
   },
   "occ_enforcement": {
-   "fetch_seconds": 10.5,
+   "fetch_seconds": 10.0,
    "files": {
     "occ": 1217210,
     "fetch_log": 298
@@ -3633,69 +3745,69 @@
     "repeated_keys": 0,
     "fetch_form": "export_q_since_1980",
     "fetch_shape": "plain",
-    "capture_id": 453
+    "capture_id": 503
    },
    "load_seconds": 0.3,
    "last_good": {
     "saved": true,
-    "bytes": 1217680
+    "bytes": 1217678
    },
    "peak_rss_mb": 527
   },
   "doj_fcpa_actions": {
-   "fetch_seconds": 117.1,
+   "fetch_seconds": 66.1,
    "files": {
-    "year_2026": 92125,
-    "year_2025": 93311,
-    "year_2024": 98466,
-    "year_2023": 95958,
-    "year_2022": 97635,
-    "year_2021": 99268,
-    "year_2020": 100626,
-    "year_2019": 107149,
-    "year_2018": 106121,
-    "year_2017": 101712,
-    "year_2016": 98633,
-    "year_2015": 95375,
-    "year_2014": 95076,
-    "year_2013": 96127,
-    "year_2012": 93601,
-    "year_2011": 94279,
-    "year_2010": 98527,
-    "year_2009": 100343,
-    "year_2008": 96960,
-    "year_2007": 94519,
-    "year_2006": 92661,
-    "year_2005": 92790,
-    "year_2004": 92105,
-    "year_2003": 92138,
-    "year_2002": 91925,
-    "year_2001": 92566,
-    "year_2000": 91252,
-    "year_1999": 91848,
-    "year_1998": 92005,
-    "year_1997": 91252,
-    "year_1996": 91252,
-    "year_1995": 91252,
-    "year_1994": 91963,
-    "year_1993": 91550,
-    "year_1992": 91365,
-    "year_1991": 91368,
-    "year_1990": 91984,
-    "year_1989": 92153,
-    "year_1988": 91348,
-    "year_1987": 91329,
-    "year_1986": 91252,
-    "year_1985": 91755,
-    "year_1984": 91252,
-    "year_1983": 92134,
-    "year_1982": 92034,
-    "year_1981": 91252,
-    "year_1980": 91265,
-    "year_1979": 91365,
-    "year_1978": 91252,
-    "year_1977": 91252,
-    "index": 102842,
+    "year_2026": 92134,
+    "year_2025": 93320,
+    "year_2024": 98475,
+    "year_2023": 95967,
+    "year_2022": 97644,
+    "year_2021": 99277,
+    "year_2020": 100635,
+    "year_2019": 107158,
+    "year_2018": 106130,
+    "year_2017": 101721,
+    "year_2016": 98642,
+    "year_2015": 95384,
+    "year_2014": 95085,
+    "year_2013": 96136,
+    "year_2012": 93610,
+    "year_2011": 94288,
+    "year_2010": 98536,
+    "year_2009": 100352,
+    "year_2008": 96969,
+    "year_2007": 94528,
+    "year_2006": 92670,
+    "year_2005": 92799,
+    "year_2004": 92114,
+    "year_2003": 92147,
+    "year_2002": 91934,
+    "year_2001": 92575,
+    "year_2000": 91261,
+    "year_1999": 91857,
+    "year_1998": 92014,
+    "year_1997": 91261,
+    "year_1996": 91261,
+    "year_1995": 91261,
+    "year_1994": 91972,
+    "year_1993": 91559,
+    "year_1992": 91374,
+    "year_1991": 91377,
+    "year_1990": 91993,
+    "year_1989": 92162,
+    "year_1988": 91357,
+    "year_1987": 91338,
+    "year_1986": 91261,
+    "year_1985": 91764,
+    "year_1984": 91261,
+    "year_1983": 92143,
+    "year_1982": 92043,
+    "year_1981": 91261,
+    "year_1980": 91274,
+    "year_1979": 91374,
+    "year_1978": 91261,
+    "year_1977": 91261,
+    "index": 102851,
     "fetch_log": 346
    },
    "stats": {
@@ -3722,77 +3834,77 @@
     "no_date": 0,
     "kept_by_foreign_form": 14,
     "years_failed": {},
-    "capture_id": 454
+    "capture_id": 504
    },
    "load_seconds": 0.1,
    "last_good": {
     "saved": true,
-    "bytes": 4812784
+    "bytes": 4813243
    },
    "peak_rss_mb": 527
   },
   "nrc_enforcement": {
-   "fetch_seconds": 48.1,
+   "fetch_seconds": 33.6,
    "files": {
-    "letter_a": 118306,
-    "letter_b": 146851,
-    "letter_c": 156480,
-    "letter_d": 158047,
-    "letter_e": 105572,
-    "letter_f": 137102,
-    "letter_h": 128557,
-    "letter_j": 105568,
-    "letter_k": 117110,
-    "letter_m": 126110,
-    "letter_n": 118503,
-    "letter_o": 130640,
-    "letter_p": 178279,
-    "letter_q": 110670,
-    "letter_s": 169413,
-    "letter_t": 123532,
-    "letter_u": 110664,
-    "letter_w": 148790,
-    "letter_x": 105568,
-    "letter_y": 105568,
-    "letter_z": 109695,
-    "fetch_log": 172
+    "letter_a": 118294,
+    "letter_b": 146839,
+    "letter_c": 156468,
+    "letter_d": 158035,
+    "letter_e": 105560,
+    "letter_g": 119979,
+    "letter_h": 128545,
+    "letter_m": 126098,
+    "letter_n": 118491,
+    "letter_o": 130628,
+    "letter_p": 178267,
+    "letter_q": 110658,
+    "letter_r": 130491,
+    "letter_t": 123520,
+    "letter_u": 110652,
+    "letter_v": 120014,
+    "letter_w": 148778,
+    "letter_x": 105556,
+    "letter_y": 105556,
+    "letter_z": 109683,
+    "fetch_log": 177
    },
    "stats": {
-    "records_inserted": 573,
+    "records_inserted": 510,
     "records_updated": 0,
     "records_unchanged": 0,
     "records_withdrawn": 0,
     "records_restored": 0,
     "matches_cleared": 0,
-    "records_read": 573,
-    "records_loaded": 573,
+    "records_read": 510,
+    "records_loaded": 510,
     "records_skipped": {},
-    "parties_stored": 574,
+    "parties_stored": 512,
     "persons_skipped": 0,
     "government_skipped": 0,
     "names_rejected": {},
-    "bad_dates": 14,
-    "pages_read": 21,
-    "rows_read": 575,
-    "rows_merged": 2,
+    "bad_dates": 8,
+    "pages_read": 20,
+    "rows_read": 513,
+    "rows_merged": 3,
     "rows_without_facility": 0,
     "official_url_list_page": 1,
-    "amounts_loaded": 111,
-    "penalty_text_not_loaded": 7,
+    "amounts_loaded": 97,
+    "penalty_text_not_loaded": 6,
     "letters_failed": {
-     "g": 403,
+     "f": 403,
      "i": 403,
+     "j": 403,
+     "k": 403,
      "l": 403,
-     "r": 403,
-     "v": 403
+     "s": 403
     },
     "withdrawal_skipped": "not every letter page was read",
-    "capture_id": 455
+    "capture_id": 505
    },
    "load_seconds": 0.1,
    "last_good": {
     "saved": true,
-    "bytes": 2712386
+    "bytes": 2553428
    },
    "peak_rss_mb": 527
   },
@@ -3800,7 +3912,7 @@
    "failed_step": "fetch",
    "fetch_error": "HHS OCR resolution agreements: neither hhs.gov nor the archive copy answered with the list: HTTP 403; HTTP 200",
    "from_cache": "stale",
-   "cache_age_hours": 309.7,
+   "cache_age_hours": 332.8,
    "files": {
     "fetch_log": 642,
     "page": 42359
@@ -3830,13 +3942,13 @@
     "items_on_page": 168,
     "withdrawal_skipped": "read from an archive copy",
     "read_from": "archive",
-    "capture_id": 456
+    "capture_id": 506
    },
    "load_seconds": 0.0,
    "peak_rss_mb": 527
   },
   "phmsa_enforcement": {
-   "fetch_seconds": 1.1,
+   "fetch_seconds": 0.7,
    "files": {
     "cases": 2484996
    },
@@ -3869,7 +3981,7 @@
      "NOA": 1591,
      "CAO": 206
     },
-    "capture_id": 457
+    "capture_id": 507
    },
    "load_seconds": 0.6,
    "last_good": {
@@ -3879,7 +3991,7 @@
    "peak_rss_mb": 527
   },
   "cpsc_penalties": {
-   "fetch_seconds": 1.4,
+   "fetch_seconds": 1.3,
    "files": {
     "page_001": 203638,
     "page_002": 191783,
@@ -3910,7 +4022,7 @@
     "bad_dates": 0,
     "api_count": 247,
     "fetch_complete": true,
-    "capture_id": 458
+    "capture_id": 508
    },
    "load_seconds": 0.1,
    "last_good": {
@@ -3920,7 +4032,7 @@
    "peak_rss_mb": 527
   },
   "dea_decisions": {
-   "fetch_seconds": 7.1,
+   "fetch_seconds": 7.0,
    "files": {
     "page_001": 208948,
     "page_002": 191223,
@@ -3962,7 +4074,7 @@
     "bad_dates": 0,
     "api_count": 1396,
     "fetch_complete": true,
-    "capture_id": 459
+    "capture_id": 509
    },
    "load_seconds": 0.0,
    "last_good": {
@@ -3972,43 +4084,43 @@
    "peak_rss_mb": 527
   },
   "fcc_enforcement": {
-   "fetch_seconds": 56.9,
+   "fetch_seconds": 57.3,
    "files": {
-    "feed_eb": 358,
+    "feed_eb": 1680,
     "feed_nal": 797,
-    "feed_order": 769,
-    "items": 22621,
+    "feed_order": 1258,
+    "items": 23103,
     "fetch_log": 123
    },
    "stats": {
-    "records_inserted": 52,
+    "records_inserted": 53,
     "records_updated": 0,
     "records_unchanged": 0,
     "records_withdrawn": 0,
     "records_restored": 0,
     "matches_cleared": 0,
-    "records_read": 52,
-    "records_loaded": 52,
+    "records_read": 53,
+    "records_loaded": 53,
     "records_skipped": {},
-    "parties_stored": 55,
+    "parties_stored": 56,
     "persons_skipped": 6,
     "government_skipped": 0,
     "names_rejected": {
      "no_organisation_word": 6
     },
     "bad_dates": 0,
-    "items_in_store": 52,
+    "items_in_store": 53,
     "feed_items_merged": 0,
-    "capture_id": 460
+    "capture_id": 510
    },
    "load_seconds": 0.0,
    "peak_rss_mb": 527
   },
   "dot_aviation_orders": {
-   "fetch_seconds": 49.0,
+   "fetch_seconds": 151.3,
    "files": {
     "items": 9894,
-    "fetch_log": 44
+    "fetch_log": 50
    },
    "stats": {
     "records_inserted": 30,
@@ -4030,13 +4142,13 @@
     },
     "bad_dates": 0,
     "items_in_store": 32,
-    "capture_id": 461
+    "capture_id": 511
    },
    "load_seconds": 0.0,
    "peak_rss_mb": 527
   },
   "nhtsa_investigations": {
-   "fetch_seconds": 0.1,
+   "fetch_seconds": 0.4,
    "files": {
     "flat": 4305273
    },
@@ -4072,9 +4184,9 @@
      "SQ": 118
     },
     "investigations": 5173,
-    "capture_id": 462
+    "capture_id": 512
    },
-   "load_seconds": 1.4,
+   "load_seconds": 1.3,
    "last_good": {
     "saved": true,
     "bytes": 4305391
@@ -4082,10 +4194,10 @@
    "peak_rss_mb": 527
   },
   "ferc_penalties": {
-   "fetch_seconds": 846.6,
+   "fetch_seconds": 632.7,
    "files": {
     "items": 12943,
-    "fetch_log": 905
+    "fetch_log": 887
    },
    "stats": {
     "records_inserted": 17,
@@ -4103,13 +4215,13 @@
     "names_rejected": {},
     "bad_dates": 0,
     "items_in_store": 17,
-    "capture_id": 463
+    "capture_id": 513
    },
    "load_seconds": 0.0,
    "peak_rss_mb": 527
   },
   "bsee_incs": {
-   "fetch_seconds": 1.4,
+   "fetch_seconds": 1.1,
    "files": {
     "zip": 5084329
    },
@@ -4137,17 +4249,17 @@
     "rows_read": 52578,
     "rows_without_date_or_operator": 0,
     "operator_years": 4623,
-    "capture_id": 464
+    "capture_id": 514
    },
-   "load_seconds": 0.6,
+   "load_seconds": 0.7,
    "last_good": {
     "saved": true,
-    "bytes": 5084438
+    "bytes": 5084436
    },
    "peak_rss_mb": 527
   },
   "ca_ag_privacy": {
-   "fetch_seconds": 0.4,
+   "fetch_seconds": 0.5,
    "files": {
     "list": 93842
    },
@@ -4167,7 +4279,7 @@
     "names_rejected": {},
     "bad_dates": 4,
     "actions_on_page": 31,
-    "capture_id": 465
+    "capture_id": 515
    },
    "load_seconds": 0.0,
    "last_good": {
@@ -4177,78 +4289,78 @@
    "peak_rss_mb": 527
   },
   "state_ag_press": {
-   "fetch_seconds": 5.0,
+   "fetch_seconds": 4.0,
    "files": {
-    "items": 9304
+    "items": 9729
    },
    "stats": {
-    "records_inserted": 16,
+    "records_inserted": 17,
     "records_updated": 0,
     "records_unchanged": 0,
     "records_withdrawn": 0,
     "records_restored": 0,
     "matches_cleared": 0,
-    "records_read": 16,
-    "records_loaded": 16,
+    "records_read": 17,
+    "records_loaded": 17,
     "records_skipped": {},
-    "parties_stored": 16,
+    "parties_stored": 17,
     "persons_skipped": 0,
     "government_skipped": 0,
     "names_rejected": {},
     "bad_dates": 0,
-    "items_in_store": 16,
-    "capture_id": 466
+    "items_in_store": 17,
+    "capture_id": 516
    },
    "load_seconds": 0.0,
    "peak_rss_mb": 527
   }
  },
- "cache_bytes": 240629829,
+ "cache_bytes": 245481168,
  "cache_copies": {
-  "aftermath": 1107560,
-  "bsee_incs": 5084438,
+  "aftermath": 1107530,
+  "bsee_incs": 5084436,
   "ca_ag_privacy": 93971,
-  "cfpb_enforcement": 8804917,
+  "cfpb_enforcement": 8828251,
   "cftc_enforcement": 13616340,
   "cms_nursing_penalties": 12300224,
   "cms_providers": 10682208,
-  "court_cases": 2473382,
+  "court_cases": 2691897,
   "cpsc_penalties": 487932,
   "cpsc_recalls": 22875940,
   "dea_decisions": 2629823,
   "doj_corporate_crime": 1226206,
-  "doj_fcpa_actions": 4812784,
-  "doj_press": 5564520,
+  "doj_fcpa_actions": 4813243,
+  "doj_press": 5564982,
   "dol_osha": 10156653,
   "dol_whd": 9429278,
-  "dot_aviation_orders": 9899,
-  "eeoc_press": 902880,
-  "fcc_enforcement": 22667,
-  "fda_warning_letters": 3278652,
+  "dot_aviation_orders": 9905,
+  "eeoc_press": 903373,
+  "fcc_enforcement": 23148,
+  "fda_warning_letters": 3278732,
   "fdic": 9760985,
   "fedreg_consent_decrees": 8414566,
-  "ferc_penalties": 13714,
+  "ferc_penalties": 13696,
   "fincen_enforcement": 184060,
-  "fmcsa_census": 12671884,
+  "fmcsa_census": 12706929,
   "frb_enforcement": 459116,
   "ftc_cases": 1780664,
   "hhs_ocr_agreements": 43174,
-  "hhs_oig_enforcement": 5016299,
+  "hhs_oig_enforcement": 5015101,
   "nhtsa_investigations": 4305391,
-  "nhtsa_recalls": 15134160,
-  "nlrb_cases": 1028975,
-  "nrc_enforcement": 2712386,
-  "nydfs_enforcement": 66608,
-  "occ_enforcement": 1217680,
+  "nhtsa_recalls": 15169712,
+  "nlrb_cases": 1046826,
+  "nrc_enforcement": 2553428,
+  "nydfs_enforcement": 67010,
+  "occ_enforcement": 1217678,
   "ofac_enforcement": 1431871,
-  "ofccp_conciliation": 248779,
+  "ofccp_conciliation": 248105,
   "phmsa_enforcement": 2485110,
-  "sam_exclusions": 11936724,
-  "sec_enforcement": 42441422,
-  "sec_fcpa_cases": 147340,
-  "state_ag_press": 9555,
-  "uk_fca_fines": 2347370,
-  "wikidata_brands": 1211722
+  "sam_exclusions": 11938554,
+  "sec_enforcement": 47118280,
+  "sec_fcpa_cases": 147326,
+  "state_ag_press": 9979,
+  "uk_fca_fines": 2347369,
+  "wikidata_brands": 1212166
  },
  "steps": {
   "resolve": {
@@ -4258,34 +4370,34 @@
      "ein": 16231,
      "ein_register": 33640,
      "fdic_lei": 2763,
-     "fdic_name_place": 3465,
-     "lei": 376,
-     "name": 27248,
-     "same_filer_duplicate": 1732,
-     "unique_name": 9022
+     "fdic_name_place": 3468,
+     "lei": 378,
+     "name": 27250,
+     "same_filer_duplicate": 1731,
+     "unique_name": 9019
     },
     "not_merged": {
      "gleif_has_lei_duplicate": 13,
      "gleif_paired_twice": 243,
-     "hq_state_conflict": 5475,
-     "jurisdiction_differs": 3940,
-     "key_on_several_sec": 2156,
+     "hq_state_conflict": 5480,
+     "jurisdiction_differs": 3937,
+     "key_on_several_sec": 2157,
      "lei_claimed_by_several_sec": 5,
-     "lei_not_in_gleif": 449,
-     "namesakes_contradicted": 1602,
+     "lei_not_in_gleif": 453,
+     "namesakes_contradicted": 1603,
      "only_non_us_namesakes": 777,
      "sec_states_lei": 20,
      "sec_states_several_leis": 0,
-     "several_gleif_candidates": 835,
+     "several_gleif_candidates": 834,
      "several_gleif_candidates_one_family": 49,
      "several_sec_candidates": 310
     },
     "changes": {
      "unmerged": 0,
-     "merged_new_or_moved": 96314
+     "merged_new_or_moved": 96317
     },
-    "sec_entities": 655108,
-    "gleif_entities": 431351,
+    "sec_entities": 655299,
+    "gleif_entities": 431459,
     "paired_twice_tiebreak": {
      "refused": 55,
      "won_by_legal_name": 210,
@@ -4294,8 +4406,8 @@
     "refusal_breakdown": {
      "hq_state_conflict": {
       "pattern": {
-       "us_vs_us_hq": 5298,
-       "us_vs_non_us_hq": 177
+       "us_vs_us_hq": 5301,
+       "us_vs_non_us_hq": 179
       },
       "examples": [
        "SEC CITICORP MORTGAGE SECURITIES INC [de_001sx3e5vw] US-DE O FALLON, MO | GLEIF CITICORP MORTGAGE SECURITIES, INC. [de_wa6bpts1w7] US-DE NEW YORK, NY",
@@ -4310,7 +4422,7 @@
      },
      "jurisdiction_differs": {
       "pattern": {
-       "sec_us_state_vs_gleif_us_state": 3622,
+       "sec_us_state_vs_gleif_us_state": 3619,
        "sec_us_state_vs_gleif_non_us": 318
       },
       "examples": [
@@ -4326,7 +4438,7 @@
      },
      "several_gleif_candidates": {
       "pattern": {
-       "several_families": 835
+       "several_families": 834
       },
       "examples": [
        "SEC First Security Bank [de_007h2z81wv] US-MS | GLEIF: First Security Bank US-AR; The First Security Bank US-KS; First Security Bank US-MT; First Security Bank US-IL",
@@ -4340,8 +4452,8 @@
     },
     "equal_legal_name_tiebreak": {
      "same_name_sec_group": 54,
-     "several_gleif_candidates": 565,
-     "several_sec_candidates": 939
+     "several_gleif_candidates": 566,
+     "several_sec_candidates": 937
     },
     "register_not_merged": {
      "cms_name_not_distinctive": 343,
@@ -4350,13 +4462,13 @@
      "cms_several_targets": 379,
      "cms_target_paired_twice": 190,
      "ein_hq_state_conflict": 1622,
-     "ein_name_differs": 2464,
-     "ein_on_several_sec": 757,
+     "ein_name_differs": 2466,
+     "ein_on_several_sec": 755,
      "ein_register_hq_state_conflict": 470,
      "ein_register_name_differs": 4297,
      "fdic_lei_not_in_gleif": 46,
      "fdic_namesake_contradicted": 31,
-     "fdic_namesakes_elsewhere": 4477,
+     "fdic_namesakes_elsewhere": 4474,
      "fdic_no_hq": 96,
      "fdic_several_targets": 169,
      "fdic_single_word_name": 597,
@@ -4368,7 +4480,7 @@
      "cms_providers": 18251,
      "dol_form5500": 700526,
      "fdic_institutions": 36577,
-     "fmcsa_census": 50840,
+     "fmcsa_census": 50995,
      "irs_eo_bmf": 141682
     },
     "register_refusal_examples": {
@@ -4513,23 +4625,23 @@
       "cms_providers BARNES-KASSON COUNTY HOSPITAL [de_acpgj7g06v] SUSQUEHANNA, PA | BARNES-KASSON COUNTY HOSPITAL [de_0yvt0z7gzq] SUSQUEHANNA, PA"
      ]
     },
-    "merged_total": 96314,
-    "survivors": 89460
+    "merged_total": 96317,
+    "survivors": 89467
    },
-   "seconds": 41.2,
+   "seconds": 43.6,
    "peak_rss_mb": 527
   },
   "match": {
    "stats": {
-    "parties_considered": 508105,
-    "parties_matchable": 468635,
-    "parties_with_no_candidate": 239808,
+    "parties_considered": 511420,
+    "parties_matchable": 471944,
+    "parties_with_no_candidate": 240615,
     "skipped": {
      "empty_key": 55,
      "government": 22026,
      "government_entity": 1790,
      "person": 16593,
-     "placeholder": 796
+     "placeholder": 802
     },
     "skipped_detail": {
      "government:administration_tail": 58,
@@ -4552,63 +4664,63 @@
      "person:title_or_suffix": 2119
     },
     "party_outcomes": {
-     "A:several_families_one_corroborated": 4908,
+     "A:several_families_one_corroborated": 4911,
      "A:spacing_one_family": 322,
-     "A:strict_one_family": 54415,
-     "B:name_pin": 9435,
-     "B:several_families_former_holder": 792,
-     "B:several_families_one_substantial": 8968,
-     "B:spacing_one_family": 349,
-     "B:strict_one_family": 46482,
+     "A:strict_one_family": 54429,
+     "B:name_pin": 9439,
+     "B:several_families_former_holder": 795,
+     "B:several_families_one_substantial": 8978,
+     "B:spacing_one_family": 353,
+     "B:strict_one_family": 47419,
      "C:many_families_corroborated_subset": 1359,
      "C:name_pin_compiled_list": 1882,
-     "C:several_families": 39715,
-     "C:spacing_one_family": 1184,
-     "C:strict_one_family": 52856,
-     "C:weak_pass": 2245,
-     "D:generic_single_word": 201,
-     "D:too_many_candidates": 1924,
+     "C:several_families": 40055,
+     "C:spacing_one_family": 1205,
+     "C:strict_one_family": 53999,
+     "C:weak_pass": 2255,
+     "D:generic_single_word": 204,
+     "D:too_many_candidates": 1934,
      "capped_C:compiled_list_name_only": 12831,
-     "no_candidate": 239808,
-     "register_namesakes_folded": 40007,
-     "register_namesakes_folded_same_state": 4755
+     "no_candidate": 240615,
+     "register_namesakes_folded": 39914,
+     "register_namesakes_folded_same_state": 4761
     },
     "matches_by_grade": {
-     "A": 59645,
-     "B": 55077,
-     "C": 173934
+     "A": 59662,
+     "B": 56035,
+     "C": 175958
     },
     "ab_event_predates_recorded_ownership": {
      "A": 1823,
-     "B": 5217
+     "B": 5230
     },
     "matches_by_grade_method": {
-     "A:name_address": 59645,
+     "A:name_address": 59662,
      "B:name_address": 1977,
-     "B:name_only": 53100,
-     "C:name_address": 14952,
-     "C:name_only": 158982
+     "B:name_only": 54058,
+     "C:name_address": 14949,
+     "C:name_only": 161009
     },
     "former_name_only": {
-     "former_only_not_qualifying": 4491,
-     "former_only_qualifying": 3089,
+     "former_only_not_qualifying": 4502,
+     "former_only_qualifying": 3167,
      "former_only_undated_established": 809
     },
     "contradictions": {
-     "B:established_name": 4883,
-     "B:established_single_word": 3483,
+     "B:established_name": 4908,
+     "B:established_single_word": 3486,
      "capped_C:gleif_other_name_non_us": 223,
-     "capped_C:non_us_affiliate": 1327,
+     "capped_C:non_us_affiliate": 1443,
      "capped_C:parenthetical": 384,
-     "capped_C:register_hq_state_differs": 7579,
-     "uncontradicted_member_preferred": 8109
+     "capped_C:register_hq_state_differs": 7580,
+     "uncontradicted_member_preferred": 8121
     },
     "v12_moved_B_to_C_by_source": {
      "aftermath_ftc_orders": 6,
      "bsee_incs": 36,
      "cfpb_enforcement": 1,
      "cftc_enforcement": 4,
-     "court_cases": 6,
+     "court_cases": 7,
      "cpsc_recalls": 15,
      "doj_press": 5,
      "dol_osha": 1,
@@ -4627,14 +4739,14 @@
      "openfda_enforcement": 12,
      "phmsa_enforcement": 122,
      "sam_exclusions": 1,
-     "sec_enforcement": 14
+     "sec_enforcement": 15
     },
-    "v12_moved_B_to_C": 1198,
+    "v12_moved_B_to_C": 1200,
     "v12_support": {
-     "family_name": 1260,
+     "family_name": 1262,
      "same_state": 221,
-     "ticker": 3057,
-     "top": 345
+     "ticker": 3078,
+     "top": 347
     },
     "v12_examples": [
      {
@@ -4894,17 +5006,17 @@
      "kept": 46
     },
     "one_substantial_set_aside": {
-     "adr": 170,
-     "duplicate": 2828,
-     "foreign": 2052,
-     "qualifier": 964,
-     "register": 6347,
-     "retired": 834,
+     "adr": 171,
+     "duplicate": 2851,
+     "foreign": 2064,
+     "qualifier": 972,
+     "register": 6334,
+     "retired": 836,
      "stale_affiliate": 142
     },
     "spacing_variants": {
-     "one_family": 1031,
-     "several_families": 310,
+     "one_family": 1042,
+     "several_families": 314,
      "several_families_examples": [
       "E I DUPONT DE NEMOURS / EI DUPONT DE NEMOURS / EI DUPONT DENEMOURS / EIDUPONT DE NEMOURS: 3 families: E I DUPONT DENEMOURS & CO [de_rfdarfpn78 sec_edgar legal]; E. I. DU PONT DE NEMOURS AND COMPANY [de_f0zv0zcwe8 gleif_lei former]; EI DU PONT DE NEMOURS & CO [de_r8yw8gr1k0 sec_edgar legal]",
       "JC PENNEY / JCPENNEY: 2 families: J C PENNEY CO INC [de_g0894z816s fdic_institutions legal]; J C PENNEY CO INC [de_v16wkz1gs0 sec_edgar former]; J C PENNEY CORP INC [de_vbpyzsmg1j sec_edgar legal]; J. C. PENNEY CORPORATION, INC. [de_tmarswvf8x gleif_lei legal]",
@@ -4920,9 +5032,9 @@
       "AGRI SERVICES OF BRUNSWICK: 3 families: AGRISERVICES OF BRUNSWICK LLC [de_7tvjzk0xyt dol_form5500 legal]; AGRISERVICES OF BRUNSWICK LLC [de_enkxtj10gd fmcsa_census legal]; AGRIServices of Brunswick, LLC [de_86tmzj6kj6 gleif_lei legal]"
      ]
     },
-    "national_association_rows": 2063,
-    "strict_keys_with_candidates": 65772,
-    "weak_names_with_candidates": 1384,
+    "national_association_rows": 2064,
+    "strict_keys_with_candidates": 66590,
+    "weak_names_with_candidates": 1393,
     "pins_applied": {
      "ALCOA": 53,
      "AMERICAN CYANAMID": 86,
@@ -4936,8 +5048,8 @@
      "BIOMET": 169,
      "C AND S WHOLESALE GROCERS": 342,
      "CARDINAL HEALTH": 313,
-     "CARDINAL HEALTH 200": 336,
-     "CATERPILLAR": 68,
+     "CARDINAL HEALTH 200": 337,
+     "CATERPILLAR": 69,
      "CEMEX": 28,
      "CHEVRON US": 195,
      "COOPERSURGICAL": 66,
@@ -4959,10 +5071,10 @@
      "LYONS MAGNUS": 105,
      "MEDLINE INDUSTRIES": 792,
      "MEDLINE INDUSTRIES LP NORTHFIELD": 822,
-     "MEDTRONIC": 127,
+     "MEDTRONIC": 128,
      "MEDTRONIC INC CARDIAC RHYTHM AND HEART FAILURE": 208,
      "MEDTRONIC PERFUSION SYSTEMS": 110,
-     "MEIJER": 48,
+     "MEIJER": 49,
      "NEWLY WEDS FOODS": 661,
      "PACIFIC GAS AND ELECTRIC": 22,
      "PACKAGING CORPORATION OF AMERICA": 20,
@@ -5045,34 +5157,34 @@
      "count": 0,
      "keys": {}
     },
-    "rows_written": 288656,
+    "rows_written": 291655,
     "changes": {
      "deleted": 0,
-     "inserted": 288656
+     "inserted": 291655
     }
    },
-   "seconds": 55.7,
-   "peak_rss_mb": 724
+   "seconds": 58.6,
+   "peak_rss_mb": 727
   },
   "families": {
    "stats": {
-    "stale_links_ignored": 29049,
-    "detached_by_stale": 16083,
+    "stale_links_ignored": 29031,
+    "detached_by_stale": 16076,
     "ultimate_direct_disagree": 588,
-    "graph_entities": 72983,
-    "slug_collisions": 6348,
+    "graph_entities": 72992,
+    "slug_collisions": 6389,
     "families_deleted": 0,
     "stale_kept_referenced": 0,
-    "families_written": 80671,
-    "members_written": 126132,
+    "families_written": 81595,
+    "members_written": 127065,
     "families_multi_member": 8006,
-    "families_single_with_match": 72665,
-    "families_with_ab_records": 35087,
+    "families_single_with_match": 73589,
+    "families_with_ab_records": 35406,
     "families_by_size": {
-     "1": 72665,
-     "2-9": 7162,
+     "1": 73589,
+     "2-9": 7161,
      "100+": 59,
-     "10-99": 785
+     "10-99": 786
     },
     "largest_families": [
      {
@@ -5098,7 +5210,7 @@
      {
       "family_id": "df_01wn4e45ex",
       "name": "CITIGROUP INC.",
-      "members": 433
+      "members": 434
      },
      {
       "family_id": "df_w5gak7hyrk",
@@ -5108,7 +5220,7 @@
      {
       "family_id": "df_m7z2fdehmc",
       "name": "BROOKFIELD CORPORATION",
-      "members": 354
+      "members": 357
      },
      {
       "family_id": "df_hq9s8g41kt",
@@ -5127,8 +5239,8 @@
      }
     ]
    },
-   "seconds": 3.8,
-   "peak_rss_mb": 724
+   "seconds": 4.3,
+   "peak_rss_mb": 727
   },
   "export": {
    "stats": {
@@ -5136,11 +5248,11 @@
     "skipped_missing_official_url": 3,
     "skipped_withdrawn": 0,
     "slugs_made_safe": 0,
-    "same_matter_groups": 106,
-    "same_matter_records_folded": 120,
-    "amount_removed_from_totals": 10123337479.93,
+    "same_matter_groups": 111,
+    "same_matter_records_folded": 125,
+    "amount_removed_from_totals": 10137876534.93,
     "same_matter_by_basis": {
-     "date_amount": 104,
+     "date_amount": 109,
      "doj_docket": 2
     },
     "same_matter_largest": [
@@ -5213,6 +5325,23 @@
       ]
      },
      {
+      "family": "BANK OF AMERICA CORPORATION",
+      "slug": "bank-of-america-corporation",
+      "agency": "OFAC",
+      "source": "ofac_enforcement",
+      "date": "2026-10-13",
+      "amount": 11662930.0,
+      "basis": "date_amount",
+      "record_ids": [
+       "ofac_enforcement:2651f0152f79b69d7857",
+       "ofac_enforcement:media-937231"
+      ],
+      "titles": [
+       "Bank of America, N.A.",
+       "Bank of America, N.A."
+      ]
+     },
+     {
       "family": "BETHLEHEM STEEL CORP /DE/",
       "slug": "bethlehem-steel-corp-de",
       "agency": "EPA",
@@ -5227,6 +5356,40 @@
       "titles": [
        "BETHLEHEM STEEL (RCRA)",
        "BETHLEHEM STEEL (SDWA)"
+      ]
+     },
+     {
+      "family": "EXTREME NETWORKS, INC.",
+      "slug": "extreme-networks-inc",
+      "agency": "OFAC",
+      "source": "ofac_enforcement",
+      "date": "2026-10-27",
+      "amount": 1529685.0,
+      "basis": "date_amount",
+      "record_ids": [
+       "ofac_enforcement:c52ecc8f54a410ac17ec",
+       "ofac_enforcement:media-937281"
+      ],
+      "titles": [
+       "Extreme Networks, Inc.",
+       "Extreme Networks, Inc."
+      ]
+     },
+     {
+      "family": "TRADESTATION SECURITIES, INC.",
+      "slug": "tradestation-securities-inc",
+      "agency": "OFAC",
+      "source": "ofac_enforcement",
+      "date": "2026-03-17",
+      "amount": 1110661.0,
+      "basis": "date_amount",
+      "record_ids": [
+       "ofac_enforcement:4a5ccc8f86bc724400cf",
+       "ofac_enforcement:media-935351"
+      ],
+      "titles": [
+       "TradeStation Securities, Inc.",
+       "TradeStation Securities, Inc."
       ]
      },
      {
@@ -5298,6 +5461,23 @@
       ]
      },
      {
+      "family": "PEGASUS WORLDWIDE LOGISTICS, INC.",
+      "slug": "pegasus-worldwide-logistics-inc",
+      "agency": "OFAC",
+      "source": "ofac_enforcement",
+      "date": "2026-10-09",
+      "amount": 175015.0,
+      "basis": "date_amount",
+      "record_ids": [
+       "ofac_enforcement:1fe1af05b8d936e5358d",
+       "ofac_enforcement:media-937206"
+      ],
+      "titles": [
+       "Pegasus Worldwide Logistics",
+       "Pegasus Worldwide Logistics"
+      ]
+     },
+     {
       "family": "UniFirst Corporation",
       "slug": "unifirst-corporation",
       "agency": "EPA",
@@ -5332,99 +5512,29 @@
        "University of Kansas to Pay $144,000 to Settle EEOC Retaliation Discrimination Lawsuit",
        "University of Kansas to Pay $144,000 to Settle EEOC Retaliation Discrimination Lawsuit"
       ]
-     },
-     {
-      "family": "INTERSTATE BRANDS CORP/DE",
-      "slug": "interstate-brands-corp-de",
-      "agency": "EPA",
-      "source": "epa_echo_cases",
-      "date": "2001-09-28",
-      "amount": 140625.0,
-      "basis": "date_amount",
-      "record_ids": [
-       "epa_echo_cases:1800002052",
-       "epa_echo_cases:53787"
-      ],
-      "titles": [
-       "INTERSTATE BRANDS CORPORATION (NC)",
-       "INTERSTATE BRANDS CORPORATION (National Case) (NC)"
-      ]
-     },
-     {
-      "family": "Premier Tool & Die Cast Corp.",
-      "slug": "premier-tool-and-die-cast-corp",
-      "agency": "OSHA",
-      "source": "dol_osha",
-      "date": "2014-12-01",
-      "amount": 140000.0,
-      "basis": "date_amount",
-      "record_ids": [
-       "dol_osha:339996357",
-       "dol_osha:340095074"
-      ],
-      "titles": [
-       "PREMIER TOOL & DIE CAST CORPORATION",
-       "PREMIER TOOL & DIE CAST CORPORATION"
-      ]
-     },
-     {
-      "family": "OXBOW CALCINING LLC",
-      "slug": "oxbow-calcining-llc",
-      "agency": "EPA",
-      "source": "epa_echo_cases",
-      "date": "2012-05-02",
-      "amount": 66666.0,
-      "basis": "date_amount",
-      "record_ids": [
-       "epa_echo_cases:3000017423",
-       "epa_echo_cases:3000017436",
-       "epa_echo_cases:3000017450"
-      ],
-      "titles": [
-       "Oxbow Calcining LLC",
-       "Oxbow Calcining LLC",
-       "Oxbow Calcining LLC"
-      ]
-     },
-     {
-      "family": "LOUISIANA-PACIFIC CORPORATION",
-      "slug": "louisiana-pacific-corporation",
-      "agency": "EPA",
-      "source": "epa_echo_cases",
-      "date": "1986-09-29",
-      "amount": 120000.0,
-      "basis": "date_amount",
-      "record_ids": [
-       "epa_echo_cases:25664",
-       "epa_echo_cases:26508"
-      ],
-      "titles": [
-       "LOUISIANA PACIFIC CORP.",
-       "LOUISIANA PACIFIC CORPORATION"
-      ]
      }
     ],
-    "search_names": 91509,
+    "search_names": 93089,
     "search_names_unindexable": 110,
-    "files_planned": 2634,
+    "files_planned": 2637,
     "page_families": 500,
-    "tail_families": 74382,
-    "page_records": 42732,
-    "tail_records": 64254,
-    "page_records_confirmed": 41243,
-    "tail_records_confirmed": 50574,
+    "tail_families": 75315,
+    "page_records": 42751,
+    "tail_records": 65207,
+    "page_records_confirmed": 41261,
+    "tail_records_confirmed": 51523,
     "summaries": 15049,
-    "possible_matches": 172296,
-    "search_shards": 808,
-    "files_written": 2634,
-    "bytes_written": 478494707,
+    "possible_matches": 174318,
+    "search_shards": 811,
+    "files_written": 2637,
+    "bytes_written": 482459844,
     "largest_file": {
      "path": "api/v1/company/ford-motor-company.json",
-     "bytes": 1878907
+     "bytes": 1878885
     }
    },
-   "seconds": 27.8,
-   "peak_rss_mb": 1448
+   "seconds": 29.7,
+   "peak_rss_mb": 1461
   },
   "audit": {
    "stats": {
@@ -5438,33 +5548,33 @@
      "B:one_substantial": 40
     },
     "families": 178,
-    "bytes": 691478
+    "bytes": 691285
    },
-   "seconds": 46.9,
-   "peak_rss_mb": 1448
+   "seconds": 48.7,
+   "peak_rss_mb": 1461
   }
  },
  "summary": {
   "tables": {
    "source": 53,
-   "entity": 2034335,
-   "entity_identifier": 2446424,
-   "entity_name": 2211955,
-   "ownership_link": 127326,
-   "record": 429077,
-   "record_party": 678973,
-   "capture": 466
+   "entity": 2034789,
+   "entity_identifier": 2447005,
+   "entity_name": 2212450,
+   "ownership_link": 127329,
+   "record": 430585,
+   "record_party": 682229,
+   "capture": 516
   },
   "entity_kinds": [
    {
     "entity_kind": "company",
     "status": "active",
-    "n": 1109965
+    "n": 1110222
    },
    {
     "entity_kind": "unknown",
     "status": "active",
-    "n": 574756
+    "n": 574945
    },
    {
     "entity_kind": "nonprofit",
@@ -5474,22 +5584,22 @@
    {
     "entity_kind": "company",
     "status": "merged",
-    "n": 61824
+    "n": 61825
    },
    {
     "entity_kind": "fund",
     "status": "active",
-    "n": 52449
+    "n": 52430
    },
    {
     "entity_kind": "company",
     "status": "inactive",
-    "n": 43096
+    "n": 43100
    },
    {
     "entity_kind": "unknown",
     "status": "merged",
-    "n": 30654
+    "n": 30656
    },
    {
     "entity_kind": "government",
@@ -5499,7 +5609,7 @@
    {
     "entity_kind": "fund",
     "status": "inactive",
-    "n": 5997
+    "n": 6017
    },
    {
     "entity_kind": "fund",
@@ -5536,16 +5646,16 @@
    {
     "source_id": "fdic_institutions",
     "entities": 36577,
-    "merged": 6228
+    "merged": 6231
    },
    {
     "source_id": "fmcsa_census",
-    "entities": 50840,
+    "entities": 50995,
     "merged": 0
    },
    {
     "source_id": "gleif_lei",
-    "entities": 431351,
+    "entities": 431459,
     "merged": 0
    },
    {
@@ -5555,40 +5665,40 @@
    },
    {
     "source_id": "sec_edgar",
-    "entities": 655108,
+    "entities": 655299,
     "merged": 38378
    }
   ],
   "link_kinds": [
    {
     "link_kind": "branch_of",
-    "n": 722,
-    "open_ended": 722
+    "n": 724,
+    "open_ended": 724
    },
    {
     "link_kind": "direct_parent",
-    "n": 66946,
-    "open_ended": 53368
+    "n": 66945,
+    "open_ended": 53367
    },
    {
     "link_kind": "successor_of",
-    "n": 3387,
-    "open_ended": 3387
+    "n": 3395,
+    "open_ended": 3395
    },
    {
     "link_kind": "ultimate_parent",
-    "n": 56271,
-    "open_ended": 56234
+    "n": 56265,
+    "open_ended": 56228
    }
   ],
   "record_status": [
    {
     "status": null,
-    "n": 199876
+    "n": 201050
    },
    {
     "status": "Closed",
-    "n": 103228
+    "n": 103227
    },
    {
     "status": "Terminated",
@@ -5604,7 +5714,7 @@
    },
    {
     "status": "Active",
-    "n": 7516
+    "n": 7528
    },
    {
     "status": "CLOSED",
@@ -5616,7 +5726,7 @@
    },
    {
     "status": "closed",
-    "n": 2343
+    "n": 2608
    },
    {
     "status": "Complaint Filed/AO Issued",
@@ -5624,7 +5734,7 @@
    },
    {
     "status": "Open",
-    "n": 1630
+    "n": 1659
    },
    {
     "status": "Concluded",
@@ -5640,7 +5750,7 @@
    },
    {
     "status": "open",
-    "n": 1008
+    "n": 1037
    }
   ],
   "records_by_source": [
@@ -5683,13 +5793,13 @@
    {
     "source_id": "court_cases",
     "record_type": "court_case_civil",
-    "n": 3100,
+    "n": 3363,
     "withdrawn": 0
    },
    {
     "source_id": "court_cases",
     "record_type": "court_case_criminal",
-    "n": 251,
+    "n": 282,
     "withdrawn": 0
    },
    {
@@ -5725,7 +5835,7 @@
    {
     "source_id": "doj_press",
     "record_type": "press_release",
-    "n": 4467,
+    "n": 4468,
     "withdrawn": 0
    },
    {
@@ -5749,7 +5859,7 @@
    {
     "source_id": "eeoc_press",
     "record_type": "press_release",
-    "n": 1786,
+    "n": 1787,
     "withdrawn": 0
    },
    {
@@ -5779,7 +5889,7 @@
    {
     "source_id": "fcc_enforcement",
     "record_type": "enforcement_document",
-    "n": 19,
+    "n": 20,
     "withdrawn": 0
    },
    {
@@ -5857,7 +5967,7 @@
    {
     "source_id": "hhs_oig_enforcement",
     "record_type": "corporate_integrity_agreement",
-    "n": 332,
+    "n": 331,
     "withdrawn": 0
    },
    {
@@ -5887,19 +5997,19 @@
    {
     "source_id": "nhtsa_recalls",
     "record_type": "recall",
-    "n": 15513,
+    "n": 15515,
     "withdrawn": 0
    },
    {
     "source_id": "nlrb_cases",
     "record_type": "charge_filed",
-    "n": 1730,
+    "n": 1759,
     "withdrawn": 0
    },
    {
     "source_id": "nrc_enforcement",
     "record_type": "enforcement_action",
-    "n": 573,
+    "n": 510,
     "withdrawn": 0
    },
    {
@@ -5917,7 +6027,7 @@
    {
     "source_id": "ofac_enforcement",
     "record_type": "enforcement_action",
-    "n": 345,
+    "n": 353,
     "withdrawn": 0
    },
    {
@@ -5941,19 +6051,19 @@
    {
     "source_id": "sam_exclusions",
     "record_type": "exclusion",
-    "n": 7420,
+    "n": 7432,
     "withdrawn": 0
    },
    {
     "source_id": "sec_enforcement",
     "record_type": "administrative_proceeding",
-    "n": 6019,
+    "n": 6976,
     "withdrawn": 0
    },
    {
     "source_id": "sec_enforcement",
     "record_type": "litigation_release",
-    "n": 4844,
+    "n": 5110,
     "withdrawn": 0
    },
    {
@@ -5965,7 +6075,7 @@
    {
     "source_id": "state_ag_press",
     "record_type": "state_ag_action",
-    "n": 16,
+    "n": 17,
     "withdrawn": 0
    },
    {
@@ -5978,7 +6088,7 @@
   "record_years": [
    {
     "decade": null,
-    "n": 76933,
+    "n": 76927,
     "penalties": 28483250.0
    },
    {
@@ -5993,7 +6103,7 @@
    },
    {
     "decade": "1970s",
-    "n": 1589,
+    "n": 1590,
     "penalties": 69042939.0
    },
    {
@@ -6003,23 +6113,23 @@
    },
    {
     "decade": "1990s",
-    "n": 39468,
-    "penalties": 1634212598.0
+    "n": 39716,
+    "penalties": 1633134598.0
    },
    {
     "decade": "2000s",
-    "n": 72786,
-    "penalties": 4257463091.0
+    "n": 72790,
+    "penalties": 4257293091.0
    },
    {
     "decade": "2010s",
-    "n": 107031,
+    "n": 108085,
     "penalties": 110489439655.0
    },
    {
     "decade": "2020s",
-    "n": 116945,
-    "penalties": 33469603386.0
+    "n": 117152,
+    "penalties": 33761972441.0
    },
    {
     "decade": "3020s",
@@ -6035,8 +6145,8 @@
    },
    {
     "role": "defendant",
-    "n": 219406,
-    "names": 146061
+    "n": 220133,
+    "names": 146506
    },
    {
     "role": "distributor",
@@ -6045,8 +6155,8 @@
    },
    {
     "role": "facility",
-    "n": 165181,
-    "names": 106849
+    "n": 165119,
+    "names": 106833
    },
    {
     "role": "importer",
@@ -6060,23 +6170,23 @@
    },
    {
     "role": "manufacturer",
-    "n": 25699,
+    "n": 25701,
     "names": 4197
    },
    {
     "role": "mentioned",
-    "n": 2300,
-    "names": 1389
+    "n": 2301,
+    "names": 1390
    },
    {
     "role": "relief_defendant",
-    "n": 464,
+    "n": 466,
     "names": 373
    },
    {
     "role": "respondent",
-    "n": 257780,
-    "names": 107894
+    "n": 260366,
+    "names": 108814
    },
    {
     "role": "retailer",
@@ -6086,15 +6196,15 @@
   ],
   "name_overlap": [
    {
-    "party_names": 243644,
-    "names_in_registry": 65010,
-    "names_unique_in_registry": 42578
+    "party_names": 244898,
+    "names_in_registry": 65831,
+    "names_unique_in_registry": 43247
    }
   ],
   "sec_lei_in_gleif": [
    {
-    "sec_lei_values": 821,
-    "also_in_gleif": 378
+    "sec_lei_values": 827,
+    "also_in_gleif": 380
    }
   ],
   "echo_sec_name_overlap": [
@@ -6318,14 +6428,14 @@
     "official_url": "https://www.dol.gov/agencies/whd/data"
    },
    {
-    "record_id": "doj_press:2b100601-b675-4978-a853-1f0e13314c19",
-    "title": "Greek Shipping Company Sentenced to Pay $2 Million Fine for Concealing Discharges of Oily Waste into Ocean",
+    "record_id": "eeoc_press:9d885b9f576342b89a6d",
+    "title": "Proper 21 to Pay $60,000 in EEOC Pregnancy Discrimination Suit",
     "status": null,
-    "event_date": "2026-12-17",
+    "event_date": "2026-12-18",
     "resolved_date": null,
-    "amount_usd": 2000000.0,
-    "name_as_written": "Greek Shipping Company",
-    "official_url": "https://www.justice.gov/opa/pr/greek-shipping-company-sentenced-pay-2-million-fine-concealing-discharges-oily-waste-ocean"
+    "amount_usd": 60000.0,
+    "name_as_written": "Proper Ventures, LLC",
+    "official_url": "https://www.eeoc.gov/newsroom/proper-21-pay-60000-eeoc-pregnancy-discrimination-suit"
    },
    {
     "record_id": "doj_press:e26f947e-53b5-44a0-b605-0330515731e8",
@@ -6338,6 +6448,16 @@
     "official_url": "https://www.justice.gov/opa/pr/block-inc-agrees-964m-penalty-following-anti-money-laundering-compliance-failures-resulted"
    },
    {
+    "record_id": "doj_press:e9f57532-d827-489b-bd6f-42912a8886f6",
+    "title": "Greek Shipping Company Sentenced to Pay $2 Million Fine for Concealing Discharges of Oily Waste into Ocean",
+    "status": null,
+    "event_date": "2026-12-17",
+    "resolved_date": null,
+    "amount_usd": 2000000.0,
+    "name_as_written": "Greek Shipping Company",
+    "official_url": "https://www.justice.gov/usao-edpa/pr/greek-shipping-company-sentenced-pay-2-million-fine-concealing-discharges-oily-waste"
+   },
+   {
     "record_id": "doj_press:c10b4f35-175f-421f-a188-49b99188e958",
     "title": "Sattler Corp Pays Nearly $1.6 Million to Resolve Allegations It Improperly Obtained A PPP Loan",
     "status": null,
@@ -6346,16 +6466,6 @@
     "amount_usd": 1600000.0,
     "name_as_written": "Sattler Corp",
     "official_url": "https://www.justice.gov/usao-wdnc/pr/sattler-corp-pays-nearly-16-million-resolve-allegations-it-improperly-obtained-ppp"
-   },
-   {
-    "record_id": "eeoc_press:e390edae14d809b6e257",
-    "title": "Viscofan USA to Pay $382,500 to Resolve Federal Race and National Origin Discrimination Charges",
-    "status": null,
-    "event_date": "2026-12-10",
-    "resolved_date": null,
-    "amount_usd": 382500.0,
-    "name_as_written": "Sausage casing manufacturer Viscofan USA Inc.",
-    "official_url": "https://www.eeoc.gov/newsroom/viscofan-usa-pay-382500-resolve-federal-race-and-national-origin-discrimination-charges"
    }
   ]
  },
@@ -6364,8 +6474,8 @@
    {
     "grade": "A",
     "method": "name_address",
-    "n": 59645,
-    "records": 51562
+    "n": 59662,
+    "records": 51578
    },
    {
     "grade": "B",
@@ -6376,20 +6486,20 @@
    {
     "grade": "B",
     "method": "name_only",
-    "n": 53100,
-    "records": 45604
+    "n": 54058,
+    "records": 46195
    },
    {
     "grade": "C",
     "method": "name_address",
-    "n": 14952,
-    "records": 11715
+    "n": 14949,
+    "records": 11713
    },
    {
     "grade": "C",
     "method": "name_only",
-    "n": 158982,
-    "records": 92306
+    "n": 161009,
+    "records": 93046
    }
   ],
   "confirmed_by_source": [
@@ -6444,26 +6554,26 @@
    {
     "source_id": "court_cases",
     "agency": "DOJ",
-    "records": 941,
-    "confirmed": 177
+    "records": 1058,
+    "confirmed": 200
    },
    {
     "source_id": "court_cases",
     "agency": "EEOC",
-    "records": 765,
-    "confirmed": 249
+    "records": 875,
+    "confirmed": 279
    },
    {
     "source_id": "court_cases",
     "agency": "FTC",
-    "records": 956,
-    "confirmed": 127
+    "records": 988,
+    "confirmed": 128
    },
    {
     "source_id": "court_cases",
     "agency": "SEC",
-    "records": 275,
-    "confirmed": 60
+    "records": 310,
+    "confirmed": 68
    },
    {
     "source_id": "cpsc_penalties",
@@ -6498,7 +6608,7 @@
    {
     "source_id": "doj_press",
     "agency": "DOJ",
-    "records": 4467,
+    "records": 4468,
     "confirmed": 452
    },
    {
@@ -6522,14 +6632,14 @@
    {
     "source_id": "eeoc_press",
     "agency": "EEOC",
-    "records": 1786,
+    "records": 1787,
     "confirmed": 519
    },
    {
     "source_id": "epa_echo_cases",
     "agency": "EPA",
     "records": 137400,
-    "confirmed": 19776
+    "confirmed": 19787
    },
    {
     "source_id": "fastdol_cross_agency",
@@ -6540,7 +6650,7 @@
    {
     "source_id": "fcc_enforcement",
     "agency": "FCC",
-    "records": 52,
+    "records": 53,
     "confirmed": 4
    },
    {
@@ -6582,8 +6692,8 @@
    {
     "source_id": "hhs_oig_enforcement",
     "agency": "HHS-OIG",
-    "records": 1220,
-    "confirmed": 159
+    "records": 1219,
+    "confirmed": 158
    },
    {
     "source_id": "hhs_oig_leie",
@@ -6606,19 +6716,19 @@
    {
     "source_id": "nhtsa_recalls",
     "agency": "NHTSA",
-    "records": 15513,
+    "records": 15515,
     "confirmed": 5993
    },
    {
     "source_id": "nlrb_cases",
     "agency": "NLRB",
-    "records": 1730,
-    "confirmed": 576
+    "records": 1759,
+    "confirmed": 591
    },
    {
     "source_id": "nrc_enforcement",
     "agency": "NRC",
-    "records": 573,
+    "records": 510,
     "confirmed": 0
    },
    {
@@ -6636,8 +6746,8 @@
    {
     "source_id": "ofac_enforcement",
     "agency": "OFAC",
-    "records": 345,
-    "confirmed": 100
+    "records": 353,
+    "confirmed": 105
    },
    {
     "source_id": "ofccp_conciliation",
@@ -6649,7 +6759,7 @@
     "source_id": "openfda_enforcement",
     "agency": "FDA",
     "records": 65026,
-    "confirmed": 26078
+    "confirmed": 26079
    },
    {
     "source_id": "phmsa_enforcement",
@@ -6660,14 +6770,14 @@
    {
     "source_id": "sam_exclusions",
     "agency": "GSA",
-    "records": 7420,
+    "records": 7432,
     "confirmed": 114
    },
    {
     "source_id": "sec_enforcement",
     "agency": "SEC",
-    "records": 10863,
-    "confirmed": 3577
+    "records": 12086,
+    "confirmed": 4091
    },
    {
     "source_id": "sec_fcpa_cases",
@@ -6696,7 +6806,7 @@
    {
     "source_id": "state_ag_press",
     "agency": "WA AG",
-    "records": 3,
+    "records": 4,
     "confirmed": 0
    },
    {
@@ -6751,7 +6861,7 @@
     "family_id": "df_78hbe7fx6x",
     "display_name": "GENERAL MOTORS COMPANY",
     "slug": "general-motors-company",
-    "record_count": 667,
+    "record_count": 668,
     "penalty_total_usd": 661850.0,
     "members": 80
    },
@@ -6807,7 +6917,7 @@
     "family_id": "df_hxg788abnk",
     "display_name": "Medtronic, Inc.",
     "slug": "medtronic-inc",
-    "record_count": 444,
+    "record_count": 445,
     "penalty_total_usd": 49812000.0,
     "members": 1
    },
@@ -6879,7 +6989,7 @@
     "family_id": "df_t38jvvrknp",
     "display_name": "Cardinal Health 200, LLC",
     "slug": "cardinal-health-200-llc",
-    "record_count": 336,
+    "record_count": 337,
     "penalty_total_usd": 0.0,
     "members": 1
    },
@@ -7029,889 +7139,14 @@
    }
   ],
   "audit_flagged_counts": {
-   "A": 2259,
-   "B": 8783,
-   "C": 44283
+   "A": 2260,
+   "B": 8841,
+   "C": 44742
   },
   "audit_sample": {
-   "A": [
-    {
-     "party": "APPLE REHAB CROMWELL",
-     "party_role": "respondent",
-     "case_title": "Fine: APPLE REHAB CROMWELL",
-     "case_date": "2024-04-09",
-     "penalty_usd": 16801.0,
-     "entity": "RIDGEVIEW HEALTH CARE CENTER INC.",
-     "entity_id": "de_x8zjygd80e",
-     "entity_status": "active",
-     "hq_city": "CROMWELL",
-     "hq_state": "CT",
-     "jurisdiction": null,
-     "method": "name_address",
-     "confidence": 0.9,
-     "evidence": "one candidate family, corroborated: trading name 'APPLE REHAB CROMWELL' of [de_x8zjygd80e]; party's own address CROMWEL\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "cms_nursing_penalties:fine-5520",
-     "party_seq": 0,
-     "entity_sources": [
-      "cms_providers"
-     ],
-     "entity_identifiers": [
-      "ccn:075380"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "MERCY RETIREMENT & CARE CENTER",
-     "party_role": "respondent",
-     "case_title": "Fine: MERCY RETIREMENT & CARE CENTER",
-     "case_date": "2026-10-08",
-     "penalty_usd": 14380.0,
-     "entity": "MERCY RETIREMENT AND CARE CENTER",
-     "entity_id": "de_1rwbmba18y",
-     "entity_status": "active",
-     "hq_city": "Oakland",
-     "hq_state": "CA",
-     "jurisdiction": "US-CA",
-     "method": "name_address",
-     "confidence": 0.9,
-     "evidence": "one candidate family, corroborated: legal name 'MERCY RETIREMENT AND CARE CENTER' of [de_1rwbmba18y] (merged duplicate \u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "cms_nursing_penalties:fine-146903",
-     "party_seq": 0,
-     "entity_sources": [
-      "cms_providers",
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:5493009GSYWQPHF26J67",
-      "ccn:555189"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "ANDERSON DEVELOPMENT CO.",
-     "party_role": "defendant",
-     "case_title": "ANDERSON DEVELOPMENT CO.",
-     "case_date": "1991-09-19",
-     "penalty_usd": null,
-     "entity": "ANDERSON DEVELOPMENT COMPANY",
-     "entity_id": "de_671w99s7gq",
-     "entity_status": "active",
-     "hq_city": "ADRIAN",
-     "hq_state": "MI",
-     "jurisdiction": null,
-     "method": "name_address",
-     "confidence": 0.9,
-     "evidence": "one candidate family, corroborated: legal name 'ANDERSON DEVELOPMENT COMPANY' of [de_671w99s7gq]; facility 'ANDERSON DE\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:27448",
-     "party_seq": 0,
-     "entity_sources": [
-      "dol_form5500"
-     ],
-     "entity_identifiers": [
-      "ein:381863213"
-     ],
-     "case_facilities": [
-      "ADRIAN, MI 49221"
-     ]
-    },
-    {
-     "party": "NEWPORT MEAT SOUTHERN CALIFORNIA, INC.",
-     "party_role": "respondent",
-     "case_title": "NEWPORT MEAT SOUTHERN CALIFORNIA, INC.",
-     "case_date": null,
-     "penalty_usd": null,
-     "entity": "NEWPORT MEAT SOUTHERN CALIFORNIA INC",
-     "entity_id": "de_5rkrkwcf2c",
-     "entity_status": "active",
-     "hq_city": "IRVINE",
-     "hq_state": "CA",
-     "jurisdiction": null,
-     "method": "name_address",
-     "confidence": 0.9,
-     "evidence": "one candidate family, corroborated: legal name 'NEWPORT MEAT SOUTHERN CALIFORNIA INC' of [de_5rkrkwcf2c]; party's own a\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "fastdol_cross_agency:86a66cef2c13af408865",
-     "party_seq": 0,
-     "entity_sources": [
-      "fmcsa_census"
-     ],
-     "entity_identifiers": [
-      "usdot:1819723"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "Manzana Products Co., Inc.",
-     "party_role": "respondent",
-     "case_title": "Class II recall F-1643-2017: Trader Joe's First Crush Unsweetened Gravenstein A\u2026",
-     "case_date": "2017-02-24",
-     "penalty_usd": null,
-     "entity": "Manzana Products Co., Inc.",
-     "entity_id": "de_3dz2jjv19g",
-     "entity_status": "active",
-     "hq_city": "Sebastopol",
-     "hq_state": "CA",
-     "jurisdiction": "US-CA",
-     "method": "name_address",
-     "confidence": 0.9,
-     "evidence": "one candidate family, corroborated: legal name 'Manzana Products Co., Inc.' of [de_3dz2jjv19g]; party's own address Seb\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "openfda_enforcement:F-1643-2017",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:254900C6T2OIW0Q8GK15"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "Merchants Bank of California, National Association",
-     "party_role": "respondent",
-     "case_title": "Merchants Bank of California, National Association",
-     "case_date": "2010-06-23",
-     "penalty_usd": null,
-     "entity": "Merchants Bank of California, National Association",
-     "entity_id": "de_7sjcg413dm",
-     "entity_status": "inactive",
-     "hq_city": "Carson",
-     "hq_state": "CA",
-     "jurisdiction": null,
-     "method": "name_address",
-     "confidence": 0.9,
-     "evidence": "one candidate family, corroborated: legal name 'Merchants Bank of California, National Association' of [de_7sjcg413dm];\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "occ_enforcement:AA-WE-10-37-C-D-434f3a9e",
-     "party_seq": 0,
-     "entity_sources": [
-      "fdic_institutions"
-     ],
-     "entity_identifiers": [
-      "fdic_cert:27477",
-      "rssd:1377521"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "MOUNTAIN F. ENTERPRISES INC.",
-     "party_role": "respondent",
-     "case_title": "MOUNTAIN F. ENTERPRISES INC.",
-     "case_date": null,
-     "penalty_usd": null,
-     "entity": "MOUNTAIN F ENTERPRISES INC",
-     "entity_id": "de_ak3p7t90rn",
-     "entity_status": "active",
-     "hq_city": "PLACERVILLE",
-     "hq_state": "CA",
-     "jurisdiction": null,
-     "method": "name_address",
-     "confidence": 0.85,
-     "evidence": "2 candidate families, only this one corroborated; the other 1 located elsewhere (de_dq49b753b0): legal name 'MOUNTAIN F\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "fastdol_cross_agency:33c8597f7889ba0557c7",
-     "party_seq": 0,
-     "entity_sources": [
-      "fmcsa_census"
-     ],
-     "entity_identifiers": [
-      "usdot:2511135"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "Lubricating Specialties Company (Pico Rivera)",
-     "party_role": "defendant",
-     "case_title": "Lubricating Specialties Company (Pico Rivera)",
-     "case_date": "2009-09-30",
-     "penalty_usd": null,
-     "entity": "Lubricating Specialties Co",
-     "entity_id": "de_7gfc2wh706",
-     "entity_status": "active",
-     "hq_city": "PICO RIVERA",
-     "hq_state": "CA",
-     "jurisdiction": null,
-     "method": "name_address",
-     "confidence": 0.9,
-     "evidence": "one candidate family, corroborated: legal name 'Lubricating Specialties Co' of [de_7gfc2wh706]; facility 'LUBRICATING S\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:1800032200",
-     "party_seq": 0,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0001302072"
-     ],
-     "case_facilities": [
-      "PICO RIVERA, CA 90660"
-     ]
-    },
-    {
-     "party": "Pavilion Health Center at Brightmore",
-     "party_role": "respondent",
-     "case_title": "Fine: Pavilion Health Center at Brightmore",
-     "case_date": "2025-12-09",
-     "penalty_usd": 16985.0,
-     "entity": "LIBERTY HEALTHCARE GROUP LLC",
-     "entity_id": "de_f4kjvbqg9z",
-     "entity_status": "active",
-     "hq_city": "Charlotte",
-     "hq_state": "NC",
-     "jurisdiction": null,
-     "method": "name_address",
-     "confidence": 0.9,
-     "evidence": "one candidate family, corroborated: trading name 'Pavilion Health Center at Brightmore' of [de_f4kjvbqg9z]; party's own\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "cms_nursing_penalties:fine-136096",
-     "party_seq": 0,
-     "entity_sources": [
-      "cms_providers"
-     ],
-     "entity_identifiers": [
-      "ccn:345563"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "Lone Star Heat Treating Corp",
-     "party_role": "defendant",
-     "case_title": "Lone Star Heat Treating Corp",
-     "case_date": "2014-02-20",
-     "penalty_usd": 28300.0,
-     "entity": "LONE STAR HEAT TREATING CORP",
-     "entity_id": "de_n1vqy2h9xx",
-     "entity_status": "active",
-     "hq_city": "HOUSTON",
-     "hq_state": "TX",
-     "jurisdiction": null,
-     "method": "name_address",
-     "confidence": 0.9,
-     "evidence": "one candidate family, corroborated: legal name 'LONE STAR HEAT TREATING CORP' of [de_n1vqy2h9xx]; facility 'LONE STAR H\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:3400222254",
-     "party_seq": 0,
-     "entity_sources": [
-      "dol_form5500"
-     ],
-     "entity_identifiers": [
-      "ein:741063803"
-     ],
-     "case_facilities": [
-      "HOUSTON, TX 77026-4301"
-     ]
-    }
-   ],
-   "B": [
-    {
-     "party": "Stryker GmbH",
-     "party_role": "respondent",
-     "case_title": "Class II recall Z-2219-2024: Stryker Hoffman LRF Wire Tensioner REF 4933-9-100,\u2026",
-     "case_date": "2024-05-09",
-     "penalty_usd": null,
-     "entity": "STRYKER CORPORATION",
-     "entity_id": "de_9f5zv4kndm",
-     "entity_status": "active",
-     "hq_city": "PORTAGE",
-     "hq_state": "MI",
-     "jurisdiction": "US-MI",
-     "method": "name_only",
-     "confidence": 0.7,
-     "evidence": "2 candidate families, one substantial (ticker SYK); 1 same-named single filings treated as duplicates (de_p593h6pvwx): \u2026",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "openfda_enforcement:Z-2219-2024",
-     "party_seq": 0,
-     "entity_sources": [
-      "dol_form5500",
-      "gleif_lei",
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "lei:5493002F0SC4JTBU5137",
-      "cik:0000310764",
-      "ein:381239739",
-      "ticker:SYK"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "Rinker Materials Of Florida, Inc.",
-     "party_role": "respondent",
-     "case_title": "Rinker Materials Of Florida, Inc., assessed violations at FEC QUARRY (mine 0800\u2026",
-     "case_date": "2008-08-14",
-     "penalty_usd": 46447.0,
-     "entity": "AVE MARIA RINKER MATERIALS LLC",
-     "entity_id": "de_thbdj6hazw",
-     "entity_status": "active",
-     "hq_city": "WEST PALM BEACH",
-     "hq_state": "FL",
-     "jurisdiction": null,
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (RINKER FLORIDA): trading name 'RINKER MATERIALS OF FLORIDA INC' of [de_thbdj6ha\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "msha_assessed:0800519-L17691",
-     "party_seq": 0,
-     "entity_sources": [
-      "fmcsa_census"
-     ],
-     "entity_identifiers": [
-      "usdot:1468958"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "Medline Industries, LP",
-     "party_role": "respondent",
-     "case_title": "Class I recall Z-1728-2026: Medline medical convenience kits, containing NAMIC \u2026",
-     "case_date": "2026-02-27",
-     "penalty_usd": null,
-     "entity": "MEDLINE INDUSTRIES, INC.",
-     "entity_id": "de_v4bf8ff5vm",
-     "entity_status": "active",
-     "hq_city": "Northfield",
-     "hq_state": "IL",
-     "jurisdiction": "US-IL",
-     "method": "name_only",
-     "confidence": 0.75,
-     "evidence": "curated name pin: Medline Industries of Northfield, Illinois, the medical supply maker; the register holds it under its\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "openfda_enforcement:Z-1728-2026",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:BFU6OK7LIKHO5ZXU3397"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "ANHEUSER-BUSCH COMPANIES, INC.",
-     "party_role": "defendant",
-     "case_title": "CITY INDUSTRIES, INC. ET. AL.",
-     "case_date": "1990-09-28",
-     "penalty_usd": null,
-     "entity": "ANHEUSER-BUSCH COMPANIES, LLC",
-     "entity_id": "de_hyn291f7g5",
-     "entity_status": "active",
-     "hq_city": "WILMINGTON",
-     "hq_state": "DE",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (ANHEUSER BUSCH COMPANIES): legal name 'ANHEUSER-BUSCH COMPANIES, LLC' of [de_hy\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "epa_echo_cases:20645",
-     "party_seq": 25,
-     "entity_sources": [
-      "gleif_lei",
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "lei:5493002J2SVENP0PVK27",
-      "cik:0000310569",
-      "ein:431162835"
-     ],
-     "case_facilities": [
-      "WINTER PARK, FL 32792"
-     ]
-    },
-    {
-     "party": "C & S Wholesale Grocers, Inc.",
-     "party_role": "respondent",
-     "case_title": "Class II recall F-1926-2019: YOGURT POUCH MIXED BERRY - 4CT/3.5OZ - MARKET PANT\u2026",
-     "case_date": "2019-06-17",
-     "penalty_usd": null,
-     "entity": "C&S WHOLESALE GROCERS, LLC",
-     "entity_id": "de_w1vws532mw",
-     "entity_status": "active",
-     "hq_city": "KEENE",
-     "hq_state": "NH",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.75,
-     "evidence": "curated name pin: C&S Wholesale Grocers of Keene, New Hampshire, the grocery wholesaler. ('C AND S WHOLESALE GROCERS' =\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "openfda_enforcement:F-1926-2019",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:54930093F8X1FEZBGJ91"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "Newly Weds Foods Inc",
-     "party_role": "respondent",
-     "case_title": "Class II recall F-0168-2022: Newly Weds Foods SCAMPI SEASONING 50 lb. bag NWF p\u2026",
-     "case_date": "2021-11-01",
-     "penalty_usd": null,
-     "entity": "NEWLY WEDS FOODS, LLC",
-     "entity_id": "de_8jn0n5v9d2",
-     "entity_status": "active",
-     "hq_city": "WILMINGTON",
-     "hq_state": "DE",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.75,
-     "evidence": "curated name pin: Newly Weds Foods is the US food coatings and seasonings maker; the UK company of the same name is its\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "openfda_enforcement:F-0168-2022",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:549300W1NZ5SVUKC3665"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "ResMed Ltd.",
-     "party_role": "respondent",
-     "case_title": "Class I recall Z-0539-2024: AirFit N20 Nasal Mask and User Guide",
-     "case_date": "2023-11-20",
-     "penalty_usd": null,
-     "entity": "RESMED INC.",
-     "entity_id": "de_9h7ymjj2nh",
-     "entity_status": "active",
-     "hq_city": "San Diego",
-     "hq_state": "CA",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.7,
-     "evidence": "2 candidate families, one substantial (ticker RMD); 1 same-named register entities elsewhere not taken as the party (de\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "openfda_enforcement:Z-0539-2024",
-     "party_seq": 0,
-     "entity_sources": [
-      "dol_form5500",
-      "gleif_lei",
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "lei:529900T3QE5253CCXF22",
-      "cik:0000943819",
-      "ein:980152841",
-      "ticker:RMD",
-      "ticker:RSMDF"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "COLORADO INTERSTATE GAS COMPANY",
-     "party_role": "defendant",
-     "case_title": "NATURAL GAS PIPELINE COMPANY",
-     "case_date": "1999-04-12",
-     "penalty_usd": 215000.0,
-     "entity": "COLORADO INTERSTATE GAS COMPANY, L.L.C.",
-     "entity_id": "de_z6th0317fj",
-     "entity_status": "active",
-     "hq_city": "HOUSTON",
-     "hq_state": "TX",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (COLORADO INTERSTATE): legal name 'COLORADO INTERSTATE GAS COMPANY, L.L.C.' of [\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "epa_echo_cases:51166",
-     "party_seq": 1,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0000200155",
-      "ein:840173305"
-     ],
-     "case_facilities": [
-      "AKRON, CO 80720"
-     ]
-    },
-    {
-     "party": "FAMILY DOLLAR STORES, LLC",
-     "party_role": "respondent",
-     "case_title": "FAMILY DOLLAR STORES, LLC",
-     "case_date": "2022-02-10",
-     "penalty_usd": 295000.0,
-     "entity": "FAMILY DOLLAR STORES INC",
-     "entity_id": "de_hcc9v159ts",
-     "entity_status": "active",
-     "hq_city": "CHARLOTTE",
-     "hq_state": "NC",
-     "jurisdiction": "US-DE",
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (FAMILY DOLLAR STORES): legal name 'FAMILY DOLLAR STORES INC' of [de_hcc9v159ts]\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "dol_osha:345774343",
-     "party_seq": 0,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0000034408",
-      "ein:560942963"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "CROWN BEVERAGE PACKAGING, INC.",
-     "party_role": "defendant",
-     "case_title": "DES MOINES BARREL AND DRUM (AOC DRUM GENERATORS)",
-     "case_date": "1992-07-08",
-     "penalty_usd": null,
-     "entity": "CROWN BEVERAGE PACKAGING, LLC",
-     "entity_id": "de_2112y8dfq9",
-     "entity_status": "active",
-     "hq_city": "PHILADELPHIA",
-     "hq_state": "PA",
-     "jurisdiction": null,
-     "method": "name_only",
-     "confidence": 0.8,
-     "evidence": "one candidate family, distinctive name (CROWN BEVERAGE): legal name 'CROWN BEVERAGE PACKAGING, LLC' of [de_2112y8dfq9];\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "epa_echo_cases:44585",
-     "party_seq": 1,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0001233809",
-      "ein:132853410"
-     ],
-     "case_facilities": [
-      "DES MOINES, IA 50317"
-     ]
-    }
-   ],
-   "C": [
-    {
-     "party": "WESTERN REFINING SOUTHWEST, INC",
-     "party_role": "respondent",
-     "case_title": "Notice of amendment 420045041M: WESTERN REFINING SOUTHWEST, INC",
-     "case_date": "2004-12-29",
-     "penalty_usd": null,
-     "entity": "Western Refining Southwest, Inc.",
-     "entity_id": "de_drd79s4k0j",
-     "entity_status": "active",
-     "hq_city": "FINDLAY",
-     "hq_state": "OH",
-     "jurisdiction": "US-AZ",
-     "method": "name_only",
-     "confidence": 0.4,
-     "evidence": "one candidate family, name not distinctive (significant: none): legal name 'Western Refining Southwest, Inc.' of [de_dr\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "phmsa_enforcement:420045041M",
-     "party_seq": 0,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0000912517"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "B-H TRANSFER CO.",
-     "party_role": "defendant",
-     "case_title": "PEAK OIL SITE & BAY DRUM SITE AREA WIDE GROUNDWATER & WETLAN",
-     "case_date": "1995-06-20",
-     "penalty_usd": null,
-     "entity": "B H TRANSFER COMPANY",
-     "entity_id": "de_m6bzv59q63",
-     "entity_status": "active",
-     "hq_city": "SANDERSVILLE",
-     "hq_state": "GA",
-     "jurisdiction": null,
-     "method": "name_only",
-     "confidence": 0.4,
-     "evidence": "one candidate family, name not distinctive (significant: TRANSFER): legal name 'B H TRANSFER COMPANY' of [de_m6bzv59q63\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "epa_echo_cases:21455",
-     "party_seq": 7,
-     "entity_sources": [
-      "dol_form5500"
-     ],
-     "entity_identifiers": [
-      "ein:581108979"
-     ],
-     "case_facilities": [
-      "TAMPA, FL 336190",
-      "TAMPA, FL 33619"
-     ]
-    },
-    {
-     "party": "McDonald's",
-     "party_role": "respondent",
-     "case_title": "McDonald's",
-     "case_date": null,
-     "penalty_usd": null,
-     "entity": "CLASS ACT MANAGEMENT",
-     "entity_id": "de_h4j63023y6",
-     "entity_status": "active",
-     "hq_city": "MARSHFIELD",
-     "hq_state": "MO",
-     "jurisdiction": null,
-     "method": "name_only",
-     "confidence": 0.15,
-     "evidence": "4 candidate families: trading name 'MCDONALDS' of [de_h4j63023y6]; no address or identifier corroboration; register ent\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "fastdol_cross_agency:be7f4ea3e45d04157fc9",
-     "party_seq": 0,
-     "entity_sources": [
-      "dol_form5500"
-     ],
-     "entity_identifiers": [
-      "ein:431677866"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "Pioneer Mining Company LLC",
-     "party_role": "respondent",
-     "case_title": "Pioneer Mining Company LLC, assessed violations at U.S. Sports Field Sand- Gree\u2026",
-     "case_date": "2024-04-24",
-     "penalty_usd": 4963.0,
-     "entity": "Pioneer Mining, Inc.",
-     "entity_id": "de_4qpffy09s0",
-     "entity_status": "active",
-     "hq_city": "SCARBRO",
-     "hq_state": "WV",
-     "jurisdiction": "US-WV",
-     "method": "name_only",
-     "confidence": 0.4,
-     "evidence": "one candidate family, name not distinctive (significant: PIONEER): legal name 'Pioneer Mining, Inc.' of [de_4qpffy09s0]\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "legal_form_differs"
-     ],
-     "record_id": "msha_assessed:1601581-0161174",
-     "party_seq": 0,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0001310057",
-      "ein:550746859"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "Breckenridge Pharmaceutical, Inc",
-     "party_role": "respondent",
-     "case_title": "Class II recall D-0387-2025: Duloxetine Delayed-Release Capsules USP, 60 mg, 10\u2026",
-     "case_date": "2025-04-14",
-     "penalty_usd": null,
-     "entity": "BRECKENRIDGE PHARMACEUTICAL, INC.",
-     "entity_id": "de_113ndsxdpt",
-     "entity_status": "active",
-     "hq_city": "BERKELEY HEIGHTS",
-     "hq_state": "NJ",
-     "jurisdiction": null,
-     "method": "name_only",
-     "confidence": 0.4,
-     "evidence": "one candidate family, but register entity HQ in NJ, party's own address in CT: legal name 'BRECKENRIDGE PHARMACEUTICAL,\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "openfda_enforcement:D-0387-2025",
-     "party_seq": 0,
-     "entity_sources": [
-      "dol_form5500"
-     ],
-     "entity_identifiers": [
-      "ein:650352825"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "STURGEON ELECTRIC COMPANY, INC.",
-     "party_role": "respondent",
-     "case_title": "STURGEON ELECTRIC COMPANY, INC.",
-     "case_date": null,
-     "penalty_usd": null,
-     "entity": "STURGEON ELECTRIC COMPANY INC",
-     "entity_id": "de_edxjyh5qsp",
-     "entity_status": "active",
-     "hq_city": "HENDERSON",
-     "hq_state": "CO",
-     "jurisdiction": null,
-     "method": "name_only",
-     "confidence": 0.4,
-     "evidence": "one candidate family, but register entity HQ in CO, party's own address in AZ: legal name 'STURGEON ELECTRIC COMPANY IN\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "fastdol_cross_agency:4496acefeb89357562fc",
-     "party_seq": 0,
-     "entity_sources": [
-      "fmcsa_census"
-     ],
-     "entity_identifiers": [
-      "usdot:29762"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "Baxter Healthcare Corporation",
-     "party_role": "respondent",
-     "case_title": "Class II recall Z-0764-2023: Revaclear 400 dialyzers. Indicated for treatment o\u2026",
-     "case_date": "2022-11-23",
-     "penalty_usd": null,
-     "entity": "BAXTER HEALTHCARE LIMITED",
-     "entity_id": "de_zezdzx0n9a",
-     "entity_status": "active",
-     "hq_city": "THETFORD",
-     "hq_state": "GB-NFK",
-     "jurisdiction": "GB",
-     "method": "name_only",
-     "confidence": 0.2,
-     "evidence": "3 candidate families: legal name 'BAXTER HEALTHCARE LIMITED' of [de_zezdzx0n9a]; no address or identifier corroboration\u2026",
-     "owner_at_event": "(itself)",
-     "flags": [
-      "non_us_entity",
-      "legal_form_differs"
-     ],
-     "record_id": "openfda_enforcement:Z-0764-2023",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:549300R5DQDIBMVQY334"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "Chrysler Group LLC",
-     "party_role": "manufacturer",
-     "case_title": "Chrysler Group LLC recall 13V120000: FUEL SYSTEM, GASOLINE",
-     "case_date": "2013-04-03",
-     "penalty_usd": null,
-     "entity": "Chrysler Group LLC",
-     "entity_id": "de_5bzkt8xymn",
-     "entity_status": "inactive",
-     "hq_city": "Auburn Hills",
-     "hq_state": "MI",
-     "jurisdiction": "US",
-     "method": "name_only",
-     "confidence": 0.2,
-     "evidence": "3 candidate families: legal name 'Chrysler Group LLC' of [de_5bzkt8xymn]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "nhtsa_recalls:13V120000",
-     "party_seq": 0,
-     "entity_sources": [
-      "gleif_lei"
-     ],
-     "entity_identifiers": [
-      "lei:1WKAJTFLGVYMWYBSZI44"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "DIGNITY HEALTH",
-     "party_role": "respondent",
-     "case_title": "DIGNITY HEALTH",
-     "case_date": null,
-     "penalty_usd": null,
-     "entity": "DIGNITY HEALTH",
-     "entity_id": "de_x32mdpfew2",
-     "entity_status": "active",
-     "hq_city": "SAN FRANCISCO",
-     "hq_state": "CA",
-     "jurisdiction": null,
-     "method": "name_only",
-     "confidence": 0.12,
-     "evidence": "5 candidate families: legal name 'DIGNITY HEALTH' of [de_x32mdpfew2]; no address or identifier corroboration; register \u2026",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "fastdol_cross_agency:9cea1c500c6a744f99f5",
-     "party_seq": 0,
-     "entity_sources": [
-      "dol_form5500"
-     ],
-     "entity_identifiers": [
-      "ein:941196203"
-     ],
-     "case_facilities": []
-    },
-    {
-     "party": "BMO Bank",
-     "party_role": "defendant",
-     "case_title": "United States v. BMO Bank (D. Neb., No. 8:25-cv-00560)",
-     "case_date": "2025-09-16",
-     "penalty_usd": null,
-     "entity": "BMO Bank N.A.",
-     "entity_id": "de_eb3dea99k7",
-     "entity_status": "active",
-     "hq_city": "Chicago",
-     "hq_state": "IL",
-     "jurisdiction": null,
-     "method": "name_only",
-     "confidence": 0.3,
-     "evidence": "2 candidate families: legal name 'BMO Bank N.A.' of [de_eb3dea99k7]; no address or identifier corroboration",
-     "owner_at_event": "(itself)",
-     "flags": [],
-     "record_id": "court_cases:ned:8:25-cv-00560",
-     "party_seq": 0,
-     "entity_sources": [
-      "sec_edgar"
-     ],
-     "entity_identifiers": [
-      "cik:0001526648",
-      "ein:362085229"
-     ],
-     "case_facilities": []
-    }
-   ]
+   "A": [],
+   "B": [],
+   "C": []
   },
   "family_checks": [
    {
@@ -8065,12 +7300,12 @@
     "family_id": "df_78hbe7fx6x",
     "display_name": "GENERAL MOTORS COMPANY",
     "top": "GENERAL MOTORS COMPANY [de_78hbe7fx6x]",
-    "record_count": 667,
+    "record_count": 668,
     "penalty_total_usd": 661850.0,
     "top_members": [
      {
       "entity": "GENERAL MOTORS COMPANY [de_78hbe7fx6x]",
-      "ab_records": 665,
+      "ab_records": 666,
       "penalty_usd": 661850.0,
       "chain": []
      },
@@ -8214,12 +7449,12 @@
     "family_id": "df_hxg788abnk",
     "display_name": "Medtronic, Inc.",
     "top": "Medtronic, Inc. [de_hxg788abnk]",
-    "record_count": 444,
+    "record_count": 445,
     "penalty_total_usd": 49812000.0,
     "top_members": [
      {
       "entity": "Medtronic, Inc. [de_hxg788abnk]",
-      "ab_records": 444,
+      "ab_records": 445,
       "penalty_usd": 49812000.0,
       "chain": []
      }
@@ -8407,12 +7642,12 @@
     "family_id": "df_t38jvvrknp",
     "display_name": "Cardinal Health 200, LLC",
     "top": "Cardinal Health 200, LLC [de_t38jvvrknp]",
-    "record_count": 336,
+    "record_count": 337,
     "penalty_total_usd": 0.0,
     "top_members": [
      {
       "entity": "Cardinal Health 200, LLC [de_t38jvvrknp]",
-      "ab_records": 336,
+      "ab_records": 337,
       "penalty_usd": null,
       "chain": []
      }
@@ -8707,9 +7942,9 @@
      "de_etz0t4fmk0 | General Motors Co | sec_edgar | merged->de_78hbe7fx6x | - | DETROIT, MI | cik:0001467858,ticker:GM | names:legal | family df_78hbe7fx6x top de_78hbe7fx6x size 80 | resolve:merged:unique_name",
      "de_m5h7y60syv | GENERAL MOTORS LLC | dol_form5500 | active | - | DETROIT, MI | - | names:legal | family df_m5h7y60syv top de_m5h7y60syv size 1 | resolve:-"
     ],
-    "parties": 1516,
+    "parties": 1517,
     "parties_by_best_grade": {
-     "B": 1086,
+     "B": 1087,
      "C": 430
     },
     "c_evidence_top": [
@@ -8744,7 +7979,7 @@
      {
       "grade": "B",
       "evidence": "5 candidate families, one substantial (ticker GM); 1 same-named single filings treated as ",
-      "matches": 1
+      "matches": 2
      }
     ],
     "parties_by_source": {
@@ -8823,11 +8058,12 @@
      },
      "nlrb_cases": {
       "grades": {
-       "B": 5
+       "B": 6
       },
       "states": {
        "MI": 4,
-       "KY": 1
+       "KY": 1,
+       "MO": 1
       }
      },
      "sec_enforcement": {
@@ -8841,7 +8077,7 @@
      {
       "entity": "de_78hbe7fx6x GENERAL MOTORS COMPANY",
       "grade": "B",
-      "matches": 665,
+      "matches": 666,
       "sources": "gleif_lei",
       "family_top": "de_78hbe7fx6x GENERAL MOTORS COMPANY",
       "family_size": 80,
@@ -9204,10 +8440,9 @@
     ]
    },
    "HONEYWELL INTERNATIONAL": {
-    "entities_total": 5,
+    "entities_total": 4,
     "entities": [
      "de_8ddeb7myt5 | HONEYWELL INTERNATIONAL INC. | gleif_lei | active | US-DE | WILMINGTON, DE | lei:ISRPG12PN4EIEOEMW547 | names:legal | family df_8ddeb7myt5 top de_8ddeb7myt5 size 38 | resolve:survivor of de_h25ak14sgy,de_jtrca3dc09",
-     "de_acxdhj9w7r | HONEYWELL INTERNATIONAL INC | fmcsa_census | active | - | CHARLOTTE, NC | - | names:legal | no family row (standalone) | resolve:-",
      "de_cds3sa6mbp | HONEYWELL INTERNATIONAL S\u00c0RL | gleif_lei | active | CH | ROLLE, CH-VD | lei:5493009W7CBW32FX0K77 | names:legal | family df_8ddeb7myt5 top de_8ddeb7myt5 size 38 | resolve:- | chain: ultimate_parent: HONEYWELL INTERNATIONAL S\u00c0RL [de_cds3sa6mbp] -> HONEYWELL INTERNATIONAL INC. [de_8ddeb7myt5] 2024-12-10..open conf 0.95 gleif_rr",
      "de_h25ak14sgy | HONEYWELL INTERNATIONAL INC | sec_edgar | merged->de_8ddeb7myt5 | US-DE | CHARLOTTE, NC | cik:0000773840,ticker:HON | names:legal | family df_8ddeb7myt5 top de_8ddeb7myt5 size 38 | resolve:merged:name",
      "de_jtrca3dc09 | HONEYWELL INTERNATIONAL INC | dol_form5500 | merged->de_8ddeb7myt5 | - | CHARLOTTE, NC | - | names:legal | family df_8ddeb7myt5 top de_8ddeb7myt5 size 38 | resolve:merged:ein"
@@ -9219,24 +8454,15 @@
     },
     "c_evidence_top": [
      {
-      "evidence": "[compiled employer list: name-only match held as possible] 2 candidate families, one subst",
-      "matches": 14
-     },
-     {
       "evidence": "[compiled employer list: name-only match held as possible] one candidate family, establish",
-      "matches": 1
+      "matches": 15
      }
     ],
     "ab_evidence_top": [
      {
       "grade": "B",
       "evidence": "one candidate family, established name: no other family carries the key 'HONEYWELL INTERNA",
-      "matches": 151
-     },
-     {
-      "grade": "B",
-      "evidence": "2 candidate families, one substantial (ticker HON); 1 same-named register entities elsewhe",
-      "matches": 2
+      "matches": 153
      }
     ],
     "parties_by_source": {
@@ -9320,7 +8546,7 @@
       "family_size": 38,
       "is_top": true,
       "depth": 0,
-      "rule": "2 candidate families, one substantial (ticker HON); 1 same-named register entities elsewh\u2026"
+      "rule": "one candidate family, established name"
      },
      {
       "entity": "de_8ddeb7myt5 HONEYWELL INTERNATIONAL INC.",
@@ -12281,9 +11507,9 @@
      "de_gxpy8emcy6 | Bank of America, National Association | fdic_institutions | merged->de_9w8rf1vq0k | - | Charlotte, NC | lei:B4TYDEB6GKMZO031MB27 | names:as_written | family df_2rn0qvs9am top de_2rn0qvs9am size 754 | resolve:merged:fdic_lei | chain: ultimate_parent: Bank Of America, National Association [de_9w8rf1vq0k] -> BANK OF AMERICA CORPORATION [de_2rn0qvs9am] 1904-10-17..open conf 0.95 gleif_rr",
      "de_wqefd9vdkz | BANK OF AMERICA CORP | sec_edgar | merged->de_2rn0qvs9am | - | CHARLOTTE, NC | cik:0001085917 | names:legal | family df_2rn0qvs9am top de_2rn0qvs9am size 754 | resolve:merged:same_filer_duplicate"
     ],
-    "parties": 61,
+    "parties": 62,
     "parties_by_best_grade": {
-     "B": 32,
+     "B": 33,
      "C": 18,
      "none": 11
     },
@@ -12309,7 +11535,7 @@
      {
       "grade": "B",
       "evidence": "4 candidate families, one substantial (ticker BAC); 1 same-named register entities elsewhe",
-      "matches": 25
+      "matches": 26
      },
      {
       "grade": "B",
@@ -12394,7 +11620,7 @@
      },
      "ofac_enforcement": {
       "grades": {
-       "B": 2
+       "B": 3
       },
       "states": {}
      },
@@ -12415,7 +11641,7 @@
      {
       "entity": "de_2rn0qvs9am BANK OF AMERICA CORPORATION",
       "grade": "B",
-      "matches": 32,
+      "matches": 33,
       "sources": "gleif_lei",
       "family_top": "de_2rn0qvs9am BANK OF AMERICA CORPORATION",
       "family_size": 754,
@@ -12749,7 +11975,7 @@
     },
     "c_evidence_top": [
      {
-      "evidence": "7 candidate families: legal name 'JOHNSON & JOHNSON' of [de_4mw1be45pr] (merged duplicate ",
+      "evidence": "6 candidate families: legal name 'JOHNSON & JOHNSON' of [de_4mw1be45pr] (merged duplicate ",
       "matches": 1
      }
     ],
@@ -12790,7 +12016,7 @@
       "family_size": 171,
       "is_top": true,
       "depth": 0,
-      "rule": "7 candidate families"
+      "rule": "6 candidate families"
      }
     ]
    },
@@ -13374,16 +12600,16 @@
     ]
    },
    "CITIBANK": {
-    "entities_total": 19,
+    "entities_total": 20,
     "entities": [
-     "de_02d1texd79 | \u0633\u064a\u062a\u064a \u0628\u0646\u0643 \u0627\u0646 \u0627\u0649 | gleif_lei | active | US | Sioux Falls, SD | lei:984500156EZE9412BF95 | names:legal | family df_01wn4e45ex top de_01wn4e45ex size 433 | resolve:- | chain: branch_of: \u0633\u064a\u062a\u064a \u0628\u0646\u0643 \u0627\u0646 \u0627\u0649 [de_02d1texd79] -> Citibank, National Association [de_y4xfjjswvn] 1969-12-02..open conf 0.95 gleif_rr ; ultimate_parent: Citibank, National Association [de_y4xfjjswvn] -> CITIGROUP INC. [de_01wn4e45ex] 2017-10-02..open conf 0.95 gleif_rr",
-     "de_07p00q9j61 | Citibank, National Association | fdic_institutions | merged->de_y4xfjjswvn | - | Sioux Falls, SD | lei:E57ODZWZ7FF32TWEFA76 | names:as_written | family df_01wn4e45ex top de_01wn4e45ex size 433 | resolve:merged:fdic_lei | chain: ultimate_parent: Citibank, National Association [de_y4xfjjswvn] -> CITIGROUP INC. [de_01wn4e45ex] 2017-10-02..open conf 0.95 gleif_rr",
+     "de_02d1texd79 | \u0633\u064a\u062a\u064a \u0628\u0646\u0643 \u0627\u0646 \u0627\u0649 | gleif_lei | active | US | Sioux Falls, SD | lei:984500156EZE9412BF95 | names:legal | family df_01wn4e45ex top de_01wn4e45ex size 434 | resolve:- | chain: branch_of: \u0633\u064a\u062a\u064a \u0628\u0646\u0643 \u0627\u0646 \u0627\u0649 [de_02d1texd79] -> Citibank, National Association [de_y4xfjjswvn] 1969-12-02..open conf 0.95 gleif_rr ; ultimate_parent: Citibank, National Association [de_y4xfjjswvn] -> CITIGROUP INC. [de_01wn4e45ex] 2017-10-02..open conf 0.95 gleif_rr",
+     "de_07p00q9j61 | Citibank, National Association | fdic_institutions | merged->de_y4xfjjswvn | - | Sioux Falls, SD | lei:E57ODZWZ7FF32TWEFA76 | names:as_written | family df_01wn4e45ex top de_01wn4e45ex size 434 | resolve:merged:fdic_lei | chain: ultimate_parent: Citibank, National Association [de_y4xfjjswvn] -> CITIGROUP INC. [de_01wn4e45ex] 2017-10-02..open conf 0.95 gleif_rr",
      "de_26b40m6f8z | Citibank, N.A. | sec_edgar | active | - | NEW YORK, NY | cik:0001541816 | names:legal | family df_26b40m6f8z top de_26b40m6f8z size 1 | resolve:refused:several_gleif_candidates_one_family",
      "de_5prwwyryr9 | Citibank (Arizona) | fdic_institutions | inactive | - | Phoenix, AZ | - | names:legal | no family row (standalone) | resolve:-",
      "de_62ew102y8x | Citibank (Switzerland) AG | sec_edgar | active | - | ZURICH, - | cik:0000799632 | names:legal,former | no family row (standalone) | resolve:refused:key_on_several_sec (gleif de_cwps0e1fvb)",
      "de_6j4n53f58y | Citibank, N.A. | sec_edgar | active | - | NEW YORK, NY | cik:0000036684 | names:legal,former | family df_6j4n53f58y top de_6j4n53f58y size 1 | resolve:refused:several_gleif_candidates_one_family",
      "de_6knxm6sk0b | Citibank (Delaware) | fdic_institutions | inactive | - | New Castle, DE | - | names:legal | no family row (standalone) | resolve:-",
-     "de_7t6smtcvj8 | CITIBANK (TRINIDAD & TOBAGO) LIMITED | gleif_lei | active | TT | PORT OF SPAIN, TT-POS | lei:549300W72VIS5XUH9H15 | names:legal | family df_01wn4e45ex top de_01wn4e45ex size 433 | resolve:- | chain: ultimate_parent: CITIBANK (TRINIDAD & TOBAGO) LIMITED [de_7t6smtcvj8] -> CITIGROUP INC. [de_01wn4e45ex] 2018-07-02..open conf 0.95 gleif_rr"
+     "de_7t6smtcvj8 | CITIBANK (TRINIDAD & TOBAGO) LIMITED | gleif_lei | active | TT | PORT OF SPAIN, TT-POS | lei:549300W72VIS5XUH9H15 | names:legal | family df_01wn4e45ex top de_01wn4e45ex size 434 | resolve:- | chain: ultimate_parent: CITIBANK (TRINIDAD & TOBAGO) LIMITED [de_7t6smtcvj8] -> CITIGROUP INC. [de_01wn4e45ex] 2018-07-02..open conf 0.95 gleif_rr"
     ],
     "parties": 28,
     "parties_by_best_grade": {
@@ -13465,7 +12691,7 @@
       "matches": 10,
       "sources": "gleif_lei",
       "family_top": "de_01wn4e45ex CITIGROUP INC.",
-      "family_size": 433,
+      "family_size": 434,
       "is_top": false,
       "depth": 2,
       "rule": "20 candidate families"
@@ -13816,8 +13042,8 @@
    "mentions_id": false
   }
  ],
- "db_bytes": 2448064512,
- "finished_at": "2026-12-18T16:59:09Z",
+ "db_bytes": 2450862080,
+ "finished_at": "2026-12-19T16:04:23Z",
  "report_trimmed": [
   "audit evidence clipped to 200 chars",
   "audit evidence clipped to 120 chars",
@@ -13825,6 +13051,7 @@
   "audit sample cut to 40 per grade",
   "audit sample cut to 30 per grade",
   "audit sample cut to 20 per grade",
-  "audit sample cut to 10 per grade"
+  "audit sample cut to 10 per grade",
+  "audit sample cut to 0 per grade"
  ]
 }
