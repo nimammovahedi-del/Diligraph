@@ -23203,6 +23203,146 @@
  },
  {
   "case": {
+   "agency": "OCC",
+   "amount_kind": "penalty",
+   "event_date": "2014-11-11",
+   "official_url": "https://occ.gov/static/enforcement-actions/ea2014-172.pdf",
+   "penalty_usd": 350000000.0,
+   "resolved_date": null,
+   "source": "occ_enforcement",
+   "status": null,
+   "title": "JPMorgan Chase Bank, National Association"
+  },
+  "co_defendants": [],
+  "co_defendants_total": 0,
+  "entity": {
+   "entity_id": "de_kwy81fa8kw",
+   "entity_kind": "company",
+   "hq_city": "Columbus",
+   "hq_state": "OH",
+   "identifiers": {
+    "cik": [
+     "0000869090"
+    ],
+    "lei": [
+     "7H6GLXDRUGQFU57RNE97"
+    ]
+   },
+   "jurisdiction": "US",
+   "legal_name": "JPMorgan Chase Bank, National Association",
+   "other_names": [
+    {
+     "kind": "former",
+     "name": "CHASE BANK USA, NATIONAL ASSOCIATION",
+     "valid_from": "2005-03-18",
+     "valid_to": "2019-05-20"
+    },
+    {
+     "kind": "former",
+     "name": "CHASE MANHATTAN BANK",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "CHASE MANHATTAN BANK USA",
+     "valid_from": "1996-05-28",
+     "valid_to": "2005-03-15"
+    },
+    {
+     "kind": "former",
+     "name": "CHEMICAL BANK",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "Chemical Bank",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "Chemical Bank & Trust Company",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "Chemical Bank New York Trust Company",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "Chemical Corn Exchange Bank",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "JPMorgan Chase Bank",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "former",
+     "name": "The Chase Manhattan Bank",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "JPMORGAN CHASE BANK, NATIONAL ASSOCIATION",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "legal",
+     "name": "JPMorgan Chase Bank, National Association",
+     "valid_from": null,
+     "valid_to": null
+    },
+    {
+     "kind": "trading",
+     "name": "JPMorgan Chase Bank, N.A.",
+     "valid_from": null,
+     "valid_to": null
+    }
+   ],
+   "other_names_total": 13,
+   "sic": "6189",
+   "status": "active"
+  },
+  "facilities": [],
+  "facilities_total": 0,
+  "family": {
+   "family_id": "df_jws0qwv8nw",
+   "size": 161,
+   "slug": "jpmorgan-chase-and-co",
+   "top": "JPMORGAN CHASE & CO.",
+   "top_entity_id": "de_jws0qwv8nw"
+  },
+  "match": {
+   "confidence": 0.7,
+   "decided_by": "rule:v12",
+   "evidence": "4 candidate families, one substantial (ticker AMJB in the family); 2 same-named single filings treated as duplicates (de_qcrg4jjs4k, de_ybang2w6dw); 1 same-named register entities elsewhere not taken as the party (de_77pazewpdn): as_written name 'JPMorgan Chase Bank, N.A.' via N.A. = National Association of [de_kwy81fa8kw] (merged duplicate [de_zre1ddff80]); party's own address Columbus, OH = HQ …",
+   "grade": "B",
+   "method": "name_address",
+   "owner_at_event": {
+    "entity_id": "de_jws0qwv8nw",
+    "name": "JPMORGAN CHASE & CO."
+   },
+   "predates_recorded_ownership": false
+  },
+  "party_name": "JPMorgan Chase Bank, National Association",
+  "party_role": "respondent",
+  "party_seq": 0,
+  "record_id": "occ_enforcement:AA-EC-14-100-CMP-2fea63bd",
+  "stratum": "B:one_substantial"
+ },
+ {
+  "case": {
    "agency": "EPA",
    "amount_kind": "penalty",
    "case_number": "09-1989-0009",
@@ -25918,95 +26058,6 @@
   "party_role": "respondent",
   "party_seq": 0,
   "record_id": "phmsa_enforcement:319980002",
-  "stratum": "B:one_substantial"
- },
- {
-  "case": {
-   "agency": "OSHA",
-   "amount_kind": "penalty",
-   "event_date": "2022-04-13",
-   "official_url": "https://www.osha.gov/ords/imis/establishment.inspection_detail?id=345895627",
-   "penalty_usd": 191430.0,
-   "resolved_date": "2022-10-31",
-   "source": "dol_osha",
-   "status": null,
-   "title": "DOLLAR TREE STORES, INC."
-  },
-  "co_defendants": [],
-  "co_defendants_total": 0,
-  "entity": {
-   "entity_id": "de_ccrz2g34rx",
-   "entity_kind": "company",
-   "hq_city": "Chesapeake",
-   "hq_state": "VA",
-   "identifiers": {
-    "cik": [
-     "0000935703"
-    ],
-    "lei": [
-     "549300PMSTQITB1WHR43"
-    ],
-    "ticker": [
-     "DLTR"
-    ]
-   },
-   "jurisdiction": "US-VA",
-   "legal_name": "DOLLAR TREE, INC.",
-   "other_names": [
-    {
-     "kind": "former",
-     "name": "DOLLAR TREE INC",
-     "valid_from": "2008-02-01",
-     "valid_to": "2019-07-12"
-    },
-    {
-     "kind": "former",
-     "name": "DOLLAR TREE STORES INC",
-     "valid_from": "1996-12-09",
-     "valid_to": "2008-03-28"
-    },
-    {
-     "kind": "legal",
-     "name": "DOLLAR TREE STORES, INC.",
-     "valid_from": null,
-     "valid_to": null
-    },
-    {
-     "kind": "legal",
-     "name": "DOLLAR TREE, INC.",
-     "valid_from": null,
-     "valid_to": null
-    }
-   ],
-   "other_names_total": 4,
-   "sic": "5331",
-   "status": "active"
-  },
-  "facilities": [],
-  "facilities_total": 0,
-  "family": {
-   "family_id": "df_ccrz2g34rx",
-   "size": 1,
-   "slug": "dollar-tree-inc",
-   "top": "DOLLAR TREE, INC.",
-   "top_entity_id": "de_ccrz2g34rx"
-  },
-  "match": {
-   "confidence": 0.7,
-   "decided_by": "rule:v12",
-   "evidence": "2 candidate families, one substantial (ticker DLTR); 1 same-named single filings treated as duplicates (de_yf2fr5ttxm): legal name 'DOLLAR TREE STORES, INC.' of [de_ccrz2g34rx] (merged duplicate [de_eeakrn6wxp]); no address or identifier corroboration",
-   "grade": "B",
-   "method": "name_only",
-   "owner_at_event": {
-    "entity_id": "de_ccrz2g34rx",
-    "name": "DOLLAR TREE, INC."
-   },
-   "predates_recorded_ownership": false
-  },
-  "party_name": "DOLLAR TREE STORES, INC.",
-  "party_role": "respondent",
-  "party_seq": 0,
-  "record_id": "dol_osha:345895627",
   "stratum": "B:one_substantial"
  }
 ]

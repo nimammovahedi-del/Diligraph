@@ -686,10 +686,10 @@
     "de_9dpsx7e1nk | UNITED PARCEL SERVICE, INC. | gleif_lei | active | US-DE | Wilmington, DE | lei:D01LMJZU09ULLNCY6Z23 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:survivor of de_v2t328vq1v",
     "de_v2t328vq1v | UNITED PARCEL SERVICE INC | sec_edgar | merged->de_9dpsx7e1nk | US-DE | ATLANTA, GA | cik:0001090727,ticker:UPS | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:merged:name"
    ],
-   "parties": 471,
+   "parties": 472,
    "parties_by_best_grade": {
     "A": 7,
-    "B": 124,
+    "B": 125,
     "C": 340
    },
    "c_evidence_top": [
@@ -702,7 +702,7 @@
     {
      "grade": "B",
      "evidence": "curated name pin: United Parcel Service is the parcel delivery company UPS; the group pare",
-     "matches": 124
+     "matches": 125
     },
     {
      "grade": "A",
@@ -778,14 +778,14 @@
     "nlrb_cases": {
      "grades": {
       "A": 4,
-      "B": 41
+      "B": 42
      },
      "states": {
       "GA": 5,
       "KY": 4,
       "MA": 4,
       "PA": 4,
-      "TX": 3
+      "CT": 3
      }
     },
     "sec_enforcement": {
@@ -810,7 +810,7 @@
     {
      "entity": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "grade": "B",
-     "matches": 124,
+     "matches": 125,
      "sources": "gleif_lei",
      "family_top": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "family_size": 19,
@@ -1223,20 +1223,20 @@
   },
   {
    "key": "PHILIPS MEDICAL SYSTEMS NEDERLAND",
-   "hidden_rows": 220,
+   "hidden_rows": 223,
    "as_written": "Philips Medical Systems Nederland B.V.",
    "entities_total": 0,
    "entities": [],
-   "parties": 220,
+   "parties": 223,
    "parties_by_best_grade": {
-    "none": 220
+    "none": 223
    },
    "c_evidence_top": [],
    "ab_evidence_top": [],
    "parties_by_source": {
     "openfda_enforcement": {
      "grades": {
-      "none": 220
+      "none": 223
      },
      "states": {}
     }
@@ -10815,6 +10815,28 @@
    "matched_entities": []
   },
   {
+   "key": "WALDEMAR LINK GMBH AND CO KG",
+   "hidden_rows": 68,
+   "as_written": "Waldemar Link GmbH & Co. KG (Mfg Site)",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 68,
+   "parties_by_best_grade": {
+    "none": 68
+   },
+   "c_evidence_top": [],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "openfda_enforcement": {
+     "grades": {
+      "none": 68
+     },
+     "states": {}
+    }
+   },
+   "matched_entities": []
+  },
+  {
    "key": "ARAMARK",
    "hidden_rows": 67,
    "as_written": "Aramark, Inc.",
@@ -10998,28 +11020,6 @@
      "states": {
       "MS": 67
      }
-    }
-   },
-   "matched_entities": []
-  },
-  {
-   "key": "WALDEMAR LINK GMBH AND CO KG",
-   "hidden_rows": 67,
-   "as_written": "Waldemar Link GmbH & Co. KG (Mfg Site)",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 67,
-   "parties_by_best_grade": {
-    "none": 67
-   },
-   "c_evidence_top": [],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "openfda_enforcement": {
-     "grades": {
-      "none": 67
-     },
-     "states": {}
     }
    },
    "matched_entities": []
@@ -13919,6 +13919,73 @@
    ]
   },
   {
+   "key": "INSTRUMENTATION LABORATORY",
+   "hidden_rows": 56,
+   "as_written": "Instrumentation Laboratory Co.",
+   "entities_total": 2,
+   "entities": [
+    "de_7de9heppgv | INSTRUMENTATION LABORATORY SPA | sec_edgar | active | - | ITALY, - | cik:0001023950 | names:legal | family df_7de9heppgv top de_7de9heppgv size 1 | resolve:-",
+    "de_ksys00209m | INSTRUMENTATION LABORATORY COMPANY | dol_form5500 | active | - | BEDFORD, MA | - | names:legal | family df_ksys00209m top de_ksys00209m size 1 | resolve:-"
+   ],
+   "parties": 56,
+   "parties_by_best_grade": {
+    "C": 56
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'INSTRUMENTATION LABORATORY COMPANY' of [de_ksys00209m]; ",
+     "matches": 56
+    },
+    {
+     "evidence": "2 candidate families: legal name 'INSTRUMENTATION LABORATORY SPA' of [de_7de9heppgv]; no a",
+     "matches": 56
+    }
+   ],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "fastdol_cross_agency": {
+     "grades": {
+      "C": 1
+     },
+     "states": {
+      "MA": 1
+     }
+    },
+    "openfda_enforcement": {
+     "grades": {
+      "C": 55
+     },
+     "states": {
+      "MA": 55
+     }
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_7de9heppgv INSTRUMENTATION LABORATORY SPA",
+     "grade": "C",
+     "matches": 56,
+     "sources": "sec_edgar",
+     "family_top": "de_7de9heppgv INSTRUMENTATION LABORATORY SPA",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "2 candidate families"
+    },
+    {
+     "entity": "de_ksys00209m INSTRUMENTATION LABORATORY COMPANY",
+     "grade": "C",
+     "matches": 56,
+     "sources": "dol_form5500",
+     "family_top": "de_ksys00209m INSTRUMENTATION LABORATORY COMPANY",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "2 candidate families"
+    }
+   ]
+  },
+  {
    "key": "J RANCK ELECTRIC",
    "hidden_rows": 56,
    "as_written": "J. RANCK ELECTRIC, INC.",
@@ -13979,127 +14046,6 @@
      "is_top": true,
      "depth": 0,
      "rule": "one candidate family, corroborated"
-    }
-   ]
-  },
-  {
-   "key": "LAFARGE NORTH AMERICA",
-   "hidden_rows": 56,
-   "as_written": "Lafarge North America, Inc.",
-   "entities_total": 3,
-   "entities": [
-    "de_dyfx53jewd | LAFARGE NORTH AMERICA INC | sec_edgar | active | US-MD | HERNDON, VA | cik:0000716783 | names:legal | family df_dyfx53jewd top de_dyfx53jewd size 1 | resolve:refused:hq_state_conflict (gleif de_v69n33jtge)",
-    "de_v69n33jtge | Lafarge North America Inc | gleif_lei | inactive (gleif successor de_y4hrhwd64d) | US | Chicago, IL | lei:549300HG8P317IA7F175 | names:legal | family df_v69n33jtge top de_v69n33jtge size 1 | resolve:-",
-    "de_y4hrhwd64d | HOLCIM CANADA HOLDINGS LLC | gleif_lei | active | US-MD | Chicago, IL | lei:7R9QKO8TK2N6TJKN3G37 | names:former | family df_y4hrhwd64d top de_y4hrhwd64d size 1 | resolve:-"
-   ],
-   "parties": 56,
-   "parties_by_best_grade": {
-    "C": 56
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "3 candidate families: legal name 'LAFARGE NORTH AMERICA INC' of [de_dyfx53jewd]; no addres",
-     "matches": 56
-    },
-    {
-     "evidence": "3 candidate families: legal name 'Lafarge North America Inc' of [de_v69n33jtge]; no addres",
-     "matches": 56
-    },
-    {
-     "evidence": "3 candidate families: former name 'Lafarge North America Inc' (used ? to ?; case dated 201",
-     "matches": 23
-    },
-    {
-     "evidence": "3 candidate families: former name 'Lafarge North America Inc' (used ? to ?; case dated 200",
-     "matches": 17
-    }
-   ],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "doj_press": {
-     "grades": {
-      "C": 1
-     },
-     "states": {}
-    },
-    "dol_whd": {
-     "grades": {
-      "C": 1
-     },
-     "states": {
-      "MD": 1
-     }
-    },
-    "epa_echo_cases": {
-     "grades": {
-      "C": 20
-     },
-     "states": {
-      "KS": 3,
-      "NY": 3,
-      "OK": 3,
-      "AL": 2,
-      "FL": 2
-     }
-    },
-    "fastdol_cross_agency": {
-     "grades": {
-      "C": 13
-     },
-     "states": {
-      "WA": 4,
-      "NY": 3,
-      "OH": 2,
-      "KS": 1,
-      "KY": 1
-     }
-    },
-    "msha_assessed": {
-     "grades": {
-      "C": 21
-     },
-     "states": {
-      "MO": 5,
-      "OH": 4,
-      "KS": 2,
-      "MI": 2,
-      "AZ": 1
-     }
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_dyfx53jewd LAFARGE NORTH AMERICA INC",
-     "grade": "C",
-     "matches": 56,
-     "sources": "sec_edgar",
-     "family_top": "de_dyfx53jewd LAFARGE NORTH AMERICA INC",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "3 candidate families"
-    },
-    {
-     "entity": "de_v69n33jtge Lafarge North America Inc",
-     "grade": "C",
-     "matches": 56,
-     "sources": "gleif_lei",
-     "family_top": "de_v69n33jtge Lafarge North America Inc",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "3 candidate families"
-    },
-    {
-     "entity": "de_y4hrhwd64d HOLCIM CANADA HOLDINGS LLC",
-     "grade": "C",
-     "matches": 56,
-     "sources": "gleif_lei",
-     "family_top": "de_y4hrhwd64d HOLCIM CANADA HOLDINGS LLC",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "3 candidate families"
     }
    ]
   }
