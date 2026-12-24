@@ -686,10 +686,10 @@
     "de_9dpsx7e1nk | UNITED PARCEL SERVICE, INC. | gleif_lei | active | US-DE | Wilmington, DE | lei:D01LMJZU09ULLNCY6Z23 | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:survivor of de_v2t328vq1v",
     "de_v2t328vq1v | UNITED PARCEL SERVICE INC | sec_edgar | merged->de_9dpsx7e1nk | US-DE | ATLANTA, GA | cik:0001090727,ticker:UPS | names:legal | family df_9dpsx7e1nk top de_9dpsx7e1nk size 19 | resolve:merged:name"
    ],
-   "parties": 472,
+   "parties": 474,
    "parties_by_best_grade": {
     "A": 7,
-    "B": 125,
+    "B": 127,
     "C": 340
    },
    "c_evidence_top": [
@@ -702,7 +702,7 @@
     {
      "grade": "B",
      "evidence": "curated name pin: United Parcel Service is the parcel delivery company UPS; the group pare",
-     "matches": 125
+     "matches": 127
     },
     {
      "grade": "A",
@@ -778,7 +778,7 @@
     "nlrb_cases": {
      "grades": {
       "A": 4,
-      "B": 42
+      "B": 44
      },
      "states": {
       "GA": 5,
@@ -810,7 +810,7 @@
     {
      "entity": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "grade": "B",
-     "matches": 125,
+     "matches": 127,
      "sources": "gleif_lei",
      "family_top": "de_9dpsx7e1nk UNITED PARCEL SERVICE, INC.",
      "family_size": 19,
@@ -7765,14 +7765,14 @@
    "entities": [
     "de_wmt0hk9vnf | DAIMLER CHRYSLER CORP | sec_edgar | active | US-DE | AUBURN HILLS, MI | cik:0000791269 | names:former | family df_wmt0hk9vnf top de_wmt0hk9vnf size 1 | resolve:-"
    ],
-   "parties": 1228,
+   "parties": 1227,
    "parties_by_best_grade": {
-    "C": 1228
+    "C": 1227
    },
    "c_evidence_top": [
     {
      "evidence": "one candidate family, former name, but the name is not distinctive: former name 'CHRYSLER ",
-     "matches": 1012
+     "matches": 1011
     },
     {
      "evidence": "one candidate family, former name not in use at the case date (or undated): former name 'C",
@@ -7828,7 +7828,7 @@
     },
     "nhtsa_recalls": {
      "grades": {
-      "C": 703
+      "C": 702
      },
      "states": {}
     }
@@ -7837,7 +7837,7 @@
     {
      "entity": "de_wmt0hk9vnf DAIMLER CHRYSLER CORP",
      "grade": "C",
-     "matches": 1228,
+     "matches": 1227,
      "sources": "sec_edgar",
      "family_top": "de_wmt0hk9vnf DAIMLER CHRYSLER CORP",
      "family_size": 1,
@@ -11752,6 +11752,36 @@
    "matched_entities": []
   },
   {
+   "key": "EDGE PHARMACEUTICALS",
+   "hidden_rows": 63,
+   "as_written": "Edge Pharma, LLC",
+   "entities_total": 0,
+   "entities": [],
+   "parties": 63,
+   "parties_by_best_grade": {
+    "none": 63
+   },
+   "c_evidence_top": [],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "court_cases": {
+     "grades": {
+      "none": 1
+     },
+     "states": {}
+    },
+    "openfda_enforcement": {
+     "grades": {
+      "none": 62
+     },
+     "states": {
+      "VT": 62
+     }
+    }
+   },
+   "matched_entities": []
+  },
+  {
    "key": "FRIO HOSPITAL DISTRICT",
    "hidden_rows": 63,
    "as_written": "FRIO HOSPITAL DISTRICT",
@@ -11860,30 +11890,6 @@
      "rule": "2 candidate families"
     }
    ]
-  },
-  {
-   "key": "EDGE PHARMACEUTICALS",
-   "hidden_rows": 62,
-   "as_written": "Edge Pharma, LLC",
-   "entities_total": 0,
-   "entities": [],
-   "parties": 62,
-   "parties_by_best_grade": {
-    "none": 62
-   },
-   "c_evidence_top": [],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "openfda_enforcement": {
-     "grades": {
-      "none": 62
-     },
-     "states": {
-      "VT": 62
-     }
-    }
-   },
-   "matched_entities": []
   },
   {
    "key": "EL RUISENOR DE MEXICO",
@@ -12556,6 +12562,83 @@
    "matched_entities": []
   },
   {
+   "key": "CHEMICAL WASTE MANAGEMENT",
+   "hidden_rows": 59,
+   "as_written": "Chemical Waste Management, Inc.",
+   "entities_total": 2,
+   "entities": [
+    "de_adyam1mk56 | CHEMICAL WASTE MANAGEMENT INC | sec_edgar | active | US-DE | OAK BROOK, IL | cik:0000800287 | names:legal | family df_adyam1mk56 top de_adyam1mk56 size 1 | resolve:-",
+    "de_r3kqvky34p | CHEMICAL WASTE MANAGEMENT INC | fmcsa_census | active | - | EMELLE, AL | - | names:legal | family df_r3kqvky34p top de_r3kqvky34p size 1 | resolve:-"
+   ],
+   "parties": 59,
+   "parties_by_best_grade": {
+    "C": 59
+   },
+   "c_evidence_top": [
+    {
+     "evidence": "2 candidate families: legal name 'CHEMICAL WASTE MANAGEMENT INC' of [de_adyam1mk56]; no ad",
+     "matches": 58
+    },
+    {
+     "evidence": "2 candidate families: legal name 'CHEMICAL WASTE MANAGEMENT INC' of [de_r3kqvky34p]; no ad",
+     "matches": 53
+    },
+    {
+     "evidence": "2 candidate families: legal name 'CHEMICAL WASTE MANAGEMENT INC' of [de_r3kqvky34p]; facil",
+     "matches": 6
+    },
+    {
+     "evidence": "2 candidate families: legal name 'CHEMICAL WASTE MANAGEMENT INC' of [de_adyam1mk56]; facil",
+     "matches": 1
+    }
+   ],
+   "ab_evidence_top": [],
+   "parties_by_source": {
+    "court_cases": {
+     "grades": {
+      "C": 1
+     },
+     "states": {}
+    },
+    "epa_echo_cases": {
+     "grades": {
+      "C": 58
+     },
+     "states": {
+      "IL": 12,
+      "CA": 8,
+      "CO": 8,
+      "AL": 6,
+      "NJ": 6
+     }
+    }
+   },
+   "matched_entities": [
+    {
+     "entity": "de_adyam1mk56 CHEMICAL WASTE MANAGEMENT INC",
+     "grade": "C",
+     "matches": 59,
+     "sources": "sec_edgar",
+     "family_top": "de_adyam1mk56 CHEMICAL WASTE MANAGEMENT INC",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "2 candidate families"
+    },
+    {
+     "entity": "de_r3kqvky34p CHEMICAL WASTE MANAGEMENT INC",
+     "grade": "C",
+     "matches": 59,
+     "sources": "fmcsa_census",
+     "family_top": "de_r3kqvky34p CHEMICAL WASTE MANAGEMENT INC",
+     "family_size": 1,
+     "is_top": true,
+     "depth": 0,
+     "rule": "2 candidate families"
+    }
+   ]
+  },
+  {
    "key": "CIBA GEIGY",
    "hidden_rows": 59,
    "as_written": "CIBA-GEIGY CORPORATION, INC.",
@@ -12944,77 +13027,6 @@
      "is_top": true,
      "depth": 0,
      "rule": "one candidate family, corroborated"
-    }
-   ]
-  },
-  {
-   "key": "CHEMICAL WASTE MANAGEMENT",
-   "hidden_rows": 58,
-   "as_written": "Chemical Waste Management, Inc.",
-   "entities_total": 2,
-   "entities": [
-    "de_adyam1mk56 | CHEMICAL WASTE MANAGEMENT INC | sec_edgar | active | US-DE | OAK BROOK, IL | cik:0000800287 | names:legal | family df_adyam1mk56 top de_adyam1mk56 size 1 | resolve:-",
-    "de_r3kqvky34p | CHEMICAL WASTE MANAGEMENT INC | fmcsa_census | active | - | EMELLE, AL | - | names:legal | family df_r3kqvky34p top de_r3kqvky34p size 1 | resolve:-"
-   ],
-   "parties": 58,
-   "parties_by_best_grade": {
-    "C": 58
-   },
-   "c_evidence_top": [
-    {
-     "evidence": "2 candidate families: legal name 'CHEMICAL WASTE MANAGEMENT INC' of [de_adyam1mk56]; no ad",
-     "matches": 57
-    },
-    {
-     "evidence": "2 candidate families: legal name 'CHEMICAL WASTE MANAGEMENT INC' of [de_r3kqvky34p]; no ad",
-     "matches": 52
-    },
-    {
-     "evidence": "2 candidate families: legal name 'CHEMICAL WASTE MANAGEMENT INC' of [de_r3kqvky34p]; facil",
-     "matches": 6
-    },
-    {
-     "evidence": "2 candidate families: legal name 'CHEMICAL WASTE MANAGEMENT INC' of [de_adyam1mk56]; facil",
-     "matches": 1
-    }
-   ],
-   "ab_evidence_top": [],
-   "parties_by_source": {
-    "epa_echo_cases": {
-     "grades": {
-      "C": 58
-     },
-     "states": {
-      "IL": 12,
-      "CA": 8,
-      "CO": 8,
-      "AL": 6,
-      "NJ": 6
-     }
-    }
-   },
-   "matched_entities": [
-    {
-     "entity": "de_adyam1mk56 CHEMICAL WASTE MANAGEMENT INC",
-     "grade": "C",
-     "matches": 58,
-     "sources": "sec_edgar",
-     "family_top": "de_adyam1mk56 CHEMICAL WASTE MANAGEMENT INC",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "2 candidate families"
-    },
-    {
-     "entity": "de_r3kqvky34p CHEMICAL WASTE MANAGEMENT INC",
-     "grade": "C",
-     "matches": 58,
-     "sources": "fmcsa_census",
-     "family_top": "de_r3kqvky34p CHEMICAL WASTE MANAGEMENT INC",
-     "family_size": 1,
-     "is_top": true,
-     "depth": 0,
-     "rule": "2 candidate families"
     }
    ]
   },
